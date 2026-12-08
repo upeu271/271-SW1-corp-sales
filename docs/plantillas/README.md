@@ -22,4 +22,12 @@ Plantillas listas para copiar al repositorio de tu equipo. Cada una trae instruc
 | [Proceso de desarrollo](proceso-desarrollo.md) | S7 | `proyecto/05-scrum/proceso-scrum.md` |
 | [Historia de usuario](historia-usuario.md) | S8 | `proyecto/05-scrum/historias-usuario.md` y `.csv` |
 | [Acta de Daily Scrum](acta-daily.md) | S8–S10 | `proyecto/05-scrum/sprint-NN/dailies.md` |
+| [Product Backlog](product-backlog.md) | S9 | `proyecto/05-scrum/product-backlog.md` y `.csv` |
+| [Sprint Backlog](sprint-backlog.md) | S9 | `proyecto/05-scrum/sprint-NN/sprint-backlog.md` |
+| [Proceso adaptado a OpenUP](proceso-openup.md) | S12 | `proyecto/06-openup/proceso-openup.md` |
+| [Formatos de gestión de OpenUP](formatos-openup.md) | S13 | `proyecto/06-openup/plan-proyecto.md`, `plan-iteracion-*.md`, `lista-elementos-trabajo.csv`, `evaluacion-iteracion-*.md`, `auditoria-configuracion.md` |
 <!-- lista:plantillas -->
+
+## Informe del proyecto (APA 7)
+
+[Plantilla Word del informe, informe del caso guía y errores frecuentes de APA 7](informe/README.md).

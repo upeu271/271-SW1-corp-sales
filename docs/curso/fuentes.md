@@ -80,15 +80,21 @@ referencias con sangría francesa de 1.27 cm.
 
 ## Referencias
 
+American Psychological Association. (2020). *Publication manual of the American Psychological Association* (7.ª ed.). https://doi.org/10.1037/0000165-000
+
 Anderson, D. J. (2010). *Kanban: Successful evolutionary change for your technology business*. Blue Hole Press.
 
 Beck, K., y Andres, C. (2004). *Extreme programming explained: Embrace change* (2.ª ed.). Addison-Wesley.
 
 Brown, S. (s. f.). *The C4 model for visualising software architecture*. https://c4model.com/
 
+Chacon, S., y Straub, B. (2014). *Pro Git* (2.ª ed.). Apress. https://git-scm.com/book/es/v2
+
 Cohn, M. (2004). *User stories applied: For agile software development*. Addison-Wesley.
 
 Conventional Commits. (s. f.). *Conventional Commits 1.0.0*. https://www.conventionalcommits.org/en/v1.0.0/
+
+Eclipse Foundation. (2012). *OpenUP* (versión 1.5.1.5) [Proceso publicado con Eclipse Process Framework]. https://archive.eclipse.org/epf/downloads/OpenUP/published/openup_published_1.5.1.5_20121212/openup/process.openup.base/deliveryprocesses/openup_lifecycle_EE511F3A.html
 
 International Organization for Standardization. (2018). *Systems and software engineering — Life cycle processes — Requirements engineering* (ISO/IEC/IEEE 29148:2018). https://www.iso.org/standard/72089.html
 
@@ -97,6 +103,8 @@ International Organization for Standardization. (2022a). *Software and systems e
 International Organization for Standardization. (2022b). *Software, systems and enterprise — Architecture description* (ISO/IEC/IEEE 42010:2022). https://www.iso.org/standard/74393.html
 
 Kroll, P., y MacIsaac, B. (2006). *Agility and discipline made easy: Practices from OpenUP and RUP*. Addison-Wesley.
+
+Nielsen, J. (1994). *10 usability heuristics for user interface design*. Nielsen Norman Group. https://www.nngroup.com/articles/ten-usability-heuristics/
 
 Project Management Institute. (2025). *A guide to the project management body of knowledge (PMBOK guide)* (8.ª ed.). https://www.pmi.org/standards/pmbok
 

@@ -1,0 +1,792 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Semana 12 · Ciclo de vida OpenUP · SW1 Sistema de Ventas</title>
+  <meta name="description" content="Recorre las tres capas de OpenUP, navega el ciclo de vida del Equipo Puente con sus fases, iteraciones e hitos, adivina la fase de cada situación y superpón los Sprints de Scrum a las iteraciones.">
+  <link rel="stylesheet" href="../assets/curso.css">
+  <style>
+    /* ---- Colores de fase (variables del tema) ---- */
+    .f-ini { fill: var(--acento-suave); stroke: var(--acento); }
+    .f-ela { fill: var(--aviso-suave); stroke: var(--aviso); }
+    .f-con { fill: var(--ok-suave); stroke: var(--ok); }
+    .f-tra { fill: var(--error-suave); stroke: var(--error); }
+    /* ---- Recorrido de capas ---- */
+    .capas-svg .carril { fill: transparent; stroke: none; transition: fill .3s; }
+    .capas-svg .carril.activo { fill: var(--superficie-2); }
+    .capas-svg .rotulo { fill: var(--texto-suave); font-family: var(--fuente); font-size: 11px; font-weight: 700; letter-spacing: .04em; }
+    .capas-svg .rotulo.activo { fill: var(--acento); }
+    .capas-svg .pieza rect, .capas-svg .pieza polygon { stroke-width: 1.5; transition: stroke-width .3s, opacity .3s; }
+    .capas-svg .pieza.gris rect { fill: var(--superficie-2); stroke: var(--borde); }
+    .capas-svg .pieza text { fill: var(--texto); font-family: var(--fuente); font-size: 12px; text-anchor: middle; }
+    .capas-svg .pieza .sub { fill: var(--texto-suave); font-size: 10px; }
+    .capas-svg .pieza.activo rect, .capas-svg .pieza.activo polygon { stroke-width: 3.5; }
+    .capas-svg .pieza.activo.gris rect { stroke: var(--acento); fill: var(--acento-suave); }
+    .capas-svg.enfoque .pieza:not(.activo) { opacity: .45; }
+    .capas-svg .flecha { stroke: var(--texto-suave); stroke-width: 1.5; fill: none; }
+    .capas-svg .flecha.punteada { stroke-dasharray: 5 4; }
+    .capas-svg .nota { fill: var(--texto-suave); font-family: var(--fuente); font-size: 10.5px; }
+    /* ---- Línea de tiempo ---- */
+    .tl text { font-family: var(--fuente); }
+    .tl .sel { cursor: pointer; }
+    .tl .sel rect, .tl .sel polygon { stroke-width: 1.5; transition: stroke-width .2s; }
+    .tl .sel:hover rect, .tl .sel:hover polygon, .tl .sel:focus-visible rect, .tl .sel:focus-visible polygon { stroke-width: 3; }
+    .tl .sel.activo rect, .tl .sel.activo polygon { stroke-width: 4; }
+    .tl .sel:focus { outline: none; }
+    .tl .sel:focus-visible rect, .tl .sel:focus-visible polygon { stroke: var(--acento); }
+    .tl .t-fase { fill: var(--texto); font-size: 13px; font-weight: 700; text-anchor: middle; pointer-events: none; }
+    .tl .t-iter { fill: var(--texto); font-size: 12px; font-weight: 700; text-anchor: middle; pointer-events: none; }
+    .tl .t-sub { fill: var(--texto-suave); font-size: 10px; text-anchor: middle; pointer-events: none; }
+    .tl .t-hito { fill: var(--texto); font-size: 10.5px; font-weight: 700; pointer-events: none; }
+    .tl .hito polygon { fill: var(--superficie); stroke: var(--texto); }
+    .tl .hito.activo polygon { fill: var(--acento); stroke: var(--acento); }
+    .tl .iter rect { fill: var(--superficie); }
+    .tl .iter.activo rect { fill: var(--acento-suave); stroke: var(--acento); }
+    .tl .eje { stroke: var(--texto-suave); stroke-width: 1; }
+    .tl .t-eje { fill: var(--texto-suave); font-size: 10.5px; text-anchor: middle; }
+    .tl .hoy { stroke: var(--error); stroke-width: 2; stroke-dasharray: 4 3; }
+    .tl .t-hoy { fill: var(--error); font-size: 10.5px; font-weight: 700; text-anchor: middle; }
+    .tl .sprint rect { fill: var(--superficie); stroke: var(--acento); stroke-width: 1.5; }
+    .tl .sprint.plan rect { stroke-dasharray: 4 3; }
+    .tl .sprint text { fill: var(--texto); font-size: 10px; text-anchor: middle; font-weight: 700; }
+    .tl .sin-sprint rect { fill: none; stroke: var(--borde); stroke-width: 1.5; stroke-dasharray: 3 4; }
+    .tl .sin-sprint text { fill: var(--texto-suave); font-size: 10px; text-anchor: middle; font-style: italic; }
+    .tl .t-carril { fill: var(--texto-suave); font-size: 10.5px; font-weight: 700; }
+    .tl .grupo-scrum { transition: transform .6s cubic-bezier(.4, 0, .2, 1); }
+    .selectores { display: flex; flex-wrap: wrap; gap: .3rem; margin: .75rem 0; }
+    .selectores .grupo { display: flex; flex-wrap: wrap; gap: .3rem; align-items: center; }
+    .selectores .grupo span { font-size: .8rem; color: var(--texto-suave); font-weight: 700; margin-right: .2rem; }
+    .selectores button {
+      font: inherit; font-size: .8rem; padding: .2rem .6rem; min-height: 34px; border-radius: 999px;
+      border: 1px solid var(--borde); background: var(--superficie); color: var(--texto); cursor: pointer;
+    }
+    .selectores button[aria-pressed="true"] { background: var(--acento); border-color: var(--acento); color: var(--acento-texto); font-weight: 700; }
+    .tres-col { display: grid; gap: .75rem; grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: .75rem; }
+    @media (max-width: 820px) { .tres-col { grid-template-columns: minmax(0, 1fr); } }
+    .tres-col .tarjeta { padding: .9rem; min-width: 0; }
+    .tres-col ul { margin: .3rem 0 0; padding-left: 1.1rem; }
+    .tres-col li { margin-bottom: .3rem; font-size: .92rem; }
+    .cita { font-style: italic; color: var(--texto-suave); font-size: .9rem; margin: .4rem 0 0; }
+    .cabecera-sel { display: flex; flex-wrap: wrap; gap: .5rem; align-items: baseline; }
+    .cabecera-sel h3 { margin: 0; }
+    /* ---- ¿Qué fase es? ---- */
+    .situacion { font-size: 1.05rem; padding: .9rem 1rem; border-left: 4px solid var(--acento); background: var(--superficie-2); border-radius: 8px; margin: .5rem 0 .9rem; }
+    .fases-opciones { display: grid; gap: .45rem; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    @media (max-width: 620px) { .fases-opciones { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    .fases-opciones button {
+      font: inherit; font-weight: 700; padding: .6rem .4rem; min-height: 48px; border-radius: 8px; cursor: pointer;
+      border: 2px solid var(--borde); background: var(--superficie); color: var(--texto); min-width: 0;
+    }
+    .fases-opciones button:hover:not(:disabled) { border-color: var(--acento); }
+    .fases-opciones button.correcta { border-color: var(--ok); background: var(--ok-suave); }
+    .fases-opciones button.incorrecta { border-color: var(--error); background: var(--error-suave); }
+    .fases-opciones button:disabled { cursor: default; }
+    .contador { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; justify-content: space-between; }
+    .fila-botones { display: flex; flex-wrap: wrap; gap: .4rem; align-items: center; margin-top: .75rem; }
+    .interruptor { display: inline-flex; align-items: center; gap: .45rem; font-weight: 600; }
+    .interruptor input { accent-color: var(--acento); width: 20px; height: 20px; }
+    .leyenda { display: flex; flex-wrap: wrap; gap: .4rem; margin: .5rem 0 0; }
+  </style>
+</head>
+<body>
+  <a class="saltar" href="#principal">Saltar al contenido</a>
+
+  <header class="barra">
+    <div class="contenedor">
+      <a class="marca" href="../index.html">SW1 · <span>Sistema de Ventas</span></a>
+      <a class="boton chico" data-enlace="guia" href="#">📘 Guía</a>
+      <button class="boton chico" type="button" data-accion="tema" aria-pressed="false">🌙 Oscuro</button>
+    </div>
+  </header>
+
+  <main id="principal" class="contenedor">
+    <div class="portada">
+      <span class="etiqueta">Unidad 3 · Semana 12 · <span data-dato="fecha"></span></span>
+      <h1>Ciclo de vida OpenUP</h1>
+      <p>Recorre las tres capas de OpenUP: micro-incremento, iteración y proyecto. Después navega el ciclo de vida real del Equipo Puente (fases, iteraciones I1 a T1 y sus cuatro hitos), pon a prueba tu ojo con «¿Qué fase es?» y superpón los Sprints de Scrum a las iteraciones de OpenUP.</p>
+      <div class="acciones">
+        <a class="boton primario" data-enlace="guia" href="#">Abrir la guía paso a paso</a>
+        <a class="boton" data-enlace="rama" href="#">Ver los artefactos de la rama <code>semana-12</code></a>
+      </div>
+    </div>
+
+    <!-- ===================== 1. Recorrido ===================== -->
+    <section id="recorrido" aria-labelledby="t-recorrido">
+      <h2 id="t-recorrido">1. Las tres capas de OpenUP, paso a paso</h2>
+      <p class="bajada">Diez pasos: los cuatro principios, las tres capas (micro-incremento, ciclo de vida de la iteración y del proyecto) y las cuatro fases con su hito. Avanza con los botones o con las flechas ← →.</p>
+
+      <div class="tarjeta" data-recorrido tabindex="0" aria-label="Recorrido paso a paso; usa las flechas izquierda y derecha">
+        <div class="diagrama-marco" role="region" aria-label="Diagrama de las tres capas de OpenUP (desliza horizontalmente en pantallas pequeñas)" tabindex="0">
+          <svg class="diagrama capas-svg" viewBox="0 0 900 370" role="img" aria-labelledby="capas-titulo capas-desc">
+            <title id="capas-titulo">Las tres capas de OpenUP</title>
+            <desc id="capas-desc">Arriba, cuatro principios. Debajo, tres franjas. Proyecto: Inicio, Elaboración, Construcción y Transición, cada una seguida de su hito (Lifecycle Objectives, Lifecycle Architecture, Initial Operational Capability, Product Release). Iteración: planificar, ejecutar micro-incrementos, estabilizar y demostrar, evaluar, y vuelta a planificar. Micro-incremento: elemento de trabajo, hacer en horas o pocos días, resultado medible.</desc>
+            <defs>
+              <marker id="punta" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                <path d="M0 0 L10 5 L0 10 z" style="fill:var(--texto-suave)"></path>
+              </marker>
+            </defs>
+            <g data-capas></g>
+          </svg>
+        </div>
+
+        <div class="paso-panel" aria-live="polite">
+          <h3><span class="numero" data-paso-numero></span><span data-paso-titulo></span></h3>
+          <div data-paso-cuerpo></div>
+        </div>
+
+        <div class="controles-paso">
+          <button class="boton" type="button" data-paso="anterior">← Anterior</button>
+          <div class="puntos" data-paso-puntos aria-label="Ir a un paso"></div>
+          <button class="boton primario" type="button" data-paso="siguiente">Siguiente →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 2. Simulador A: ciclo de vida ===================== -->
+    <section id="ciclo" aria-labelledby="t-ciclo">
+      <h2 id="t-ciclo">2. Simulador A · El ciclo de vida del Equipo Puente</h2>
+      <p class="bajada">Datos de <code>proyecto/06-openup/proceso-openup.md</code> (rama <code>semana-12</code>). Selecciona una fase, una iteración o un hito en la línea de tiempo (clic, o Tab y Enter) para ver la pregunta que responde, la evidencia real del caso y su equivalente, o su ausencia, en Scrum. La línea roja marca el día de esta sesión: 31/05/2027.</p>
+
+      <div class="tarjeta">
+        <div class="diagrama-marco" role="region" aria-label="Línea de tiempo del ciclo de vida (desliza horizontalmente en pantallas pequeñas)" tabindex="0">
+          <svg class="diagrama tl" viewBox="0 0 900 222" role="group" aria-labelledby="tl-titulo">
+            <title id="tl-titulo">Línea de tiempo OpenUP del Equipo Puente: 15/03 a 27/06/2027</title>
+            <g data-tl></g>
+          </svg>
+        </div>
+
+        <div class="selectores" data-selectores aria-label="Elegir fase, iteración o hito"></div>
+
+        <div aria-live="polite" data-detalle>
+          <div class="cabecera-sel"><h3 data-det-titulo></h3><span data-det-chips></span></div>
+          <p class="pequeno" data-det-fechas style="margin:.2rem 0 0"></p>
+          <div class="tres-col">
+            <div class="tarjeta"><h3>❓ Pregunta que responde</h3><div data-det-pregunta></div></div>
+            <div class="tarjeta"><h3>📂 Evidencia real del caso</h3><div data-det-evidencia></div></div>
+            <div class="tarjeta"><h3>🔁 ¿Y en Scrum?</h3><div data-det-scrum></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 3. Simulador B: ¿Qué fase es? ===================== -->
+    <section id="que-fase" aria-labelledby="t-que-fase">
+      <h2 id="t-que-fase">3. Simulador B · ¿Qué fase es?</h2>
+      <p class="bajada">Doce situaciones, algunas del caso guía y otras genéricas. Elige la fase de OpenUP en la que el trabajo es <strong>el foco principal</strong>. Recuerda: en todas las fases se hace un poco de todo; lo que cambia es la pregunta que hay que responder. Tu mejor puntaje se guarda en este navegador.</p>
+
+      <div class="tarjeta">
+        <div class="contador">
+          <span class="chip acento" data-qf-numero></span>
+          <span class="pequeno" data-qf-puntaje aria-live="polite"></span>
+        </div>
+        <p class="situacion" data-qf-situacion></p>
+        <div class="fases-opciones" data-qf-opciones role="group" aria-label="Elige la fase"></div>
+        <div data-qf-retro aria-live="polite" style="margin-top:.75rem"></div>
+        <div class="fila-botones">
+          <button class="boton primario" type="button" data-qf-siguiente disabled>Siguiente situación →</button>
+          <button class="boton" type="button" data-qf-reiniciar>Empezar de nuevo (orden aleatorio)</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 4. Simulador C: Scrum vs OpenUP ===================== -->
+    <section id="comparar" aria-labelledby="t-comparar">
+      <h2 id="t-comparar">4. Simulador C · Scrum frente a OpenUP</h2>
+      <p class="bajada">Arriba, las iteraciones de OpenUP; abajo, los Sprints de Scrum en sus fechas reales (Sprints 1 y 2 terminados; 3 y 4 planificados). Activa el conmutador para <strong>superponer</strong> los Sprints a las iteraciones y mira qué parte del proyecto cubre cada marco.</p>
+
+      <div class="tarjeta">
+        <label class="interruptor"><input type="checkbox" data-superponer> Superponer los Sprints a las iteraciones</label>
+        <div class="diagrama-marco" role="region" aria-label="Comparación de iteraciones y Sprints (desliza horizontalmente en pantallas pequeñas)" tabindex="0" style="margin-top:.6rem">
+          <svg class="diagrama tl" viewBox="0 0 900 215" role="img" aria-labelledby="cmp-titulo cmp-desc">
+            <title id="cmp-titulo">Iteraciones de OpenUP y Sprints de Scrum del Equipo Puente</title>
+            <desc id="cmp-desc">Carril superior: iteraciones I1, E1, C1, C2 y T1 con sus hitos. Carril inferior: Sprints 1 a 4, del 10/05 al 06/06/2027; antes del 10/05 y después del 06/06 el proceso no define Sprints. Al superponer, los Sprints 1 y 2 quedan dentro de C1 y los Sprints 3 y 4 dentro de C2.</desc>
+            <g data-cmp></g>
+          </svg>
+        </div>
+        <p data-cmp-lectura aria-live="polite" style="margin:.6rem 0 0"></p>
+      </div>
+
+      <div class="tarjeta" style="margin-top:1rem">
+        <div class="pestanas" role="tablist" aria-label="Vista de la comparación" data-pestanas>
+          <button role="tab" aria-selected="true" aria-controls="p-criterios" id="tab-criterios" type="button">Doce criterios</button>
+          <button role="tab" aria-selected="false" aria-controls="p-toma" id="tab-toma" type="button">Qué toma el Equipo Puente</button>
+          <button role="tab" aria-selected="false" aria-controls="p-roles" id="tab-roles" type="button">Roles</button>
+        </div>
+        <div id="p-criterios" role="tabpanel" aria-labelledby="tab-criterios"><div class="tabla-marco" data-tabla-criterios></div></div>
+        <div id="p-toma" role="tabpanel" aria-labelledby="tab-toma" class="oculto"><div class="tabla-marco" data-tabla-toma></div></div>
+        <div id="p-roles" role="tabpanel" aria-labelledby="tab-roles" class="oculto"><div class="tabla-marco" data-tabla-roles></div></div>
+        <p class="pequeno" style="margin:.6rem 0 0">Fuente: <a href="https://github.com/upeu271/271-SW1-corp-sales/blob/semana-12/proyecto/06-openup/comparativa-openup-scrum.md">comparativa-openup-scrum.md</a> y <a href="https://github.com/upeu271/271-SW1-corp-sales/blob/semana-12/proyecto/06-openup/proceso-openup.md">proceso-openup.md</a> §3 (rama <code>semana-12</code>).</p>
+      </div>
+    </section>
+
+    <!-- ===================== 5. Quiz ===================== -->
+    <section id="quiz" aria-labelledby="t-quiz">
+      <h2 id="t-quiz">5. Mini-quiz</h2>
+      <p class="bajada">La retroalimentación es inmediata. Tu mejor puntaje se guarda en este navegador y aparece en la portada del curso.</p>
+      <div class="tarjeta" data-quiz>
+        <div data-quiz-preguntas></div>
+        <p class="puntaje" data-quiz-puntaje aria-live="polite"></p>
+        <button class="boton" type="button" data-quiz-reiniciar>Reintentar</button>
+      </div>
+    </section>
+
+    <nav class="nav-semanas" data-nav-semanas aria-label="Otras semanas"></nav>
+  </main>
+
+  <footer>
+    <div class="contenedor">
+      Ingeniería de Software I · UPeU · Fuentes: Eclipse Process Framework. <em>OpenUP 1.5.1.5</em> (biblioteca publicada: <em>Introduction to OpenUP</em>, <em>Core Principles</em>, <em>Project Lifecycle</em>, <em>Phase Milestones</em>); Kroll, P., y MacIsaac, B. (2006). <em>Agility and discipline made easy</em>; Schwaber, K., y Sutherland, J. (2020). <em>La Guía de Scrum</em>. Las preguntas de los hitos son traducciones de trabajo del curso. Datos del caso: rama <code>semana-12</code> (proceso adaptado a OpenUP, comparación OpenUP–Scrum, Charter y Sprints 1 y 2).
+    </div>
+  </footer>
+
+  <script src="../assets/calendario.js"></script>
+  <script src="../assets/curso.js"></script>
+  <script>
+  (function () {
+    'use strict';
+    var SEMANA = 12;
+    var el = Curso.el;
+    Curso.navegacion(SEMANA);
+
+    var svgNS = 'http://www.w3.org/2000/svg';
+    function s(tag, at, texto) {
+      var n = document.createElementNS(svgNS, tag);
+      Object.keys(at || {}).forEach(function (k) { n.setAttribute(k, at[k]); });
+      if (texto !== undefined) n.textContent = texto;
+      return n;
+    }
+    var REPO = 'https://github.com/upeu271/271-SW1-corp-sales/blob/semana-12/proyecto/';
+    function enlace(ruta, texto) { return '<a href="' + REPO + ruta + '">' + texto + '</a>'; }
+
+    // =====================================================================
+    // 1. Recorrido: las tres capas
+    // =====================================================================
+    var gC = document.querySelector('[data-capas]');
+    var svgCapas = gC.ownerSVGElement;
+    var piezas = {};
+    var carriles = {};
+
+    function caja(id, cx, cy, w, h, t, sub, clase) {
+      var g = s('g', { class: 'pieza ' + clase });
+      g.appendChild(s('rect', { x: cx - w / 2, y: cy - h / 2, width: w, height: h, rx: 9, class: clase.indexOf('gris') >= 0 ? '' : clase }));
+      g.appendChild(s('text', { x: cx, y: sub ? cy - 3 : cy + 4 }, t));
+      if (sub) g.appendChild(s('text', { x: cx, y: cy + 13, class: 'sub' }, sub));
+      gC.appendChild(g);
+      piezas[id] = g;
+    }
+    function rombo(id, cx, cy, clase, etiqueta, anclaje) {
+      var g = s('g', { class: 'pieza ' + clase });
+      g.appendChild(s('polygon', { points: [cx, cy - 10, cx + 10, cy, cx, cy + 10, cx - 10, cy].join(' '), class: clase }));
+      g.appendChild(s('text', { x: cx + (anclaje === 'end' ? 10 : 0), y: cy + 26, 'text-anchor': anclaje || 'middle', style: 'font-size:10.5px;font-weight:700' }, etiqueta));
+      gC.appendChild(g);
+      piezas[id] = g;
+    }
+    function carril(id, y, h, l1, l2) {
+      var r = s('rect', { class: 'carril', x: 4, y: y, width: 892, height: h, rx: 10 });
+      gC.appendChild(r);
+      var t = s('text', { class: 'rotulo', x: 14, y: y + h / 2 - (l2 ? 2 : -4) }, l1);
+      gC.appendChild(t);
+      var t2 = null;
+      if (l2) { t2 = s('text', { class: 'rotulo', x: 14, y: y + h / 2 + 12 }, l2); gC.appendChild(t2); }
+      carriles[id] = [r, t, t2];
+    }
+    function linea(d, punteada) {
+      gC.appendChild(s('path', { class: 'flecha' + (punteada ? ' punteada' : ''), d: d, 'marker-end': 'url(#punta)' }));
+    }
+
+    carril('pr', 72, 110, 'PROYECTO');
+    carril('it', 192, 92, 'ITERACIÓN');
+    carril('mi', 292, 72, 'MICRO-', 'INCREMENTO');
+
+    // Principios
+    var PRINC = ['Equilibrar prioridades', 'Colaborar', 'Arquitectura temprana', 'Evolucionar'];
+    PRINC.forEach(function (p, i) { caja('pr' + i, 200 + i * 195, 34, 180, 34, p, null, 'gris'); });
+
+    // Proyecto
+    var FASES_CAPAS = [
+      { t: 'Inicio', s: 'Inception', c: 'f-ini', h: 'LCO' },
+      { t: 'Elaboración', s: 'Elaboration', c: 'f-ela', h: 'LCA' },
+      { t: 'Construcción', s: 'Construction', c: 'f-con', h: 'IOC' },
+      { t: 'Transición', s: 'Transition', c: 'f-tra', h: 'PR' }
+    ];
+    FASES_CAPAS.forEach(function (f, i) {
+      var cx = 190 + i * 195;
+      caja('p' + (i + 1), cx, 112, 150, 48, f.t, f.s, f.c);
+      if (i < 3) linea('M' + (cx + 75) + ' 112 H' + (cx + 118));
+      rombo('h' + (i + 1), cx + 98 + (i === 3 ? -10 : 0), 112, f.c, f.h, i === 3 ? 'end' : 'middle');
+    });
+    gC.appendChild(s('text', { class: 'nota', x: 500, y: 182, 'text-anchor': 'middle' }, 'cada fase se recorre en una o más iteraciones ↓'));
+
+    // Iteración
+    var ITS = [
+      ['Planificar la iteración', 'Iteration Plan'],
+      ['Ejecutar micro-incrementos', 'build estable cada semana'],
+      ['Estabilizar y demostrar', 'build demostrable'],
+      ['Evaluar la iteración', 'iteration assessment']
+    ];
+    ITS.forEach(function (it, i) {
+      var cx = 190 + i * 195;
+      caja('i' + (i + 1), cx, 226, 170, 44, it[0], it[1], 'gris');
+      if (i < 3) linea('M' + (cx + 85) + ' 226 H' + (cx + 195 - 85 - 2));
+    });
+    linea('M775 248 V268 H190 V250', true);
+    gC.appendChild(s('text', { class: 'nota', x: 480, y: 282, 'text-anchor': 'middle' }, 'siguiente iteración'));
+
+    // Micro-incremento
+    var MIS = [
+      ['Elemento de trabajo', 'Work Items List'],
+      ['Hacer, probar e integrar', 'horas a pocos días'],
+      ['Resultado medible', 'change set en el build']
+    ];
+    MIS.forEach(function (m, i) {
+      var cx = 260 + i * 210;
+      caja('m' + (i + 1), cx, 328, 180, 44, m[0], m[1], 'gris');
+      if (i < 2) linea('M' + (cx + 90) + ' 328 H' + (cx + 210 - 90 - 2));
+    });
+    gC.appendChild(s('text', { class: 'nota', x: 885, y: 324, 'text-anchor': 'end' }, 'Ej.: T20 hash'));
+    gC.appendChild(s('text', { class: 'nota', x: 885, y: 338, 'text-anchor': 'end' }, '(Carla, 1.5 h)'));
+
+    var PASOS = [
+      { titulo: 'Cuatro principios sostienen todo', piezas: ['pr0', 'pr1', 'pr2', 'pr3'], carriles: [],
+        html: '<p>OpenUP 1.5.1.5 se apoya en cuatro principios: <em>Balance competing priorities to maximize stakeholder value</em> · <em>Collaborate to align interests and share understanding</em> · <em>Focus on the architecture early to minimize risks and organize development</em> · <em>Evolve to continuously obtain feedback and improve</em>.</p><p>Tres se parecen mucho a Scrum. El que lo diferencia es el tercero: <strong>la arquitectura temprana</strong>. En el Equipo Puente, la venta con descuento de stock (HU-04 y HU-05, RNF-03 y RNF-05) es el riesgo técnico que esa idea obliga a atacar primero.</p>' },
+      { titulo: 'Tres capas, tres escalas de tiempo', piezas: [], carriles: ['pr', 'it', 'mi'],
+        html: '<p>OpenUP organiza el trabajo en <strong>tres capas</strong>: el <em>micro-incremento</em> (horas a pocos días), el <em>ciclo de vida de la iteración</em> (semanas) y el <em>ciclo de vida del proyecto</em> (todo el proyecto, en cuatro fases).</p><p>En el Equipo Puente: una tarea del Sprint Backlog · una iteración de 2 semanas con <strong>dos Sprints</strong> · el proyecto del 15/03 al 28/06/2027.</p>' },
+      { titulo: 'Micro-incremento: horas, no semanas', piezas: ['m1', 'm2', 'm3'], carriles: ['mi'],
+        html: '<p>Un micro-incremento es un paso pequeño y medible hacia el objetivo de la iteración: el trabajo de una persona (o unas pocas) durante horas o pocos días, registrado como un elemento de trabajo.</p><p>Ejemplos reales del ' + enlace('05-scrum/sprint-02/sprint-backlog.md', 'Sprint Backlog del Sprint 2') + ': <strong>T16</strong> <em>Descontar el stock al registrar la venta</em> (Carla, 2 h) y <strong>T20</strong> <em>Guardar contraseñas con hash (RNF-01)</em> (Carla, 1.5 h).</p>' },
+      { titulo: 'La iteración empieza con un plan', piezas: ['i1'], carriles: ['it'],
+        html: '<p>Cada iteración arranca con una reunión de planificación de unas horas: se eligen los elementos de trabajo de mayor prioridad y se fijan los <strong>objetivos</strong> de la iteración en el <em>Iteration Plan</em>.</p><p>En el Equipo Puente, una iteración agrupa dos Sprints: su plan de iteración contiene los dos Sprint Planning. El formato del plan de iteración llega la semana 13.</p>' },
+      { titulo: 'Ejecutar micro-incrementos, con builds semanales', piezas: ['i2'], carriles: ['it', 'mi'],
+        html: '<p>La mayor parte de la iteración se dedica a ejecutar micro-incrementos. Cada uno entrega código probado a un <em>build</em>, y OpenUP pide un <em>build</em> estable cada semana para que la calidad no se erosione.</p><p>En el caso, el ritmo semanal ya existe: cada Sprint de una semana termina con un Increment que cumple la Definición de Terminado.</p>' },
+      { titulo: 'Estabilizar, demostrar y evaluar', piezas: ['i3', 'i4'], carriles: ['it'],
+        html: '<p>Los últimos días de la iteración se enfocan en estabilizar el <em>build</em>, <strong>demostrarlo</strong> a los interesados y <strong>evaluar</strong> si se cumplieron los objetivos. Lo aprendido alimenta la siguiente iteración.</p><p>Equivalente en Scrum: la Sprint Review (con Rosa) y la Sprint Retrospective. Ejemplo: la acción <strong>AM-04</strong> nació en la retrospectiva del Sprint 2.</p>' },
+      { titulo: 'Inicio → Lifecycle Objectives', piezas: ['p1', 'h1'], carriles: ['pr'],
+        html: '<p><strong>Inicio</strong> busca entender qué construir, la funcionalidad clave, al menos una solución posible y el costo, el cronograma y los riesgos.</p><p>Su hito, <em>Lifecycle Objectives</em>, pregunta: <strong>¿estamos de acuerdo en el alcance y los objetivos, y en si el proyecto debe continuar?</strong> En el caso: I1, del 15/03 al 25/04, con el Charter, las líneas base LB-01 y LB-01.1 y la SC-001.</p>' },
+      { titulo: 'Elaboración → Lifecycle Architecture', piezas: ['p2', 'h2'], carriles: ['pr'],
+        html: '<p><strong>Elaboración</strong> detalla los requerimientos críticos y diseña, implementa y valida una <strong>arquitectura ejecutable</strong>, mitigando los riesgos esenciales.</p><p>Su hito, <em>Lifecycle Architecture</em>, se cumple cuando la arquitectura está validada. En el caso: E1, del 26/04 al 09/05. La arquitectura venía de LP2 y su documento (<em>Architecture Notebook</em>) es una deuda reconocida para la semana 14.</p>' },
+      { titulo: 'Construcción → Initial Operational Capability', piezas: ['p3', 'h3'], carriles: ['pr'],
+        html: '<p><strong>Construcción</strong> desarrolla de forma iterativa un producto completo, listo para pasar a sus usuarios. Suele ser la fase con más iteraciones.</p><p>Su hito, <em>Initial Operational Capability</em>, pregunta si la aplicación está tan cerca de liberarse que conviene cambiar el foco a afinar y desplegar. En el caso: C1 (Sprints 1 y 2, 25 puntos) y C2 (Sprints 3 y 4), hasta el 06/06. <strong>Hoy, 31/05, estás en C2.</strong></p>' },
+      { titulo: 'Transición → Product Release', piezas: ['p4', 'h4'], carriles: ['pr'],
+        html: '<p><strong>Transición</strong> prueba el producto con usuarios, logra que los interesados acepten el despliegue y recoge lecciones aprendidas. Puede incluir capacitación, migración de datos y operar el sistema viejo y el nuevo en paralelo.</p><p>Su hito, <em>Product Release</em>, pregunta: <strong>¿la aplicación está lista para liberarse?</strong> En el caso: T1, del 07/06 al 27/06, con pruebas, capacitación y el acta de aceptación (hito H8 del Charter, 28/06).</p>' }
+    ];
+
+    Curso.recorrido(document.querySelector('[data-recorrido]'), {
+      semana: SEMANA,
+      pasos: PASOS,
+      alMostrar: function (i, paso) {
+        svgCapas.classList.toggle('enfoque', paso.piezas.length > 0);
+        Object.keys(piezas).forEach(function (k) { piezas[k].classList.toggle('activo', paso.piezas.indexOf(k) >= 0); });
+        Object.keys(carriles).forEach(function (k) {
+          var on = paso.carriles.indexOf(k) >= 0;
+          carriles[k].forEach(function (n) { if (n) n.classList.toggle('activo', on); });
+        });
+      }
+    });
+
+    // =====================================================================
+    // Datos del ciclo de vida (proceso-openup.md §2)
+    // =====================================================================
+    var X0 = 40, X1 = 860, DIAS = 105;
+    function dia(f) { var p = f.split('/'); return Math.round((Date.UTC(2027, +p[1] - 1, +p[0]) - Date.UTC(2027, 2, 15)) / 864e5); }
+    function x(f) { return X0 + dia(f) * (X1 - X0) / DIAS; }
+
+    var ITER = [
+      { id: 'I1', fase: 'inicio', ini: '15/03', fin: '26/04', c: 'f-ini' },
+      { id: 'E1', fase: 'elaboracion', ini: '26/04', fin: '10/05', c: 'f-ela' },
+      { id: 'C1', fase: 'construccion', ini: '10/05', fin: '24/05', c: 'f-con' },
+      { id: 'C2', fase: 'construccion', ini: '24/05', fin: '07/06', c: 'f-con' },
+      { id: 'T1', fase: 'transicion', ini: '07/06', fin: '28/06', c: 'f-tra' }
+    ];
+    var FASES = [
+      { id: 'inicio', t: 'Inicio', ini: '15/03', fin: '26/04', c: 'f-ini' },
+      { id: 'elaboracion', t: 'Elaboración', ini: '26/04', fin: '10/05', c: 'f-ela' },
+      { id: 'construccion', t: 'Construcción', ini: '10/05', fin: '07/06', c: 'f-con' },
+      { id: 'transicion', t: 'Transición', ini: '07/06', fin: '28/06', c: 'f-tra' }
+    ];
+    var HITOS = [
+      { id: 'LCO', fecha: '26/04', rotulo: 'Lifecycle Objectives · 25/04' },
+      { id: 'LCA', fecha: '10/05', rotulo: 'Lifecycle Architecture · 09/05' },
+      { id: 'IOC', fecha: '07/06', rotulo: 'Initial Op. Capability · 06/06' },
+      { id: 'PR', fecha: '28/06', rotulo: 'Product Release · 27/06' }
+    ];
+    var SPRINTS = [
+      { id: 'S1', ini: '10/05', fin: '17/05', t: 'Sprint 1 · 13 pts', plan: false },
+      { id: 'S2', ini: '17/05', fin: '24/05', t: 'Sprint 2 · 12 pts', plan: false },
+      { id: 'S3', ini: '24/05', fin: '31/05', t: 'Sprint 3 (plan)', plan: true },
+      { id: 'S4', ini: '31/05', fin: '07/06', t: 'Sprint 4 (plan)', plan: true }
+    ];
+
+    // Detalle de cada elemento: pregunta oficial / del caso, evidencia, Scrum
+    var DET = {
+      inicio: { tipo: 'Fase', titulo: 'Inicio (Inception)', fechas: 'Iteración I1 · 15/03 – 25/04/2027 · semanas 1 a 6 del curso',
+        pregunta: '<p><strong>¿Estamos de acuerdo en el alcance y los objetivos, y en si el proyecto debe continuar?</strong></p><p class="cita">Pregunta del caso: «¿Estamos de acuerdo en qué construir y por qué?»</p><ul><li>Entender qué construir y quiénes son los interesados.</li><li>Identificar la funcionalidad clave.</li><li>Encontrar al menos una solución posible.</li><li>Estimar costo, cronograma y riesgos.</li></ul>',
+        evidencia: '<ul><li>' + enlace('02-requerimientos/entrevista-01.md', 'Entrevista 01') + ' (18/03) y ' + enlace('02-requerimientos/problema.md', 'problema de negocio') + '.</li><li>' + enlace('03-configuracion/lineas-base.md', 'Líneas base') + ' LB-01 (25/03) y LB-01.1 (31/03, por la ' + enlace('03-configuracion/solicitudes/SC-001.md', 'SC-001') + ').</li><li>' + enlace('04-charter/project-charter.md', 'Charter') + ': H1 aprobado 14/04, H2 sustentado con Scrum 19/04 (v1.2).</li><li>' + enlace('04-charter/riesgos.csv', 'Registro de riesgos') + ' R-01 a R-07 y ' + enlace('04-charter/edt.md', 'EDT') + '.</li></ul>',
+        scrum: '<p><span class="chip error">Sin equivalente</span></p><p>La Guía de Scrum no tiene fase de inicio: supone que ya hay un Product Owner con un <strong>Objetivo del Producto</strong> y un Product Backlog. El Equipo Puente cubrió ese hueco con el Charter de la Unidad 1.</p>' },
+      elaboracion: { tipo: 'Fase', titulo: 'Elaboración (Elaboration)', fechas: 'Iteración E1 · 26/04 – 09/05/2027 · semanas 7 y 8 del curso',
+        pregunta: '<p><strong>¿Estamos de acuerdo en la arquitectura ejecutable, y el valor entregado y el riesgo restante son aceptables?</strong></p><p class="cita">Pregunta del caso: «¿La arquitectura soporta los requerimientos de mayor riesgo?»</p><ul><li>Entender en detalle los requerimientos críticos.</li><li>Diseñar, implementar y validar la arquitectura (esqueleto ejecutable).</li><li>Mitigar los riesgos esenciales y precisar el plan.</li></ul>',
+        evidencia: '<ul><li>' + enlace('05-scrum/proceso-scrum.md', 'Proceso Scrum') + ' (semana 7) e ' + enlace('05-scrum/historias-usuario.md', 'historias de usuario') + ' (semana 8).</li><li>' + enlace('03-configuracion/solicitudes/SC-002.md', 'SC-002') + ' aprobada el 06/05 → línea base LB-01.2.</li><li>Arquitectura heredada de LP2, «validada con HU-04 y HU-05».</li></ul><p class="estado aviso"><span class="icono">⚠️</span><span><strong>Para pensar</strong> HU-04 y HU-05 se terminaron en los Sprints 1 y 2, ya dentro de C1. ¿Cuándo se validó realmente la arquitectura?</span></p>',
+        scrum: '<p><span class="chip error">Sin equivalente</span></p><p>Scrum no prescribe la arquitectura: <strong>emerge</strong> Sprint a Sprint. El riesgo técnico solo se ataca si el Product Owner ordena arriba las historias riesgosas, como hizo Ana con HU-04 y HU-05 en los puestos 3 y 5.</p>' },
+      construccion: { tipo: 'Fase', titulo: 'Construcción (Construction)', fechas: 'Iteraciones C1 y C2 · 10/05 – 06/06/2027 · semanas 9 a 12 del curso',
+        pregunta: '<p><strong>¿La aplicación está tan cerca de liberarse que conviene cambiar el foco del equipo a afinar, pulir y asegurar el despliegue?</strong></p><p class="cita">Pregunta del caso: «¿El producto puede operar con usuarios reales?»</p><ul><li>Desarrollar de forma iterativa un producto completo.</li><li>Describir lo que falta de requerimientos, completar diseño, implementación y pruebas.</li><li>Liberar una primera versión operativa (beta).</li></ul>',
+        evidencia: '<ul><li>' + enlace('05-scrum/sprint-01/metricas.md', 'Sprint 1') + ': 13 puntos · ' + enlace('05-scrum/sprint-02/metricas.md', 'Sprint 2') + ': 12 puntos.</li><li>' + enlace('05-scrum/product-backlog.md', 'Product Backlog') + ': 25 de 49 puntos terminados; 24 pendientes (HU-10, HU-07, HU-06, HU-13, HU-08, HU-11, HU-12).</li><li>Sprints 3 y 4: planificados.</li></ul>',
+        scrum: '<p><span class="chip ok">Equivalente directo</span></p><p>Aquí Scrum encaja casi uno a uno: cada iteración de 2 semanas agrupa dos Sprints de una semana con sus cinco eventos. Lo que Scrum no tiene es el momento de decir «ya basta de funcionalidades, ahora a desplegar».</p>' },
+      transicion: { tipo: 'Fase', titulo: 'Transición (Transition)', fechas: 'Iteración T1 · 07/06 – 27/06/2027 · semanas 13 a 15; entrega el 28/06 (semana 16)',
+        pregunta: '<p><strong>¿La aplicación está lista para liberarse?</strong></p><p class="cita">Pregunta del caso: «¿El producto está listo para entregarse?»</p><ul><li>Probar con usuarios (beta) y ajustar.</li><li>Lograr que los interesados acepten el despliegue.</li><li>Recoger lecciones aprendidas.</li></ul>',
+        evidencia: '<p><span class="chip aviso">Planificada</span></p><ul><li>Charter H6 <em>Arquitectura estabilizada</em> (14/06), H7 <em>Pruebas ejecutadas</em> (21/06) y H8 <em>Entrega y sustentación</em> con acta de aceptación (28/06).</li><li>Capacitación a la supervisora y los vendedores, que hoy anotan las ventas en un cuaderno por caja.</li></ul>',
+        scrum: '<p><span class="chip error">Sin equivalente</span></p><p>Scrum no tiene fase de transición: cada Increment puede liberarse cuando el Product Owner lo decide. La capacitación, la migración de datos y la aceptación formal quedan fuera de la Guía.</p>' },
+
+      I1: { tipo: 'Iteración', titulo: 'I1 · Inicio', fechas: '15/03 – 25/04/2027 · 6 semanas · Unidad 1 del curso',
+        pregunta: '<p>Objetivo de la iteración: llegar al hito <em>Lifecycle Objectives</em> con el alcance acordado y firmado.</p><p class="pequeno">Es la iteración más larga del proyecto: coincide con toda la Unidad 1 (SWEBOK, requerimientos, configuración y Charter).</p>',
+        evidencia: '<ul><li>Matriz de requerimientos 1.0 → 1.1 (12 RF, 7 RNF).</li><li>Plan de gestión de la configuración, SC-001.</li><li>Charter v1.0 → v1.2 y observaciones de la evaluación U1.</li></ul>',
+        scrum: '<p><span class="chip error">Sin Sprints</span></p><p>El Sprint 1 empezó recién el 10/05. En I1 el equipo trabajó con reuniones semanales, no con eventos de Scrum.</p>' },
+      E1: { tipo: 'Iteración', titulo: 'E1 · Elaboración', fechas: '26/04 – 09/05/2027 · 2 semanas · semanas 7 y 8',
+        pregunta: '<p>Objetivo de la iteración: llegar al hito <em>Lifecycle Architecture</em> con la arquitectura validada y los requerimientos críticos detallados.</p>',
+        evidencia: '<ul><li>Proceso Scrum y comparación Scrum, Kanban y XP (semana 7).</li><li>13 historias de usuario con criterios Dado/Cuando/Entonces (semana 8) y SC-002 (06/05).</li></ul>',
+        scrum: '<p><span class="chip error">Sin Sprints</span></p><p>Se diseñó el proceso Scrum, pero todavía no había Sprints. El Product Backlog quedó listo el 10/05 (hito H3), el primer día de C1.</p>' },
+      C1: { tipo: 'Iteración', titulo: 'C1 · Construcción', fechas: '10/05 – 23/05/2027 · 2 semanas · semanas 9 y 10',
+        pregunta: '<p>Objetivo de la iteración: catálogo, venta con stock seguro y acceso autenticado. No cierra fase: no tiene hito.</p>',
+        evidencia: '<ul><li>Sprint 1 «Catálogo y venta básica»: HU-01, HU-02, HU-04 (13 pts).</li><li>Sprint 2 «Venta con stock seguro y acceso autenticado»: HU-03, HU-05, HU-09 (12 pts).</li><li>Total: <strong>25 puntos</strong>.</li></ul>',
+        scrum: '<p><span class="chip ok">Sprints 1 y 2</span></p><p>Dos Sprints de una semana con sus cinco eventos, dailies, burndown y retrospectivas (acciones AM-01 a AM-04).</p>' },
+      C2: { tipo: 'Iteración', titulo: 'C2 · Construcción', fechas: '24/05 – 06/06/2027 · 2 semanas · semanas 11 y 12 · <strong>en curso hoy</strong>',
+        pregunta: '<p>Objetivo de la iteración: llegar al hito <em>Initial Operational Capability</em> con un producto que pueda operar con usuarios reales.</p>',
+        evidencia: '<ul><li>Sprints 3 y 4 planificados en ' + enlace('06-openup/proceso-openup.md', 'proceso-openup.md') + '.</li><li>Quedan 24 puntos en el Product Backlog: ¿caben en dos Sprints de 12 a 13 puntos?</li></ul>',
+        scrum: '<p><span class="chip ok">Sprints 3 y 4</span></p><p>Mismo ritmo de Scrum. La diferencia: al final no hay solo una Sprint Review, sino una decisión de fase.</p>' },
+      T1: { tipo: 'Iteración', titulo: 'T1 · Transición', fechas: '07/06 – 27/06/2027 · 3 semanas · semanas 13 a 15',
+        pregunta: '<p>Objetivo de la iteración: llegar al hito <em>Product Release</em> con el acta de aceptación firmada.</p>',
+        evidencia: '<p><span class="chip aviso">Planificada</span></p><ul><li>Pruebas, capacitación y acta de aceptación (proceso-openup.md §2).</li><li>Documento de arquitectura en la semana 14 (deuda reconocida).</li></ul>',
+        scrum: '<p><span class="chip aviso">No definido</span></p><p>El proceso v1.0 no ubica Sprints en T1 (la tabla 16.4 del Charter hablaba de Sprints hasta la semana 15). Es una decisión pendiente para la semana 13.</p>' },
+
+      LCO: { tipo: 'Hito', titulo: 'Lifecycle Objectives', fechas: 'Cierre de Inicio · 25/04/2027',
+        pregunta: '<p><strong>¿Seguimos o cancelamos?</strong> Se examina el costo frente al beneficio y se decide continuar con el proyecto o cancelarlo.</p>',
+        evidencia: '<ul><li>Charter aprobado (H1, 14/04) y sustentado con el marco Scrum (H2, 19/04).</li><li>Línea base LB-01.1 de requerimientos (31/03).</li></ul><p><span class="chip ok">Con evidencia</span></p>',
+        scrum: '<p><span class="chip error">Sin equivalente</span></p><p>Lo más parecido es definir el <strong>Objetivo del Producto</strong>, pero Scrum no fija un momento de «seguir o cancelar» antes de empezar.</p>' },
+      LCA: { tipo: 'Hito', titulo: 'Lifecycle Architecture', fechas: 'Cierre de Elaboración · 09/05/2027',
+        pregunta: '<p>Se acuerda una línea base de requerimientos y se examinan el alcance, la arquitectura elegida y la resolución de los riesgos principales. <strong>Se cumple cuando la arquitectura está validada.</strong></p>',
+        evidencia: '<ul><li>LB-01.2 (06/05): requerimientos e historias en línea base.</li><li>Arquitectura de LP2 «validada con HU-04 y HU-05».</li><li>Architecture Notebook: deuda para la semana 14 (H6, 14/06).</li></ul><p><span class="chip aviso">◐ Con deuda</span></p>',
+        scrum: '<p><span class="chip error">Sin equivalente</span></p><p>No hay un hito de arquitectura. La Definición de Terminado asegura la calidad de cada Increment, no que la arquitectura soporte lo que falta.</p>' },
+      IOC: { tipo: 'Hito', titulo: 'Initial Operational Capability', fechas: 'Cierre de Construcción · 06/06/2027',
+        pregunta: '<p>¿El producto está listo para pasar al equipo de transición? Toda la funcionalidad desarrollada, pruebas internas hechas, <strong>manual de usuario</strong> y descripción de la versión: listo para la prueba beta.</p>',
+        evidencia: '<ul><li>Todavía no evaluado: hoy es 31/05.</li><li>Depende de terminar los 24 puntos pendientes en los Sprints 3 y 4.</li></ul><p><span class="chip aviso">🕓 Planificado</span></p>',
+        scrum: '<p><span class="chip aviso">Parcial</span></p><p>Cada Sprint produce un Increment <strong>utilizable</strong>, y la Sprint Review del Sprint 4 lo inspecciona. Pero Scrum no exige manual de usuario ni una decisión de cambiar el foco a desplegar.</p>' },
+      PR: { tipo: 'Hito', titulo: 'Product Release', fechas: 'Cierre de Transición · 27/06/2027 (entrega el 28/06)',
+        pregunta: '<p>El cliente revisa y <strong>acepta</strong> los entregables; se decide si los objetivos se cumplieron y si empieza otro ciclo de desarrollo.</p>',
+        evidencia: '<ul><li>Charter H8: acta de aceptación firmada por la patrocinadora e informe final (28/06).</li></ul><p><span class="chip aviso">🕓 Planificado</span></p>',
+        scrum: '<p><span class="chip error">Sin equivalente</span></p><p>En Scrum el Product Owner puede liberar un Increment en cualquier momento; no hay un hito formal de aceptación del producto.</p>' }
+    };
+
+    // =====================================================================
+    // 2. Simulador A: línea de tiempo navegable
+    // =====================================================================
+    var gT = document.querySelector('[data-tl]');
+    var nodosSel = {};
+    var botonesSel = {};
+    function seleccionable(id, etiqueta) {
+      var g = s('g', { class: 'sel', tabindex: '0', role: 'button', 'aria-label': etiqueta });
+      g.addEventListener('click', function () { mostrar(id); });
+      g.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); mostrar(id); }
+      });
+      nodosSel[id] = g;
+      return g;
+    }
+    // Fases
+    FASES.forEach(function (f) {
+      var g = seleccionable(f.id, 'Fase ' + f.t);
+      var x1 = x(f.ini), x2 = x(f.fin);
+      g.appendChild(s('rect', { class: f.c, x: x1 + 1, y: 22, width: x2 - x1 - 2, height: 38, rx: 8 }));
+      g.appendChild(s('text', { class: 't-fase', x: (x1 + x2) / 2, y: 46 }, f.t));
+      gT.appendChild(g);
+    });
+    // Iteraciones
+    ITER.forEach(function (it) {
+      var g = seleccionable(it.id, 'Iteración ' + it.id);
+      var x1 = x(it.ini), x2 = x(it.fin);
+      g.classList.add('iter');
+      g.appendChild(s('rect', { class: it.c, x: x1 + 3, y: 70, width: x2 - x1 - 6, height: 40, rx: 7 }));
+      g.appendChild(s('text', { class: 't-iter', x: (x1 + x2) / 2, y: 87 }, it.id));
+      g.appendChild(s('text', { class: 't-sub', x: (x1 + x2) / 2, y: 101 }, it.ini + '–' + ITER_FIN(it.fin)));
+      gT.appendChild(g);
+    });
+    function ITER_FIN(f) { // fin exclusivo → último día
+      var p = f.split('/'); var d = new Date(Date.UTC(2027, +p[1] - 1, +p[0] - 1));
+      return String(d.getUTCDate()).padStart(2, '0') + '/' + String(d.getUTCMonth() + 1).padStart(2, '0');
+    }
+    // Hitos
+    HITOS.forEach(function (h, i) {
+      var cx = Math.min(x(h.fecha), X1 - 2);
+      var g = seleccionable(h.id, 'Hito ' + h.rotulo);
+      g.classList.add('hito');
+      g.appendChild(s('polygon', { points: [cx, 118, cx + 11, 130, cx, 142, cx - 11, 130].join(' ') }));
+      var ancla = i === 3 ? 'end' : (i === 0 ? 'end' : 'start');
+      var tx = i === 3 ? cx + 10 : (i === 0 ? cx - 15 : cx + 15);
+      var ty = i === 3 ? 160 : 134;
+      if (i === 2) { ancla = 'start'; tx = cx + 15; }
+      if (i === 1) { ty = 160; ancla = 'middle'; tx = cx; }
+      g.appendChild(s('text', { class: 't-hito', x: tx, y: ty, 'text-anchor': ancla }, h.rotulo));
+      gT.appendChild(g);
+    });
+    // Eje y hoy
+    gT.appendChild(s('line', { class: 'eje', x1: X0, y1: 185, x2: X1, y2: 185 }));
+    [['01/04', 'abr'], ['01/05', 'may'], ['01/06', 'jun']].forEach(function (m) {
+      gT.appendChild(s('line', { class: 'eje', x1: x(m[0]), y1: 180, x2: x(m[0]), y2: 190 }));
+      gT.appendChild(s('text', { class: 't-eje', x: x(m[0]), y: 203 }, '1 ' + m[1]));
+    });
+    gT.appendChild(s('text', { class: 't-eje', x: X0, y: 203, 'text-anchor': 'start' }, '15 mar'));
+    gT.appendChild(s('text', { class: 't-eje', x: X1, y: 203, 'text-anchor': 'end' }, '28 jun · entrega'));
+    var xHoy = x('31/05');
+    gT.appendChild(s('line', { class: 'hoy', x1: xHoy, y1: 14, x2: xHoy, y2: 192 }));
+    gT.appendChild(s('text', { class: 't-hoy', x: xHoy, y: 216 }, 'Hoy · 31/05'));
+
+    // Botones HTML equivalentes (accesibles y cómodos en móvil)
+    var contSel = document.querySelector('[data-selectores]');
+    [['Fases', FASES.map(function (f) { return [f.id, f.t]; })],
+     ['Iteraciones', ITER.map(function (i) { return [i.id, i.id]; })],
+     ['Hitos', HITOS.map(function (h) { return [h.id, DET[h.id].titulo]; })]].forEach(function (grupo) {
+      var g = el('div', { class: 'grupo', role: 'group', 'aria-label': grupo[0] }, [el('span', { texto: grupo[0] + ':' })]);
+      grupo[1].forEach(function (par) {
+        var b = el('button', { type: 'button', 'aria-pressed': 'false', texto: par[1] });
+        b.addEventListener('click', function () { mostrar(par[0]); });
+        botonesSel[par[0]] = b;
+        g.appendChild(b);
+      });
+      contSel.appendChild(g);
+    });
+
+    var dTit = document.querySelector('[data-det-titulo]'), dChips = document.querySelector('[data-det-chips]'),
+        dFechas = document.querySelector('[data-det-fechas]'), dPreg = document.querySelector('[data-det-pregunta]'),
+        dEvid = document.querySelector('[data-det-evidencia]'), dScrum = document.querySelector('[data-det-scrum]');
+    function mostrar(id) {
+      var d = DET[id];
+      if (!d) return;
+      Object.keys(nodosSel).forEach(function (k) { nodosSel[k].classList.toggle('activo', k === id); });
+      Object.keys(botonesSel).forEach(function (k) { botonesSel[k].setAttribute('aria-pressed', k === id ? 'true' : 'false'); });
+      dTit.textContent = d.titulo;
+      dChips.innerHTML = '<span class="chip acento">' + d.tipo + '</span>';
+      dFechas.innerHTML = d.fechas;
+      dPreg.innerHTML = d.pregunta;
+      dEvid.innerHTML = d.evidencia;
+      dScrum.innerHTML = d.scrum;
+      Curso.almacen.guardar('s12-seleccion', id);
+    }
+    var guardada = Curso.almacen.leer('s12-seleccion', 'C2');
+    mostrar(DET[guardada] ? guardada : 'C2');
+
+    // =====================================================================
+    // 3. Simulador B: ¿Qué fase es?
+    // =====================================================================
+    var NOMBRE_FASE = { inicio: 'Inicio', elaboracion: 'Elaboración', construccion: 'Construcción', transicion: 'Transición' };
+    var SITUACIONES = [
+      { t: 'Rosa y Ana validan la matriz de requerimientos y se aprueba la primera línea base, LB-01 (25/03).', f: 'inicio',
+        e: 'Acordar qué se va a construir es el corazón de Inicio. Sin ese acuerdo no hay hito <em>Lifecycle Objectives</em>.' },
+      { t: 'El equipo identifica a los interesados (gerente, supervisora, vendedores) y qué considera éxito cada uno.', f: 'inicio',
+        e: 'Identificar a los interesados y sus criterios de éxito es parte de «entender qué construir», el primer objetivo de Inicio.' },
+      { t: 'Se analiza si el beneficio del sistema justifica el esfuerzo del semestre y se decide seguir adelante.', f: 'inicio',
+        e: 'Es exactamente la decisión del hito <em>Lifecycle Objectives</em>: costo frente a beneficio, seguir o cancelar.' },
+      { t: 'Se implementa y prueba un esqueleto del sistema para comprobar que la venta con descuento de stock funciona de forma atómica con cajas simultáneas.', f: 'elaboracion',
+        e: 'Es una <strong>arquitectura ejecutable</strong> que ataca el riesgo técnico más alto (RNF-03 y RNF-05). Es el centro de Elaboración.' },
+      { t: 'La mayoría de las interfaces entre los componentes están implementadas y probadas, aunque todavía falta mucha funcionalidad.', f: 'elaboracion',
+        e: 'OpenUP describe así la arquitectura ejecutable de la Elaboración: interfaces probadas, funcionalidad incompleta.' },
+      { t: 'El equipo decide si la arquitectura elegida y los riesgos que quedan son aceptables antes de construir el grueso del sistema.', f: 'elaboracion',
+        e: 'Es la pregunta del hito <em>Lifecycle Architecture</em>.' },
+      { t: 'Los Developers terminan HU-09 Iniciar sesión dentro de un Sprint, con su Daily, su Review y su Retrospective.', f: 'construccion',
+        e: 'Completar historias Sprint a Sprint sobre una arquitectura estable es Construcción. En el caso ocurrió en C1 (Sprint 2).' },
+      { t: 'Se completan las historias pendientes HU-10, HU-07 y HU-06 para tener toda la funcionalidad comprometida.', f: 'construccion',
+        e: 'Desarrollar el producto completo es el objetivo de Construcción; en el caso, eso toca a C2.' },
+      { t: 'Se escribe el manual de usuario y se prepara una versión beta para que la usen personas reales.', f: 'construccion',
+        e: '¡Trampa! El hito <em>Initial Operational Capability</em> (fin de Construcción) ya exige un manual de usuario y un producto listo para la prueba beta. La beta en sí se ejecuta en Transición.' },
+      { t: 'Se capacita a la supervisora y a los vendedores, y el sistema funciona en paralelo con el cuaderno de ventas de cada caja.', f: 'transicion',
+        e: 'Capacitar usuarios y operar el sistema viejo y el nuevo en paralelo son actividades típicas de Transición.' },
+      { t: 'Se cargan los productos reales del minimarket en reemplazo de los 50 productos de prueba.', f: 'transicion',
+        e: 'Migrar datos reales para el despliegue es Transición. (El plan de contingencia de R-04 usa productos de prueba mientras tanto).' },
+      { t: 'La patrocinadora firma el acta de aceptación y el equipo registra sus lecciones aprendidas.', f: 'transicion',
+        e: 'Es el hito <em>Product Release</em>: el cliente acepta los entregables y se documentan las lecciones aprendidas.' }
+    ];
+    var qfOrden = Curso.almacen.leer('s12-qf-orden', null);
+    if (!qfOrden || qfOrden.length !== SITUACIONES.length) qfOrden = SITUACIONES.map(function (_, i) { return i; });
+    var qfPos = 0, qfCorrectas = 0, qfRespondida = false;
+    var qNum = document.querySelector('[data-qf-numero]'), qSit = document.querySelector('[data-qf-situacion]'),
+        qOps = document.querySelector('[data-qf-opciones]'), qRetro = document.querySelector('[data-qf-retro]'),
+        qPunt = document.querySelector('[data-qf-puntaje]'), qSig = document.querySelector('[data-qf-siguiente]'),
+        qRei = document.querySelector('[data-qf-reiniciar]');
+    var botonesFase = {};
+    Object.keys(NOMBRE_FASE).forEach(function (f) {
+      var b = el('button', { type: 'button', texto: NOMBRE_FASE[f] });
+      b.addEventListener('click', function () { responderFase(f, b); });
+      botonesFase[f] = b;
+      qOps.appendChild(b);
+    });
+    function marcador(final) {
+      var mejor = Curso.almacen.leer('s12-qf-mejor', null);
+      var txt = 'Correctas: ' + qfCorrectas + ' de ' + (qfPos + (qfRespondida ? 1 : 0));
+      if (mejor !== null) txt += ' · Mejor puntaje: ' + mejor + '/' + SITUACIONES.length;
+      if (final) txt = '¡Terminaste! ' + qfCorrectas + ' de ' + SITUACIONES.length + ' correctas. ' + (mejor !== null ? 'Mejor puntaje: ' + mejor + '/' + SITUACIONES.length + '.' : '');
+      qPunt.textContent = txt;
+    }
+    function pintarSituacion() {
+      var sit = SITUACIONES[qfOrden[qfPos]];
+      qfRespondida = false;
+      qNum.textContent = 'Situación ' + (qfPos + 1) + ' de ' + SITUACIONES.length;
+      qSit.textContent = sit.t;
+      qRetro.innerHTML = '';
+      Object.keys(botonesFase).forEach(function (f) {
+        botonesFase[f].disabled = false;
+        botonesFase[f].classList.remove('correcta', 'incorrecta');
+      });
+      qSig.disabled = true;
+      qSig.textContent = qfPos === SITUACIONES.length - 1 ? 'Ver resultado' : 'Siguiente situación →';
+      marcador(false);
+    }
+    function responderFase(f, boton) {
+      if (qfRespondida) return;
+      qfRespondida = true;
+      var sit = SITUACIONES[qfOrden[qfPos]];
+      var ok = f === sit.f;
+      if (ok) qfCorrectas++;
+      Object.keys(botonesFase).forEach(function (k) {
+        botonesFase[k].disabled = true;
+        if (k === sit.f) botonesFase[k].classList.add('correcta');
+      });
+      if (!ok) boton.classList.add('incorrecta');
+      qRetro.innerHTML = '<div class="estado ' + (ok ? 'ok' : 'error') + '"><span class="icono">' + (ok ? '✅' : '❌') + '</span><span><strong>' +
+        (ok ? 'Correcto: ' : 'No exactamente: es ') + NOMBRE_FASE[sit.f] + '.</strong> ' + sit.e + '</span></div>';
+      qSig.disabled = false;
+      marcador(false);
+      qSig.focus();
+    }
+    qSig.addEventListener('click', function () {
+      if (qfPos < SITUACIONES.length - 1) { qfPos++; pintarSituacion(); return; }
+      var mejor = Curso.almacen.leer('s12-qf-mejor', null);
+      if (mejor === null || qfCorrectas > mejor) Curso.almacen.guardar('s12-qf-mejor', qfCorrectas);
+      qSig.disabled = true;
+      Object.keys(botonesFase).forEach(function (k) { botonesFase[k].disabled = true; });
+      qSit.textContent = 'Fin de la ronda. Pulsa «Empezar de nuevo» para otra ronda con las situaciones en otro orden.';
+      qRetro.innerHTML = '';
+      marcador(true);
+    });
+    qRei.addEventListener('click', function () {
+      qfOrden = SITUACIONES.map(function (_, i) { return i; });
+      for (var i = qfOrden.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = qfOrden[i]; qfOrden[i] = qfOrden[j]; qfOrden[j] = t; }
+      Curso.almacen.guardar('s12-qf-orden', qfOrden);
+      qfPos = 0; qfCorrectas = 0;
+      pintarSituacion();
+    });
+    pintarSituacion();
+
+    // =====================================================================
+    // 4. Simulador C: Scrum frente a OpenUP
+    // =====================================================================
+    var gCmp = document.querySelector('[data-cmp]');
+    gCmp.appendChild(s('text', { class: 't-carril', x: X0, y: 16 }, 'OpenUP · iteraciones e hitos'));
+    ITER.forEach(function (it) {
+      var x1 = x(it.ini), x2 = x(it.fin);
+      gCmp.appendChild(s('rect', { class: it.c, x: x1 + 2, y: 24, width: x2 - x1 - 4, height: 66, rx: 8, 'stroke-width': 1.5 }));
+      gCmp.appendChild(s('text', { class: 't-iter', x: (x1 + x2) / 2, y: 44 }, it.id));
+    });
+    HITOS.forEach(function (h) {
+      var cx = Math.min(x(h.fecha), X1 - 2);
+      gCmp.appendChild(s('polygon', { points: [cx, 92, cx + 8, 101, cx, 110, cx - 8, 101].join(' '), style: 'fill:var(--superficie);stroke:var(--texto);stroke-width:1.5' }));
+      gCmp.appendChild(s('text', { class: 't-sub', x: Math.min(cx, X1 - 12), y: 124 }, h.id));
+    });
+    var gScrum = s('g', { class: 'grupo-scrum' });
+    gScrum.appendChild(s('text', { class: 't-carril', x: X0, y: 150, 'data-rotulo-scrum': '1' }, 'Scrum · Sprints de una semana'));
+    [['15/03', '10/05', 'sin Sprints'], ['07/06', '28/06', 'sin Sprints definidos']].forEach(function (z) {
+      var g = s('g', { class: 'sin-sprint' });
+      var x1 = x(z[0]), x2 = x(z[1]);
+      g.appendChild(s('rect', { x: x1 + 6, y: 160, width: x2 - x1 - 12, height: 26, rx: 6 }));
+      g.appendChild(s('text', { x: (x1 + x2) / 2, y: 177 }, z[2]));
+      gScrum.appendChild(g);
+    });
+    SPRINTS.forEach(function (sp) {
+      var g = s('g', { class: 'sprint' + (sp.plan ? ' plan' : '') });
+      var x1 = x(sp.ini), x2 = x(sp.fin);
+      g.appendChild(s('rect', { x: x1 + 4, y: 160, width: x2 - x1 - 8, height: 26, rx: 6 }));
+      g.appendChild(s('text', { x: (x1 + x2) / 2, y: 171 }, sp.id));
+      g.appendChild(s('text', { x: (x1 + x2) / 2, y: 182, style: 'font-weight:400;font-size:8.5px' }, sp.plan ? 'plan.' : (sp.id === 'S1' ? '13 pts' : '12 pts')));
+      gScrum.appendChild(g);
+    });
+    gCmp.appendChild(gScrum);
+    gCmp.appendChild(s('line', { class: 'hoy', x1: xHoy, y1: 20, x2: xHoy, y2: 195 }));
+    gCmp.appendChild(s('text', { class: 't-hoy', x: xHoy, y: 208 }, 'Hoy · 31/05'));
+
+    var chk = document.querySelector('[data-superponer]');
+    var lectura = document.querySelector('[data-cmp-lectura]');
+    var rotuloScrum = gScrum.querySelector('[data-rotulo-scrum]');
+    function aplicarSuperposicion(on) {
+      gScrum.style.transform = on ? 'translateY(-104px)' : 'translateY(0)';
+      rotuloScrum.style.visibility = on ? 'hidden' : 'visible';
+      lectura.innerHTML = on
+        ? '<strong>Superpuestos.</strong> C1 contiene los Sprints 1 y 2 (25 puntos) y C2 los Sprints 3 y 4. En I1, E1 y T1 el proceso v1.0 no ubica Sprints: ahí la estructura la dan las fases y los hitos de OpenUP. Scrum organiza el <em>cómo</em> de cada semana; OpenUP, el <em>cuándo</em> del proyecto.'
+        : '<strong>Separados.</strong> Scrum empieza recién el 10/05 con el Sprint 1. Antes hubo seis semanas de Inicio y dos de Elaboración que Scrum no describe.';
+      Curso.almacen.guardar('s12-superponer', on);
+    }
+    chk.checked = !!Curso.almacen.leer('s12-superponer', false);
+    chk.addEventListener('change', function () { aplicarSuperposicion(chk.checked); });
+    aplicarSuperposicion(chk.checked);
+
+    function tabla(cont, cab, filas) {
+      var t = el('table', { class: 'tabla' });
+      var thead = el('thead', {}, [el('tr', {}, cab.map(function (c) { return el('th', { scope: 'col', texto: c }); }))]);
+      var tbody = el('tbody');
+      filas.forEach(function (f) {
+        tbody.appendChild(el('tr', {}, f.map(function (c, i) { return el(i === 0 ? 'th' : 'td', i === 0 ? { scope: 'row', html: c } : { html: c }); })));
+      });
+      t.appendChild(thead); t.appendChild(tbody);
+      document.querySelector(cont).appendChild(t);
+    }
+    tabla('[data-tabla-criterios]', ['Criterio', 'Scrum', 'OpenUP'], [
+      ['Naturaleza', 'Marco de trabajo ligero; deliberadamente incompleto', 'Proceso unificado ligero, iterativo e incremental, con prácticas descritas'],
+      ['Ciclo de vida', 'Sprints repetidos, sin fases', 'Cuatro fases (Inicio, Elaboración, Construcción, Transición), cada una con iteraciones'],
+      ['Hitos', 'El fin de cada Sprint', '<em>Lifecycle Objectives</em>, <em>Lifecycle Architecture</em>, <em>Initial Operational Capability</em>, <em>Product Release</em>'],
+      ['Roles', 'Product Owner, Scrum Master, Developers', 'Stakeholder, Analyst, Architect, Developer, Tester, Project Manager (y Any Role)'],
+      ['Trabajo pendiente', 'Product Backlog', '<em>Work Items List</em>'],
+      ['Plan de corto plazo', 'Sprint Backlog con Objetivo del Sprint', '<em>Iteration Plan</em> con objetivos y criterios de evaluación'],
+      ['Plan de largo plazo', 'No prescribe (el Product Backlog y el Objetivo del Producto)', '<em>Project Plan</em> con fases, iteraciones e hitos'],
+      ['Arquitectura', 'No prescribe; emerge', 'Enfoque temprano en la arquitectura para reducir riesgos (<em>Architecture Notebook</em>)'],
+      ['Riesgos', 'Se gestionan con transparencia e inspección', '<em>Risk List</em> explícita; el ciclo de vida se guía por riesgo y valor'],
+      ['Requerimientos', 'Elementos del Product Backlog (suelen ser historias)', '<em>Vision</em>, casos de uso, requerimientos del sistema (<em>System-Wide Requirements</em>), glosario'],
+      ['Documentación', 'Mínima: los tres artefactos', 'Productos de trabajo por disciplina, adaptables'],
+      ['Pruebas', 'Dentro de la Definición de Terminado', 'Disciplina de pruebas con <em>Test Case</em>, <em>Test Script</em> y <em>Test Log</em>']
+    ]);
+    tabla('[data-tabla-toma]', ['De Scrum', 'De OpenUP'], [
+      ['Sprints de una semana con sus cinco eventos', 'Fases e hitos para saber cuándo estabilizar y cuándo entregar'],
+      ['Product Owner como única voz del orden del trabajo', 'Rol de Architect y documento de arquitectura'],
+      ['Velocidad y burndown', 'Plan del proyecto, plan de iteración y evaluación de la iteración'],
+      ['Definición de Terminado', 'Lista de riesgos y lista de elementos de trabajo más allá de las historias']
+    ]);
+    tabla('[data-tabla-roles]', ['Rol OpenUP', 'Integrante', 'Equivalente en Scrum'], [
+      ['Stakeholder', 'Rosa (patrocinadora), supervisora y vendedores', 'Interesados (<em>stakeholders</em>)'],
+      ['Analyst', 'Ana', 'Parte de la responsabilidad del Product Owner'],
+      ['Project Manager', 'Bruno', 'No existe en Scrum: el Scrum Master facilita, no dirige; en OpenUP Bruno además planifica las iteraciones'],
+      ['Architect', 'Carla', 'Developer con decisiones de arquitectura'],
+      ['Developer', 'Carla y Diego', 'Developers'],
+      ['Tester', 'Elena', 'Developer especializada en pruebas']
+    ]);
+    Curso.pestanas(document.querySelector('[data-pestanas]'));
+
+    // =====================================================================
+    // 5. Quiz
+    // =====================================================================
+    Curso.quiz(document.querySelector('[data-quiz]'), {
+      semana: SEMANA,
+      preguntas: [
+        { texto: '¿Qué hito cierra la fase de Elaboración en OpenUP?',
+          opciones: ['<em>Lifecycle Objectives</em>', '<em>Lifecycle Architecture</em>', '<em>Initial Operational Capability</em>', '<em>Product Release</em>'],
+          correcta: 1, explicacion: 'Elaboración termina con <em>Lifecycle Architecture</em>, que se cumple cuando la arquitectura está validada. En el caso, el 09/05/2027.' },
+        { texto: 'En el Equipo Puente, la tarea T20 «Guardar contraseñas con hash (RNF-01)», de 1.5 h, ¿a qué capa de OpenUP corresponde?',
+          opciones: ['Ciclo de vida del proyecto', 'Ciclo de vida de la iteración', 'Micro-incremento', 'Fase de Elaboración'],
+          correcta: 2, explicacion: 'Un micro-incremento es trabajo de horas a pocos días de una persona (o unas pocas) con un resultado medible. Las tareas del Sprint Backlog encajan en esa definición.' },
+        { texto: '¿Cuál de los cuatro principios de OpenUP no tiene un equivalente directo en Scrum?',
+          opciones: ['Colaborar para alinear intereses y compartir entendimiento', 'Evolucionar para obtener retroalimentación continua y mejorar', 'Enfocarse temprano en la arquitectura para reducir riesgos y organizar el desarrollo', 'Equilibrar prioridades en conflicto para maximizar el valor'],
+          correcta: 2, explicacion: 'Scrum no prescribe la arquitectura: emerge Sprint a Sprint. OpenUP la pone en el centro de la Elaboración para no descubrir tarde que la base no soporta los requerimientos críticos.' },
+        { texto: 'Según el proceso del Equipo Puente, ¿cómo se relaciona la iteración C1 con Scrum?',
+          opciones: ['C1 es un Sprint de dos semanas', 'C1 agrupa los Sprints 1 y 2, de una semana cada uno', 'C1 reemplaza a los Sprints: ya no hay Daily ni Review', 'C1 no tiene relación con los Sprints'],
+          correcta: 1, explicacion: 'Cada iteración de Construcción dura 2 semanas y agrupa dos Sprints de una semana que conservan sus cinco eventos. C1 sumó 13 + 12 = 25 puntos.' },
+        { texto: 'Rosa firma el acta de aceptación y el equipo registra sus lecciones aprendidas. ¿Qué hito se está alcanzando?',
+          opciones: ['<em>Lifecycle Objectives</em>', '<em>Lifecycle Architecture</em>', '<em>Initial Operational Capability</em>', '<em>Product Release</em>'],
+          correcta: 3, explicacion: '<em>Product Release</em> cierra la Transición: el cliente revisa y acepta los entregables. En el caso está planificado para el cierre de T1 (hito H8 del Charter, 28/06).' }
+      ]
+    });
+  })();
+  </script>
+</body>
+</html>

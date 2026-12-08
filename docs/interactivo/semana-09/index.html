@@ -1,0 +1,1084 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Semana 9 · Scrum: artefactos y herramientas · SW1 Sistema de Ventas</title>
+  <meta name="description" content="Ordena el Product Backlog del Equipo Puente arrastrando sus 13 historias, estima con planning poker frente a las cartas reales de Carla, Diego y Elena, y arma el Sprint Backlog del Sprint 1 según la capacidad de 18 h.">
+  <link rel="stylesheet" href="../assets/curso.css">
+  <style>
+    /* ---- Recorrido ---- */
+    .diagrama .nodo.artefacto rect { rx: 22; }
+    .diagrama .etiqueta-flecha { fill: var(--texto-suave); font-family: var(--fuente); font-size: 11px; }
+    .diagrama .flecha.compromiso { stroke-dasharray: 5 5; }
+    .fila-botones { display: flex; flex-wrap: wrap; gap: .4rem; align-items: center; margin-top: .75rem; }
+    .ayuda { font-size: .82rem; color: var(--texto-suave); margin: .25rem 0 0; }
+    /* ---- Product Backlog ---- */
+    .pb-item { flex-wrap: wrap; }
+    .pb-item .crece { min-width: 0; flex: 1 1 12rem; }
+    .pb-item .id { font-family: var(--mono); font-weight: 700; font-size: .85rem; }
+    .pb-item .meta { display: flex; flex-wrap: wrap; gap: .25rem; }
+    .pb-item .acum { font-size: .75rem; color: var(--texto-suave); font-variant-numeric: tabular-nums; min-width: 4.2rem; text-align: right; }
+    .pb-item.rota { border-color: var(--error); }
+    .mover { display: flex; gap: .25rem; }
+    .mover button { font: inherit; font-size: .8rem; min-width: 32px; min-height: 32px; padding: 0 .3rem; border-radius: 6px; border: 1px solid var(--borde); background: var(--superficie-2); color: var(--texto); cursor: pointer; }
+    .mover button:hover { border-color: var(--acento); }
+    .reglas { list-style: none; padding: 0; margin: 0 0 .75rem; display: grid; gap: .3rem; }
+    .reglas li { font-size: .88rem; display: flex; gap: .45rem; align-items: flex-start; }
+    .reglas li .marca-regla { flex: 0 0 auto; }
+    .comparacion td.igual { background: var(--ok-suave); }
+    .comparacion td.distinto { background: var(--aviso-suave); }
+    /* ---- Planning poker ---- */
+    .historias-poker { display: flex; flex-wrap: wrap; gap: .3rem; margin-bottom: .75rem; }
+    .historias-poker button {
+      font: inherit; font-size: .8rem; font-family: var(--mono); padding: .2rem .5rem; min-height: 34px; border-radius: 999px;
+      border: 1px solid var(--borde); background: var(--superficie); color: var(--texto); cursor: pointer;
+    }
+    .historias-poker button.hecha { border-color: var(--ok); background: var(--ok-suave); }
+    .historias-poker button[aria-pressed="true"] { background: var(--acento); border-color: var(--acento); color: var(--acento-texto); }
+    .mesa { display: grid; gap: .6rem; grid-template-columns: repeat(4, minmax(0, 1fr)); margin: .75rem 0; }
+    @media (max-width: 520px) { .mesa { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    .asiento { text-align: center; min-width: 0; }
+    .asiento .nombre { font-size: .85rem; font-weight: 700; display: block; }
+    .asiento .rol { font-size: .72rem; color: var(--texto-suave); display: block; }
+    .carta-mesa {
+      margin: .35rem auto 0; width: 64px; height: 88px; border-radius: 10px; display: flex; align-items: center; justify-content: center;
+      font-size: 1.6rem; font-weight: 800; border: 2px solid var(--borde); background: var(--superficie-2); color: var(--texto-suave);
+    }
+    .carta-mesa.revelada { background: var(--superficie); color: var(--texto); border-color: var(--acento); }
+    .carta-mesa.alta { border-color: var(--error); box-shadow: 0 0 0 3px var(--error-suave); }
+    .carta-mesa.baja { border-color: var(--aviso); box-shadow: 0 0 0 3px var(--aviso-suave); }
+    .carta-mesa.tuya { border-style: dashed; }
+    .mano { display: flex; flex-wrap: wrap; gap: .4rem; }
+    .mano button {
+      font: inherit; font-weight: 800; font-size: 1.1rem; width: 48px; height: 64px; border-radius: 8px; cursor: pointer;
+      border: 2px solid var(--borde); background: var(--superficie); color: var(--texto);
+    }
+    .mano button:hover:not(:disabled) { border-color: var(--acento); }
+    .mano button[aria-pressed="true"] { background: var(--acento); border-color: var(--acento); color: var(--acento-texto); }
+    .mano button:disabled { opacity: .45; cursor: not-allowed; }
+    .cita { border-left: 4px solid var(--acento); padding: .4rem .75rem; margin: .5rem 0; background: var(--superficie-2); border-radius: 0 8px 8px 0; font-size: .92rem; }
+    /* ---- Sprint Planning ---- */
+    .historia-sb { border: 1px solid var(--borde); border-radius: 8px; padding: .5rem .65rem; margin-bottom: .45rem; background: var(--superficie); }
+    .historia-sb.elegida { border-color: var(--acento); background: var(--acento-suave); }
+    .historia-sb > label { display: flex; gap: .5rem; align-items: flex-start; font-weight: 600; cursor: pointer; }
+    .historia-sb > label input { width: 18px; height: 18px; margin-top: .2rem; accent-color: var(--acento); flex: 0 0 auto; }
+    .tareas { list-style: none; padding: 0; margin: .45rem 0 0 1.6rem; display: grid; gap: .3rem; }
+    .tareas li { display: grid; gap: .35rem; grid-template-columns: minmax(0, 1fr) auto; align-items: center; font-size: .85rem; background: var(--superficie); border: 1px solid var(--borde); border-radius: 6px; padding: .3rem .45rem; }
+    .tareas li label { display: flex; gap: .35rem; align-items: flex-start; font-weight: 500; }
+    .tareas li input { accent-color: var(--acento); margin-top: .25rem; }
+    .tareas li select { min-height: 32px; font-size: .82rem; padding: .1rem .3rem; }
+    .tareas li.quitada { opacity: .6; }
+    .tareas li.quitada label span { text-decoration: line-through; }
+    .metrica { display: flex; justify-content: space-between; gap: .5rem; font-size: .92rem; margin: .5rem 0 .25rem; flex-wrap: wrap; }
+    .metrica strong { font-variant-numeric: tabular-nums; }
+    .vista-md { max-height: 280px; overflow: auto; white-space: pre-wrap; word-break: break-word; font-size: .78rem; }
+    .historia-sb > label > span, .tareas li label > span, .objetivos label > span, .reglas li > span { min-width: 0; overflow-wrap: anywhere; }
+    .estado > div { min-width: 0; }
+    .objetivos label { display: flex; gap: .45rem; align-items: flex-start; border: 1px solid var(--borde); border-radius: 8px; padding: .45rem .6rem; margin-bottom: .35rem; cursor: pointer; font-size: .9rem; }
+    .objetivos label:has(input:checked) { border-color: var(--acento); background: var(--acento-suave); }
+    .objetivos input { accent-color: var(--acento); margin-top: .3rem; flex: 0 0 auto; }
+  </style>
+</head>
+<body>
+  <a class="saltar" href="#principal">Saltar al contenido</a>
+
+  <header class="barra">
+    <div class="contenedor">
+      <a class="marca" href="../index.html">SW1 · <span>Sistema de Ventas</span></a>
+      <a class="boton chico" data-enlace="guia" href="#">📘 Guía</a>
+      <button class="boton chico" type="button" data-accion="tema" aria-pressed="false">🌙 Oscuro</button>
+    </div>
+  </header>
+
+  <main id="principal" class="contenedor">
+    <div class="portada">
+      <span class="etiqueta">Unidad 2 · Semana 9 · <span data-dato="fecha"></span></span>
+      <h1>Scrum: artefactos y herramientas</h1>
+      <p>Recorre cómo las 13 historias del Equipo Puente se convierten en un Product Backlog estimado y ordenado, y en el Sprint Backlog del Sprint 1. Después ordénalas tú, estímalas con planning poker frente a las cartas reales de Carla, Diego y Elena, y arma un Sprint Backlog que quepa en 18 horas.</p>
+      <div class="acciones">
+        <a class="boton primario" data-enlace="guia" href="#">Abrir la guía paso a paso</a>
+        <a class="boton" data-enlace="rama" href="#">Ver los artefactos de la rama <code>semana-09</code></a>
+      </div>
+    </div>
+
+    <!-- ===================== 1. Recorrido ===================== -->
+    <section id="recorrido" aria-labelledby="t-recorrido">
+      <h2 id="t-recorrido">1. De las historias al Increment, paso a paso</h2>
+      <p class="bajada">Nueve pasos con los datos reales de la rama <code>semana-09</code>: SC-002, planning poker, Product Backlog y Sprint Backlog del Sprint 1. Avanza con los botones o con las flechas ← →.</p>
+
+      <div class="tarjeta" data-recorrido tabindex="0" aria-label="Recorrido paso a paso; usa las flechas izquierda y derecha">
+        <div class="diagrama-marco" role="region" aria-label="Diagrama de los artefactos de Scrum (desliza horizontalmente en pantallas pequeñas)" tabindex="0">
+          <svg class="diagrama" viewBox="0 0 930 315" role="img" aria-labelledby="svg-titulo svg-desc">
+            <title id="svg-titulo">De las historias de usuario al Increment en el Equipo Puente</title>
+            <desc id="svg-desc">A la izquierda, el Objetivo del Producto y la solicitud de cambio SC-002 alimentan el Product Backlog; debajo, el planning poker le aporta las estimaciones. El Product Backlog pasa a la Sprint Planning, que recibe además la capacidad de 18 horas. La Sprint Planning produce el Sprint Backlog con el Objetivo del Sprint; de él sale el tablero, y del tablero el Increment, que debe cumplir la Definición de Terminado.</desc>
+            <defs>
+              <marker id="punta" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                <path d="M0 0 L10 5 L0 10 z" style="fill:var(--texto-suave)"></path>
+              </marker>
+            </defs>
+            <g data-flechas></g>
+            <g data-nodos></g>
+            <g class="paquete" data-paquete>
+              <circle r="15" data-paquete-circulo></circle>
+              <text y="4" data-paquete-texto>HU</text>
+            </g>
+          </svg>
+        </div>
+
+        <div class="paso-panel" aria-live="polite">
+          <h3><span class="numero" data-paso-numero></span><span data-paso-titulo></span></h3>
+          <div data-paso-cuerpo></div>
+        </div>
+
+        <div class="controles-paso">
+          <button class="boton" type="button" data-paso="anterior">← Anterior</button>
+          <div class="puntos" data-paso-puntos aria-label="Ir a un paso"></div>
+          <button class="boton primario" type="button" data-paso="siguiente">Siguiente →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 2. Simulador A: Product Backlog ===================== -->
+    <section id="backlog" aria-labelledby="t-backlog">
+      <h2 id="t-backlog">2. Simulador A · Ordena el Product Backlog</h2>
+      <p class="bajada">Eres Ana, la Product Owner. Ordena las 13 historias reales (puntos del planning poker, valor del Product Backlog y prioridad MoSCoW de la matriz v1.2). Arrastra cada tarjeta, usa los botones ↑ ↓, o con el teclado: enfoca una tarjeta, pulsa Espacio para agarrarla, muévela con ↑ ↓ y vuelve a pulsar Espacio. Las reglas se comprueban al instante.</p>
+
+      <div class="rejilla-2">
+        <div class="tarjeta">
+          <div class="fila-botones" style="margin-top:0;margin-bottom:.6rem">
+            <button class="boton chico" type="button" data-pb-accion="mezclar">Mezclar</button>
+            <button class="boton chico" type="button" data-pb-accion="numero">Ordenar por número de historia</button>
+          </div>
+          <ol class="ordenable" data-pb-lista aria-label="Product Backlog: historias ordenables"></ol>
+          <p class="ayuda" data-pb-anuncio aria-live="polite"></p>
+        </div>
+
+        <div>
+          <div class="tarjeta" aria-live="polite">
+            <h3>Dependencias del caso</h3>
+            <ul class="reglas" data-pb-reglas></ul>
+            <h3>Consejos de valor</h3>
+            <ul class="reglas" data-pb-consejos></ul>
+            <div data-pb-estado></div>
+          </div>
+          <div class="tarjeta" style="margin-top:1rem">
+            <h3>¿Y Ana, cómo lo ordenó?</h3>
+            <p class="pequeno">Primero intenta tu propio orden; después compáralo con el Product Backlog real (10/05/2027).</p>
+            <div class="fila-botones">
+              <button class="boton chico primario" type="button" data-pb-accion="comparar" aria-expanded="false" aria-controls="pb-comparacion">Comparar con el orden de Ana</button>
+            </div>
+            <div id="pb-comparacion" class="oculto" style="margin-top:.75rem">
+              <p data-pb-resumen aria-live="polite"></p>
+              <div class="tabla-marco">
+                <table class="tabla comparacion">
+                  <thead><tr><th class="centro">Puesto</th><th>Tu orden</th><th>Orden de Ana</th></tr></thead>
+                  <tbody data-pb-tabla></tbody>
+                </table>
+              </div>
+              <div class="cita" style="margin-top:.6rem">
+                <strong>Decisiones de orden de Ana</strong>
+                <ul style="margin:.3rem 0 0;padding-left:1.1rem">
+                  <li>HU-04 antes que HU-05: sin ventas no hay stock que descontar (dependencia).</li>
+                  <li>HU-09 y HU-10 en los puestos 6 y 7: el acceso por roles protege la anulación (HU-06), que va después.</li>
+                  <li>HU-13 (SC-002) en el puesto 10: tiene valor, pero depende de HU-05 y no bloquea la venta.</li>
+                  <li>HU-12 al final: es <em>Could</em> en la matriz.</li>
+                </ul>
+              </div>
+              <div class="fila-botones">
+                <button class="boton chico" type="button" data-pb-accion="aplicar">Aplicar el orden de Ana</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 3. Simulador B: planning poker ===================== -->
+    <section id="poker" aria-labelledby="t-poker">
+      <h2 id="t-poker">3. Simulador B · Planning poker con el Equipo Puente</h2>
+      <p class="bajada">Siéntate a la mesa con Carla, Diego y Elena. Sus cartas son las de la <strong>ronda 1</strong> del acta real (10/05/2027). Elige una historia, vota en secreto, revela, lee la discusión del acta y vuelve a votar. Referencia: <strong>HU-02 Registrar productos = 3 puntos</strong>.</p>
+
+      <div class="rejilla-2">
+        <div class="tarjeta">
+          <div class="historias-poker" data-pk-historias role="group" aria-label="Elegir historia para estimar"></div>
+          <div data-pk-historia aria-live="polite"></div>
+
+          <div class="mesa" data-pk-mesa aria-label="Cartas sobre la mesa"></div>
+
+          <p style="margin:.25rem 0 .35rem;font-weight:600" data-pk-instruccion>Elige tu carta:</p>
+          <div class="mano" data-pk-mano role="group" aria-label="Tus cartas: escala de Fibonacci modificada"></div>
+          <div class="fila-botones">
+            <button class="boton primario" type="button" data-pk-accion="revelar" disabled>Revelar</button>
+            <button class="boton" type="button" data-pk-accion="repetir">Volver a estimar esta historia</button>
+          </div>
+        </div>
+
+        <div>
+          <div class="tarjeta" aria-live="polite">
+            <h3>Lo que pasó en la mesa</h3>
+            <div data-pk-retro><p class="pequeno">Elige una historia y una carta para empezar.</p></div>
+          </div>
+          <div class="tarjeta" style="margin-top:1rem">
+            <h3>Tu acta</h3>
+            <p class="pequeno" data-pk-resumen aria-live="polite"></p>
+            <div class="tabla-marco">
+              <table class="tabla">
+                <thead><tr><th>Historia</th><th class="centro">Tu ronda 1</th><th class="centro">Tu ronda 2</th><th class="centro">Acta</th></tr></thead>
+                <tbody data-pk-tabla></tbody>
+              </table>
+            </div>
+            <div class="fila-botones">
+              <button class="boton chico" type="button" data-pk-accion="borrar">Borrar mi acta</button>
+              <span class="pequeno" data-pk-borrar-aviso aria-live="polite"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 4. Simulador C: Sprint Planning ===================== -->
+    <section id="sprint" aria-labelledby="t-sprint">
+      <h2 id="t-sprint">4. Simulador C · Arma el Sprint Backlog del Sprint 1</h2>
+      <p class="bajada">Elige un Objetivo del Sprint, selecciona historias <strong>en el orden</strong> del Product Backlog y revisa sus tareas reales (T01 a T14, con responsable y horas). El medidor compara las horas con la capacidad: 3 Developers × 6 h = 18 h. Las historias que no están en el Sprint 1 real no tienen desglose: el simulador les asigna horas <strong>aproximadas</strong>, marcadas con «≈».</p>
+
+      <div class="rejilla-2">
+        <div class="tarjeta">
+          <fieldset class="campo objetivos">
+            <legend>Objetivo del Sprint</legend>
+            <div data-sb-objetivos></div>
+          </fieldset>
+          <div class="campo">
+            <label for="sb-horas">Horas por Developer en esta semana</label>
+            <select id="sb-horas" data-sb-horas>
+              <option value="4">4 h</option><option value="5">5 h</option><option value="6" selected>6 h (Charter)</option><option value="7">7 h</option><option value="8">8 h</option>
+            </select>
+          </div>
+          <h3>Product Backlog (orden de Ana)</h3>
+          <div data-sb-historias></div>
+          <div class="fila-botones">
+            <button class="boton chico primario" type="button" data-sb-accion="real">Cargar el plan real del Equipo Puente</button>
+            <button class="boton chico" type="button" data-sb-accion="vaciar">Vaciar</button>
+          </div>
+        </div>
+
+        <div>
+          <div class="tarjeta" aria-live="polite">
+            <h3>Capacidad</h3>
+            <div class="metrica"><span>Horas de tareas</span><strong data-sb-total></strong></div>
+            <div class="medidor" data-sb-medidor role="img" aria-label="Medidor de capacidad"><span></span></div>
+            <div class="metrica"><span>Pronóstico</span><strong data-sb-pronostico></strong></div>
+            <div class="tabla-marco" style="margin:.6rem 0">
+              <table class="tabla">
+                <thead><tr><th>Developer</th><th class="centro">Horas</th><th style="min-width:120px">Carga</th></tr></thead>
+                <tbody data-sb-personas></tbody>
+              </table>
+            </div>
+            <p class="ayuda">Una tarea en pareja cuenta para las dos personas.</p>
+            <div data-sb-estado style="margin-top:.6rem"></div>
+          </div>
+          <div class="tarjeta" style="margin-top:1rem">
+            <h3>Markdown para <code>sprint-backlog.md</code></h3>
+            <pre class="vista-md" data-sb-md tabindex="0" aria-label="Vista previa del Markdown del Sprint Backlog"></pre>
+            <div class="fila-botones">
+              <button class="boton chico primario" type="button" data-sb-accion="copiar">Copiar Markdown</button>
+              <span class="pequeno" data-sb-aviso aria-live="polite"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 5. Quiz ===================== -->
+    <section id="quiz" aria-labelledby="t-quiz">
+      <h2 id="t-quiz">5. Mini-quiz</h2>
+      <p class="bajada">La retroalimentación es inmediata. Tu mejor puntaje se guarda en este navegador y aparece en la portada del curso.</p>
+      <div class="tarjeta" data-quiz>
+        <div data-quiz-preguntas></div>
+        <p class="puntaje" data-quiz-puntaje aria-live="polite"></p>
+        <button class="boton" type="button" data-quiz-reiniciar>Reintentar</button>
+      </div>
+    </section>
+
+    <nav class="nav-semanas" data-nav-semanas aria-label="Otras semanas"></nav>
+  </main>
+
+  <footer>
+    <div class="contenedor">
+      Ingeniería de Software I · UPeU · Fuente: Schwaber, K., y Sutherland, J. (2020). <em>La Guía de Scrum</em> (artefactos y compromisos, Sprint Planning). Los puntos de historia y el planning poker son prácticas ágiles que la Guía no prescribe. Datos del caso: rama <code>semana-09</code> (Product Backlog, acta del planning poker, Sprint Backlog del Sprint 1, SC-002 y matriz de requerimientos v1.2). Las horas «≈» y los objetivos alternativos del simulador C son propios del curso.
+    </div>
+  </footer>
+
+  <script src="../assets/calendario.js"></script>
+  <script src="../assets/curso.js"></script>
+  <script>
+  (function () {
+    'use strict';
+    var SEMANA = 9;
+    var el = Curso.el;
+    var esc = Curso.escapar;
+    Curso.navegacion(SEMANA);
+
+    var svgNS = 'http://www.w3.org/2000/svg';
+    function s(tag, at, texto) {
+      var n = document.createElementNS(svgNS, tag);
+      Object.keys(at || {}).forEach(function (k) { n.setAttribute(k, at[k]); });
+      if (texto !== undefined) n.textContent = texto;
+      return n;
+    }
+
+    // =====================================================================
+    // Datos reales de la rama semana-09
+    // =====================================================================
+    // Historias (historias-usuario.md v1.1), puntos y valor (product-backlog.csv), MoSCoW (matriz v1.2)
+    var HU = {
+      'HU-01': { t: 'Registrar categorías', p: 2, v: 'Medio', m: 'Must', r: 'RF-01', rol: 'gerente', q: 'registrar y editar las categorías de productos', para: 'ordenar mi catálogo', c: 3 },
+      'HU-02': { t: 'Registrar productos', p: 3, v: 'Alto', m: 'Must', r: 'RF-02', rol: 'gerente', q: 'registrar productos con precio, stock y categoría', para: 'tener el catálogo completo en el sistema', c: 3 },
+      'HU-03': { t: 'Buscar productos', p: 2, v: 'Alto', m: 'Must', r: 'RF-03', rol: 'vendedor', q: 'buscar un producto por nombre o categoría', para: 'agregarlo rápido a la venta', c: 2 },
+      'HU-04': { t: 'Registrar una venta', p: 8, v: 'Muy alto', m: 'Must', r: 'RF-04, RNF-03, RNF-04', rol: 'vendedor', q: 'registrar una venta con varios productos y ver el total calculado', para: 'cobrar sin errores de cálculo', c: 3 },
+      'HU-05': { t: 'Descontar el stock', p: 5, v: 'Muy alto', m: 'Must', r: 'RF-05, RNF-05', rol: 'gerente', q: 'que el stock se descuente al vender y que no se venda lo que no hay', para: 'conocer mi stock real', c: 3 },
+      'HU-06': { t: 'Anular una venta', p: 5, v: 'Medio', m: 'Should', r: 'RF-06', rol: 'supervisora', q: 'anular una venta indicando el motivo', para: 'corregir errores sin perder el registro', c: 3 },
+      'HU-07': { t: 'Ventas por rango de fechas', p: 3, v: 'Alto', m: 'Must', r: 'RF-07', rol: 'supervisora', q: 'consultar las ventas de un rango de fechas con su total', para: 'cerrar caja rápido', c: 2 },
+      'HU-08': { t: 'Productos más vendidos', p: 3, v: 'Medio', m: 'Should', r: 'RF-08', rol: 'gerente', q: 'ver los productos más vendidos de un periodo', para: 'decidir mis compras con datos', c: 2 },
+      'HU-09': { t: 'Iniciar sesión', p: 5, v: 'Alto', m: 'Must', r: 'RF-09, RNF-01, RNF-02', rol: 'vendedor', q: 'iniciar sesión con mi usuario y contraseña', para: 'que nadie más registre ventas a mi nombre', c: 3 },
+      'HU-10': { t: 'Asignar roles', p: 3, v: 'Alto', m: 'Must', r: 'RF-10', rol: 'gerente', q: 'asignar un rol a cada usuario', para: 'que cada quien haga solo lo que le corresponde', c: 2 },
+      'HU-11': { t: 'Registrar al cliente en la venta', p: 5, v: 'Medio', m: 'Should', r: 'RF-11, RNF-07', rol: 'vendedor', q: 'registrar al cliente con su DNI o RUC en la venta', para: 'emitir su comprobante a su nombre', c: 3 },
+      'HU-12': { t: 'Ventas por cliente', p: 2, v: 'Bajo', m: 'Could', r: 'RF-12', rol: 'gerente', q: 'ver cuánto me compra cada cliente en un periodo', para: 'ofrecer promociones a los clientes frecuentes', c: 2 },
+      'HU-13': { t: 'Alerta de stock mínimo', p: 3, v: 'Medio', m: 'Should', r: 'RF-13', rol: 'gerente', q: 'recibir una alerta cuando un producto llegue a su stock mínimo', para: 'pedirlo al proveedor a tiempo', c: 2 }
+    };
+    var IDS = Object.keys(HU);
+    var ANA = ['HU-01', 'HU-02', 'HU-03', 'HU-04', 'HU-05', 'HU-09', 'HU-10', 'HU-07', 'HU-06', 'HU-13', 'HU-08', 'HU-11', 'HU-12'];
+    var VALOR_NUM = { 'Muy alto': 4, 'Alto': 3, 'Medio': 2, 'Bajo': 1 };
+    var CHIP_VALOR = { 'Muy alto': 'ok', 'Alto': 'acento', 'Medio': '', 'Bajo': 'aviso' };
+    var MOSCOW_NUM = { Must: 3, Should: 2, Could: 1 };
+
+    // Dependencias documentadas en los artefactos de la semana 9
+    var DEPS = [
+      { a: 'HU-01', b: 'HU-02', f: 'Sprint Backlog: «ni productos sin categorías»' },
+      { a: 'HU-02', b: 'HU-04', f: 'Sprint Backlog: «no hay venta sin productos»' },
+      { a: 'HU-04', b: 'HU-05', f: 'Product Backlog: «sin ventas no hay stock que descontar»' },
+      { a: 'HU-05', b: 'HU-06', f: 'INVEST: HU-06 depende de HU-05 (reponer stock)' },
+      { a: 'HU-05', b: 'HU-13', f: 'INVEST y SC-002: HU-13 depende de HU-05 (descuento de stock)' },
+      { a: 'HU-09', b: 'HU-06', f: 'Product Backlog: el acceso por roles protege la anulación' },
+      { a: 'HU-10', b: 'HU-06', f: 'Product Backlog: el acceso por roles protege la anulación' }
+    ];
+
+    // Acta del planning poker (estimacion-planning-poker.md)
+    var POKER = {
+      'HU-01': { r1: [2, 2, 2], d: 'Consenso inmediato', r2: null, e: 2 },
+      'HU-03': { r1: [2, 3, 2], d: 'Diego pensó en búsqueda por código de barras: está fuera del alcance', r2: [2, 2, 2], e: 2 },
+      'HU-04': { r1: [5, 13, 8], d: 'Diego (13): cabecera–detalle y prueba de usabilidad con un vendedor; Carla (5): ya existe en LP2', r2: [8, 8, 8], e: 8 },
+      'HU-05': { r1: [5, 5, 3], d: 'Elena (3) no había considerado la operación atómica (RNF-05)', r2: [5, 5, 5], e: 5 },
+      'HU-06': { r1: [5, 5, 5], d: 'Consenso inmediato', r2: null, e: 5 },
+      'HU-07': { r1: [3, 2, 3], d: 'Diego (2) no consideró las ventas anuladas en el total', r2: [3, 3, 3], e: 3 },
+      'HU-08': { r1: [3, 3, 3], d: 'Consenso inmediato', r2: null, e: 3 },
+      'HU-09': { r1: [3, 5, 5], d: 'Carla (3) no contó la expiración de la sesión (RNF-02)', r2: [5, 5, 5], e: 5 },
+      'HU-10': { r1: [3, 3, 2], d: 'Acuerdo en 3 por las pruebas con los tres roles', r2: [3, 3, 3], e: 3 },
+      'HU-11': { r1: [5, 5, 5], d: 'Consenso inmediato (incluye RNF-07)', r2: null, e: 5 },
+      'HU-12': { r1: [2, 2, 2], d: 'Consenso inmediato', r2: null, e: 2 },
+      'HU-13': { r1: [3, 3, 2], d: 'Acuerdo en 3 por la configuración del stock mínimo', r2: [3, 3, 3], e: 3 }
+    };
+    var DEVS = ['Carla', 'Diego', 'Elena'];
+    var ESCALA = [1, 2, 3, 5, 8, 13, 20];
+
+    // Tareas del Sprint 1 (sprint-01/sprint-backlog.md)
+    var TAREAS = {
+      'HU-01': [
+        { id: 'T01', t: 'Revisar criterios y diseñar el formulario de categoría', q: 'Diego', h: 1 },
+        { id: 'T02', t: 'Implementar el registro y la edición con nombre único', q: 'Carla', h: 1.5 },
+        { id: 'T03', t: 'Verificar los 3 criterios de aceptación', q: 'Elena', h: 0.5, verif: true }
+      ],
+      'HU-02': [
+        { id: 'T04', t: 'Diseñar el formulario de producto', q: 'Diego', h: 1 },
+        { id: 'T05', t: 'Implementar las validaciones de precio, stock y categoría', q: 'Carla', h: 2 },
+        { id: 'T06', t: 'Verificar los 3 criterios de aceptación', q: 'Elena', h: 1, verif: true }
+      ],
+      'HU-03': [
+        { id: 'T07', t: 'Implementar la búsqueda por nombre', q: 'Carla', h: 1 },
+        { id: 'T08', t: 'Implementar el filtro por categoría', q: 'Diego', h: 1 },
+        { id: 'T09', t: 'Verificar los 2 criterios de aceptación', q: 'Elena', h: 0.5, verif: true }
+      ],
+      'HU-04': [
+        { id: 'T10', t: 'Diseñar la pantalla de venta', q: 'Diego', h: 1.5 },
+        { id: 'T11', t: 'Calcular subtotales y total en pantalla', q: 'Carla', h: 2 },
+        { id: 'T12', t: 'Registrar la venta cabecera–detalle (en pareja)', q: 'Carla y Elena', h: 2 },
+        { id: 'T13', t: 'Prueba de usabilidad con un vendedor (RNF-04)', q: 'Elena', h: 1 },
+        { id: 'T14', t: 'Verificar los 3 criterios de aceptación', q: 'Elena', h: 1, verif: true }
+      ]
+    };
+    var RESPONSABLES = ['Carla', 'Diego', 'Elena', 'Carla y Diego', 'Carla y Elena', 'Diego y Elena'];
+    // Horas por punto del Sprint 1 real (17 h / 15 puntos): solo para aproximar historias sin desglose
+    var H_POR_PUNTO = 17 / 15;
+
+    function chipValor(v) { return '<span class="chip ' + CHIP_VALOR[v] + '">' + esc(v) + '</span>'; }
+    function fmtH(h) { return (Math.round(h * 10) / 10).toString().replace('.', ',') + ' h'; }
+
+    // =====================================================================
+    // 1. Recorrido
+    // =====================================================================
+    var NODOS = [
+      { id: 'op', x: 85, y: 55, t: 'Objetivo del Producto', s: 'Charter §16.2', art: false },
+      { id: 'sc', x: 85, y: 215, t: 'SC-002', s: 'RF-13 → HU-13', art: false },
+      { id: 'pb', x: 285, y: 135, t: 'Product Backlog', s: '13 HU · 49 puntos', art: true },
+      { id: 'pp', x: 285, y: 255, t: 'Planning poker', s: 'ref. HU-02 = 3', art: false },
+      { id: 'sp', x: 475, y: 135, t: 'Sprint Planning', s: '10/05 · 1 h 40 min', art: false },
+      { id: 'cap', x: 475, y: 255, t: 'Capacidad', s: '3 × 6 h = 18 h', art: false },
+      { id: 'sb', x: 665, y: 135, t: 'Sprint Backlog', s: '4 HU · 15 pts · 17 h', art: true },
+      { id: 'tb', x: 845, y: 55, t: 'Tablero', s: 'En curso: máx. 3', art: false },
+      { id: 'in', x: 845, y: 215, t: 'Increment', s: 'Definición de Terminado', art: true }
+    ];
+    var gN = document.querySelector('[data-nodos]'), gF = document.querySelector('[data-flechas]');
+    var POS = {};
+    NODOS.forEach(function (n) { POS[n.id] = n; });
+    var W = 72, H = 27;
+    function flecha(d, clave, etiqueta, ex, ey, extra) {
+      gF.appendChild(s('path', { class: 'flecha ida' + (extra ? ' ' + extra : ''), 'data-f': clave, d: d, 'marker-end': 'url(#punta)' }));
+      if (etiqueta) gF.appendChild(s('text', { class: 'etiqueta-flecha', x: ex, y: ey, 'text-anchor': 'middle' }, etiqueta));
+    }
+    flecha('M' + (85 + W) + ' 55 C 190 55, 190 120, ' + (285 - W - 2) + ' 125', 'op', null, 0, 0, 'compromiso');
+    flecha('M' + (85 + W) + ' 215 C 190 215, 190 150, ' + (285 - W - 2) + ' 145', 'sc');
+    flecha('M285 ' + (255 - H) + ' V' + (135 + H + 2), 'pp', 'puntos', 315, 200);
+    flecha('M' + (285 + W) + ' 135 H' + (475 - W - 2), 'sp');
+    flecha('M475 ' + (255 - H) + ' V' + (135 + H + 2), 'cap', 'cuánto cabe', 520, 200);
+    flecha('M' + (475 + W) + ' 135 H' + (665 - W - 2), 'sb');
+    flecha('M' + (665 + W) + ' 125 C 760 125, 760 55, ' + (845 - W - 2) + ' 55', 'tb', 'T01–T14', 738, 80);
+    flecha('M845 ' + (55 + H) + ' V' + (215 - H - 2), 'in', 'DoD', 872, 140);
+    flecha('M845 ' + (215 + H) + ' V292 H190 V158 H' + (285 - W - 2), 'in', 'si no cumple la DoD, vuelve al Product Backlog', 560, 306, 'compromiso');
+
+    var nodosSvg = {};
+    NODOS.forEach(function (n) {
+      var g = s('g', { class: 'nodo' + (n.art ? ' artefacto' : ''), 'data-n': n.id });
+      g.appendChild(s('rect', { x: n.x - W, y: n.y - H, width: W * 2, height: H * 2, rx: n.art ? 22 : 8 }));
+      g.appendChild(s('text', { x: n.x, y: n.y - 2 }, n.t));
+      g.appendChild(s('text', { x: n.x, y: n.y + 14, class: 'sub' }, n.s));
+      gN.appendChild(g); nodosSvg[n.id] = g;
+    });
+
+    var PASOS = [
+      { titulo: 'Objetivo del Producto: el compromiso del Product Backlog', nodo: 'op', color: 'var(--acento)', txt: 'OP',
+        html: '<p>Cada artefacto de Scrum tiene un compromiso. El del Product Backlog es el <strong>Objetivo del Producto</strong>, que el Equipo Puente copió del Charter (§16.2):</p><p class="cita">«Que el Minimarket El Puente registre cada venta con su stock actualizado al instante y decida sus compras con datos, antes de abrir nuevas cajas en 2028.»</p><p>Todo elemento del Product Backlog debería acercar el producto a este objetivo. Es la vara con que Ana mide el <strong>valor</strong>.</p>' },
+      { titulo: 'SC-002: un cambio entra al Product Backlog, no al Sprint', nodo: 'sc', color: 'var(--aviso)', txt: 'SC',
+        html: '<p>El 06/05/2027, Rosa pidió una alerta cuando un producto esté por acabarse. El comité aprobó la <strong>SC-002</strong>: nace <strong>RF-13</strong> (<em>Should</em>, matriz v1.2, línea base <strong>LB-01.2</strong>) y la historia <strong>HU-13</strong>.</p><p>Decisión clave: <em>«El Product Owner ubica HU-13 en el Product Backlog según su valor; <strong>no</strong> se agrega al Sprint 1 para no cambiar su Objetivo»</em>.</p><p class="pequeno">En Scrum, el Product Backlog absorbe los cambios; en este proyecto, además, todo cambio de alcance pasa por una solicitud.</p>' },
+      { titulo: 'Planning poker: tamaños relativos', nodo: 'pp', color: 'var(--acento)', txt: 'PP',
+        html: '<p>Carla, Diego y Elena (Developers) estimaron las historias en puntos con la escala 1, 2, 3, 5, 8, 13, 20. Ana aclaró dudas; Bruno facilitó. Referencia: <strong>HU-02 Registrar productos = 3 puntos</strong>.</p><p>La HU-04 empezó con <strong>5 · 13 · 8</strong>: Diego pensaba en la cabecera–detalle y la prueba de usabilidad; Carla, en que ya existía en LP2. Tras discutir: <strong>8 · 8 · 8</strong>.</p><p class="pequeno">Los puntos y el planning poker no son parte de la Guía de Scrum: la Guía solo pide que los Developers dimensionen el trabajo.</p>' },
+      { titulo: 'Product Backlog: 13 historias, 49 puntos, ordenadas', nodo: 'pb', color: 'var(--acento)', txt: 'PB',
+        html: '<p>Ana ordena por <strong>valor</strong>, <strong>dependencias</strong> y <strong>riesgo</strong>. Las cuatro primeras (HU-01 a HU-04) permiten vender; luego vienen el stock (HU-05), el acceso (HU-09, HU-10) y al final los reportes de apoyo. HU-13 quedó en el puesto 10 y HU-12 (<em>Could</em>) en el 13.</p><p>El refinamiento es continuo: cada jueves, en la reunión con Rosa, se aclaran criterios, se reestima y se reordena.</p>' },
+      { titulo: 'Capacidad: cuánto puede hacer el equipo', nodo: 'cap', color: 'var(--ok)', txt: '18 h',
+        html: '<p>Es el primer Sprint: <strong>no hay velocidad histórica</strong>. El equipo usa la capacidad en horas: <strong>3 Developers × 6 h = 18 h</strong> (6 h por integrante y semana, según el Charter).</p><p>Ana y Bruno no suman horas de Developer porque no trabajan en las tareas del Sprint Backlog. En la semana 10 se medirá la velocidad real (puntos terminados).</p>' },
+      { titulo: 'Sprint Planning: por qué, qué y cómo', nodo: 'sp', color: 'var(--acento)', txt: 'SP',
+        html: '<p>El 10/05/2027, en la sesión de clase, en <strong>1 h 40 min</strong> (máximo 2 h). El Scrum Team responde:</p><ul><li><strong>¿Por qué?</strong> Objetivo del Sprint: <em>«Que un vendedor pueda registrar una venta con productos del catálogo y ver su total calculado»</em>.</li><li><strong>¿Qué?</strong> Las cuatro primeras historias del Product Backlog: HU-01 a HU-04, 15 puntos.</li><li><strong>¿Cómo?</strong> 14 tareas con responsable y horas.</li></ul>' },
+      { titulo: 'Sprint Backlog: el plan de los Developers', nodo: 'sb', color: 'var(--acento)', txt: 'SB',
+        html: '<p>Su compromiso es el <strong>Objetivo del Sprint</strong>. Las tareas suman <strong>17 h</strong>, dentro de las 18 h. Ninguna pasa de 2 h; cada historia termina con una tarea que <strong>verifica sus criterios de aceptación</strong> (T03, T06, T09, T14), y la tarea de riesgo alto se hace en pareja (T12, Carla y Elena).</p><p>Riesgo anotado: T13 (prueba de usabilidad) depende de que un vendedor pueda venir el sábado 15/05. Plan B: un compañero de otro equipo.</p>' },
+      { titulo: 'Tablero: el Sprint Backlog a la vista', nodo: 'tb', color: 'var(--ok)', txt: 'TB',
+        html: '<p>T01 a T14 empiezan en <strong>Por hacer</strong>. Las columnas vienen del proceso Scrum: <em>Por hacer · En curso (máx. 3) · En revisión · Terminado</em>. <strong>En revisión</strong> significa pull request abierto; <strong>Terminado</strong>, que cumple la Definición de Terminado.</p><p>El tablero puede vivir en el repositorio, en GitHub Projects (vista de tablero) o en papel con una foto. La herramienta sirve al artefacto, no al revés.</p>' },
+      { titulo: 'Increment: solo lo que cumple la Definición de Terminado', nodo: 'in', color: 'var(--ok)', txt: 'INC',
+        html: '<p>El compromiso del Increment es la <strong>Definición de Terminado</strong> v1.0 (proceso Scrum §7): criterios verificados con evidencia, pull request aprobado por otro integrante, matriz y diagramas actualizados, sin defectos críticos ni altos abiertos, y revisión del PO en la Sprint Review.</p><p>Lo que no cumple la DoD <strong>no se presenta</strong> en la Review: vuelve al Product Backlog. «Casi terminado» es no terminado. La semana 10 verás cómo cerró el Sprint 1.</p>' }
+    ];
+
+    var paquete = document.querySelector('[data-paquete]');
+    var circulo = document.querySelector('[data-paquete-circulo]');
+    var textoP = document.querySelector('[data-paquete-texto]');
+    textoP.setAttribute('fill', '#ffffff');
+    Curso.recorrido(document.querySelector('[data-recorrido]'), {
+      semana: SEMANA,
+      pasos: PASOS,
+      alMostrar: function (i, paso) {
+        var visitados = {};
+        PASOS.slice(0, i + 1).forEach(function (p) { visitados[p.nodo] = true; });
+        Object.keys(nodosSvg).forEach(function (k) {
+          nodosSvg[k].classList.toggle('activo', k === paso.nodo);
+          nodosSvg[k].classList.toggle('visitado', !!visitados[k] && k !== paso.nodo);
+        });
+        gF.querySelectorAll('[data-f]').forEach(function (f) { f.classList.toggle('activa', !!visitados[f.getAttribute('data-f')]); });
+        var n = POS[paso.nodo];
+        paquete.setAttribute('transform', 'translate(' + (n.x + W - 6) + ',' + (n.y - H - 4) + ')');
+        circulo.style.fill = paso.color;
+        textoP.textContent = paso.txt;
+        textoP.setAttribute('font-size', paso.txt.length > 3 ? '8' : '10');
+      }
+    });
+
+    // =====================================================================
+    // 2. Simulador A: Product Backlog ordenable
+    // =====================================================================
+    var lista = document.querySelector('[data-pb-lista]');
+    var anuncio = document.querySelector('[data-pb-anuncio]');
+    var MEZCLA_INICIAL = ['HU-08', 'HU-13', 'HU-04', 'HU-12', 'HU-06', 'HU-02', 'HU-09', 'HU-05', 'HU-11', 'HU-01', 'HU-07', 'HU-10', 'HU-03'];
+    var ordenGuardado = Curso.almacen.leer('s09-backlog', null);
+    function valido(o) {
+      return Array.isArray(o) && o.length === IDS.length && IDS.every(function (id) { return o.indexOf(id) >= 0; });
+    }
+    var ordenInicial = valido(ordenGuardado) ? ordenGuardado : MEZCLA_INICIAL.slice();
+    var LI = {};
+
+    ordenInicial.forEach(function (id) {
+      var h = HU[id];
+      var li = el('li', { class: 'pb-item', 'data-id': id, 'aria-label': id + ' ' + h.t + ', ' + h.p + ' puntos, valor ' + h.v + ', ' + h.m });
+      li.innerHTML = '<span class="asa" aria-hidden="true">⠿</span><span class="pos"></span>' +
+        '<span class="crece"><span class="id">' + id + '</span> ' + esc(h.t) +
+        '<span class="meta"><span class="chip">' + h.p + ' pts</span>' + chipValor(h.v) + '<span class="chip">' + h.m + '</span></span></span>' +
+        '<span class="acum" data-acum></span>';
+      var mover = el('span', { class: 'mover' });
+      var sube = el('button', { type: 'button', 'aria-label': 'Subir ' + id, texto: '↑' });
+      var baja = el('button', { type: 'button', 'aria-label': 'Bajar ' + id, texto: '↓' });
+      sube.addEventListener('click', function (e) {
+        e.stopPropagation();
+        if (li.previousElementSibling) { lista.insertBefore(li, li.previousElementSibling); ctrlPB.refrescar(); sube.focus(); }
+      });
+      baja.addEventListener('click', function (e) {
+        e.stopPropagation();
+        if (li.nextElementSibling) { lista.insertBefore(li.nextElementSibling, li); ctrlPB.refrescar(); baja.focus(); }
+      });
+      // Evita que Espacio/Enter sobre los botones agarre la tarjeta
+      [sube, baja].forEach(function (b) { b.addEventListener('keydown', function (e) { e.stopPropagation(); }); });
+      mover.appendChild(sube); mover.appendChild(baja);
+      li.appendChild(mover);
+      LI[id] = li;
+      lista.appendChild(li);
+    });
+
+    var ctrlPB = Curso.ordenable(lista, function (orden) { evaluarPB(orden); });
+
+    function ordenActual() {
+      return Array.prototype.map.call(lista.children, function (li) { return li.getAttribute('data-id'); });
+    }
+    function aplicarOrden(orden) {
+      orden.forEach(function (id) { lista.appendChild(LI[id]); });
+      ctrlPB.refrescar();
+    }
+
+    function evaluarPB(orden) {
+      Curso.almacen.guardar('s09-backlog', orden);
+      var pos = {};
+      orden.forEach(function (id, i) { pos[id] = i; });
+      // Acumulado de puntos
+      var acum = 0;
+      orden.forEach(function (id) {
+        acum += HU[id].p;
+        LI[id].querySelector('[data-acum]').textContent = 'acum. ' + acum;
+      });
+      // Dependencias
+      var rotas = {};
+      var ulR = document.querySelector('[data-pb-reglas]');
+      ulR.innerHTML = '';
+      var nRotas = 0;
+      DEPS.forEach(function (d) {
+        var ok = pos[d.a] < pos[d.b];
+        if (!ok) { nRotas++; rotas[d.b] = true; }
+        ulR.appendChild(el('li', { html: '<span class="marca-regla" aria-hidden="true">' + (ok ? '✅' : '❌') + '</span><span><strong>' + d.a + ' antes que ' + d.b + '</strong>' + (ok ? '' : ' <span class="chip error">no se cumple</span>') + '<br><span class="pequeno">' + esc(d.f) + '</span></span>' }));
+      });
+      IDS.forEach(function (id) { LI[id].classList.toggle('rota', !!rotas[id]); });
+      // Consejos de valor (no son reglas duras)
+      var ulC = document.querySelector('[data-pb-consejos]');
+      ulC.innerHTML = '';
+      var consejos = [];
+      var ultimoMust = -1, primeroNoMust = 99;
+      orden.forEach(function (id, i) {
+        if (HU[id].m === 'Must') ultimoMust = i; else if (i < primeroNoMust) primeroNoMust = i;
+      });
+      var adelantadas = orden.filter(function (id, i) { return HU[id].m !== 'Must' && i < ultimoMust; });
+      consejos.push({ ok: adelantadas.length === 0,
+        t: adelantadas.length === 0 ? 'Las 8 historias <em>Must</em> van antes que las <em>Should</em> y la <em>Could</em>.' :
+          'Hay historias <em>Should</em>/<em>Could</em> antes que alguna <em>Must</em>: ' + adelantadas.join(', ') + '. ¿Tienes una razón de riesgo o dependencia para adelantarlas?' });
+      var p12 = pos['HU-12'];
+      consejos.push({ ok: p12 === orden.length - 1,
+        t: p12 === orden.length - 1 ? 'HU-12 (<em>Could</em>, valor Bajo) está al final.' : 'HU-12 es <em>Could</em> y tiene valor Bajo, pero está en el puesto ' + (p12 + 1) + '.' });
+      var top4 = orden.slice(0, 4);
+      var permiteVender = ['HU-01', 'HU-02', 'HU-04'].every(function (id) { return top4.indexOf(id) >= 0; });
+      consejos.push({ ok: permiteVender,
+        t: permiteVender ? 'Las primeras cuatro historias permiten registrar una venta (categorías, productos y venta).' : 'Con las primeras cuatro historias todavía no se puede registrar una venta. El Objetivo del Producto empieza por «registre cada venta».' });
+      consejos.forEach(function (c) {
+        ulC.appendChild(el('li', { html: '<span class="marca-regla" aria-hidden="true">' + (c.ok ? '✅' : '💡') + '</span><span>' + c.t + '</span>' }));
+      });
+      var estado = document.querySelector('[data-pb-estado]');
+      var nConsejos = consejos.filter(function (c) { return !c.ok; }).length;
+      if (nRotas > 0) {
+        estado.innerHTML = '<div class="estado error"><span class="icono">⛔</span><div><strong>' + nRotas + (nRotas === 1 ? ' dependencia rota' : ' dependencias rotas') + '</strong>Un Product Backlog que rompe dependencias produce un plan imposible: los Developers no podrán terminar una historia cuya base no existe.</div></div>';
+      } else if (nConsejos > 0) {
+        estado.innerHTML = '<div class="estado aviso"><span class="icono">💡</span><div><strong>Dependencias respetadas</strong>Tu orden es posible. Revisa los consejos de valor: no son reglas, pero si te apartas de ellos, escribe la decisión con su motivo.</div></div>';
+      } else {
+        estado.innerHTML = '<div class="estado ok"><span class="icono">✅</span><div><strong>Orden coherente</strong>Respeta las dependencias y sigue el valor. Ahora compáralo con el orden de Ana.</div></div>';
+      }
+      var iguales = orden.filter(function (id, i) { return ANA[i] === id; }).length;
+      anuncio.textContent = 'Orden actualizado. Dependencias rotas: ' + nRotas + '. Coincidencias con Ana: ' + iguales + ' de 13.';
+      if (!document.getElementById('pb-comparacion').classList.contains('oculto')) dibujarComparacion(orden);
+    }
+
+    function dibujarComparacion(orden) {
+      var tb = document.querySelector('[data-pb-tabla]');
+      tb.innerHTML = '';
+      var iguales = 0, distancia = 0;
+      orden.forEach(function (id, i) {
+        var igual = ANA[i] === id;
+        if (igual) iguales++;
+        distancia += Math.abs(ANA.indexOf(id) - i);
+        tb.appendChild(el('tr', {}, [
+          el('td', { class: 'centro', texto: String(i + 1) }),
+          el('td', { class: igual ? 'igual' : 'distinto', texto: id + ' ' + HU[id].t }),
+          el('td', { texto: ANA[i] + ' ' + HU[ANA[i]].t })
+        ]));
+      });
+      document.querySelector('[data-pb-resumen]').innerHTML = '<strong>' + iguales + ' de 13</strong> historias en el mismo puesto que Ana · desplazamiento total: <strong>' + distancia + '</strong> puestos. ' +
+        (iguales === 13 ? '¡Idéntico al Product Backlog real!' : 'Un orden distinto no es necesariamente incorrecto si respeta las dependencias y lo justificas por escrito.');
+    }
+
+    document.querySelectorAll('[data-pb-accion]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var a = b.getAttribute('data-pb-accion');
+        if (a === 'mezclar') {
+          var o = IDS.slice();
+          for (var i = o.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = o[i]; o[i] = o[j]; o[j] = t; }
+          aplicarOrden(o);
+        } else if (a === 'numero') {
+          aplicarOrden(IDS.slice());
+        } else if (a === 'comparar') {
+          var panel = document.getElementById('pb-comparacion');
+          var abrir = panel.classList.contains('oculto');
+          panel.classList.toggle('oculto', !abrir);
+          b.setAttribute('aria-expanded', abrir ? 'true' : 'false');
+          b.textContent = abrir ? 'Ocultar la comparación' : 'Comparar con el orden de Ana';
+          if (abrir) dibujarComparacion(ordenActual());
+        } else if (a === 'aplicar') {
+          aplicarOrden(ANA.slice());
+        }
+      });
+    });
+
+    // =====================================================================
+    // 3. Simulador B: planning poker
+    // =====================================================================
+    var pkHistorias = document.querySelector('[data-pk-historias]');
+    var pkHistoria = document.querySelector('[data-pk-historia]');
+    var pkMesa = document.querySelector('[data-pk-mesa]');
+    var pkMano = document.querySelector('[data-pk-mano]');
+    var pkRetro = document.querySelector('[data-pk-retro]');
+    var pkInstr = document.querySelector('[data-pk-instruccion]');
+    var btnRevelar = document.querySelector('[data-pk-accion="revelar"]');
+    var POKER_IDS = Object.keys(POKER);
+    var acta = Curso.almacen.leer('s09-poker', {});
+    if (!acta || typeof acta !== 'object') acta = {};
+    // fase: 'voto1' | 'debate' | 'voto2' | 'fin'
+    var pk = { id: POKER_IDS[0], fase: 'voto1', v1: null, v2: null, sel: null };
+
+    var botonesHist = {};
+    POKER_IDS.forEach(function (id) {
+      var b = el('button', { type: 'button', 'aria-pressed': 'false', texto: id, 'aria-label': id + ' ' + HU[id].t });
+      b.addEventListener('click', function () { elegirHistoria(id); });
+      pkHistorias.appendChild(b);
+      botonesHist[id] = b;
+    });
+    var botonesCarta = ESCALA.map(function (n) {
+      var b = el('button', { type: 'button', 'aria-pressed': 'false', texto: String(n), 'aria-label': n + (n === 1 ? ' punto' : ' puntos') });
+      b.addEventListener('click', function () {
+        if (pk.fase === 'fin' || pk.fase === 'debate') return;
+        pk.sel = n;
+        botonesCarta.forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+        btnRevelar.disabled = false;
+        dibujarMesa();
+      });
+      pkMano.appendChild(b);
+      return b;
+    });
+
+    function marcarHechas() {
+      POKER_IDS.forEach(function (id) {
+        botonesHist[id].classList.toggle('hecha', !!acta[id]);
+        botonesHist[id].setAttribute('aria-pressed', id === pk.id ? 'true' : 'false');
+        botonesHist[id].textContent = id + (acta[id] ? ' ✓' : '');
+      });
+    }
+
+    function elegirHistoria(id) {
+      pk = { id: id, fase: 'voto1', v1: null, v2: null, sel: null };
+      var h = HU[id];
+      pkHistoria.innerHTML = '<h3 style="margin-bottom:.25rem">' + id + ' · ' + esc(h.t) + '</h3>' +
+        '<p style="margin:0 0 .3rem"><strong>Como</strong> ' + esc(h.rol) + ', <strong>quiero</strong> ' + esc(h.q) + ', <strong>para</strong> ' + esc(h.para) + '.</p>' +
+        '<p class="pequeno" style="margin:0">Requerimientos: ' + esc(h.r) + ' · ' + h.c + ' criterios de aceptación · Valor ' + esc(h.v) + '</p>' +
+        '<p class="pequeno" style="margin:.2rem 0 0">Pregúntate: ¿es más grande o más pequeña que HU-02 Registrar productos (3)?</p>';
+      pkRetro.innerHTML = '<p class="pequeno">Carla, Diego y Elena ya eligieron su carta boca abajo. Elige la tuya.</p>';
+      prepararVoto();
+      marcarHechas();
+    }
+
+    function prepararVoto() {
+      pk.sel = null;
+      botonesCarta.forEach(function (x) { x.setAttribute('aria-pressed', 'false'); x.disabled = false; });
+      btnRevelar.disabled = true;
+      btnRevelar.textContent = pk.fase === 'voto2' ? 'Revelar ronda 2' : 'Revelar';
+      pkInstr.textContent = pk.fase === 'voto2' ? 'Ronda 2: después de la discusión, elige otra vez tu carta:' : 'Ronda 1: elige tu carta en secreto:';
+      dibujarMesa();
+    }
+
+    function dibujarMesa(revelar) {
+      // revelar: null | 'r1' | 'r2'
+      var d = POKER[pk.id];
+      var cartas = revelar === 'r2' ? (d.r2 || d.r1) : d.r1;
+      var miCarta = revelar === 'r2' ? pk.v2 : (revelar === 'r1' ? pk.v1 : pk.sel);
+      var todas = cartas.concat([miCarta]);
+      var max = Math.max.apply(null, todas), min = Math.min.apply(null, todas);
+      pkMesa.innerHTML = '';
+      DEVS.concat(['Tú']).forEach(function (n, i) {
+        var valor = i < 3 ? cartas[i] : miCarta;
+        var visible = !!revelar;
+        var clase = 'carta-mesa' + (visible ? ' revelada' : '') + (i === 3 ? ' tuya' : '');
+        if (visible && max !== min) { if (valor === max) clase += ' alta'; else if (valor === min) clase += ' baja'; }
+        var contenido = visible ? String(valor) : (i === 3 ? (miCarta ? '✓' : '?') : '🂠');
+        var etiqueta = n + ': ' + (visible ? valor + ' puntos' : (i === 3 ? (miCarta ? 'carta elegida, boca abajo' : 'sin carta') : 'carta boca abajo'));
+        pkMesa.appendChild(el('div', { class: 'asiento' }, [
+          el('span', { class: 'nombre', texto: n }),
+          el('span', { class: 'rol', texto: i < 3 ? 'Developer' : 'Developer invitado' }),
+          el('div', { class: clase, role: 'img', 'aria-label': etiqueta, texto: contenido })
+        ]));
+      });
+    }
+
+    function nombresCon(cartas, mio, valor) {
+      var n = [];
+      cartas.forEach(function (c, i) { if (c === valor) n.push(DEVS[i]); });
+      if (mio === valor) n.push('tú');
+      return n.join(', ');
+    }
+
+    function comentarioTamano(v) {
+      if (v >= 13) return '<p class="pequeno">💡 Votaste ' + v + ': una historia de 13 o más suele ser señal para dividirla.</p>';
+      return '';
+    }
+
+    btnRevelar.addEventListener('click', function () {
+      if (pk.sel === null) return;
+      var d = POKER[pk.id];
+      if (pk.fase === 'voto1') {
+        pk.v1 = pk.sel;
+        dibujarMesa('r1');
+        botonesCarta.forEach(function (x) { x.disabled = true; });
+        btnRevelar.disabled = true;
+        var todas = d.r1.concat([pk.v1]);
+        var max = Math.max.apply(null, todas), min = Math.min.apply(null, todas);
+        var html = '<p><strong>Ronda 1:</strong> Carla ' + d.r1[0] + ' · Diego ' + d.r1[1] + ' · Elena ' + d.r1[2] + ' · tú ' + pk.v1 + '.</p>';
+        if (max === min) {
+          html += '<div class="estado ok"><span class="icono">🤝</span><div><strong>Consenso inmediato: ' + max + ' puntos</strong>Coincidiste con los tres. El acta registra: «' + esc(d.d) + '».</div></div>';
+          pk.fase = 'fin';
+          guardarActa(pk.v1, null);
+          pkInstr.textContent = 'Historia estimada. Elige otra historia arriba.';
+        } else {
+          html += '<p>Hay diferencia: hablan primero <strong>el más alto</strong> (' + max + ': ' + nombresCon(d.r1, pk.v1, max) + ') y <strong>el más bajo</strong> (' + min + ': ' + nombresCon(d.r1, pk.v1, min) + ').</p>';
+          var r1Iguales = d.r1[0] === d.r1[1] && d.r1[1] === d.r1[2];
+          if (r1Iguales) {
+            html += '<div class="cita">En el acta, los tres Developers coincidieron en <strong>' + d.r1[0] + '</strong> (' + esc(d.d) + '). Tu ' + pk.v1 + ' abre la discusión: ¿qué supuesto tuyo es distinto? Relee la historia y sus requerimientos (' + esc(HU[pk.id].r) + ').</div>';
+          } else {
+            html += '<div class="cita"><strong>Discusión del acta:</strong> ' + esc(d.d) + '.</div>';
+          }
+          html += comentarioTamano(pk.v1);
+          html += '<p>Ahora vuelve a votar con lo que aprendiste.</p>';
+          pk.fase = 'voto2';
+          prepararVoto();
+          dibujarMesa('r1');
+        }
+        pkRetro.innerHTML = html;
+      } else if (pk.fase === 'voto2') {
+        pk.v2 = pk.sel;
+        dibujarMesa('r2');
+        botonesCarta.forEach(function (x) { x.disabled = true; });
+        btnRevelar.disabled = true;
+        var cartas2 = d.r2 || d.r1;
+        var html2 = pkRetro.innerHTML + '<p><strong>Ronda 2:</strong> Carla ' + cartas2[0] + ' · Diego ' + cartas2[1] + ' · Elena ' + cartas2[2] + ' · tú ' + pk.v2 + '.</p>';
+        if (pk.v2 === d.e) {
+          html2 += '<div class="estado ok"><span class="icono">🤝</span><div><strong>Consenso: ' + d.e + ' puntos</strong>Es la estimación del acta. ' + (pk.v1 !== d.e ? 'Cambiaste tu voto después de escuchar: así funciona el planning poker.' : 'Mantuviste tu voto y el equipo llegó a él.') + '</div></div>';
+        } else {
+          html2 += '<div class="estado aviso"><span class="icono">🗣️</span><div><strong>Persiste la diferencia</strong>El acta registró <strong>' + d.e + ' puntos</strong>. En un equipo real se discute otra vez o se toma el valor más alto y se anota la duda. Escribe en una línea qué supuesto te lleva a ' + pk.v2 + '.</div></div>';
+        }
+        html2 += comentarioTamano(pk.v2);
+        pkRetro.innerHTML = html2;
+        pk.fase = 'fin';
+        guardarActa(pk.v1, pk.v2);
+        pkInstr.textContent = 'Historia estimada. Elige otra historia arriba.';
+      }
+    });
+
+    function guardarActa(v1, v2) {
+      acta[pk.id] = { v1: v1, v2: v2 };
+      Curso.almacen.guardar('s09-poker', acta);
+      dibujarActa();
+      marcarHechas();
+    }
+
+    function dibujarActa() {
+      var tb = document.querySelector('[data-pk-tabla]');
+      tb.innerHTML = '';
+      var hechas = 0, aciertoInicial = 0, aciertoFinal = 0;
+      POKER_IDS.forEach(function (id) {
+        var a = acta[id];
+        if (!a) return;
+        hechas++;
+        var fin = a.v2 !== null && a.v2 !== undefined ? a.v2 : a.v1;
+        if (a.v1 === POKER[id].e) aciertoInicial++;
+        if (fin === POKER[id].e) aciertoFinal++;
+        tb.appendChild(el('tr', {}, [
+          el('td', { texto: id + ' ' + HU[id].t }),
+          el('td', { class: 'centro', texto: String(a.v1) }),
+          el('td', { class: 'centro', texto: a.v2 === null || a.v2 === undefined ? '—' : String(a.v2) }),
+          el('td', { class: 'centro', html: '<strong>' + POKER[id].e + '</strong>' })
+        ]));
+      });
+      document.querySelector('[data-pk-resumen]').textContent = hechas === 0 ? 'Todavía no estimaste ninguna historia.' :
+        'Estimaste ' + hechas + ' de 12 historias (HU-02 es la referencia). Tu primer voto coincidió con el acta en ' + aciertoInicial + '; tu voto final, en ' + aciertoFinal + '.' +
+        (hechas === 12 ? ' Con HU-02 = 3, el total del acta es 49 puntos.' : '');
+    }
+
+    document.querySelector('[data-pk-accion="repetir"]').addEventListener('click', function () { elegirHistoria(pk.id); });
+    var confirmarBorrado = false;
+    var avisoBorrar = document.querySelector('[data-pk-borrar-aviso]');
+    var btnBorrar = document.querySelector('[data-pk-accion="borrar"]');
+    btnBorrar.addEventListener('click', function () {
+      if (!confirmarBorrado) {
+        confirmarBorrado = true;
+        btnBorrar.textContent = 'Pulsa otra vez para confirmar';
+        avisoBorrar.textContent = 'Se borrarán tus votos guardados.';
+        setTimeout(function () { confirmarBorrado = false; btnBorrar.textContent = 'Borrar mi acta'; avisoBorrar.textContent = ''; }, 4000);
+        return;
+      }
+      confirmarBorrado = false;
+      acta = {};
+      Curso.almacen.guardar('s09-poker', acta);
+      btnBorrar.textContent = 'Borrar mi acta';
+      avisoBorrar.textContent = 'Acta borrada.';
+      dibujarActa();
+      elegirHistoria(POKER_IDS[0]);
+    });
+
+    elegirHistoria(POKER_IDS.filter(function (id) { return !acta[id]; })[0] || POKER_IDS[0]);
+    dibujarActa();
+
+    // =====================================================================
+    // 4. Simulador C: Sprint Planning con capacidad
+    // =====================================================================
+    var OBJETIVOS = [
+      { id: 'real', t: 'Que un vendedor pueda registrar una venta con productos del catálogo y ver su total calculado.', req: ['HU-01', 'HU-02', 'HU-03', 'HU-04'], nota: 'Objetivo real del Sprint 1.' },
+      { id: 'catalogo', t: 'Que la gerente tenga su catálogo cargado y el vendedor encuentre los productos.', req: ['HU-01', 'HU-02', 'HU-03'], nota: 'Alternativa del simulador.' },
+      { id: 'stock', t: 'Que cada venta descuente el stock al instante.', req: ['HU-01', 'HU-02', 'HU-03', 'HU-04', 'HU-05'], nota: 'Alternativa del simulador.' }
+    ];
+    var REAL = ['HU-01', 'HU-02', 'HU-03', 'HU-04'];
+    function estadoInicial() {
+      var t = {};
+      Object.keys(TAREAS).forEach(function (hid) { TAREAS[hid].forEach(function (x) { t[x.id] = { inc: true, q: x.q }; }); });
+      return { obj: 'real', horas: 6, sel: [], tareas: t };
+    }
+    var sb = Curso.almacen.leer('s09-sprint', null);
+    if (!sb || !sb.tareas || !Array.isArray(sb.sel)) sb = estadoInicial();
+    function guardarSB() { Curso.almacen.guardar('s09-sprint', sb); }
+
+    var contObj = document.querySelector('[data-sb-objetivos]');
+    OBJETIVOS.forEach(function (o) {
+      var input = el('input', { type: 'radio', name: 'sb-objetivo', value: o.id });
+      if (sb.obj === o.id) input.checked = true;
+      input.addEventListener('change', function () { sb.obj = o.id; guardarSB(); evaluarSB(); });
+      var lab = el('label', {}, [input, el('span', { html: esc(o.t) + '<br><span class="pequeno">' + o.nota + '</span>' })]);
+      contObj.appendChild(lab);
+    });
+    var selHoras = document.querySelector('[data-sb-horas]');
+    selHoras.value = String(sb.horas);
+    selHoras.addEventListener('change', function () { sb.horas = Number(selHoras.value); guardarSB(); evaluarSB(); });
+
+    var contHist = document.querySelector('[data-sb-historias]');
+    var cajas = {}, bloques = {};
+    ANA.forEach(function (hid, i) {
+      var h = HU[hid];
+      var caja = el('input', { type: 'checkbox', value: hid });
+      caja.checked = sb.sel.indexOf(hid) >= 0;
+      var aprox = TAREAS[hid] ? '' : ' · ≈ ' + fmtH(Math.round(h.p * H_POR_PUNTO * 2) / 2) + ' (sin desglose)';
+      var lab = el('label', {}, [caja, el('span', { html: (i + 1) + '. <span class="id" style="font-family:var(--mono)">' + hid + '</span> ' + esc(h.t) + ' <span class="chip">' + h.p + ' pts</span> ' + chipValor(h.v) + '<span class="pequeno">' + aprox + '</span>' })]);
+      var bloque = el('div', { class: 'historia-sb' }, [lab]);
+      if (TAREAS[hid]) {
+        var ul = el('ul', { class: 'tareas', 'aria-label': 'Tareas de ' + hid });
+        TAREAS[hid].forEach(function (t) {
+          var c = el('input', { type: 'checkbox', 'aria-label': 'Incluir ' + t.id });
+          c.checked = sb.tareas[t.id].inc;
+          c.addEventListener('change', function () { sb.tareas[t.id].inc = c.checked; guardarSB(); evaluarSB(); });
+          var sel = el('select', { 'aria-label': 'Responsable de ' + t.id });
+          RESPONSABLES.forEach(function (r) { var o = el('option', { value: r, texto: r }); sel.appendChild(o); });
+          sel.value = sb.tareas[t.id].q;
+          sel.addEventListener('change', function () { sb.tareas[t.id].q = sel.value; guardarSB(); evaluarSB(); });
+          var li = el('li', { 'data-tarea': t.id }, [
+            el('label', {}, [c, el('span', { html: '<strong>' + t.id + '</strong> ' + esc(t.t) + ' · ' + fmtH(t.h) })]),
+            sel
+          ]);
+          ul.appendChild(li);
+        });
+        bloque.appendChild(ul);
+      }
+      caja.addEventListener('change', function () {
+        var k = sb.sel.indexOf(hid);
+        if (caja.checked && k < 0) sb.sel.push(hid);
+        if (!caja.checked && k >= 0) sb.sel.splice(k, 1);
+        guardarSB(); evaluarSB();
+      });
+      cajas[hid] = caja; bloques[hid] = bloque;
+      contHist.appendChild(bloque);
+    });
+
+    function personasDe(q) { return q.split(' y '); }
+
+    function evaluarSB() {
+      var cap = 3 * sb.horas;
+      var total = 0, puntos = 0, horasPersona = 0;
+      var carga = { Carla: 0, Diego: 0, Elena: 0 };
+      var errores = [], avisos = [];
+      var seleccion = ANA.filter(function (hid) { return sb.sel.indexOf(hid) >= 0; });
+      ANA.forEach(function (hid) {
+        var elegida = seleccion.indexOf(hid) >= 0;
+        bloques[hid].classList.toggle('elegida', elegida);
+        var ul = bloques[hid].querySelector('.tareas');
+        if (ul) ul.classList.toggle('oculto', !elegida);
+      });
+      seleccion.forEach(function (hid) {
+        puntos += HU[hid].p;
+        if (TAREAS[hid]) {
+          TAREAS[hid].forEach(function (t) {
+            var st = sb.tareas[t.id];
+            var li = bloques[hid].querySelector('[data-tarea="' + t.id + '"]');
+            li.classList.toggle('quitada', !st.inc);
+            if (!st.inc) {
+              if (t.verif) errores.push('Sin <strong>' + t.id + '</strong> nadie verifica los criterios de aceptación de ' + hid + ': no cumplirá la Definición de Terminado.');
+              else avisos.push('Quitaste <strong>' + t.id + '</strong> (' + esc(t.t) + '). ¿Cómo cumplirá ' + hid + ' sus criterios sin ella?');
+              return;
+            }
+            total += t.h;
+            personasDe(st.q).forEach(function (p) { carga[p] += t.h; horasPersona += t.h; });
+          });
+        } else {
+          var aprox = Math.round(HU[hid].p * H_POR_PUNTO * 2) / 2;
+          total += aprox; horasPersona += aprox;
+          avisos.push(hid + ' no tiene tareas en el Sprint Backlog real: el simulador le asigna ≈ ' + fmtH(aprox) + ' (17 h / 15 puntos del Sprint 1). En la vida real, desglósala antes de comprometerla.');
+        }
+      });
+      // Orden y dependencias
+      var ultimo = -1;
+      ANA.forEach(function (hid, i) { if (seleccion.indexOf(hid) >= 0) ultimo = i; });
+      var saltadas = ANA.slice(0, ultimo + 1).filter(function (hid) { return seleccion.indexOf(hid) < 0; });
+      if (saltadas.length) avisos.push('Saltaste ' + saltadas.join(', ') + ', que van antes en el Product Backlog. Se puede, pero el Product Owner debe estar de acuerdo y la razón debe quedar escrita.');
+      DEPS.forEach(function (d) {
+        if (seleccion.indexOf(d.b) >= 0 && seleccion.indexOf(d.a) < 0) errores.push(d.b + ' depende de ' + d.a + ', que no está en el Sprint (' + esc(d.f) + ').');
+      });
+      // Objetivo del Sprint
+      var obj = OBJETIVOS.filter(function (o) { return o.id === sb.obj; })[0];
+      var faltan = obj.req.filter(function (hid) { return seleccion.indexOf(hid) < 0; });
+      if (seleccion.length && faltan.length) errores.push('El Objetivo del Sprint no se cumple sin ' + faltan.join(', ') + '.');
+      var sobran = seleccion.filter(function (hid) { return obj.req.indexOf(hid) < 0; });
+      if (sobran.length) avisos.push(sobran.join(', ') + (sobran.length === 1 ? ' no aporta' : ' no aportan') + ' al Objetivo del Sprint elegido. Scrum no lo prohíbe, pero el objetivo existe para dar foco: si sobra capacidad, ¿no conviene reservarla para imprevistos?');
+      if (total > cap) errores.push('Las tareas suman ' + fmtH(total) + ' y la capacidad es ' + fmtH(cap) + ': el plan no cabe. Quita la historia de menor orden o renegocia el objetivo con el Product Owner.');
+      if (sb.obj === 'catalogo' && seleccion.length && !faltan.length && total <= cap && cap - total >= 7) avisos.push('El objetivo «catálogo» se cumple, pero deja ' + fmtH(cap - total) + ' libres y fuera la venta (HU-04, valor Muy alto). ¿Es el objetivo más valioso posible?');
+      var sobrecargados = DEVS.filter(function (p) { return carga[p] > sb.horas; });
+      if (sobrecargados.length) avisos.push('Carga por persona: ' + sobrecargados.map(function (p) { return p + ' tiene ' + fmtH(carga[p]); }).join(', ') + ' de ' + fmtH(sb.horas) + '. <strong>Para pensar:</strong> si una tarea en pareja consume horas de las dos personas, el plan usa ' + fmtH(horasPersona) + ' de horas-persona. ¿Cabe de verdad?');
+
+      // Pintar métricas
+      document.querySelector('[data-sb-total]').textContent = fmtH(total) + ' de ' + fmtH(cap);
+      var med = document.querySelector('[data-sb-medidor]');
+      med.classList.toggle('excede', total > cap);
+      med.querySelector('span').style.width = Math.min(100, cap ? total / cap * 100 : 0) + '%';
+      med.setAttribute('aria-label', 'Capacidad usada: ' + fmtH(total) + ' de ' + fmtH(cap));
+      document.querySelector('[data-sb-pronostico]').textContent = seleccion.length + (seleccion.length === 1 ? ' historia' : ' historias') + ' · ' + puntos + ' puntos';
+      var tbP = document.querySelector('[data-sb-personas]');
+      tbP.innerHTML = '';
+      DEVS.forEach(function (p) {
+        var m = el('div', { class: 'medidor' + (carga[p] > sb.horas ? ' excede' : ''), role: 'img', 'aria-label': p + ': ' + fmtH(carga[p]) + ' de ' + fmtH(sb.horas) });
+        m.appendChild(el('span', { style: 'width:' + Math.min(100, carga[p] / sb.horas * 100) + '%' }));
+        tbP.appendChild(el('tr', {}, [el('td', { texto: p }), el('td', { class: 'centro', texto: fmtH(carga[p]) + ' / ' + fmtH(sb.horas) }), el('td', {}, [m])]));
+      });
+
+      var est = document.querySelector('[data-sb-estado]');
+      var html = '';
+      if (!seleccion.length) {
+        html = '<div class="estado aviso"><span class="icono">👉</span><div><strong>Empieza por arriba</strong>Selecciona historias en el orden del Product Backlog hasta cumplir el Objetivo del Sprint sin pasar la capacidad.</div></div>';
+      } else if (errores.length) {
+        html = '<div class="estado error"><span class="icono">⛔</span><div><strong>El plan no es coherente</strong><ul style="margin:.3rem 0 0;padding-left:1.1rem">' + errores.map(function (e) { return '<li>' + e + '</li>'; }).join('') + '</ul></div></div>';
+      } else {
+        var esReal = sb.obj === 'real' && seleccion.join() === REAL.join() && total === 17;
+        html = '<div class="estado ok"><span class="icono">✅</span><div><strong>' + (esReal ? 'Es el Sprint Backlog real del Equipo Puente' : 'Plan coherente') + '</strong>Cumple el Objetivo del Sprint con ' + fmtH(total) + ' de ' + fmtH(cap) + ' (' + puntos + ' puntos).</div></div>';
+      }
+      if (avisos.length) html += '<div class="estado aviso"><span class="icono">💡</span><div><strong>Revisa</strong><ul style="margin:.3rem 0 0;padding-left:1.1rem">' + avisos.map(function (a) { return '<li>' + a + '</li>'; }).join('') + '</ul></div></div>';
+      est.innerHTML = html;
+
+      // Markdown
+      var md = '## Objetivo del Sprint\n\n> **' + obj.t.replace(/\.$/, '') + '.**\n\n' +
+        '| Campo | Valor |\n|---|---|\n| Capacidad | 3 Developers × ' + sb.horas + ' h = **' + cap + ' h** |\n| Pronóstico | ' + seleccion.length + ' historias · **' + puntos + ' puntos** · ' + String(Math.round(total * 10) / 10) + ' h de tareas |\n\n' +
+        '| Historia | Pts | Tarea | Responsable | Horas |\n|---|:---:|---|---|:---:|\n';
+      seleccion.forEach(function (hid) {
+        var primera = true;
+        var cab = hid + ' ' + HU[hid].t;
+        if (TAREAS[hid]) {
+          TAREAS[hid].forEach(function (t) {
+            if (!sb.tareas[t.id].inc) return;
+            md += '| ' + (primera ? cab : '') + ' | ' + (primera ? HU[hid].p : '') + ' | ' + t.id + ' ' + t.t + ' | ' + sb.tareas[t.id].q + ' | ' + t.h + ' |\n';
+            primera = false;
+          });
+          if (primera) md += '| ' + cab + ' | ' + HU[hid].p + ' | (sin tareas) | | 0 |\n';
+        } else {
+          md += '| ' + cab + ' | ' + HU[hid].p + ' | <desglosar en tareas de 2 h o menos> | <responsable> | ≈ ' + (Math.round(HU[hid].p * H_POR_PUNTO * 2) / 2) + ' |\n';
+        }
+      });
+      md += '| | | **Total** | | **' + (Math.round(total * 10) / 10) + '** |\n';
+      document.querySelector('[data-sb-md]').textContent = md;
+    }
+
+    document.querySelectorAll('[data-sb-accion]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var a = b.getAttribute('data-sb-accion');
+        var aviso = document.querySelector('[data-sb-aviso]');
+        if (a === 'real' || a === 'vaciar') {
+          var horas = sb.horas;
+          sb = estadoInicial();
+          sb.horas = a === 'real' ? 6 : horas;
+          sb.sel = a === 'real' ? REAL.slice() : [];
+          ANA.forEach(function (hid) { cajas[hid].checked = sb.sel.indexOf(hid) >= 0; });
+          document.querySelectorAll('[data-tarea]').forEach(function (li) {
+            var id = li.getAttribute('data-tarea');
+            li.querySelector('input').checked = true;
+            li.querySelector('select').value = sb.tareas[id].q;
+          });
+          document.querySelectorAll('input[name="sb-objetivo"]').forEach(function (r) { r.checked = r.value === 'real'; });
+          selHoras.value = String(sb.horas);
+          guardarSB(); evaluarSB();
+          aviso.textContent = a === 'real' ? 'Se cargó el Sprint Backlog real (10/05/2027).' : 'Sprint Backlog vacío.';
+        } else if (a === 'copiar') {
+          var texto = document.querySelector('[data-sb-md]').textContent;
+          var hecho = function () { aviso.textContent = 'Markdown copiado.'; };
+          var fallo = function () {
+            var r = document.createRange();
+            r.selectNodeContents(document.querySelector('[data-sb-md]'));
+            var selc = window.getSelection(); selc.removeAllRanges(); selc.addRange(r);
+            aviso.textContent = 'No se pudo copiar automáticamente: el texto quedó seleccionado, usa Ctrl+C.';
+          };
+          if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(texto).then(hecho, fallo);
+          else fallo();
+        }
+      });
+    });
+    evaluarSB();
+
+    // =====================================================================
+    // 5. Quiz
+    // =====================================================================
+    Curso.quiz(document.querySelector('[data-quiz]'), {
+      semana: SEMANA,
+      preguntas: [
+        { texto: '¿Qué compromiso acompaña al Sprint Backlog, según La Guía de Scrum 2020?',
+          opciones: ['El Objetivo del Producto', 'El Objetivo del Sprint', 'La Definición de Terminado', 'La velocidad del equipo'],
+          correcta: 1, explicacion: 'Product Backlog → Objetivo del Producto; Sprint Backlog → Objetivo del Sprint; Increment → Definición de Terminado. La velocidad no es un compromiso de Scrum.' },
+        { texto: 'HU-01 <em>Registrar categorías</em> tiene valor Medio y HU-05 <em>Descontar el stock</em>, valor Muy alto. ¿Por qué Ana puso HU-01 en el puesto 1?',
+          opciones: ['Porque es la más barata (2 puntos)', 'Por dependencia: sin categorías no hay productos, sin productos no hay venta y sin venta no hay stock que descontar', 'Porque Rosa lo pidió', 'Porque las historias se ordenan por número'],
+          correcta: 1, explicacion: 'El Product Backlog se ordena por valor, dependencias y riesgo. Ordenar solo por valor produciría un plan imposible.' },
+        { texto: 'En el planning poker de HU-04, la ronda 1 fue Carla 5 · Diego 13 · Elena 8. ¿Qué hace el equipo?',
+          opciones: ['Registra el promedio: 8.7', 'Registra el voto del más experto', 'Explican el más alto y el más bajo, y vuelven a votar', 'Toman la mediana sin discutir'],
+          correcta: 2, explicacion: 'Diego (13) pensaba en la cabecera–detalle y la prueba de usabilidad; Carla (5), en que ya existía en LP2. Tras discutir, la ronda 2 fue 8 · 8 · 8.' },
+        { texto: 'Es el primer Sprint y no hay velocidad histórica. ¿Cómo decidió el Equipo Puente cuánto trabajo entraba?',
+          opciones: ['Con la capacidad: 3 Developers × 6 h = 18 h, frente a 17 h de tareas', 'Metiendo las 13 historias y viendo cuántas salían', 'Con la regla 1 punto = 1 hora', 'Lo decidió la Product Owner sola'],
+          correcta: 0, explicacion: 'Eligieron las cuatro primeras historias (15 puntos), que juntas cumplen el Objetivo del Sprint, y comprobaron que sus 14 tareas sumaban 17 h. Los puntos no se convierten en horas con una regla fija.' },
+        { texto: 'Se aprueba la SC-002 (alerta de stock mínimo, HU-13) cuatro días antes del Sprint 1. ¿Dónde va HU-13?',
+          opciones: ['Al Sprint 1, porque fue aprobada', 'Al Product Backlog, donde el PO la ordena: quedó en el puesto 10 porque depende de HU-05 y no bloquea la venta', 'A ningún lado hasta el fin del proyecto', 'Al Sprint Backlog, reemplazando a HU-03'],
+          correcta: 1, explicacion: 'El comité la aprobó para el Product Backlog y no para el Sprint 1, «para no cambiar su Objetivo». La matriz pasó a la v1.2 (línea base LB-01.2).' }
+      ]
+    });
+  })();
+  </script>
+</body>
+</html>
