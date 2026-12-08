@@ -24,15 +24,20 @@ nav:
       - "Estructura de desglose del trabajo (EDT)": plantillas/edt.md
       - "Enunciado del trabajo (Statement of Work)": plantillas/enunciado-trabajo.md
       - "Especificación de requerimientos": plantillas/especificacion-requerimientos.md
+      - "Formatos de seguimiento y control de OpenUP": plantillas/formatos-openup.md
       - "Historias de usuario": plantillas/historia-usuario.md
+      - "Informe del proyecto en formato APA 7": plantillas/informe/README.md
       - "Mapa de áreas SWEBOK aplicables": plantillas/mapa-swebok.md
       - "Matriz de requerimientos": plantillas/matriz-requerimientos.md
       - "Plan de gestión de la configuración del software": plantillas/plan-gcs.md
       - "Problema de negocio": plantillas/problema-negocio.md
       - "Proceso de desarrollo con Scrum": plantillas/proceso-desarrollo.md
+      - "Proceso adaptado al ciclo de vida de OpenUP": plantillas/proceso-openup.md
+      - "Product Backlog": plantillas/product-backlog.md
       - "Project Charter": plantillas/project-charter.md
       - "Registro de riesgos": plantillas/registro-riesgos.md
       - "Solicitud de cambio": plantillas/solicitud-cambio.md
+      - "Sprint Backlog": plantillas/sprint-backlog.md
   - "U1. Cuerpo de Conocimiento de Ingeniería de Software":
       - "S1 · Introducción al curso y SWEBOK": curso/sesiones/semana-01-introduccion-swebok.md
       - "S2 · SWEBOK: Requerimientos, Arquitectura y Diseño": curso/sesiones/semana-02-requerimientos-arquitectura-diseno.md
@@ -43,6 +48,10 @@ nav:
   - "U2. Metodología ágil Scrum":
       - "S7 · Fundamentos ágiles: Scrum, Kanban y XP": curso/sesiones/semana-07-fundamentos-agiles.md
       - "S8 · Scrum: roles y eventos": curso/sesiones/semana-08-scrum-roles-eventos.md
+      - "S9 · Scrum: artefactos y herramientas": curso/sesiones/semana-09-scrum-artefactos.md
+  - "U3. Metodología ágil OpenUP":
+      - "S12 · Ciclo de vida OpenUP": curso/sesiones/semana-12-ciclo-vida-openup.md
+      - "S13 · OpenUP: fases y disciplinas": curso/sesiones/semana-13-openup-fases-disciplinas.md
   - Meditaciones:
       - Índice: meditaciones.md
       - "S1 · Una casa edificada con sabiduría": curso/meditaciones/semana-01.md
@@ -53,6 +62,9 @@ nav:
       - "S6 · En la multitud de consejeros": curso/meditaciones/semana-06.md
       - "S7 · Mejores son dos que uno": curso/meditaciones/semana-07.md
       - "S8 · Diversidad de dones, un mismo propósito": curso/meditaciones/semana-08.md
+      - "S9 · Administradores de talentos": curso/meditaciones/semana-09.md
+      - "S12 · Todo tiene su tiempo": curso/meditaciones/semana-12.md
+      - "S13 · Nehemías recorre los muros": curso/meditaciones/semana-13.md
   # /gen:nav
 
 theme:

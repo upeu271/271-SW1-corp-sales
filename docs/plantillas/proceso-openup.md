@@ -80,7 +80,7 @@ flowchart LR
 | Micro-incremento | `<Tarea del Sprint Backlog: horas a pocos días>` | `<T-xx>` |
 | Trabajo pendiente | `<Product Backlog = Work Items List, más trabajo que no es historia>` | `<Lista de elementos de trabajo (semana 13)>` |
 
-Ver la [comparación detallada](comparativa-openup-scrum.md).
+Ver la comparación detallada en `comparativa-openup-scrum.md`.
 
 ## Ejemplo del caso guía
 

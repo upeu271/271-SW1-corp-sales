@@ -43,14 +43,14 @@ git diff semana-02 semana-03    # qué artefactos se agregaron o cambiaron en la
 | 6 | U1 | 19/04–25/04/2027 | **Sustentación del Project Charter: roles, artefactos y eventos Scrum** | [`semana-06`](https://github.com/upeu271/271-SW1-corp-sales/tree/semana-06) | [Guía](sesiones/semana-06-sustentacion-charter-scrum.md) | [Interactiva](../interactivo/semana-06/index.html) | [En la multitud de consejeros](meditaciones/semana-06.md) |
 | 7 | U2 | 26/04–02/05/2027 | Fundamentos ágiles: Scrum, Kanban y XP | [`semana-07`](https://github.com/upeu271/271-SW1-corp-sales/tree/semana-07) | [Guía](sesiones/semana-07-fundamentos-agiles.md) | [Interactiva](../interactivo/semana-07/index.html) | [Mejores son dos que uno](meditaciones/semana-07.md) |
 | 8 | U2 | 03/05–09/05/2027 | Scrum: roles y eventos | [`semana-08`](https://github.com/upeu271/271-SW1-corp-sales/tree/semana-08) | [Guía](sesiones/semana-08-scrum-roles-eventos.md) | [Interactiva](../interactivo/semana-08/index.html) | [Diversidad de dones, un mismo propósito](meditaciones/semana-08.md) |
-| 9 | U2 | 10/05–16/05/2027 | Scrum: artefactos y herramientas | [`semana-09`](https://github.com/upeu271/271-SW1-corp-sales/tree/semana-09) | pendiente | pendiente | — |
+| 9 | U2 | 10/05–16/05/2027 | Scrum: artefactos y herramientas | [`semana-09`](https://github.com/upeu271/271-SW1-corp-sales/tree/semana-09) | [Guía](sesiones/semana-09-scrum-artefactos.md) | [Interactiva](../interactivo/semana-09/index.html) | [Administradores de talentos](meditaciones/semana-09.md) |
 | 10 | U2 | 17/05–23/05/2027 | Scrum: sprints, retrospectiva y métricas | [`semana-10`](https://github.com/upeu271/271-SW1-corp-sales/tree/semana-10) | pendiente | pendiente | — |
 | 11 | U2 | 24/05–30/05/2027 | **Evaluación de la Unidad II** | [`semana-11`](https://github.com/upeu271/271-SW1-corp-sales/tree/semana-11) | pendiente | pendiente | — |
-| 12 | U3 | 31/05–06/06/2027 | Ciclo de vida OpenUP | [`semana-12`](https://github.com/upeu271/271-SW1-corp-sales/tree/semana-12) | pendiente | pendiente | — |
-| 13 | U3 | 07/06–13/06/2027 | OpenUP: fases y disciplinas | [`semana-13`](https://github.com/upeu271/271-SW1-corp-sales/tree/semana-13) | pendiente | pendiente | — |
-| 14 | U3 | 14/06–20/06/2027 | OpenUP: roles y entregables | `semana-14` | pendiente | pendiente | — |
-| 15 | U3 | 21/06–27/06/2027 | OpenUP: tareas e iteraciones | `semana-15` | pendiente | pendiente | — |
-| 16 | U3 | 28/06–04/07/2027 | **Evaluación de la Unidad III y sustentación del proyecto integrador** | `semana-16` | pendiente | pendiente | — |
+| 12 | U3 | 31/05–06/06/2027 | Ciclo de vida OpenUP | [`semana-12`](https://github.com/upeu271/271-SW1-corp-sales/tree/semana-12) | [Guía](sesiones/semana-12-ciclo-vida-openup.md) | [Interactiva](../interactivo/semana-12/index.html) | [Todo tiene su tiempo](meditaciones/semana-12.md) |
+| 13 | U3 | 07/06–13/06/2027 | OpenUP: fases y disciplinas | [`semana-13`](https://github.com/upeu271/271-SW1-corp-sales/tree/semana-13) | [Guía](sesiones/semana-13-openup-fases-disciplinas.md) | [Interactiva](../interactivo/semana-13/index.html) | [Nehemías recorre los muros](meditaciones/semana-13.md) |
+| 14 | U3 | 14/06–20/06/2027 | OpenUP: roles y entregables | [`semana-14`](https://github.com/upeu271/271-SW1-corp-sales/tree/semana-14) | pendiente | pendiente | — |
+| 15 | U3 | 21/06–27/06/2027 | OpenUP: tareas e iteraciones | [`semana-15`](https://github.com/upeu271/271-SW1-corp-sales/tree/semana-15) | pendiente | pendiente | — |
+| 16 | U3 | 28/06–04/07/2027 | **Evaluación de la Unidad III y sustentación del proyecto integrador** | [`semana-16`](https://github.com/upeu271/271-SW1-corp-sales/tree/semana-16) | pendiente | pendiente | — |
 
 Unidades: U1 Cuerpo de Conocimiento de Ingeniería de Software · U2 Metodología ágil Scrum · U3 Metodología ágil OpenUP.
 

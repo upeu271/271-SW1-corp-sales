@@ -66,7 +66,7 @@ El informe final del proyecto integrador se entrega en **Word y PDF** con el for
 ## Diagramas para el informe
 
 Los diagramas se escriben como código en `proyecto/diagramas/` (Mermaid) y se exportan a PNG. La guía de buenas prácticas por tipo de diagrama está en
-[Guía de diagramas](../guia-diagramas.md).
+la guía de diagramas de la semana 14.
 
 ## Fuentes
 

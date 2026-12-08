@@ -10,7 +10,7 @@
 | Proyecto | `<nombre del sistema y organización>` |
 | Product Owner | `<nombre>` |
 | Fecha | `<dd/mm/aaaa>` (semana `<n>`) |
-| Versión | `<1.0>` · Fuente de datos: [`product-backlog.csv`](product-backlog.csv) |
+| Versión | `<1.0>` · Fuente de datos: `product-backlog.csv` |
 | Línea base | `<LB-xx>` (`<n>` historias, `<n>` puntos) |
 
 ## Objetivo del Producto
@@ -20,7 +20,7 @@
 ## Elementos ordenados
 
 El orden lo decide el Product Owner según el **valor** para `<la organización>`, las **dependencias** y el **riesgo**: `<resume en una oración la lógica general del orden>`.
-Las estimaciones vienen del [planning poker](estimacion-planning-poker.md).
+Las estimaciones vienen del planning poker (`estimacion-planning-poker.md`).
 
 | Orden | Historia | Título | Puntos | Valor | Requerimientos | Estado |
 |:---:|---|---|:---:|---|---|---|

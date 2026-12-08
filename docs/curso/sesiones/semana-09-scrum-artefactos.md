@@ -1,9 +1,25 @@
 # Semana 9 · Scrum: artefactos y herramientas
 
 <!-- gen:encabezado -->
+| Unidad | Semana | Fechas | Rama de inicio | Rama de llegada | Tiempo total |
+|---|:---:|---|---|---|---|
+| 2. Metodología ágil Scrum | 9 de 16 | 10/05–16/05/2027 | [`semana-08`](https://github.com/upeu271/271-SW1-corp-sales/tree/semana-08) | [`semana-09`](https://github.com/upeu271/271-SW1-corp-sales/tree/semana-09) | 4 h académicas (2 h teoría + 2 h práctica) + 2 h autónomas |
 <!-- /gen:encabezado -->
 
 <!-- gen:meditacion -->
+## 🙏 Meditación (3–5 min) · Administradores de talentos
+
+**Lectura:** Mateo 25:14-21
+
+**Idea central del pasaje:** En la parábola de los talentos, un señor confía sus bienes a sus siervos y, al volver, les pide cuentas. Los que hicieron producir lo recibido escuchan «bien, buen siervo y fiel»; la fidelidad se mide por lo que se hace con lo que se confió.
+
+El Product Owner es, en el fondo, un mayordomo. No es dueño del dinero ni del tiempo del equipo: se los confían la patrocinadora y los usuarios, y su tarea es ordenar el Product Backlog para que cada Sprint produzca el mayor valor posible. Priorizar es una decisión moral además de técnica: elegir qué se hace primero significa también decidir qué espera. Un backlog desordenado entierra el talento, como el siervo que lo escondió por miedo. Un backlog bien ordenado, estimado con honestidad y revisado con frecuencia hace rendir lo recibido. Y el equipo también administra: su capacidad, sus horas y su compromiso con el Objetivo del Sprint. Al final de cada Sprint hay una «rendición de cuentas» —la Sprint Review— que no busca culpables, sino mostrar con transparencia qué produjo lo que se nos confió.
+
+**Para dialogar:** Si tu tiempo de esta semana fuera un «talento» confiado, ¿qué parte estás enterrando y qué parte estás haciendo producir?
+
+**Aplicación práctica:** Al priorizar tu Product Backlog, escribe junto a cada uno de los cinco primeros elementos por qué aporta valor a una persona concreta.
+
+<sub>Esta meditación forma parte de las [16 meditaciones del curso](../../meditaciones.md).</sub>
 <!-- /gen:meditacion -->
 
 ## 🎯 Meta de hoy
@@ -41,6 +57,15 @@ Lee este caso (**hipotético**, pero frecuente en el primer Sprint de cualquier 
 ## 🗺️ Ruta de la sesión
 
 <!-- gen:ruta -->
+| Bloque | Duración | Reloj |
+|---|:---:|:---:|
+| Meditación y reto de arranque | 15 min | 0:00 – 0:15 |
+| Teoría en corto + explicación interactiva | 60 min | 0:15 – 1:15 |
+| Taller guiado sobre el caso | 60 min | 1:15 – 2:15 |
+| Ahora tu proyecto | 50 min | 2:15 – 3:05 |
+| Dinámica de equipo | 25 min | 3:05 – 3:30 |
+| Retos por niveles | 15 min | 3:30 – 3:45 |
+| Autoevaluación y cierre | 15 min | 3:45 – 4:00 |
 <!-- /gen:ruta -->
 
 ## 📚 Teoría en corto
@@ -126,6 +151,9 @@ Los puntos sirven para ordenar y pronosticar a mediano plazo; las horas de las t
 Fuentes y terminología: [fuentes verificadas del curso](../fuentes.md).
 
 <!-- gen:enlaces -->
+> [!TIP]
+> **Explicación interactiva de la semana 9:** [ábrela en GitHub Pages](https://upeu271.github.io/271-SW1-corp-sales/interactivo/semana-09/)
+> o, si clonaste el repositorio, con doble clic en [`docs/interactivo/semana-09/index.html`](../../interactivo/semana-09/index.html).
 <!-- /gen:enlaces -->
 
 ## 🛠️ Taller guiado: el caso guía

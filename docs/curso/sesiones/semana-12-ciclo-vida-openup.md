@@ -1,9 +1,25 @@
 # Semana 12 · Ciclo de vida OpenUP
 
 <!-- gen:encabezado -->
+| Unidad | Semana | Fechas | Rama de inicio | Rama de llegada | Tiempo total |
+|---|:---:|---|---|---|---|
+| 3. Metodología ágil OpenUP | 12 de 16 | 31/05–06/06/2027 | [`semana-11`](https://github.com/upeu271/271-SW1-corp-sales/tree/semana-11) | [`semana-12`](https://github.com/upeu271/271-SW1-corp-sales/tree/semana-12) | 4 h académicas (2 h teoría + 2 h práctica) + 2 h autónomas |
 <!-- /gen:encabezado -->
 
 <!-- gen:meditacion -->
+## 🙏 Meditación (3–5 min) · Todo tiene su tiempo
+
+**Lectura:** Eclesiastés 3:1-8
+
+**Idea central del pasaje:** El Predicador enumera los tiempos de la vida —sembrar y cosechar, derribar y edificar, callar y hablar— para mostrar que cada acción tiene su momento oportuno. La sabiduría consiste en reconocer en qué tiempo estamos.
+
+OpenUP organiza el proyecto en cuatro fases: Inicio, Elaboración, Construcción y Transición. Cada una tiene su propósito y termina con un hito: primero se acuerdan los objetivos, luego se estabiliza la arquitectura, después se construye la capacidad operativa y, al final, se entrega el producto. Intentar construir todo en la fase de Inicio, o seguir discutiendo los objetivos en plena Transición, es no reconocer el tiempo en que se está. Scrum, en cambio, repite el mismo ciclo una y otra vez. Comparar ambos marcos te enseña que el desarrollo iterativo no elimina las etapas: las vive en ciclos cortos, pero con un sentido de dirección. Saber en qué tiempo está tu proyecto —y en cuál estás tú— es una forma de sabiduría práctica.
+
+**Para dialogar:** ¿En qué «tiempo» está tu proyecto hoy: sembrar, edificar, corregir o cosechar? ¿Y tu vida académica?
+
+**Aplicación práctica:** Ubica cada artefacto que ya tiene tu proyecto en la fase de OpenUP a la que corresponde, y anota qué hito te falta alcanzar.
+
+<sub>Esta meditación forma parte de las [16 meditaciones del curso](../../meditaciones.md).</sub>
 <!-- /gen:meditacion -->
 
 ## 🎯 Meta de hoy
@@ -35,6 +51,15 @@ Lee este caso (hipotético, pero muy frecuente en proyectos de curso y en empres
 ## 🗺️ Ruta de la sesión
 
 <!-- gen:ruta -->
+| Bloque | Duración | Reloj |
+|---|:---:|:---:|
+| Meditación y reto de arranque | 15 min | 0:00 – 0:15 |
+| Teoría en corto + explicación interactiva | 60 min | 0:15 – 1:15 |
+| Taller guiado sobre el caso | 60 min | 1:15 – 2:15 |
+| Ahora tu proyecto | 50 min | 2:15 – 3:05 |
+| Dinámica de equipo | 25 min | 3:05 – 3:30 |
+| Retos por niveles | 15 min | 3:30 – 3:45 |
+| Autoevaluación y cierre | 15 min | 3:45 – 4:00 |
 <!-- /gen:ruta -->
 
 ## 📚 Teoría en corto
@@ -108,6 +133,9 @@ flowchart LR
 Fuentes y terminología: [fuentes verificadas del curso](../fuentes.md). Las citas en inglés se tomaron de la biblioteca publicada de OpenUP 1.5.1.5 (*Introduction to OpenUP*, *Core Principles*, *Project Lifecycle*, *Phase Milestones* y las páginas de cada fase).
 
 <!-- gen:enlaces -->
+> [!TIP]
+> **Explicación interactiva de la semana 12:** [ábrela en GitHub Pages](https://upeu271.github.io/271-SW1-corp-sales/interactivo/semana-12/)
+> o, si clonaste el repositorio, con doble clic en [`docs/interactivo/semana-12/index.html`](../../interactivo/semana-12/index.html).
 <!-- /gen:enlaces -->
 
 ## 🛠️ Taller guiado: el caso guía

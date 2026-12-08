@@ -19,6 +19,9 @@ idea central del pasaje, reflexión breve, una pregunta para dialogar y una apli
 | 6 | 19/04–25/04/2027 | Sustentación del Project Charter: roles, artefactos y eventos Scrum | [En la multitud de consejeros](curso/meditaciones/semana-06.md) | Proverbios 15:22 |
 | 7 | 26/04–02/05/2027 | Fundamentos ágiles: Scrum, Kanban y XP | [Mejores son dos que uno](curso/meditaciones/semana-07.md) | Eclesiastés 4:9-12 |
 | 8 | 03/05–09/05/2027 | Scrum: roles y eventos | [Diversidad de dones, un mismo propósito](curso/meditaciones/semana-08.md) | 1 Corintios 12:4-7 |
+| 9 | 10/05–16/05/2027 | Scrum: artefactos y herramientas | [Administradores de talentos](curso/meditaciones/semana-09.md) | Mateo 25:14-21 |
+| 12 | 31/05–06/06/2027 | Ciclo de vida OpenUP | [Todo tiene su tiempo](curso/meditaciones/semana-12.md) | Eclesiastés 3:1-8 |
+| 13 | 07/06–13/06/2027 | OpenUP: fases y disciplinas | [Nehemías recorre los muros](curso/meditaciones/semana-13.md) | Nehemías 2:11-18 |
 
 > [!TIP]
 > Cada meditación aparece también al inicio de su guía de sesión. El texto se edita en un solo lugar,

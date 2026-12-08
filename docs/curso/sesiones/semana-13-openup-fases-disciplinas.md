@@ -1,9 +1,25 @@
 # Semana 13 · OpenUP: fases y disciplinas
 
 <!-- gen:encabezado -->
+| Unidad | Semana | Fechas | Rama de inicio | Rama de llegada | Tiempo total |
+|---|:---:|---|---|---|---|
+| 3. Metodología ágil OpenUP | 13 de 16 | 07/06–13/06/2027 | [`semana-12`](https://github.com/upeu271/271-SW1-corp-sales/tree/semana-12) | [`semana-13`](https://github.com/upeu271/271-SW1-corp-sales/tree/semana-13) | 4 h académicas (2 h teoría + 2 h práctica) + 2 h autónomas |
 <!-- /gen:encabezado -->
 
 <!-- gen:meditacion -->
+## 🙏 Meditación (3–5 min) · Nehemías recorre los muros
+
+**Lectura:** Nehemías 2:11-18
+
+**Idea central del pasaje:** Antes de convocar al pueblo para reconstruir Jerusalén, Nehemías recorre de noche los muros caídos y observa con sus propios ojos el estado real de la ciudad. Con un diagnóstico claro, presenta el plan y el pueblo decide levantarse a edificar.
+
+El seguimiento y control de un proyecto empieza igual: mirar el estado real antes de hablar. Los formatos de OpenUP —el plan de iteración, la lista de elementos de trabajo, la lista de riesgos y la evaluación de la iteración— son el recorrido nocturno de Nehemías: permiten ver qué muro está en pie, cuál se cayó y cuál está a medio levantar. Un jefe de proyecto que solo pregunta «¿cómo vamos?» y acepta un «bien» no está haciendo seguimiento. Nehemías no se quedó con rumores: midió. Y luego hizo algo igual de importante: compartió el diagnóstico con el pueblo y lo invitó a trabajar. Los formatos de seguimiento no son para vigilar, sino para que todo el equipo vea la misma realidad y decida junto cómo avanzar.
+
+**Para dialogar:** ¿Qué parte de tu proyecto «crees» que está bien, pero todavía no has verificado con datos?
+
+**Aplicación práctica:** Actualiza la lista de elementos de trabajo de tu equipo con el estado real de cada tarea, aunque el resultado no sea el que esperabas.
+
+<sub>Esta meditación forma parte de las [16 meditaciones del curso](../../meditaciones.md).</sub>
 <!-- /gen:meditacion -->
 
 ## 🎯 Meta de hoy
@@ -40,6 +56,15 @@ Lee este caso (hipotético, pero muy frecuente al final de un semestre) y discú
 ## 🗺️ Ruta de la sesión
 
 <!-- gen:ruta -->
+| Bloque | Duración | Reloj |
+|---|:---:|:---:|
+| Meditación y reto de arranque | 15 min | 0:00 – 0:15 |
+| Teoría en corto + explicación interactiva | 60 min | 0:15 – 1:15 |
+| Taller guiado sobre el caso | 60 min | 1:15 – 2:15 |
+| Ahora tu proyecto | 50 min | 2:15 – 3:05 |
+| Dinámica de equipo | 25 min | 3:05 – 3:30 |
+| Retos por niveles | 15 min | 3:30 – 3:45 |
+| Autoevaluación y cierre | 15 min | 3:45 – 4:00 |
 <!-- /gen:ruta -->
 
 ## 📚 Teoría en corto
@@ -132,6 +157,9 @@ flowchart LR
 Fuentes y terminología: [fuentes verificadas del curso](../fuentes.md).
 
 <!-- gen:enlaces -->
+> [!TIP]
+> **Explicación interactiva de la semana 13:** [ábrela en GitHub Pages](https://upeu271.github.io/271-SW1-corp-sales/interactivo/semana-13/)
+> o, si clonaste el repositorio, con doble clic en [`docs/interactivo/semana-13/index.html`](../../interactivo/semana-13/index.html).
 <!-- /gen:enlaces -->
 
 ## 🛠️ Taller guiado: el caso guía
