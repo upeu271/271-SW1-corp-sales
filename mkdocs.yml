@@ -22,10 +22,12 @@ nav:
       - "Acta de constitución del equipo": plantillas/acta-equipo.md
       - "Acta de reunión": plantillas/acta-reunion.md
       - "Casos de prueba": plantillas/caso-prueba.md
+      - "Documento de arquitectura (*Architecture Notebook*)": plantillas/documento-arquitectura.md
       - "Estructura de desglose del trabajo (EDT)": plantillas/edt.md
       - "Enunciado del trabajo (Statement of Work)": plantillas/enunciado-trabajo.md
       - "Especificación de requerimientos": plantillas/especificacion-requerimientos.md
       - "Formatos de seguimiento y control de OpenUP": plantillas/formatos-openup.md
+      - "Guía de diagramas como código": plantillas/guia-diagramas.md
       - "Historias de usuario": plantillas/historia-usuario.md
       - "Informe del proyecto en formato APA 7": plantillas/informe/README.md
       - "Manual de usuario (y entrega)": plantillas/manual-usuario.md
@@ -59,6 +61,7 @@ nav:
   - "U3. Metodología ágil OpenUP":
       - "S12 · Ciclo de vida OpenUP": curso/sesiones/semana-12-ciclo-vida-openup.md
       - "S13 · OpenUP: fases y disciplinas": curso/sesiones/semana-13-openup-fases-disciplinas.md
+      - "S14 · OpenUP: roles y entregables": curso/sesiones/semana-14-openup-roles-entregables.md
       - "S15 · OpenUP: tareas e iteraciones": curso/sesiones/semana-15-openup-tareas-iteraciones.md
       - "S16 · Evaluación de la Unidad III y sustentación del proyecto integrador": curso/sesiones/semana-16-evaluacion-unidad-3-sustentacion.md
   - Meditaciones:
@@ -76,6 +79,7 @@ nav:
       - "S11 · No nos cansemos de hacer el bien": curso/meditaciones/semana-11.md
       - "S12 · Todo tiene su tiempo": curso/meditaciones/semana-12.md
       - "S13 · Nehemías recorre los muros": curso/meditaciones/semana-13.md
+      - "S14 · Como perito arquitecto": curso/meditaciones/semana-14.md
       - "S15 · Prueba a tus siervos diez días": curso/meditaciones/semana-15.md
       - "S16 · Un espíritu superior": curso/meditaciones/semana-16.md
   # /gen:nav

@@ -1,9 +1,25 @@
 # Semana 14 · OpenUP: roles y entregables
 
 <!-- gen:encabezado -->
+| Unidad | Semana | Fechas | Rama de inicio | Rama de llegada | Tiempo total |
+|---|:---:|---|---|---|---|
+| 3. Metodología ágil OpenUP | 14 de 16 | 14/06–20/06/2027 | [`semana-13`](https://github.com/upeu271/271-SW1-corp-sales/tree/semana-13) | [`semana-14`](https://github.com/upeu271/271-SW1-corp-sales/tree/semana-14) | 4 h académicas (2 h teoría + 2 h práctica) + 2 h autónomas |
 <!-- /gen:encabezado -->
 
 <!-- gen:meditacion -->
+## 🙏 Meditación (3–5 min) · Como perito arquitecto
+
+**Lectura:** 1 Corintios 3:10-11
+
+**Idea central del pasaje:** Pablo se describe como un arquitecto que puso el fundamento por la gracia recibida, y advierte que cada uno debe mirar cómo edifica encima. Hay un fundamento que sostiene todo, y el trabajo de cada constructor se construye sobre él.
+
+El documento de arquitectura registra el fundamento del sistema: las decisiones que serían caras de cambiar después, como separar el cliente web de la API, elegir la base de datos o definir cómo se protegen los datos de la venta. Pablo reconoce dos cosas que todo arquitecto de software debería recordar. Primero, que el fundamento se pone una vez y bien; por eso OpenUP pide enfocarse temprano en la arquitectura. Segundo, que otros edificarán encima, y por eso las decisiones deben quedar escritas, explicadas y justificadas para quien venga después. En OpenUP, el arquitecto no trabaja solo: colabora con analistas, desarrolladores y testers, cada uno con sus entregables. Edificar con cuidado sobre lo que otros pusieron también es una forma de servicio.
+
+**Para dialogar:** ¿Qué «fundamento» recibiste de otros (familia, docentes, compañeros) sobre el que hoy estás construyendo?
+
+**Aplicación práctica:** En tu documento de arquitectura, escribe para cada decisión importante el «porqué» y la alternativa que descartaste.
+
+<sub>Esta meditación forma parte de las [16 meditaciones del curso](../../meditaciones.md).</sub>
 <!-- /gen:meditacion -->
 
 ## 🎯 Meta de hoy
@@ -39,6 +55,15 @@ Lee este caso (hipotético, pero muy común al final de un proyecto académico) 
 ## 🗺️ Ruta de la sesión
 
 <!-- gen:ruta -->
+| Bloque | Duración | Reloj |
+|---|:---:|:---:|
+| Meditación y reto de arranque | 15 min | 0:00 – 0:15 |
+| Teoría en corto + explicación interactiva | 60 min | 0:15 – 1:15 |
+| Taller guiado sobre el caso | 60 min | 1:15 – 2:15 |
+| Ahora tu proyecto | 50 min | 2:15 – 3:05 |
+| Dinámica de equipo | 25 min | 3:05 – 3:30 |
+| Retos por niveles | 15 min | 3:30 – 3:45 |
+| Autoevaluación y cierre | 15 min | 3:45 – 4:00 |
 <!-- /gen:ruta -->
 
 ## 📚 Teoría en corto
@@ -126,6 +151,9 @@ flowchart LR
 Fuentes y terminología: [fuentes verificadas del curso](../fuentes.md).
 
 <!-- gen:enlaces -->
+> [!TIP]
+> **Explicación interactiva de la semana 14:** [ábrela en GitHub Pages](https://upeu271.github.io/271-SW1-corp-sales/interactivo/semana-14/)
+> o, si clonaste el repositorio, con doble clic en [`docs/interactivo/semana-14/index.html`](../../interactivo/semana-14/index.html).
 <!-- /gen:enlaces -->
 
 ## 🛠️ Taller guiado: el caso guía

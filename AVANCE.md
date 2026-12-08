@@ -17,7 +17,7 @@ Estado actualizado al terminar cada sesión de trabajo. Para retomar, empieza po
 | 11 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
 | 12 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
 | 13 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
-| 14 | ✅ | | | | | rama ✅ |
+| 14 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
 | 15 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
 | 16 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
 
