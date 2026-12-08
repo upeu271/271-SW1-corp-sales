@@ -1,0 +1,3183 @@
+
+<!doctype html>
+<html lang="es" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="UPeU · EP Ingeniería de Sistemas · SWEBOK, Scrum y OpenUP aplicados a un proyecto de software">
+      
+      
+        <meta name="author" content="Noe Wilber Tipo Mamani">
+      
+      
+        <link rel="canonical" href="https://upeu271.github.io/271-SW1-corp-sales/curso/sesiones/semana-07-fundamentos-agiles.html">
+      
+      
+        <link rel="prev" href="semana-06-sustentacion-charter-scrum.html">
+      
+      
+        <link rel="next" href="semana-08-scrum-roles-eventos.html">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+  
+    <title>Ingeniería de Software I · Sistema de Ventas - S7 · Fundamentos ágiles: Scrum, Kanban y XP</title>
+  
+
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/extra.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="amber">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#semana-7-fundamentos-agiles-scrum-kanban-y-xp" class="md-skip">
+          Saltar a contenido
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Cabecera">
+    <a href="../../index.html" title="Ingeniería de Software I · Sistema de Ventas" class="md-header__button md-logo" aria-label="Ingeniería de Software I · Sistema de Ventas" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Ingeniería de Software I · Sistema de Ventas
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              S7 · Fundamentos ágiles: Scrum, Kanban y XP
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="amber"  aria-label="Cambiar a tema oscuro"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Cambiar a tema oscuro" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="amber"  aria-label="Cambiar a tema claro"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Cambiar a tema claro" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Búsqueda" placeholder="Búsqueda" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Buscar">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Limpiar" aria-label="Limpiar" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Inicializando búsqueda
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/upeu271/271-SW1-corp-sales" title="Ir al repositorio" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    upeu271/271-SW1-corp-sales
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navegación" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../index.html" title="Ingeniería de Software I · Sistema de Ventas" class="md-nav__button md-logo" aria-label="Ingeniería de Software I · Sistema de Ventas" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Ingeniería de Software I · Sistema de Ventas
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/upeu271/271-SW1-corp-sales" title="Ir al repositorio" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    upeu271/271-SW1-corp-sales
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Inicio
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Índice del curso
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../interactivo/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Explicaciones interactivas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../fuentes.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Fuentes verificadas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../plantillas/index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Plantillas
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_5" id="__nav_5_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Plantillas
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../plantillas/acta-daily.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Acta de Daily Scrum
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../plantillas/acta-equipo.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Acta de constitución del equipo
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../plantillas/acta-reunion.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Acta de reunión
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../plantillas/edt.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Estructura de desglose del trabajo (EDT)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../plantillas/enunciado-trabajo.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Enunciado del trabajo (Statement of Work)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../plantillas/especificacion-requerimientos.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Especificación de requerimientos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../plantillas/historia-usuario.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Historias de usuario
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../plantillas/mapa-swebok.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Mapa de áreas SWEBOK aplicables
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../plantillas/matriz-requerimientos.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Matriz de requerimientos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../plantillas/plan-gcs.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Plan de gestión de la configuración del software
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../plantillas/problema-negocio.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Problema de negocio
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../plantillas/proceso-desarrollo.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Proceso de desarrollo con Scrum
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../plantillas/project-charter.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Project Charter
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../plantillas/registro-riesgos.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Registro de riesgos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../plantillas/solicitud-cambio.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Solicitud de cambio
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    U1. Cuerpo de Conocimiento de Ingeniería de Software
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    U1. Cuerpo de Conocimiento de Ingeniería de Software
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="semana-01-introduccion-swebok.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S1 · Introducción al curso y SWEBOK
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="semana-02-requerimientos-arquitectura-diseno.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S2 · SWEBOK: Requerimientos, Arquitectura y Diseño
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="semana-03-construccion-pruebas-configuracion.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S3 · SWEBOK: Construcción, Pruebas y Gestión de la Configuración
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="semana-04-operaciones-mantenimiento-charter.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S4 · SWEBOK: Operaciones y Mantenimiento · Project Charter
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="semana-05-evaluacion-unidad-1.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S5 · Evaluación de la Unidad I
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="semana-06-sustentacion-charter-scrum.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S6 · Sustentación del Project Charter: roles, artefactos y eventos Scrum
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    U2. Metodología ágil Scrum
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    U2. Metodología ágil Scrum
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S7 · Fundamentos ágiles: Scrum, Kanban y XP
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="semana-07-fundamentos-agiles.html" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S7 · Fundamentos ágiles: Scrum, Kanban y XP
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Tabla de contenidos">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Tabla de contenidos
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#meditacion-35-min-mejores-son-dos-que-uno" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🙏 Meditación (3–5 min) · Mejores son dos que uno
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#meta-de-hoy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🎯 Meta de hoy
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#reto-de-arranque" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🔥 Reto de arranque
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ruta-de-la-sesion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🗺️ Ruta de la sesión
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#teoria-en-corto" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        📚 Teoría en corto
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="📚 Teoría en corto">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#el-punto-de-partida-el-manifiesto-agil" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        El punto de partida: el Manifiesto Ágil
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#scrum-un-marco-de-trabajo-empirico" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Scrum: un marco de trabajo empírico
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#kanban-gestionar-el-flujo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Kanban: gestionar el flujo
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#xp-excelencia-tecnica" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        XP: excelencia técnica
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tres-enfoques-que-se-combinan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tres enfoques que se combinan
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#taller-guiado-el-caso-guia" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🛠️ Taller guiado: el caso guía
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="🛠️ Taller guiado: el caso guía">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#bloque-a-la-comparacion-ponderada" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bloque A · La comparación ponderada
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bloque-b-el-proceso-por-que-scrum-pilares-y-valores" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bloque B · El proceso: por qué Scrum, pilares y valores
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bloque-c-responsabilidades-y-calendario" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bloque C · Responsabilidades y calendario
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bloque-d-artefactos-y-definicion-de-terminado" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bloque D · Artefactos y Definición de Terminado
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bloque-e-practicas-de-xp-y-kanban-y-un-riesgo-que-se-inspecciono" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bloque E · Prácticas de XP y Kanban, y un riesgo que se inspeccionó
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ahora-tu-proyecto" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🚀 Ahora tu proyecto
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#dinamica-de-equipo-la-fabrica-de-tarjetas-25-min" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🤝 Dinámica de equipo: "La fábrica de tarjetas" (25 min)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#te-atascaste" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🆘 ¿Te atascaste?
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#retos-por-niveles" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🏆 Retos por niveles
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="🏆 Retos por niveles">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#basico-del-principio-al-artefacto" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🥉 Básico · Del principio al artefacto
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#intermedio-analisis-de-sensibilidad" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🥈 Intermedio · Análisis de sensibilidad
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#avanzado-el-wip-y-la-pareja" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🥇 Avanzado · El WIP y la pareja
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#autoevaluacion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ✅ Autoevaluación
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#actividad-autonoma-2-h" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🏠 Actividad autónoma (2 h)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cierre" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🏁 Cierre
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="semana-08-scrum-roles-eventos.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S8 · Scrum: roles y eventos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" >
+        
+          
+          <label class="md-nav__link" for="__nav_8" id="__nav_8_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Meditaciones
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Meditaciones
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../meditaciones.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Índice
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../meditaciones/semana-01.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S1 · Una casa edificada con sabiduría
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../meditaciones/semana-02.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S2 · Pronto para oír
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../meditaciones/semana-03.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S3 · Que tu sí sea sí
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../meditaciones/semana-04.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S4 · Calcular el costo antes de edificar
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../meditaciones/semana-05.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S5 · Preparados para presentar defensa
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../meditaciones/semana-06.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S6 · En la multitud de consejeros
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../meditaciones/semana-07.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S7 · Mejores son dos que uno
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../meditaciones/semana-08.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S8 · Diversidad de dones, un mismo propósito
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Tabla de contenidos">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Tabla de contenidos
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#meditacion-35-min-mejores-son-dos-que-uno" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🙏 Meditación (3–5 min) · Mejores son dos que uno
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#meta-de-hoy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🎯 Meta de hoy
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#reto-de-arranque" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🔥 Reto de arranque
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ruta-de-la-sesion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🗺️ Ruta de la sesión
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#teoria-en-corto" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        📚 Teoría en corto
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="📚 Teoría en corto">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#el-punto-de-partida-el-manifiesto-agil" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        El punto de partida: el Manifiesto Ágil
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#scrum-un-marco-de-trabajo-empirico" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Scrum: un marco de trabajo empírico
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#kanban-gestionar-el-flujo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Kanban: gestionar el flujo
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#xp-excelencia-tecnica" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        XP: excelencia técnica
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tres-enfoques-que-se-combinan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tres enfoques que se combinan
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#taller-guiado-el-caso-guia" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🛠️ Taller guiado: el caso guía
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="🛠️ Taller guiado: el caso guía">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#bloque-a-la-comparacion-ponderada" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bloque A · La comparación ponderada
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bloque-b-el-proceso-por-que-scrum-pilares-y-valores" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bloque B · El proceso: por qué Scrum, pilares y valores
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bloque-c-responsabilidades-y-calendario" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bloque C · Responsabilidades y calendario
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bloque-d-artefactos-y-definicion-de-terminado" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bloque D · Artefactos y Definición de Terminado
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bloque-e-practicas-de-xp-y-kanban-y-un-riesgo-que-se-inspecciono" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bloque E · Prácticas de XP y Kanban, y un riesgo que se inspeccionó
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ahora-tu-proyecto" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🚀 Ahora tu proyecto
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#dinamica-de-equipo-la-fabrica-de-tarjetas-25-min" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🤝 Dinámica de equipo: "La fábrica de tarjetas" (25 min)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#te-atascaste" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🆘 ¿Te atascaste?
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#retos-por-niveles" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🏆 Retos por niveles
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="🏆 Retos por niveles">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#basico-del-principio-al-artefacto" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🥉 Básico · Del principio al artefacto
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#intermedio-analisis-de-sensibilidad" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🥈 Intermedio · Análisis de sensibilidad
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#avanzado-el-wip-y-la-pareja" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🥇 Avanzado · El WIP y la pareja
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#autoevaluacion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ✅ Autoevaluación
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#actividad-autonoma-2-h" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🏠 Actividad autónoma (2 h)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cierre" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🏁 Cierre
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+    
+      
+    
+    <a href="https://github.com/upeu271/271-SW1-corp-sales/raw/main/docs/curso/sesiones/semana-07-fundamentos-agiles.md" title="Ver código fuente de esta página" class="md-content__button md-icon">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M17 18c.56 0 1 .44 1 1s-.44 1-1 1-1-.44-1-1 .44-1 1-1m0-3c-2.73 0-5.06 1.66-6 4 .94 2.34 3.27 4 6 4s5.06-1.66 6-4c-.94-2.34-3.27-4-6-4m0 6.5a2.5 2.5 0 0 1-2.5-2.5 2.5 2.5 0 0 1 2.5-2.5 2.5 2.5 0 0 1 2.5 2.5 2.5 2.5 0 0 1-2.5 2.5M9.27 20H6V4h7v5h5v4.07c.7.08 1.36.25 2 .49V8l-6-6H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h4.5a8.2 8.2 0 0 1-1.23-2"/></svg>
+    </a>
+  
+
+
+<h1 id="semana-7-fundamentos-agiles-scrum-kanban-y-xp">Semana 7 · Fundamentos ágiles: Scrum, Kanban y XP<a class="headerlink" href="#semana-7-fundamentos-agiles-scrum-kanban-y-xp" title="Permanent link">&para;</a></h1>
+<!-- gen:encabezado -->
+<table>
+<thead>
+<tr>
+<th>Unidad</th>
+<th style="text-align: center;">Semana</th>
+<th>Fechas</th>
+<th>Rama de inicio</th>
+<th>Rama de llegada</th>
+<th>Tiempo total</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2. Metodología ágil Scrum</td>
+<td style="text-align: center;">7 de 16</td>
+<td>26/04–02/05/2027</td>
+<td><a href="https://github.com/upeu271/271-SW1-corp-sales/tree/semana-06"><code>semana-06</code></a></td>
+<td><a href="https://github.com/upeu271/271-SW1-corp-sales/tree/semana-07"><code>semana-07</code></a></td>
+<td>4 h académicas (2 h teoría + 2 h práctica) + 2 h autónomas</td>
+</tr>
+</tbody>
+</table>
+<!-- /gen:encabezado -->
+
+<!-- gen:meditacion -->
+<h2 id="meditacion-35-min-mejores-son-dos-que-uno">🙏 Meditación (3–5 min) · Mejores son dos que uno<a class="headerlink" href="#meditacion-35-min-mejores-son-dos-que-uno" title="Permanent link">&para;</a></h2>
+<p><strong>Lectura:</strong> Eclesiastés 4:9-12</p>
+<p><strong>Idea central del pasaje:</strong> El Predicador observa que dos personas trabajando juntas rinden más que una sola: si una cae, la otra la levanta, y un cordón de tres hilos no se rompe con facilidad. La colaboración multiplica la fuerza y protege de la caída.</p>
+<p>El Manifiesto Ágil empieza valorando a los individuos y sus interacciones por encima de los procesos y las herramientas. No desprecia los procesos: recuerda que el software lo hacen personas que conversan, se equivocan y se ayudan. Scrum, Kanban y XP son formas distintas de organizar esa colaboración: Scrum con ciclos de duración fija, Kanban con un flujo continuo y límites al trabajo en curso, XP con prácticas técnicas como la programación en pareja, que es literalmente «dos mejor que uno». Elegir un proceso para tu equipo no es copiar una moda; es decidir cómo se van a levantar unos a otros cuando alguien se atrase, cuando un requerimiento cambie o cuando el trabajo pese más de lo esperado. El cordón de tres hilos es tu equipo bien organizado.</p>
+<p><strong>Para dialogar:</strong> ¿En qué momento del semestre pasado alguien te «levantó» en un trabajo grupal? ¿Qué hizo exactamente?</p>
+<p><strong>Aplicación práctica:</strong> Al definir tu proceso Scrum, agrega un acuerdo explícito sobre cómo pedirán ayuda cuando una tarea se bloquee.</p>
+<p><sub>Esta meditación forma parte de las <a href="../../meditaciones.html">16 meditaciones del curso</a>.</sub></p>
+<!-- /gen:meditacion -->
+
+<h2 id="meta-de-hoy">🎯 Meta de hoy<a class="headerlink" href="#meta-de-hoy" title="Permanent link">&para;</a></h2>
+<p>Empieza la <strong>Unidad 2: Metodología ágil Scrum</strong>. Al terminar la sesión, tu equipo tendrá una carpeta nueva, <code>proyecto/05-scrum/</code>, con <strong>dos artefactos</strong>:</p>
+<ol>
+<li>La <strong>comparación de Scrum, Kanban y XP</strong> aplicada a tu proyecto: criterios con peso, puntajes de 1 a 5 y una decisión justificada con números.</li>
+<li>El <strong>documento del proceso de desarrollo</strong>: el marco que usará tu equipo (Scrum), cómo vive cada pilar, quién tiene cada responsabilidad, el calendario de eventos, los artefactos, la <strong>Definición de Terminado</strong> y las prácticas que adoptan de XP y de Kanban.</li>
+</ol>
+<p>Hasta ahora el Charter decía <em>qué</em> se va a construir. Desde hoy, el equipo escribe <strong>cómo va a trabajar</strong> para construirlo. Es tu primera evidencia de las áreas <em>Software Engineering Process</em> (KA 10) y <em>Software Engineering Models and Methods</em> (KA 11) de SWEBOK.</p>
+<h2 id="reto-de-arranque">🔥 Reto de arranque<a class="headerlink" href="#reto-de-arranque" title="Permanent link">&para;</a></h2>
+<p>Lee este caso (hipotético, pero muy frecuente) y discútelo en grupos de tres durante <strong>7 minutos</strong>:</p>
+<blockquote>
+<p>Un equipo de cuatro estudiantes dice que "trabaja con Scrum". Al final de su segundo Sprint:</p>
+<ul>
+<li>El tablero tiene <strong>11 tarjetas</strong> en la columna <em>En curso</em> y solo <strong>una</strong> en <em>Terminado</em>.</li>
+<li>La "Daily" dura 50 minutos porque se discuten los detalles técnicos de cada tarea.</li>
+<li>Cada integrante dice que su parte "está al 90 %", pero nada se puede mostrar al cliente.</li>
+<li>El módulo de ventas falló en la demostración: nadie lo había probado junto con el de inventario.</li>
+<li>Nadie sabe quién decide qué se hace primero, así que cada uno elige lo que le gusta.</li>
+</ul>
+</blockquote>
+<ol>
+<li>¿Qué problema se resolvería <strong>limitando</strong> cuántas tarjetas pueden estar en curso al mismo tiempo?</li>
+<li>¿Qué <strong>evento</strong> de Scrum se está desvirtuando y cuál es su duración máxima?</li>
+<li>¿Qué <strong>práctica técnica</strong> habría evitado que dos módulos fallaran juntos en la demostración?</li>
+<li>¿Qué <strong>responsabilidad</strong> de Scrum falta, y quién debería tenerla?</li>
+</ol>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p>Acabas de usar, sin nombrarlos, los tres enfoques de hoy: el <strong>límite de trabajo en curso</strong> viene de <strong>Kanban</strong>; la Daily Scrum de 15 minutos y el Product Owner vienen de <strong>Scrum</strong>; la <strong>integración continua</strong> viene de <strong>XP</strong>. Hoy aprenderás que no son rivales: un buen equipo los combina con criterio.</p>
+</div>
+<h2 id="ruta-de-la-sesion">🗺️ Ruta de la sesión<a class="headerlink" href="#ruta-de-la-sesion" title="Permanent link">&para;</a></h2>
+<!-- gen:ruta -->
+<table>
+<thead>
+<tr>
+<th>Bloque</th>
+<th style="text-align: center;">Duración</th>
+<th style="text-align: center;">Reloj</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Meditación y reto de arranque</td>
+<td style="text-align: center;">15 min</td>
+<td style="text-align: center;">0:00 – 0:15</td>
+</tr>
+<tr>
+<td>Teoría en corto + explicación interactiva</td>
+<td style="text-align: center;">60 min</td>
+<td style="text-align: center;">0:15 – 1:15</td>
+</tr>
+<tr>
+<td>Taller guiado sobre el caso</td>
+<td style="text-align: center;">60 min</td>
+<td style="text-align: center;">1:15 – 2:15</td>
+</tr>
+<tr>
+<td>Ahora tu proyecto</td>
+<td style="text-align: center;">50 min</td>
+<td style="text-align: center;">2:15 – 3:05</td>
+</tr>
+<tr>
+<td>Dinámica de equipo</td>
+<td style="text-align: center;">25 min</td>
+<td style="text-align: center;">3:05 – 3:30</td>
+</tr>
+<tr>
+<td>Retos por niveles</td>
+<td style="text-align: center;">15 min</td>
+<td style="text-align: center;">3:30 – 3:45</td>
+</tr>
+<tr>
+<td>Autoevaluación y cierre</td>
+<td style="text-align: center;">15 min</td>
+<td style="text-align: center;">3:45 – 4:00</td>
+</tr>
+</tbody>
+</table>
+<!-- /gen:ruta -->
+
+<h2 id="teoria-en-corto">📚 Teoría en corto<a class="headerlink" href="#teoria-en-corto" title="Permanent link">&para;</a></h2>
+<h3 id="el-punto-de-partida-el-manifiesto-agil">El punto de partida: el Manifiesto Ágil<a class="headerlink" href="#el-punto-de-partida-el-manifiesto-agil" title="Permanent link">&para;</a></h3>
+<p><strong>En 2001, un grupo de desarrolladores firmó el <em>Manifiesto por el Desarrollo Ágil de Software</em>.</strong> No es un método: es una declaración de valores y principios que comparten Scrum, Kanban (en su uso en software), XP y muchos otros enfoques. Sus <strong>cuatro valores</strong> dicen que, al desarrollar software, se valora:</p>
+<table>
+<thead>
+<tr>
+<th>Más…</th>
+<th>…que</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Individuos e interacciones</strong></td>
+<td>procesos y herramientas</td>
+</tr>
+<tr>
+<td><strong>Software funcionando</strong></td>
+<td>documentación extensiva</td>
+</tr>
+<tr>
+<td><strong>Colaboración con el cliente</strong></td>
+<td>negociación contractual</td>
+</tr>
+<tr>
+<td><strong>Respuesta ante el cambio</strong></td>
+<td>seguir un plan</td>
+</tr>
+</tbody>
+</table>
+<p>Y el manifiesto aclara: <em>aunque valoramos los elementos de la derecha, valoramos más los de la izquierda</em>. Ágil <strong>no</strong> significa "sin documentación ni plan": el Equipo Puente tiene Charter, EDT y línea base, y sigue siendo ágil.</p>
+<p><strong>Los doce principios</strong> bajan esos valores a la práctica. Resumidos con nuestras palabras (lee el texto oficial en las <a href="../fuentes.html">fuentes del curso</a>):</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: center;">N.º</th>
+<th>Idea central del principio</th>
+<th>Dónde lo verás en el curso</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;">1</td>
+<td>Satisfacer al cliente con entregas tempranas y continuas de software con valor</td>
+<td>Un Increment por Sprint</td>
+</tr>
+<tr>
+<td style="text-align: center;">2</td>
+<td>Aceptar cambios en los requerimientos, incluso tarde</td>
+<td>SC-001 (semana 3)</td>
+</tr>
+<tr>
+<td style="text-align: center;">3</td>
+<td>Entregar software funcionando con frecuencia, prefiriendo periodos cortos</td>
+<td>Sprints de una semana</td>
+</tr>
+<tr>
+<td style="text-align: center;">4</td>
+<td>Negocio y desarrolladores trabajan juntos a diario</td>
+<td>Ana (PO) se reúne con Rosa cada semana</td>
+</tr>
+<tr>
+<td style="text-align: center;">5</td>
+<td>Construir proyectos en torno a personas motivadas, con apoyo y confianza</td>
+<td>Acta del equipo (semana 1)</td>
+</tr>
+<tr>
+<td style="text-align: center;">6</td>
+<td>La conversación cara a cara es la forma más eficaz de comunicar</td>
+<td>Daily Scrum</td>
+</tr>
+<tr>
+<td style="text-align: center;">7</td>
+<td>El software funcionando es la medida principal de progreso</td>
+<td>Definición de Terminado</td>
+</tr>
+<tr>
+<td style="text-align: center;">8</td>
+<td>Ritmo sostenible que se pueda mantener indefinidamente</td>
+<td>6 h por semana por integrante (Charter)</td>
+</tr>
+<tr>
+<td style="text-align: center;">9</td>
+<td>Atención continua a la excelencia técnica y al buen diseño</td>
+<td>Prácticas de XP</td>
+</tr>
+<tr>
+<td style="text-align: center;">10</td>
+<td>Simplicidad: maximizar el trabajo que <strong>no</strong> se hace</td>
+<td>Priorización Must/Should/Could</td>
+</tr>
+<tr>
+<td style="text-align: center;">11</td>
+<td>Las mejores arquitecturas, requerimientos y diseños emergen de equipos autoorganizados</td>
+<td>Developers que deciden el <em>cómo</em></td>
+</tr>
+<tr>
+<td style="text-align: center;">12</td>
+<td>A intervalos regulares, el equipo reflexiona y ajusta su comportamiento</td>
+<td>Sprint Retrospective</td>
+</tr>
+</tbody>
+</table>
+<h3 id="scrum-un-marco-de-trabajo-empirico">Scrum: un marco de trabajo empírico<a class="headerlink" href="#scrum-un-marco-de-trabajo-empirico" title="Permanent link">&para;</a></h3>
+<p><strong>Scrum es un marco de trabajo liviano</strong> para generar valor mediante soluciones adaptativas a problemas complejos (Schwaber y Sutherland, 2020). Se apoya en el <strong>empirismo</strong> —el conocimiento viene de la experiencia y se decide con base en lo observado— y en el pensamiento <em>lean</em>, que busca reducir el desperdicio. Es deliberadamente incompleto: dice qué roles, eventos y artefactos existen, pero <strong>no</strong> cómo programar ni cómo probar.</p>
+<table>
+<thead>
+<tr>
+<th>Pilar empírico</th>
+<th>Qué exige</th>
+<th>Si falta…</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Transparencia</strong></td>
+<td>Que el trabajo y el progreso sean visibles para quienes lo hacen y para quienes lo reciben</td>
+<td>Se inspecciona algo engañoso y se decide mal</td>
+</tr>
+<tr>
+<td><strong>Inspección</strong></td>
+<td>Revisar con frecuencia los artefactos y el avance hacia los objetivos</td>
+<td>Los problemas se descubren al final</td>
+</tr>
+<tr>
+<td><strong>Adaptación</strong></td>
+<td>Ajustar en cuanto algo se desvía de lo aceptable</td>
+<td>La inspección no sirve para nada</td>
+</tr>
+</tbody>
+</table>
+<p>Los <strong>cinco valores</strong> de Scrum son <strong>compromiso, foco, franqueza, respeto y coraje</strong>. Sin ellos, los eventos se vuelven trámites: una Daily en la que nadie admite que está bloqueado no es inspección, es teatro.</p>
+<p>En resumen (la semana 8 profundiza en roles y eventos):</p>
+<ul>
+<li><strong>Responsabilidades:</strong> Product Owner, Scrum Master y Developers forman un solo <strong>Scrum Team</strong>, sin subequipos ni jerarquías.</li>
+<li><strong>Eventos:</strong> el <strong>Sprint</strong> (de un mes o menos) contiene a la Sprint Planning, la Daily Scrum, la Sprint Review y la Sprint Retrospective.</li>
+<li><strong>Artefactos y compromisos:</strong> Product Backlog → Objetivo del Producto; Sprint Backlog → Objetivo del Sprint; Increment → Definición de Terminado.</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Evento</th>
+<th style="text-align: center;">Duración máxima (Sprint de un mes)</th>
+<th style="text-align: center;">Equivalente proporcional para un Sprint de una semana</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sprint Planning</td>
+<td style="text-align: center;">8 h</td>
+<td style="text-align: center;">2 h</td>
+</tr>
+<tr>
+<td>Daily Scrum</td>
+<td style="text-align: center;">15 min</td>
+<td style="text-align: center;">15 min (no cambia)</td>
+</tr>
+<tr>
+<td>Sprint Review</td>
+<td style="text-align: center;">4 h</td>
+<td style="text-align: center;">1 h</td>
+</tr>
+<tr>
+<td>Sprint Retrospective</td>
+<td style="text-align: center;">3 h</td>
+<td style="text-align: center;">45 min</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>La Guía de Scrum fija los máximos para un Sprint de un mes y dice que en Sprints más cortos los eventos suelen ser más cortos. La columna de la derecha es la <strong>proporción</strong> que usa el caso guía; no es una cifra de la Guía.</p>
+</div>
+<h3 id="kanban-gestionar-el-flujo">Kanban: gestionar el flujo<a class="headerlink" href="#kanban-gestionar-el-flujo" title="Permanent link">&para;</a></h3>
+<p><strong>Kanban es un método para gestionar y mejorar el flujo del trabajo</strong> de forma evolutiva, partiendo de lo que el equipo ya hace (Anderson, 2010). No prescribe roles ni iteraciones. Sus prácticas centrales son:</p>
+<ol>
+<li><strong>Visualizar el flujo de trabajo.</strong> Un tablero con una columna por etapa (<em>Por hacer → En curso → En revisión → Terminado</em>) y una tarjeta por elemento de trabajo. Lo que no se ve, no se gestiona.</li>
+<li><strong>Limitar el trabajo en curso</strong> (<em>Work In Progress</em>, WIP). Cada columna tiene un número máximo de tarjetas. Cuando está llena, nadie "empuja" trabajo nuevo: se <strong>jala</strong> (<em>pull</em>) solo cuando se libera capacidad. El límite obliga a <strong>terminar antes de empezar</strong>.</li>
+<li><strong>Gestionar el flujo.</strong> Se mide cuánto tarda una tarjeta desde que se empieza hasta que se termina (<strong>tiempo de ciclo</strong>) y cuántas se terminan por unidad de tiempo (<strong>throughput</strong> o rendimiento). El diagrama de flujo acumulado muestra dónde se forman las colas.</li>
+</ol>
+<p>A esto se suma hacer <strong>explícitas las políticas</strong> del proceso (por ejemplo, qué significa que una tarjeta pase a <em>Terminado</em>) y mejorar de forma colaborativa.</p>
+<p><strong>¿Por qué limitar el WIP acelera?</strong> Con el mismo ritmo de salida, más trabajo en curso significa que cada tarjeta espera más (relación conocida como <em>ley de Little</em>). Además, cada cambio de tarea cuesta tiempo de concentración. Lo comprobarás en el simulador de la explicación interactiva.</p>
+<h3 id="xp-excelencia-tecnica">XP: excelencia técnica<a class="headerlink" href="#xp-excelencia-tecnica" title="Permanent link">&para;</a></h3>
+<p><strong>Extreme Programming (XP) es un conjunto de valores, principios y prácticas de ingeniería</strong> para equipos de software (Beck y Andres, 2004). Donde Scrum calla —cómo se programa y cómo se prueba—, XP habla.</p>
+<ul>
+<li><strong>Valores:</strong> comunicación, simplicidad, retroalimentación, coraje y respeto.</li>
+<li><strong>Algunas prácticas primarias</strong> de la segunda edición: sentarse juntos, equipo completo, espacio de trabajo informativo, trabajo energizado (ritmo sostenible), <strong>programación en pareja</strong>, historias, ciclo semanal, ciclo trimestral, holgura, <em>build</em> de diez minutos, <strong>integración continua</strong>, <strong>programación con la prueba primero</strong> y diseño incremental.</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Práctica de XP</th>
+<th>Qué es</th>
+<th>Qué riesgo reduce</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Programación en pareja</td>
+<td>Dos personas, un teclado: una escribe, la otra revisa y piensa en el diseño</td>
+<td>Errores en código crítico; conocimiento concentrado en una sola persona</td>
+</tr>
+<tr>
+<td>Integración continua</td>
+<td>Integrar los cambios varias veces al día y ejecutar las pruebas automáticas en cada integración</td>
+<td>"En mi máquina funcionaba"; módulos que fallan al juntarse</td>
+</tr>
+<tr>
+<td>Prueba primero (TDD)</td>
+<td>Escribir la prueba automática antes del código que la hace pasar</td>
+<td>Código sin pruebas; requerimientos ambiguos</td>
+</tr>
+<tr>
+<td>Diseño incremental</td>
+<td>Mejorar el diseño un poco cada día (refactorización) en lugar de todo al inicio</td>
+<td>Diseños que no aguantan el cambio</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Algunos textos usan los nombres de la primera edición de XP, como <em>cliente en el sitio</em>, <em>juego de la planificación</em> o <em>velocidad del proyecto</em>. En la segunda edición (la que cita el curso), esas ideas aparecen como <em>equipo completo</em>, <em>participación real del cliente</em> y los ciclos semanal y trimestral.</p>
+</div>
+<h3 id="tres-enfoques-que-se-combinan">Tres enfoques que se combinan<a class="headerlink" href="#tres-enfoques-que-se-combinan" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Scrum</th>
+<th>Kanban</th>
+<th>XP</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Pregunta que responde</strong></td>
+<td>¿Cómo organizamos el trabajo en ciclos para inspeccionar y adaptar?</td>
+<td>¿Cómo hacemos fluir el trabajo sin atascos?</td>
+<td>¿Cómo construimos software de calidad técnica?</td>
+</tr>
+<tr>
+<td><strong>Ritmo</strong></td>
+<td>Sprints fijos de un mes o menos</td>
+<td>Flujo continuo</td>
+<td>Ciclo semanal</td>
+</tr>
+<tr>
+<td><strong>Lo que aporta al Equipo Puente</strong></td>
+<td>Marco principal</td>
+<td>Límite WIP en el tablero</td>
+<td>Pareja e integración continua</td>
+</tr>
+</tbody>
+</table>
+<p>Elegir un proceso es una <strong>decisión de ingeniería</strong>, no de gusto: por eso el caso guía compara con criterios ponderados. En SWEBOK, definir y adaptar el proceso del equipo pertenece a <em>Software Engineering Process</em> (KA 10), y los métodos ágiles se estudian en <em>Software Engineering Models and Methods</em> (KA 11).</p>
+<pre class="mermaid"><code>flowchart TD
+    M["Manifiesto Ágil&lt;br/&gt;4 valores · 12 principios"] --&gt; S["Scrum&lt;br/&gt;pilares, valores, eventos"]
+    M --&gt; K["Kanban&lt;br/&gt;visualizar, limitar WIP, flujo"]
+    M --&gt; X["XP&lt;br/&gt;valores y prácticas técnicas"]
+    S --&gt;|"marco principal"| P["Proceso del Equipo Puente&lt;br/&gt;proceso-scrum.md"]
+    K --&gt;|"tablero con WIP 3"| P
+    X --&gt;|"pareja + integración continua"| P
+    C["Comparación ponderada&lt;br/&gt;Scrum 48 · XP 43 · Kanban 32"] --&gt; P
+    P --&gt; D["Definición de Terminado v1.0&lt;br/&gt;levanta OB-06"]</code></pre>
+<!-- gen:enlaces -->
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p><strong>Explicación interactiva de la semana 7:</strong> <a href="https://upeu271.github.io/271-SW1-corp-sales/interactivo/semana-07/">ábrela en GitHub Pages</a>
+o, si clonaste el repositorio, con doble clic en <a href="../../interactivo/semana-07/index.html"><code>docs/interactivo/semana-07/index.html</code></a>.</p>
+</div>
+<!-- /gen:enlaces -->
+
+<h2 id="taller-guiado-el-caso-guia">🛠️ Taller guiado: el caso guía<a class="headerlink" href="#taller-guiado-el-caso-guia" title="Permanent link">&para;</a></h2>
+<p>El Equipo Puente abrió la Unidad 2 en la rama <code>semana-07</code>. Mira primero qué cambió respecto de la semana 6:</p>
+<div class="highlight"><pre><span></span><code>git<span class="w"> </span>switch<span class="w"> </span>semana-07
+git<span class="w"> </span>diff<span class="w"> </span>--stat<span class="w"> </span>semana-06<span class="w"> </span>semana-07<span class="w"> </span>--<span class="w"> </span>proyecto
+git<span class="w"> </span>log<span class="w"> </span>--oneline<span class="w"> </span>semana-06..semana-07
+</code></pre></div>
+<p>Verás <strong>4 archivos</strong> tocados y <strong>4 commits</strong>: la comparación, el proceso, la actualización del riesgo R-05 y… una corrección: <em>"Corrige el puntaje ponderado de XP en la comparación (43, no 42)"</em>. Ese commit es la primera lección del día: <strong>las cuentas se rehacen</strong>, y un error se corrige con un commit visible, no se esconde.</p>
+<h3 id="bloque-a-la-comparacion-ponderada">Bloque A · La comparación ponderada<a class="headerlink" href="#bloque-a-la-comparacion-ponderada" title="Permanent link">&para;</a></h3>
+<p>Abre <a href="https://github.com/upeu271/271-SW1-corp-sales/blob/semana-07/proyecto/05-scrum/comparativa-scrum-kanban-xp.md"><code>proyecto/05-scrum/comparativa-scrum-kanban-xp.md</code></a>.</p>
+<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Lee la sección 1: el equipo parte de los <strong>cuatro valores del Manifiesto Ágil</strong> y aclara que no niega el valor de procesos, documentación, contratos y planes.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Lee la tabla de la sección 2 y ubica las tres diferencias que más pesan: el <strong>ritmo</strong> (Sprints fijos, flujo continuo, iteraciones semanales), los <strong>roles</strong> (Scrum los define, Kanban no) y las <strong>prácticas técnicas</strong> (solo XP las prescribe).</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Revisa la fila <em>Ante un cambio urgente</em>. Compárala con lo que pasó en la semana 3 con SC-001: ¿qué habría hecho cada enfoque?</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <strong>Rehaz las tres sumas</strong> de la evaluación (sección 3):</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Necesidad del proyecto</th>
+<th style="text-align: center;">Peso</th>
+<th style="text-align: center;">Scrum</th>
+<th style="text-align: center;">Kanban</th>
+<th style="text-align: center;">XP</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Revisar avances con la patrocinadora en fechas fijas</td>
+<td style="text-align: center;">3</td>
+<td style="text-align: center;">5</td>
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">4</td>
+</tr>
+<tr>
+<td>Roles claros para un equipo de estudiantes</td>
+<td style="text-align: center;">3</td>
+<td style="text-align: center;">5</td>
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">3</td>
+</tr>
+<tr>
+<td>Pocas horas por semana y tareas que se bloquean</td>
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">3</td>
+<td style="text-align: center;">5</td>
+<td style="text-align: center;">3</td>
+</tr>
+<tr>
+<td>Calidad técnica en las operaciones de venta</td>
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">5</td>
+</tr>
+<tr>
+<td>Evidencias para la evaluación del curso</td>
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">5</td>
+<td style="text-align: center;">3</td>
+<td style="text-align: center;">3</td>
+</tr>
+<tr>
+<td><strong>Puntaje ponderado</strong></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"><strong>48</strong></td>
+<td style="text-align: center;"><strong>32</strong></td>
+<td style="text-align: center;"><strong>43</strong></td>
+</tr>
+</tbody>
+</table>
+<ul class="task-list">
+<li>Kanban: 3·2 + 3·2 + 2·5 + 2·2 + 2·3 = 6 + 6 + 10 + 4 + 6 = <strong>32</strong>.</li>
+<li>
+<p>XP: 3·4 + 3·3 + 2·3 + 2·5 + 2·3 = 12 + 9 + 6 + 10 + 6 = <strong>43</strong>.</p>
+</li>
+<li class="task-list-item">
+<p><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Observa que <strong>Kanban gana</strong> en la necesidad <em>"Pocas horas por semana y tareas que se bloquean"</em> (5) y <strong>XP gana</strong> en <em>"Calidad técnica en las operaciones de venta"</em> (5). Por eso la decisión de la sección 4 no es "solo Scrum": toma lo mejor de cada uno.</p>
+</li>
+</ul>
+<div class="admonition important">
+<p class="admonition-title">Important</p>
+<p><strong>Punto de control A.</strong> Sabes reproducir los tres puntajes (48, 32 y 43) y explicar por qué el equipo adoptó prácticas de Kanban y XP aunque perdieron: cada uno es el mejor en <strong>una</strong> necesidad concreta del proyecto. Prueba en el comparador interactivo qué peso tendría que tener la calidad técnica para que XP supere a Scrum.</p>
+</div>
+<h3 id="bloque-b-el-proceso-por-que-scrum-pilares-y-valores">Bloque B · El proceso: por qué Scrum, pilares y valores<a class="headerlink" href="#bloque-b-el-proceso-por-que-scrum-pilares-y-valores" title="Permanent link">&para;</a></h3>
+<p>Abre <a href="https://github.com/upeu271/271-SW1-corp-sales/blob/semana-07/proyecto/05-scrum/proceso-scrum.md"><code>proyecto/05-scrum/proceso-scrum.md</code></a>. Su tabla inicial dice que se basa en <em>La Guía de Scrum</em>, en la <a href="https://github.com/upeu271/271-SW1-corp-sales/blob/semana-07/proyecto/04-charter/project-charter.md#16-marco-de-trabajo-scrum-previsto">sección 16 del Charter v1.2</a> y en la comparación.</p>
+<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Lee la sección 1, <em>Por qué Scrum</em>. Encuentra las tres razones del proyecto: requerimientos que <strong>ya cambiaron</strong> (SC-001), una patrocinadora que quiere <strong>ver avances frecuentes</strong> y un equipo con <strong>pocas horas</strong> por semana.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Lee la sección 3. Cada pilar tiene una práctica <strong>observable</strong>:</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Pilar (Guía 2020)</th>
+<th>Cómo lo aplica el Equipo Puente</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Transparencia</td>
+<td>Backlogs y tablero públicos en el repositorio; burndown actualizado cada día</td>
+</tr>
+<tr>
+<td>Inspección</td>
+<td>Daily Scrum, Sprint Review con la patrocinadora y revisión de cada pull request</td>
+</tr>
+<tr>
+<td>Adaptación</td>
+<td>Cada retrospectiva produce al menos una mejora que entra en el siguiente Sprint Backlog</td>
+</tr>
+</tbody>
+</table>
+<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Ubica el acuerdo que convierte el valor <strong>franqueza</strong> en una regla verificable: <em>"si una tarea está bloqueada más de un día, se dice en la Daily"</em>.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Mira el diagrama Mermaid de la sección 2 (<em>Flujo del Sprint</em>): las dos flechas de vuelta son la <strong>adaptación</strong> en acción: la Review alimenta el Product Backlog y la Retrospective mejora la siguiente Planning.</li>
+</ul>
+<div class="admonition important">
+<p class="admonition-title">Important</p>
+<p><strong>Punto de control B.</strong> Puedes decir, para cada pilar, <strong>qué evidencia</strong> buscaría un auditor en el repositorio del Equipo Puente (por ejemplo, para Adaptación: una mejora de la retrospectiva que aparece como elemento del siguiente Sprint Backlog).</p>
+</div>
+<h3 id="bloque-c-responsabilidades-y-calendario">Bloque C · Responsabilidades y calendario<a class="headerlink" href="#bloque-c-responsabilidades-y-calendario" title="Permanent link">&para;</a></h3>
+<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Lee la sección 4. La columna más útil es <strong>No hace</strong>:</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Responsabilidad</th>
+<th>Integrante</th>
+<th>Decide</th>
+<th>No hace</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Product Owner</td>
+<td>Ana</td>
+<td>El orden del Product Backlog y si un elemento del Increment se acepta</td>
+<td>Asignar tareas a los Developers</td>
+</tr>
+<tr>
+<td>Scrum Master</td>
+<td>Bruno</td>
+<td>Cómo facilitar los eventos y a quién escalar un impedimento</td>
+<td>Decidir el alcance ni dar órdenes técnicas</td>
+</tr>
+<tr>
+<td>Developers</td>
+<td>Carla, Diego, Elena</td>
+<td>Cómo convertir el Sprint Backlog en un Increment terminado</td>
+<td>Cambiar el Objetivo del Sprint sin hablar con el PO</td>
+</tr>
+</tbody>
+</table>
+<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Recuerda lo que fijó el Charter (sección 16.1): <strong>Rosa no es parte del Scrum Team</strong>; es la principal interesada y participa en la Sprint Review.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Lee la sección 5 y verifica las duraciones contra la tabla de la teoría: Planning <strong>2 h</strong>, Daily <strong>15 min</strong>, Review <strong>1 h</strong>, Retrospective <strong>45 min</strong>, todas proporcionales a un Sprint de <strong>una semana</strong> (Charter, sección 16.3).</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Observa el orden del lunes: <strong>Review (19:00) → Retrospective (20:00) → Planning (20:45)</strong>. Se cierra un Sprint y se abre el siguiente en la misma sesión de clase.</li>
+</ul>
+<div class="admonition important">
+<p class="admonition-title">Important</p>
+<p><strong>Punto de control C.</strong> Sabes responder: si Rosa le pide directamente a Diego "agrégame un botón de descuento para mañana", ¿qué hace Diego según el proceso? (Lo lleva a Ana, la Product Owner: ella decide si entra al Product Backlog y en qué orden; los Developers no cambian el Objetivo del Sprint por su cuenta.)</p>
+</div>
+<h3 id="bloque-d-artefactos-y-definicion-de-terminado">Bloque D · Artefactos y Definición de Terminado<a class="headerlink" href="#bloque-d-artefactos-y-definicion-de-terminado" title="Permanent link">&para;</a></h3>
+<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Lee la sección 6: el Product Backlog vivirá en <code>proyecto/05-scrum/product-backlog.csv</code> <strong>desde la semana 9</strong>, y cada Sprint tendrá su carpeta <code>sprint-NN/</code>. Hoy el equipo solo define <strong>dónde</strong> vivirán.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Compara la Definición de Terminado <strong>preliminar</strong> del Charter (sección 16.2) con la <strong>v1.0</strong> de la sección 7 del proceso:</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Charter v1.2 (preliminar)</th>
+<th>Proceso v1.0 (verificable)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>"revisado por otro integrante con un pull request aprobado"</td>
+<td>El cambio entró a <code>main</code> por un pull request aprobado por otro integrante</td>
+</tr>
+<tr>
+<td>"criterios de aceptación verificados"</td>
+<td>Todos sus criterios de aceptación se verificaron <strong>y la evidencia está en el repositorio</strong></td>
+</tr>
+<tr>
+<td>"documentación actualizada"</td>
+<td>La <strong>matriz de requerimientos y los diagramas</strong> afectados están actualizados</td>
+</tr>
+<tr>
+<td>"sin defectos críticos abiertos"</td>
+<td>No hay defectos <strong>críticos ni altos</strong> abiertos asociados</td>
+</tr>
+<tr>
+<td>—</td>
+<td><strong>El Product Owner lo revisó en la Sprint Review</strong> (nuevo)</td>
+</tr>
+</tbody>
+</table>
+<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Relaciónalo con la observación <strong>OB-06</strong> del <a href="https://github.com/upeu271/271-SW1-corp-sales/blob/semana-07/proyecto/04-charter/guion-sustentacion-u1.md">guion de sustentación</a>: <em>"La Definición de Terminado es preliminar: deberá revisarse al definir el proceso Scrum"</em>. La sección 7 la levanta.</li>
+</ul>
+<div class="admonition important">
+<p class="admonition-title">Important</p>
+<p><strong>Punto de control D.</strong> Puedes explicar por qué "documentación actualizada" no es verificable y "la matriz de requerimientos y los diagramas afectados están actualizados" sí: el segundo dice <strong>qué archivos</strong> revisar.</p>
+</div>
+<h3 id="bloque-e-practicas-de-xp-y-kanban-y-un-riesgo-que-se-inspecciono">Bloque E · Prácticas de XP y Kanban, y un riesgo que se inspeccionó<a class="headerlink" href="#bloque-e-practicas-de-xp-y-kanban-y-un-riesgo-que-se-inspecciono" title="Permanent link">&para;</a></h3>
+<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Lee la sección 8 del proceso:</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Práctica</th>
+<th>Origen</th>
+<th>Cómo se aplica</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Programación en pareja para tareas de riesgo alto</td>
+<td>XP</td>
+<td>Las tareas de la venta (stock, anulación) se hacen en pareja</td>
+</tr>
+<tr>
+<td>Integración continua</td>
+<td>XP</td>
+<td>Cada pull request ejecuta las pruebas automáticas del repositorio de código</td>
+</tr>
+<tr>
+<td>Tablero visible con límite de trabajo en curso</td>
+<td>Kanban</td>
+<td>Columna <em>En curso</em> con límite de <strong>3</strong> tarjetas (una por Developer)</td>
+</tr>
+</tbody>
+</table>
+<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Relaciona la pareja con los requerimientos: <em>"stock"</em> es RF-05 y RNF-05 (operación atómica); <em>"anulación"</em> es RF-06. Son justo los que más daño hacen si fallan.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Mira el tablero de la sección 9 (<em>Por hacer · En curso (máx. 3) · En revisión · Terminado</em>) y el <strong>acuerdo de ayuda</strong> de la sección 10: bloqueo de más de un día → el Scrum Master asigna una pareja de apoyo ese mismo día.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Abre el diff de <a href="https://github.com/upeu271/271-SW1-corp-sales/blob/semana-07/proyecto/04-charter/riesgos.csv"><code>riesgos.csv</code></a>: <code>git diff semana-06 semana-07 -- proyecto/04-charter/riesgos.csv</code>. <strong>R-05</strong> tenía una acción con fecha límite (<em>medir la conexión antes del 26/04/2027</em>). El equipo la cumplió:</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Antes (semana 6)</th>
+<th>Después (semana 7)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Probabilidad × impacto</td>
+<td>3 × 5 = 15 · <strong>Alto</strong></td>
+<td>2 × 5 = 10 · <strong>Medio</strong></td>
+</tr>
+<tr>
+<td>Acción</td>
+<td>Medir 3 días; si falla más de 2 veces al día, plan B</td>
+<td><em>"Medición del 21 al 23/04/2027: una caída de 4 min en 3 días. No se activa el plan B; se vuelve a medir antes de la entrega"</em></td>
+</tr>
+</tbody>
+</table>
+<p>Eso es <strong>inspección y adaptación</strong> aplicadas a la gestión de riesgos: se midió, se bajó la probabilidad con datos y se dejó otra inspección programada.</p>
+<div class="admonition important">
+<p class="admonition-title">Important</p>
+<p><strong>Punto de control E.</strong> Sabes explicar por qué el límite de <em>En curso</em> es 3 y no 5 (hay tres Developers) y qué pasa con ese límite cuando dos de ellos programan en pareja (una sola tarjeta ocupa a dos personas, así que en la práctica habrá como máximo dos tarjetas en curso). Pruébalo en el tablero Kanban de la explicación interactiva.</p>
+</div>
+<h2 id="ahora-tu-proyecto">🚀 Ahora tu proyecto<a class="headerlink" href="#ahora-tu-proyecto" title="Permanent link">&para;</a></h2>
+<p>Repite el taller con el proyecto de tu equipo. Insumos: la sección de Scrum de tu Charter (semana 6), las observaciones de tu sustentación y tu registro de riesgos.</p>
+<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <strong>1. Crea la carpeta</strong> <code>proyecto/05-scrum/</code>.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <strong>2. Comparación:</strong> crea <code>comparativa-scrum-kanban-xp.md</code> con la tabla de diferencias y una evaluación de <strong>al menos 5 necesidades reales de tu proyecto</strong>, cada una con peso (1–3) y puntajes de 1 a 5 para Scrum, Kanban y XP. Escribe el cálculo de al menos un puntaje. Puedes armarla en el comparador interactivo y copiar el Markdown.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <strong>3. Proceso:</strong> copia la <a href="../../plantillas/proceso-desarrollo.html">plantilla del proceso de desarrollo</a> como <code>proyecto/05-scrum/proceso-scrum.md</code> y llena sus 10 secciones.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <strong>4. Pilares y valores:</strong> una práctica observable por pilar y al menos <strong>un acuerdo verificable</strong> que nazca de un valor de Scrum.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <strong>5. Responsabilidades:</strong> PO, SM y Developers con nombre, qué deciden y qué <strong>no</strong> hacen. Indica quién es el interesado principal que asiste a la Review.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <strong>6. Calendario:</strong> día, hora, duración máxima, entrada y salida de cada evento, coherentes con la duración de tu Sprint.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <strong>7. Definición de Terminado v1.0:</strong> al menos <strong>5 condiciones</strong> verificables. Si en la sustentación te observaron la DoD, cita la observación que levantas.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <strong>8. Prácticas adoptadas:</strong> al menos una de XP y una de Kanban, cada una con <em>cómo se aplica</em> en tu proyecto (no basta con nombrarla).</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <strong>9. Riesgos:</strong> revisa tu <code>riesgos.csv</code>: ¿alguna acción tenía fecha que ya venció? Actualízala con lo que realmente pasó.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <strong>10. README:</strong> agrega la fila de <code>05-scrum/</code> a <code>proyecto/README.md</code> y abre un pull request.</li>
+</ul>
+<p><strong>Evidencia que debe quedar en el repositorio de tu equipo:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Archivo</th>
+<th>Contenido mínimo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>proyecto/05-scrum/comparativa-scrum-kanban-xp.md</code></td>
+<td>Tabla de diferencias, evaluación ponderada con 5 o más necesidades, cálculo explícito y decisión</td>
+</tr>
+<tr>
+<td><code>proyecto/05-scrum/proceso-scrum.md</code></td>
+<td>Las 10 secciones de la plantilla, con diagrama del flujo del Sprint y Definición de Terminado v1.0</td>
+</tr>
+<tr>
+<td><code>proyecto/04-charter/riesgos.csv</code></td>
+<td>Acciones vencidas actualizadas con su resultado</td>
+</tr>
+<tr>
+<td><code>proyecto/README.md</code></td>
+<td>Fila nueva para la carpeta <code>05-scrum/</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="dinamica-de-equipo-la-fabrica-de-tarjetas-25-min">🤝 Dinámica de equipo: "La fábrica de tarjetas" (25 min)<a class="headerlink" href="#dinamica-de-equipo-la-fabrica-de-tarjetas-25-min" title="Permanent link">&para;</a></h2>
+<p><strong>Objetivo:</strong> sentir en el cuerpo por qué limitar el trabajo en curso hace que se termine <strong>más</strong>, no menos.</p>
+<table>
+<thead>
+<tr>
+<th>Rol</th>
+<th>Quién</th>
+<th>Qué hace</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Cliente</td>
+<td>1 integrante</td>
+<td>Recibe las tarjetas terminadas y anota el minuto en que llega cada una</td>
+</tr>
+<tr>
+<td>Trabajadores</td>
+<td>3 integrantes</td>
+<td>Cada uno es una etapa: <strong>escribir</strong> (un RF en una tarjeta), <strong>revisar</strong> (subrayar el verbo), <strong>probar</strong> (escribir un criterio de aceptación)</td>
+</tr>
+<tr>
+<td>Cronometrista</td>
+<td>1 integrante (o el docente)</td>
+<td>Controla las rondas y anota cuántas tarjetas hay en cada etapa al final</td>
+</tr>
+</tbody>
+</table>
+<ol>
+<li><strong>(2 min)</strong> Preparen 12 papelitos o <em>post-its</em> y una hoja con tres columnas: <em>Escribir · Revisar · Probar</em>.</li>
+<li><strong>(6 min) Ronda 1, sin límite.</strong> Durante 4 minutos, cada trabajador puede empezar tantas tarjetas como quiera y pasarlas cuando quiera. El cliente anota cuándo recibe cada tarjeta terminada.</li>
+<li><strong>(6 min) Ronda 2, WIP = 1 por etapa.</strong> Mismo tiempo, pero nadie empieza una tarjeta nueva mientras tenga una sin pasar, y solo se pasa a la siguiente etapa si está libre (se <strong>jala</strong>).</li>
+<li><strong>(6 min)</strong> Comparen: tarjetas terminadas (<em>throughput</em>), tiempo promedio desde que se empezó cada tarjeta hasta que llegó al cliente (<em>tiempo de ciclo</em>) y tarjetas "a medias" al final.</li>
+<li><strong>(5 min)</strong> Decidan el <strong>límite WIP</strong> de su propio tablero y escríbanlo en la sección 9 del proceso.</li>
+</ol>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p>Si en la ronda 2 alguien se queda sin trabajo, no es un fracaso: es una <strong>señal</strong>. En Kanban, quien está libre ayuda a la etapa que está atascada en lugar de empezar algo nuevo. Eso es lo que el Equipo Puente escribió como <em>acuerdo de ayuda</em>.</p>
+</div>
+<h2 id="te-atascaste">🆘 ¿Te atascaste?<a class="headerlink" href="#te-atascaste" title="Permanent link">&para;</a></h2>
+<details>
+<summary><b>Nuestra comparación da a Scrum como ganador "porque el curso lo pide"</b></summary>
+<p>Esa no es una necesidad del proyecto. Las necesidades salen de tu <strong>Charter y tus riesgos</strong>: ¿tu cliente puede reunirse en fechas fijas?, ¿hay tareas que se bloquean esperando a terceros?, ¿hay operaciones críticas que exigen calidad técnica? El caso guía incluye <em>"Evidencias para la evaluación del curso"</em> como <strong>una</strong> necesidad con peso 2, no como la razón de todo. Si con criterios honestos gana Kanban o XP, escríbelo y explica que usarán Scrum como marco y adoptarán prácticas del ganador.</p>
+</details>
+<details>
+<summary><b>No sabemos qué pesos poner</b></summary>
+<p>Usa una escala corta (1 = deseable, 2 = importante, 3 = crítica) y pregúntate qué pasaría si el proceso fallara en esa necesidad. Un buen control: si cambias un peso en 1 punto y el ganador cambia, la decisión está <strong>ajustada</strong> y conviene explicarlo. Pruébalo en el comparador interactivo.</p>
+</details>
+<details>
+<summary><b>Somos cuatro: ¿quién es Product Owner y quién Scrum Master?</b></summary>
+<p>Con cuatro integrantes, uno es PO, otro SM y los demás son Developers. El SM puede aportar como Developer cuando no está facilitando, pero el PO debe quedar libre para hablar con el cliente y ordenar el backlog. Lo que <strong>no</strong> se recomienda es que una persona sea PO y SM a la vez: son responsabilidades que se equilibran entre sí.</p>
+</details>
+<details>
+<summary><b>¿Podemos usar Kanban en lugar de Scrum?</b></summary>
+<p>En este curso, la Unidad 2 se evalúa como <em>avance gestionado con Scrum</em>, así que el marco principal es Scrum. Pero nada impide —y el caso guía lo hace— usar un <strong>tablero Kanban con límite WIP</strong> dentro del Sprint. Kanban se puede aplicar dentro de Scrum para gestionar el flujo del Sprint Backlog.</p>
+</details>
+<details>
+<summary><b>Nuestra Definición de Terminado se parece a los criterios de aceptación</b></summary>
+<p>No son lo mismo. Los <strong>criterios de aceptación</strong> son propios de <strong>cada</strong> elemento (por ejemplo, el de RF-05: con stock insuficiente, la venta se rechaza). La <strong>Definición de Terminado</strong> aplica a <strong>todos</strong> los elementos por igual (revisión por pull request, matriz actualizada, sin defectos altos). Una buena DoD incluye "todos sus criterios de aceptación se verificaron", pero no los repite.</p>
+</details>
+<details>
+<summary><b>No tenemos integración continua: ¿la ponemos igual?</b></summary>
+<p>No escribas una práctica que no harán. Escribe la versión que <strong>sí</strong> pueden sostener (por ejemplo, "antes de aprobar un pull request, el revisor ejecuta las pruebas en su máquina y lo anota en el comentario") y deja la integración continua automática como mejora para una retrospectiva.</p>
+</details>
+<h2 id="retos-por-niveles">🏆 Retos por niveles<a class="headerlink" href="#retos-por-niveles" title="Permanent link">&para;</a></h2>
+<h3 id="basico-del-principio-al-artefacto">🥉 Básico · Del principio al artefacto<a class="headerlink" href="#basico-del-principio-al-artefacto" title="Permanent link">&para;</a></h3>
+<p>Elige <strong>cuatro</strong> de los doce principios del Manifiesto Ágil y, para cada uno, escribe en una línea qué artefacto o práctica de tu <code>proceso-scrum.md</code> lo pone en práctica. Si algún principio no aparece en tu proceso, propón cómo incorporarlo.</p>
+<details>
+<summary>Pista</summary>
+<p>En el caso guía, el principio 12 (reflexionar y ajustar) está en la regla <em>"cada retrospectiva produce al menos una mejora que entra en el siguiente Sprint Backlog"</em>, y el principio 7 (software funcionando como medida de progreso) está en la Definición de Terminado.</p>
+</details>
+<h3 id="intermedio-analisis-de-sensibilidad">🥈 Intermedio · Análisis de sensibilidad<a class="headerlink" href="#intermedio-analisis-de-sensibilidad" title="Permanent link">&para;</a></h3>
+<p>En el comparador interactivo, carga la tabla del caso guía y encuentra <strong>el cambio más pequeño</strong> (en un peso o en un puntaje) que haría que XP empate o supere a Scrum. Escribe en tu comparación un párrafo que diga si tu propia decisión es <strong>robusta</strong> o <strong>ajustada</strong>.</p>
+<details>
+<summary>Pista</summary>
+<p>La diferencia es de 5 puntos (48 − 43). Un punto de peso en <em>"Calidad técnica en las operaciones de venta"</em> vale 3 puntos de diferencia (XP 5 − Scrum 2). ¿Cuántos puntos de peso necesitas?</p>
+</details>
+<h3 id="avanzado-el-wip-y-la-pareja">🥇 Avanzado · El WIP y la pareja<a class="headerlink" href="#avanzado-el-wip-y-la-pareja" title="Permanent link">&para;</a></h3>
+<p>El tablero del Equipo Puente limita <em>En curso</em> a 3 (una tarjeta por Developer), pero el proceso también pide programar <strong>en pareja</strong> las tareas de stock y anulación. Escribe una política explícita para el tablero que resuelva la tensión (¿cuenta la tarjeta de la pareja como una o como dos?, ¿qué hace el tercer Developer?) y verifícala simulando 10 días en el tablero Kanban interactivo con límites distintos. Reporta tiempo de ciclo y throughput.</p>
+<details>
+<summary>Pista</summary>
+<p>Kanban pide hacer <strong>explícitas las políticas</strong>. Una opción: "una tarjeta en pareja cuenta como una; el límite baja a 2 mientras haya pareja". Compara en el simulador WIP 2 frente a WIP 3 y fíjate en cuál de las dos métricas cambia más.</p>
+</details>
+<h2 id="autoevaluacion">✅ Autoevaluación<a class="headerlink" href="#autoevaluacion" title="Permanent link">&para;</a></h2>
+<details>
+<summary><b>1. «Somos ágiles, así que no hacemos documentación.» ¿Qué dice realmente el Manifiesto?</b></summary>
+<p>El Manifiesto valora <strong>más</strong> el software funcionando <strong>que</strong> la documentación extensiva, pero aclara que también valora los elementos de la derecha. Ágil significa documentar lo que aporta valor (como la Definición de Terminado o la matriz de requerimientos), no eliminar la documentación.</p>
+</details>
+<details>
+<summary><b>2. ¿Cuáles son los tres pilares de Scrum y por qué la adaptación depende de los otros dos?</b></summary>
+<p><strong>Transparencia, inspección y adaptación.</strong> Solo se puede adaptar lo que se inspecciona, y solo se inspecciona bien lo que es transparente. Si el tablero miente ("todo al 90 %"), la inspección engaña y la adaptación se hace en la dirección equivocada.</p>
+</details>
+<details>
+<summary><b>3. Un tablero tiene límite WIP 3 en «En curso» y ya tiene 3 tarjetas. Un Developer queda libre. ¿Qué hace según Kanban?</b></summary>
+<p><strong>No</strong> jala una tarjeta nueva a <em>En curso</em>. Ayuda a terminar o revisar una de las que ya están (o a desbloquear una tarjeta bloqueada). El límite obliga a <strong>terminar antes de empezar</strong>, lo que reduce el tiempo de ciclo.</p>
+</details>
+<details>
+<summary><b>4. ¿Qué aporta XP que Scrum no prescribe? Da dos ejemplos del caso guía.</b></summary>
+<p><strong>Prácticas técnicas de ingeniería.</strong> El Equipo Puente adoptó la <strong>programación en pareja</strong> para las tareas de stock y anulación, y la <strong>integración continua</strong>: cada pull request ejecuta las pruebas automáticas.</p>
+</details>
+<details>
+<summary><b>5. ¿Por qué la Sprint Review del Equipo Puente dura máximo 1 h y no 4 h?</b></summary>
+<p>Porque la Guía de Scrum fija <strong>4 h</strong> como máximo para un Sprint de <strong>un mes</strong>, y en Sprints más cortos los eventos suelen ser más cortos. El Sprint del equipo dura <strong>una semana</strong>, así que usa una duración proporcional: <strong>1 h</strong>.</p>
+</details>
+<h2 id="actividad-autonoma-2-h">🏠 Actividad autónoma (2 h)<a class="headerlink" href="#actividad-autonoma-2-h" title="Permanent link">&para;</a></h2>
+<p><strong>Desarrollo del proyecto del semestre: proceso de desarrollo del equipo.</strong></p>
+<p>Entrega en el repositorio de tu equipo:</p>
+<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <code>proyecto/05-scrum/comparativa-scrum-kanban-xp.md</code> con la evaluación ponderada y el cálculo de cada puntaje revisado por un segundo integrante (recuerda el commit "43, no 42" del caso guía).</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <code>proyecto/05-scrum/proceso-scrum.md</code> con las 10 secciones de la plantilla y el diagrama Mermaid del flujo del Sprint.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Una <strong>Definición de Terminado v1.0</strong> con al menos 5 condiciones verificables, leída y aceptada por todo el equipo.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> El tablero del equipo creado (GitHub Projects, Trello o en papel con foto en el repositorio) con las columnas y el límite WIP de la sección 9.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <code>proyecto/04-charter/riesgos.csv</code> revisado: acciones vencidas actualizadas.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Un <strong>pull request</strong> aprobado por otro integrante que incluya la fila nueva en <code>proyecto/README.md</code>.</li>
+</ul>
+<h2 id="cierre">🏁 Cierre<a class="headerlink" href="#cierre" title="Permanent link">&para;</a></h2>
+<p><strong>Ya sé hacer…</strong></p>
+<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Explicar los cuatro valores del Manifiesto Ágil y relacionar sus principios con prácticas concretas.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Nombrar los pilares y valores de Scrum y dar una evidencia observable de cada pilar.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Explicar las prácticas centrales de Kanban y por qué limitar el WIP reduce el tiempo de ciclo.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Describir prácticas de XP como la programación en pareja y la integración continua, y el riesgo que reduce cada una.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Comparar marcos de trabajo con criterios ponderados y defender la decisión con números.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Redactar el proceso de desarrollo de mi equipo con una Definición de Terminado verificable.</li>
+</ul>
+<p><strong>Guarda tu avance:</strong></p>
+<div class="highlight"><pre><span></span><code>git<span class="w"> </span>switch<span class="w"> </span>-c<span class="w"> </span>semana-07-proceso
+git<span class="w"> </span>add<span class="w"> </span>proyecto/05-scrum/<span class="w"> </span>proyecto/04-charter/riesgos.csv<span class="w"> </span>proyecto/README.md
+git<span class="w"> </span>commit<span class="w"> </span>-m<span class="w"> </span><span class="s2">"Define el proceso de desarrollo con Scrum y compara Scrum, Kanban y XP"</span>
+git<span class="w"> </span>push<span class="w"> </span>-u<span class="w"> </span>origin<span class="w"> </span>semana-07-proceso<span class="w">   </span><span class="c1"># luego abre el pull request en GitHub</span>
+</code></pre></div>
+<p>Compara con el caso guía: <code>git diff origin/semana-06 origin/semana-07 -- proyecto/</code> desde el repositorio del curso.</p>
+<p><strong>La próxima semana:</strong> profundizarás en los <strong>roles y eventos de Scrum</strong> y escribirás las <strong>historias de usuario</strong> de tu proyecto, con sus criterios de aceptación, a partir de la matriz de requerimientos. Serán la materia prima del Product Backlog.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Volver al principio
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.instant", "navigation.tracking", "navigation.top", "navigation.sections", "navigation.indexes", "search.highlight", "content.code.copy", "content.action.view"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copiado al portapapeles", "clipboard.copy": "Copiar al portapapeles", "search.result.more.one": "1 m\u00e1s en esta p\u00e1gina", "search.result.more.other": "# m\u00e1s en esta p\u00e1gina", "search.result.none": "No se encontraron documentos", "search.result.one": "1 documento encontrado", "search.result.other": "# documentos encontrados", "search.result.placeholder": "Teclee para comenzar b\u00fasqueda", "search.result.term.missing": "Falta", "select.version": "Seleccionar versi\u00f3n"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

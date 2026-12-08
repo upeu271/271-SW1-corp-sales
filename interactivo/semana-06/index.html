@@ -1,0 +1,908 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Semana 6 · Sustentación del Project Charter con Scrum · SW1 Sistema de Ventas</title>
+  <meta name="description" content="Recorre un Sprint del Equipo Puente, arma su Scrum Team y su calendario de una semana con duraciones proporcionales, y ensaya la sustentación del Project Charter con preguntas del jurado y temporizador.">
+  <link rel="stylesheet" href="../assets/curso.css">
+  <style>
+    /* ---- Recorrido ---- */
+    .diagrama .marco-sprint { fill: none; stroke: var(--borde); stroke-width: 2; stroke-dasharray: 8 6; transition: stroke .3s; }
+    .diagrama .marco-sprint.activo { stroke: var(--acento); stroke-width: 3; }
+    .diagrama .rotulo { fill: var(--texto-suave); font-family: var(--fuente); font-size: 12px; }
+    .diagrama .rotulo.fuerte { font-weight: 700; fill: var(--texto); font-size: 13px; }
+    .diagrama marker path { fill: var(--texto-suave); }
+    .diagrama .flecha.discontinua { stroke-dasharray: 6 5; }
+    /* ---- Simulador A: equipo ---- */
+    table.equipo td, table.equipo th { vertical-align: middle; }
+    table.equipo input[type="checkbox"] { width: 22px; height: 22px; accent-color: var(--acento); }
+    table.equipo .perfil { font-weight: 400; font-size: .8rem; color: var(--texto-suave); display: block; line-height: 1.3; }
+    .lista-retro { margin-top: .75rem; }
+    .lista-retro .estado { margin-bottom: .45rem; font-size: .92rem; }
+    .resumen-equipo { display: flex; flex-wrap: wrap; gap: .35rem; margin: .5rem 0; }
+    /* ---- Simulador B: calendario ---- */
+    .semana-cal { display: grid; grid-template-columns: repeat(7, minmax(96px, 1fr)); gap: .4rem; min-width: 700px; }
+    .semana-cal .dia { background: var(--superficie-2); border: 1px solid var(--borde); border-radius: 8px; padding: .4rem; min-height: 150px; }
+    .semana-cal .dia h4 { margin: 0 0 .3rem; font-size: .85rem; text-align: center; }
+    .evento { font-size: .78rem; line-height: 1.25; border-radius: 6px; padding: .3rem .35rem; margin-bottom: .3rem; border: 1px solid var(--borde); border-left-width: 4px; background: var(--superficie); }
+    .evento.ev-plan { border-left-color: #0b63c5; }
+    .evento.ev-daily { border-left-color: #157347; }
+    .evento.ev-rev { border-left-color: #8a5a00; }
+    .evento.ev-retro { border-left-color: #8e3bb5; }
+    .evento.excede { border-color: var(--error); background: var(--error-suave); }
+    .controles-ev { display: grid; gap: .6rem; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); }
+    .controles-ev fieldset { border: 1px solid var(--borde); border-radius: 8px; padding: .5rem .7rem; margin: 0; }
+    .controles-ev legend { font-weight: 700; font-size: .9rem; padding: 0 .3rem; }
+    .controles-ev label { display: block; font-size: .85rem; margin: .2rem 0; }
+    .controles-ev input[type="number"] { width: 6rem; min-height: 34px; }
+    .controles-ev select { min-height: 34px; }
+    .dias-daily { display: flex; flex-wrap: wrap; gap: .25rem .6rem; }
+    .dias-daily label { display: inline-flex; gap: .25rem; align-items: center; margin: 0; }
+    .barra-acciones { display: flex; flex-wrap: wrap; gap: .4rem; margin: .75rem 0; }
+    /* ---- Simulador C: sustentación ---- */
+    .reloj { font-family: var(--mono); font-size: 2.2rem; font-weight: 700; font-variant-numeric: tabular-nums; letter-spacing: .03em; }
+    .reloj.alerta { color: var(--error); }
+    .bloques-guion { list-style: none; padding: 0; margin: .5rem 0 0; display: grid; gap: .3rem; }
+    .bloques-guion li { border: 1px solid var(--borde); border-radius: 8px; padding: .35rem .6rem; font-size: .88rem; display: flex; gap: .6rem; }
+    .bloques-guion li .min { font-family: var(--mono); color: var(--texto-suave); min-width: 3.2rem; }
+    .bloques-guion li.actual { border-color: var(--acento); background: var(--acento-suave); font-weight: 600; }
+    .bloques-guion li.hecho { opacity: .6; }
+    .pregunta-jurado { font-size: 1.1rem; font-weight: 700; margin: .5rem 0; min-height: 2.2em; }
+    .respuesta-modelo { border-left: 4px solid var(--ok); padding: .4rem .8rem; background: var(--ok-suave); border-radius: 6px; margin-top: .5rem; }
+    .autoeval { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: .6rem; }
+  </style>
+</head>
+<body>
+  <a class="saltar" href="#principal">Saltar al contenido</a>
+
+  <header class="barra">
+    <div class="contenedor">
+      <a class="marca" href="../index.html">SW1 · <span>Sistema de Ventas</span></a>
+      <a class="boton chico" data-enlace="guia" href="#">📘 Guía</a>
+      <button class="boton chico" type="button" data-accion="tema" aria-pressed="false">🌙 Oscuro</button>
+    </div>
+  </header>
+
+  <main id="principal" class="contenedor">
+    <div class="portada">
+      <span class="etiqueta">Unidad 1 · Semana 6 · Evaluación · <span data-dato="fecha"></span></span>
+      <h1>Sustentación del Project Charter: roles, artefactos y eventos Scrum</h1>
+      <p>Recorre un Sprint de una semana del Equipo Puente tal como lo prevé la sección 16 del Charter v1.2. Después arma su Scrum Team, coloca los eventos en el calendario con sus duraciones máximas y ensaya la sustentación con un cronómetro y preguntas del jurado al azar.</p>
+      <div class="acciones">
+        <a class="boton primario" data-enlace="guia" href="#">Abrir la guía de la sustentación</a>
+        <a class="boton" data-enlace="rama" href="#">Ver los artefactos de la rama <code>semana-06</code></a>
+      </div>
+    </div>
+
+    <!-- ===================== 1. Recorrido ===================== -->
+    <section id="recorrido" aria-labelledby="t-recorrido">
+      <h2 id="t-recorrido">1. Repaso: un Sprint del Equipo Puente</h2>
+      <p class="bajada">Scrum entra al proyecto por primera vez. Avanza con los botones o con las flechas ← → y conecta cada responsabilidad, artefacto y evento con la sección 16 del Charter.</p>
+
+      <div class="tarjeta" data-recorrido tabindex="0" aria-label="Recorrido paso a paso; usa las flechas izquierda y derecha">
+        <div class="diagrama-marco" role="region" aria-label="Diagrama del Sprint (desliza horizontalmente en pantallas pequeñas)" tabindex="0">
+          <svg class="diagrama" viewBox="0 0 900 300" role="img" aria-labelledby="svg-titulo svg-desc">
+            <title id="svg-titulo">Un Sprint de una semana en el Equipo Puente</title>
+            <desc id="svg-desc">A la izquierda, fuera del Sprint, el Product Backlog. Dentro del marco del Sprint, en la fila superior: Sprint Planning, Sprint Backlog y Daily Scrum, que se repite cada día. A la derecha, el Increment. En la fila inferior, de derecha a izquierda: Sprint Review y Sprint Retrospective, y el Scrum Team. Una flecha discontinua vuelve de la Retrospective a la Planning del siguiente Sprint y otra de la Review al Product Backlog.</desc>
+            <defs>
+              <marker id="punta" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                <path d="M0 0 L10 5 L0 10 z"></path>
+              </marker>
+            </defs>
+            <rect class="marco-sprint" data-marco x="165" y="16" width="722" height="270" rx="18"></rect>
+            <text class="rotulo fuerte" x="185" y="38">Sprint · 1 semana (lunes a domingo)</text>
+            <g data-flechas></g>
+            <g data-nodos></g>
+            <g class="paquete" data-paquete>
+              <circle r="15" data-paquete-circulo></circle>
+              <text y="4" data-paquete-texto>S</text>
+            </g>
+          </svg>
+        </div>
+
+        <div class="paso-panel" aria-live="polite">
+          <h3><span class="numero" data-paso-numero></span><span data-paso-titulo></span></h3>
+          <div data-paso-cuerpo></div>
+        </div>
+
+        <div class="controles-paso">
+          <button class="boton" type="button" data-paso="anterior">← Anterior</button>
+          <div class="puntos" data-paso-puntos aria-label="Ir a un paso"></div>
+          <button class="boton primario" type="button" data-paso="siguiente">Siguiente →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 2. Simulador A · Scrum Team ===================== -->
+    <section id="equipo" aria-labelledby="t-equipo">
+      <h2 id="t-equipo">2. Simulador A · Arma el Scrum Team</h2>
+      <p class="bajada">Marca qué responsabilidad asume cada persona. Puedes marcar más de una casilla por fila para ver qué pasa. Luego verifica: la retroalimentación usa las reglas de la Guía de Scrum 2020, las del curso y lo que dice el Charter.</p>
+
+      <div class="rejilla-2">
+        <div class="tarjeta">
+          <div class="tabla-marco">
+            <table class="tabla equipo">
+              <caption class="pequeno" style="text-align:left;caption-side:top;margin-bottom:.4rem">Fortalezas tomadas del acta de equipo (semana 1)</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Persona</th>
+                  <th scope="col" class="centro">Product Owner</th>
+                  <th scope="col" class="centro">Scrum Master</th>
+                  <th scope="col" class="centro">Developers</th>
+                  <th scope="col" class="centro">Stakeholder<br><span class="pequeno">(fuera del Scrum Team)</span></th>
+                </tr>
+              </thead>
+              <tbody data-equipo-filas></tbody>
+            </table>
+          </div>
+          <div class="barra-acciones">
+            <button class="boton primario" type="button" data-accion="verificar-equipo">Verificar</button>
+            <button class="boton" type="button" data-accion="charter-equipo">Ver la decisión del Charter (§16.1)</button>
+            <button class="boton" type="button" data-accion="limpiar-equipo">Limpiar</button>
+          </div>
+        </div>
+        <div class="tarjeta">
+          <h3>Retroalimentación</h3>
+          <div class="resumen-equipo" data-equipo-resumen></div>
+          <div class="lista-retro" data-equipo-retro aria-live="polite">
+            <p class="pequeno">Asigna las responsabilidades y pulsa «Verificar».</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 3. Simulador B · Calendario ===================== -->
+    <section id="calendario" aria-labelledby="t-calendario">
+      <h2 id="t-calendario">3. Simulador B · El calendario de un Sprint de una semana</h2>
+      <p class="bajada">La Guía fija duraciones máximas para un Sprint de un mes. Primero calcula la proporción para el largo de Sprint que elijas; luego coloca los eventos en la semana y compara tu calendario con la sección 16.3 del Charter.</p>
+
+      <div class="tarjeta" style="margin-bottom:1rem">
+        <h3>Calculadora de duraciones máximas</h3>
+        <div class="campo" style="max-width:320px">
+          <label for="largo-sprint">Largo del Sprint</label>
+          <select id="largo-sprint" data-largo>
+            <option value="1" selected>1 semana (como el Equipo Puente)</option>
+            <option value="2">2 semanas</option>
+            <option value="3">3 semanas</option>
+            <option value="4">4 semanas ≈ 1 mes</option>
+          </select>
+        </div>
+        <div class="tabla-marco"><table class="tabla" data-tabla-prop aria-live="polite"></table></div>
+        <p class="pequeno">La Guía dice que, en Sprints más cortos, los eventos <em>suelen</em> ser más cortos; no da una fórmula. La regla proporcional (1 semana ≈ ¼ de mes) es el criterio que usó el Equipo Puente y que el jurado le pedirá justificar. La Daily Scrum dura 15 minutos con cualquier largo de Sprint.</p>
+      </div>
+
+      <div class="tarjeta">
+        <h3>Coloca los eventos (Sprint de lunes a domingo)</h3>
+        <div class="controles-ev" data-controles-ev></div>
+        <div class="barra-acciones">
+          <button class="boton primario" type="button" data-accion="verificar-cal">Verificar y comparar</button>
+          <button class="boton" type="button" data-accion="charter-cal">Cargar la propuesta del Charter (§16.3)</button>
+          <button class="boton" type="button" data-accion="limpiar-cal">Limpiar</button>
+        </div>
+        <div class="diagrama-marco" role="region" aria-label="Semana del Sprint (desliza horizontalmente en pantallas pequeñas)" tabindex="0">
+          <div class="semana-cal" data-semana-cal></div>
+        </div>
+        <div class="lista-retro" data-cal-retro aria-live="polite"></div>
+        <div class="tabla-marco"><table class="tabla" data-cal-comparar></table></div>
+      </div>
+    </section>
+
+    <!-- ===================== 4. Simulador C · Sustentación ===================== -->
+    <section id="sustentacion" aria-labelledby="t-sustentacion">
+      <h2 id="t-sustentacion">4. Simulador C · Ensaya la sustentación</h2>
+      <p class="bajada">Dos ensayos: los 10 minutos de exposición con los bloques del guion del Equipo Puente, y la ronda de preguntas del jurado, sorteadas al azar y con tiempo por respuesta.</p>
+
+      <div class="rejilla-2">
+        <div class="tarjeta">
+          <h3>Ensayo de la exposición (10 min)</h3>
+          <div class="reloj" data-reloj-expo aria-hidden="true">00:00</div>
+          <div class="medidor" aria-hidden="true"><span data-medidor-expo style="width:0"></span></div>
+          <p class="pequeno" data-estado-expo aria-live="polite">Pulsa «Iniciar» y expón en voz alta. El bloque actual se resalta.</p>
+          <div class="barra-acciones">
+            <button class="boton primario" type="button" data-accion="expo-iniciar">Iniciar</button>
+            <button class="boton" type="button" data-accion="expo-saltar">Siguiente bloque</button>
+            <button class="boton" type="button" data-accion="expo-reiniciar">Reiniciar</button>
+          </div>
+          <ol class="bloques-guion" data-bloques-guion></ol>
+          <p class="pequeno">Bloques del <a href="https://github.com/upeu271/271-SW1-corp-sales/blob/semana-06/proyecto/04-charter/guion-sustentacion-u1.md">guion de sustentación</a> del caso guía.</p>
+        </div>
+
+        <div class="tarjeta">
+          <h3>Preguntas del jurado</h3>
+          <div class="campo" style="max-width:260px">
+            <label for="tiempo-resp">Tiempo por respuesta</label>
+            <select id="tiempo-resp" data-tiempo-resp>
+              <option value="60" selected>1 minuto (regla del guion)</option>
+              <option value="90">1 min 30 s</option>
+              <option value="120">2 minutos</option>
+            </select>
+          </div>
+          <div class="barra-acciones">
+            <button class="boton primario" type="button" data-accion="sortear">🎲 Sortear pregunta</button>
+            <button class="boton" type="button" data-accion="pausar-resp" disabled>Pausar</button>
+            <button class="boton" type="button" data-accion="ver-modelo" disabled>Ver respuesta modelo</button>
+          </div>
+          <p class="pequeno" data-tema-preg></p>
+          <p class="pregunta-jurado" data-pregunta aria-live="polite">Sortea una pregunta y respóndela en voz alta antes de que se acabe el tiempo.</p>
+          <div class="reloj" data-reloj-resp aria-hidden="true">01:00</div>
+          <div class="medidor" aria-hidden="true"><span data-medidor-resp style="width:100%"></span></div>
+          <p class="pequeno" data-estado-resp aria-live="polite"></p>
+          <div data-modelo></div>
+          <div class="autoeval oculto" data-autoeval role="group" aria-label="¿Cómo respondiste?">
+            <button class="boton chico" type="button" data-nota="ok">✅ Con evidencia</button>
+            <button class="boton chico" type="button" data-nota="medio">🟡 A medias</button>
+            <button class="boton chico" type="button" data-nota="no">❌ No la supe</button>
+          </div>
+          <hr style="border:0;border-top:1px solid var(--borde);margin:1rem 0">
+          <div data-marcador aria-live="polite"></div>
+          <button class="boton chico" type="button" data-accion="reiniciar-preg" style="margin-top:.5rem">Reiniciar mis resultados</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 5. Quiz ===================== -->
+    <section id="quiz" aria-labelledby="t-quiz">
+      <h2 id="t-quiz">5. Mini-quiz</h2>
+      <p class="bajada">La retroalimentación es inmediata. Tu mejor puntaje se guarda en este navegador y aparece en la portada del curso.</p>
+      <div class="tarjeta" data-quiz>
+        <div data-quiz-preguntas></div>
+        <p class="puntaje" data-quiz-puntaje aria-live="polite"></p>
+        <button class="boton" type="button" data-quiz-reiniciar>Reintentar</button>
+      </div>
+    </section>
+
+    <nav class="nav-semanas" data-nav-semanas aria-label="Otras semanas"></nav>
+  </main>
+
+  <footer>
+    <div class="contenedor">
+      Ingeniería de Software I · UPeU · Fuente: Schwaber, K., y Sutherland, J. (2020). <em>La Guía de Scrum</em> (traducción oficial al español latinoamericano); los nombres de responsabilidades, eventos y artefactos se mantienen en inglés, como en la traducción. Caso guía: Project Charter v1.2 del Equipo Puente (organización y equipo ficticios). Las explicaciones son un resumen propio del curso.
+    </div>
+  </footer>
+
+  <script src="../assets/calendario.js"></script>
+  <script src="../assets/curso.js"></script>
+  <script>
+  (function () {
+    'use strict';
+    var SEMANA = 6;
+    var el = Curso.el;
+    Curso.navegacion(SEMANA);
+
+    function estado(tipo, titulo, texto) {
+      var icono = { ok: '✅', aviso: '💬', error: '⛔' }[tipo];
+      return el('div', { class: 'estado ' + tipo }, [
+        el('span', { class: 'icono', 'aria-hidden': 'true', texto: icono }),
+        el('div', {}, [el('strong', { texto: titulo }), el('span', { html: texto })])
+      ]);
+    }
+    function fmtMin(m) {
+      if (m < 60) return m + ' min';
+      var h = Math.floor(m / 60), r = m % 60;
+      return h + ' h' + (r ? ' ' + r + ' min' : '');
+    }
+    function fmtReloj(seg) {
+      seg = Math.max(0, Math.ceil(seg));
+      return String(Math.floor(seg / 60)).padStart(2, '0') + ':' + String(seg % 60).padStart(2, '0');
+    }
+
+    // =====================================================================
+    // 1. Recorrido SVG
+    // =====================================================================
+    var svgNS = 'http://www.w3.org/2000/svg';
+    function s(tag, at) { var n = document.createElementNS(svgNS, tag); Object.keys(at || {}).forEach(function (k) { n.setAttribute(k, at[k]); }); return n; }
+    var NODOS = [
+      { id: 'pb', x: 85, y: 150, t: 'Product Backlog', s: 'Objetivo del Producto' },
+      { id: 'plan', x: 275, y: 90, t: 'Sprint Planning', s: 'lunes · máx. 2 h' },
+      { id: 'sb', x: 460, y: 90, t: 'Sprint Backlog', s: 'Objetivo del Sprint' },
+      { id: 'daily', x: 645, y: 90, t: 'Daily Scrum', s: 'mar–vie · 15 min' },
+      { id: 'inc', x: 805, y: 150, t: 'Increment', s: 'Def. de Terminado' },
+      { id: 'rev', x: 645, y: 225, t: 'Sprint Review', s: 'máx. 1 h · con Rosa' },
+      { id: 'retro', x: 460, y: 225, t: 'Sprint Retrospective', s: 'máx. 45 min' },
+      { id: 'team', x: 275, y: 225, t: 'Scrum Team', s: 'PO · SM · Developers' }
+    ];
+    var FLECHAS = [
+      { f: 'plan', d: 'M155 150 C185 150 185 90 203 90' },
+      { f: 'sb', d: 'M347 90 H386' },
+      { f: 'daily', d: 'M532 90 H571' },
+      { f: 'inc', d: 'M717 90 C770 90 805 100 805 122' },
+      { f: 'rev', d: 'M805 178 C805 205 770 225 719 225' },
+      { f: 'retro', d: 'M571 225 H536' },
+      { f: 'sprint', d: 'M388 210 C350 180 300 160 285 118', dash: true },
+      { f: 'adapta', d: 'M645 253 V274 H85 V178', dash: true }
+    ];
+    var gN = document.querySelector('[data-nodos]'), gF = document.querySelector('[data-flechas]');
+    var flechasSvg = {};
+    FLECHAS.forEach(function (a) {
+      var p = s('path', { class: 'flecha ida' + (a.dash ? ' discontinua' : ''), d: a.d, 'marker-end': 'url(#punta)' });
+      gF.appendChild(p); flechasSvg[a.f] = p;
+    });
+    // Bucle de la Daily
+    var bucle = s('path', { class: 'flecha ida', d: 'M620 63 C605 28 685 28 670 63', 'marker-end': 'url(#punta)' });
+    gF.appendChild(bucle); flechasSvg.bucle = bucle;
+    var tb = s('text', { class: 'rotulo', x: 690, y: 40 }); tb.textContent = 'cada día'; gF.appendChild(tb);
+    var ts = s('text', { class: 'rotulo', x: 300, y: 172 }); ts.textContent = 'siguiente Sprint'; gF.appendChild(ts);
+    var ta = s('text', { class: 'rotulo', x: 330, y: 268 }); ta.textContent = 'la Review adapta el Product Backlog'; gF.appendChild(ta);
+
+    var nodosSvg = {};
+    NODOS.forEach(function (n) {
+      var g = s('g', { class: 'nodo', 'data-n': n.id });
+      g.appendChild(s('rect', { x: n.x - 72, y: n.y - 26, width: 144, height: 52, rx: 10 }));
+      var t = s('text', { x: n.x, y: n.y - 2 }); t.textContent = n.t; g.appendChild(t);
+      var u = s('text', { x: n.x, y: n.y + 15, class: 'sub' }); u.textContent = n.s; g.appendChild(u);
+      gN.appendChild(g); nodosSvg[n.id] = g;
+    });
+    var marco = document.querySelector('[data-marco]');
+
+    var PASOS = [
+      { titulo: 'El Scrum Team: quién es quién', nodo: 'team', color: 'var(--acento)', txt: '👥', flechas: [],
+        html: '<p>La sección 16.1 del Charter v1.2 asigna las tres responsabilidades de Scrum: <strong>Ana</strong> es <strong>Product Owner</strong>, <strong>Bruno</strong> es <strong>Scrum Master</strong> y <strong>Carla, Diego y Elena</strong> son <strong>Developers</strong>.</p><p><strong>Rosa no es parte del Scrum Team</strong>: es la patrocinadora y principal interesada (<em>stakeholder</em>). Las responsabilidades del proyecto de la sección 7 se mantienen: Carla sigue con la configuración y Elena con las pruebas.</p>' },
+      { titulo: 'Product Backlog y Objetivo del Producto', nodo: 'pb', color: 'var(--acento)', txt: 'PB', flechas: [],
+        html: '<p>El <strong>Product Backlog</strong> es la lista ordenada de lo que necesita el producto. Su compromiso es el <strong>Objetivo del Producto</strong>: <em>«Que el Minimarket El Puente registre cada venta con su stock actualizado al instante y decida sus compras con datos, antes de abrir nuevas cajas en 2028»</em>.</p><p>Ana lo ordena según el valor para el minimarket. Primera versión: semana 9, con las historias de usuario de la semana 8 (hito H3, 10/05/2027).</p>' },
+      { titulo: 'Sprint Planning: arranca el Sprint', nodo: 'plan', color: 'var(--acento)', txt: '▶', flechas: ['plan'],
+        html: '<p>El Sprint empieza con la <strong>Sprint Planning</strong>: el Scrum Team decide por qué vale la pena el Sprint, qué ítems del backlog entran y cómo se harán.</p><p>Máximo de la Guía para un Sprint de un mes: <strong>8 h</strong>. El Equipo Puente, con Sprints de una semana, acordó <strong>2 h</strong> (8 h ÷ 4), los lunes.</p>' },
+      { titulo: 'Sprint Backlog y Objetivo del Sprint', nodo: 'sb', color: 'var(--acento)', txt: 'SB', flechas: ['plan', 'sb'],
+        html: '<p>La Planning produce el <strong>Sprint Backlog</strong>: el Objetivo del Sprint, los ítems elegidos y el plan para entregarlos. Su compromiso es el <strong>Objetivo del Sprint</strong>.</p><p>Objetivo tentativo del Sprint 1 (10/05–16/05/2027) según la sección 16.4: <em>«Catálogo y venta básica»</em>.</p>' },
+      { titulo: 'Daily Scrum: 15 minutos cada día', nodo: 'daily', color: 'var(--ok)', txt: '15', flechas: ['plan', 'sb', 'daily', 'bucle'],
+        html: '<p>Los <strong>Developers</strong> inspeccionan el avance hacia el Objetivo del Sprint y ajustan su plan. Dura <strong>15 minutos</strong> con cualquier largo de Sprint: no se reduce.</p><p>Charter: martes a viernes a las 21:00, virtual. Participan Carla, Diego y Elena; Ana y Bruno si hace falta.</p>' },
+      { titulo: 'Increment y Definición de Terminado', nodo: 'inc', color: 'var(--ok)', txt: '✓', flechas: ['plan', 'sb', 'daily', 'bucle', 'inc'],
+        html: '<p>Un <strong>Increment</strong> es un paso concreto hacia el Objetivo del Producto. Solo cuenta si cumple la <strong>Definición de Terminado</strong>, su compromiso.</p><p>La del Equipo Puente es <strong>preliminar</strong>: pull request aprobado por otro integrante, criterios de aceptación verificados, documentación actualizada y sin defectos críticos abiertos. La observación <strong>OB-06</strong> pide revisarla en la semana 7.</p>' },
+      { titulo: 'Sprint Review: Rosa ve el Increment', nodo: 'rev', color: 'var(--aviso)', txt: '👀', flechas: ['plan', 'sb', 'daily', 'bucle', 'inc', 'rev', 'adapta'],
+        html: '<p>En la <strong>Sprint Review</strong> el Scrum Team muestra el resultado a los interesados y juntos deciden qué sigue: el <strong>Product Backlog se adapta</strong>.</p><p>Máximo para un mes: <strong>4 h</strong> → Equipo Puente: <strong>1 h</strong>, el domingo (o el lunes antes de la Planning), con Rosa.</p>' },
+      { titulo: 'Sprint Retrospective: mejorar cómo trabajamos', nodo: 'retro', color: 'var(--aviso)', txt: '↻', flechas: ['plan', 'sb', 'daily', 'bucle', 'inc', 'rev', 'adapta', 'retro'],
+        html: '<p>La <strong>Sprint Retrospective</strong> cierra el Sprint: el equipo inspecciona sus interacciones, herramientas y su Definición de Terminado, y elige mejoras.</p><p>Máximo para un mes: <strong>3 h</strong> → Equipo Puente: <strong>45 min</strong>, después de la Review.</p>' },
+      { titulo: 'El Sprint: el contenedor de todo', nodo: 'sprint', color: 'var(--error)', txt: '1s', flechas: ['plan', 'sb', 'daily', 'bucle', 'inc', 'rev', 'adapta', 'retro', 'sprint'],
+        html: '<p>El <strong>Sprint</strong> es el quinto evento y contiene a los otros cuatro. Tiene largo fijo: en el caso, <strong>una semana</strong>, para que cada sesión de clase coincida con el cierre y el inicio de un Sprint. Al terminar uno, empieza el siguiente.</p><p>Calendario previsto (§16.4): Sprint 1 del 10/05 al 16/05/2027; Sprint 2 del 17/05 al 23/05/2027; desde el 24/05 los Sprints se planifican dentro de las iteraciones de OpenUP (Unidad 3).</p>' }
+    ];
+
+    var paquete = document.querySelector('[data-paquete]');
+    var circulo = document.querySelector('[data-paquete-circulo]');
+    var textoP = document.querySelector('[data-paquete-texto]');
+    textoP.setAttribute('fill', '#ffffff');
+    Curso.recorrido(document.querySelector('[data-recorrido]'), {
+      semana: SEMANA,
+      pasos: PASOS,
+      alMostrar: function (i, paso) {
+        var visit = {};
+        PASOS.slice(0, i + 1).forEach(function (p) { visit[p.nodo] = true; });
+        Object.keys(nodosSvg).forEach(function (k) {
+          nodosSvg[k].classList.toggle('activo', k === paso.nodo);
+          nodosSvg[k].classList.toggle('visitado', !!visit[k] && k !== paso.nodo);
+        });
+        marco.classList.toggle('activo', paso.nodo === 'sprint');
+        Object.keys(flechasSvg).forEach(function (k) { flechasSvg[k].classList.toggle('activa', paso.flechas.indexOf(k) >= 0); });
+        var x = 845, y = 40;
+        var n = NODOS.filter(function (z) { return z.id === paso.nodo; })[0];
+        if (n) { x = n.x; y = n.y - 40; }
+        paquete.setAttribute('transform', 'translate(' + x + ',' + y + ')');
+        circulo.setAttribute('fill', paso.color);
+        circulo.style.fill = paso.color;
+        textoP.textContent = paso.txt;
+      }
+    });
+
+    // =====================================================================
+    // 2. Simulador A · Scrum Team
+    // =====================================================================
+    var PERSONAS = [
+      { n: 'Ana', p: 'Comunicación con usuarios; conoce el negocio. Quiere aprender a priorizar requerimientos. Enlace con la patrocinadora.' },
+      { n: 'Bruno', p: 'Organización y seguimiento. Quiere aprender a facilitar reuniones. Coordinador del equipo.' },
+      { n: 'Carla', p: 'Backend (Spring Boot, Oracle). Responsable de la gestión de la configuración.' },
+      { n: 'Diego', p: 'Frontend (Angular). Responsable de diagramas.' },
+      { n: 'Elena', p: 'Pruebas y redacción. Responsable de documentación y formato APA.' },
+      { n: 'Rosa', p: 'Gerente y propietaria del minimarket. Patrocinadora del proyecto.', externa: true }
+    ];
+    var ROLES = [
+      { id: 'PO', t: 'Product Owner' }, { id: 'SM', t: 'Scrum Master' },
+      { id: 'DEV', t: 'Developers' }, { id: 'ST', t: 'Stakeholder' }
+    ];
+    var CHARTER_EQUIPO = { Ana: ['PO'], Bruno: ['SM'], Carla: ['DEV'], Diego: ['DEV'], Elena: ['DEV'], Rosa: ['ST'] };
+    var CLAVE_EQ = 's06-equipo';
+    var asign = Curso.almacen.leer(CLAVE_EQ, {});
+    var filas = document.querySelector('[data-equipo-filas]');
+    var retroEq = document.querySelector('[data-equipo-retro]');
+    var resumenEq = document.querySelector('[data-equipo-resumen]');
+
+    function tiene(persona, rol) { return (asign[persona] || []).indexOf(rol) >= 0; }
+    function dibujarEquipo() {
+      filas.innerHTML = '';
+      PERSONAS.forEach(function (per) {
+        var tr = el('tr');
+        tr.appendChild(el('th', { scope: 'row' }, [el('span', { texto: per.n }), el('span', { class: 'perfil', texto: per.p })]));
+        ROLES.forEach(function (r) {
+          var cb = el('input', { type: 'checkbox', 'aria-label': per.n + ': ' + r.t });
+          cb.checked = tiene(per.n, r.id);
+          cb.addEventListener('change', function () {
+            var l = (asign[per.n] || []).filter(function (x) { return x !== r.id; });
+            if (cb.checked) l.push(r.id);
+            asign[per.n] = l;
+            Curso.almacen.guardar(CLAVE_EQ, asign);
+            dibujarResumenEq();
+          });
+          tr.appendChild(el('td', { class: 'centro' }, [cb]));
+        });
+        filas.appendChild(tr);
+      });
+      dibujarResumenEq();
+    }
+    function quienes(rol) { return PERSONAS.filter(function (p) { return tiene(p.n, rol); }).map(function (p) { return p.n; }); }
+    function dibujarResumenEq() {
+      resumenEq.innerHTML = '';
+      ROLES.forEach(function (r) {
+        var q = quienes(r.id);
+        resumenEq.appendChild(el('span', { class: 'chip ' + (r.id === 'ST' ? 'aviso' : 'acento'), texto: r.t + ': ' + (q.length ? q.join(', ') : '—') }));
+      });
+    }
+
+    function evaluarEquipo() {
+      var out = [];
+      var po = quienes('PO'), sm = quienes('SM'), dev = quienes('DEV'), st = quienes('ST');
+      var errores = 0;
+      function E(t, x) { errores++; out.push(estado('error', t, x)); }
+      function A(t, x) { out.push(estado('aviso', t, x)); }
+
+      // Rosa
+      var rosaEquipo = ['PO', 'SM', 'DEV'].filter(function (r) { return tiene('Rosa', r); });
+      if (tiene('Rosa', 'PO')) E('Rosa no es la Product Owner.', 'El PO debe estar disponible para el equipo y ordenar el Product Backlog cada semana; Rosa no tiene ese tiempo. Ana la representa y valida con ella cada semana (guion de sustentación).');
+      if (tiene('Rosa', 'SM')) E('Rosa no es la Scrum Master.', 'El Scrum Master facilita los eventos y ayuda al equipo a eliminar impedimentos desde dentro del Scrum Team. Rosa es la patrocinadora, no integrante del equipo.');
+      if (tiene('Rosa', 'DEV')) E('Rosa no es Developer.', 'Los Developers crean el Increment de cada Sprint. Rosa no construye el producto: lo usa, lo patrocina y lo revisa en la Sprint Review.');
+      if (!tiene('Rosa', 'ST')) A('Falta ubicar a Rosa.', 'Rosa es la principal interesada (<em>stakeholder</em>): no forma parte del Scrum Team, pero participa en la Sprint Review y aprueba los cambios.');
+      else if (!rosaEquipo.length) out.push(estado('ok', 'Rosa es stakeholder.', 'Fuera del Scrum Team y presente en cada Sprint Review, como dice el Charter §16.1.'));
+
+      // Integrantes marcados como stakeholder
+      PERSONAS.filter(function (p) { return !p.externa && tiene(p.n, 'ST'); }).forEach(function (p) {
+        E(p.n + ' no es stakeholder externo.', p.n + ' es integrante del Equipo Puente: forma parte del Scrum Team con una de las tres responsabilidades.');
+      });
+
+      // Product Owner
+      if (po.length === 0) E('Falta el Product Owner.', 'Alguien tiene que ordenar el Product Backlog y responder por el valor del producto.');
+      if (po.length > 1) E('Hay ' + po.length + ' Product Owners (' + po.join(', ') + ').', 'El Product Owner es <strong>una sola persona</strong>, no un comité: es la única voz que prioriza.');
+      // Scrum Master
+      if (sm.length === 0) E('Falta el Scrum Master.', 'Alguien tiene que facilitar los eventos y ayudar a eliminar impedimentos.');
+      if (sm.length > 1) E('Hay ' + sm.length + ' Scrum Masters (' + sm.join(', ') + ').', 'El Scrum Team tiene un Scrum Master, un Product Owner y Developers.');
+      // PO y SM la misma persona
+      po.filter(function (x) { return sm.indexOf(x) >= 0; }).forEach(function (x) {
+        E(x + ' es Product Owner y Scrum Master a la vez.', 'En el curso y en el caso, PO y SM deben ser personas distintas: uno decide <em>qué</em> conviene construir y el otro cuida <em>cómo</em> trabaja el equipo. Si la misma persona prioriza y facilita, nadie equilibra sus decisiones.');
+      });
+      // PO o SM también Developer
+      po.concat(sm).filter(function (x, i, arr) { return arr.indexOf(x) === i && dev.indexOf(x) >= 0 && x !== 'Rosa'; }).forEach(function (x) {
+        A(x + ' también figura como Developer.', 'Es válido si trabaja en ítems del Sprint Backlog (en ese caso participa como Developer). En el Charter, Ana y Bruno no son Developers: asisten a la Daily solo si hace falta.');
+      });
+      // Developers
+      var devEquipo = dev.filter(function (x) { return x !== 'Rosa'; });
+      if (devEquipo.length === 0) E('No hay Developers.', 'Sin Developers nadie crea el Increment. En el Charter son Carla, Diego y Elena.');
+      // Sin responsabilidad
+      PERSONAS.filter(function (p) { return !p.externa && !(asign[p.n] || []).length; }).forEach(function (p) {
+        A(p.n + ' no tiene responsabilidad.', 'Los cinco integrantes del Equipo Puente forman el Scrum Team: asígnale una.');
+      });
+
+      if (errores === 0) {
+        var igual = PERSONAS.every(function (p) {
+          var a = (asign[p.n] || []).slice().sort().join(), b = CHARTER_EQUIPO[p.n].slice().sort().join();
+          return a === b;
+        });
+        if (igual) out.unshift(estado('ok', 'Coincide con el Charter §16.1.', 'PO Ana, SM Bruno, Developers Carla, Diego y Elena; Rosa como stakeholder. Ahora explica en voz alta <em>por qué</em>, como lo harías ante el jurado.'));
+        else {
+          out.unshift(estado('ok', 'Tu Scrum Team respeta las reglas.', 'No hay errores, pero tu asignación es distinta de la del Charter. Revisa la justificación abajo.'));
+          if (po.length === 1 && po[0] !== 'Ana') A('El Charter eligió a Ana como PO.', 'Ana ya era el enlace con la patrocinadora (§7), conoce el negocio y quiere aprender a priorizar requerimientos (acta de la semana 1). ¿Qué argumento darías por ' + po[0] + '?');
+          if (sm.length === 1 && sm[0] !== 'Bruno') A('El Charter eligió a Bruno como SM.', 'Bruno es el coordinador, es fuerte en organización y seguimiento y quiere aprender a facilitar reuniones (acta de la semana 1). ¿Qué argumento darías por ' + sm[0] + '?');
+        }
+      }
+      return out;
+    }
+
+    document.querySelector('[data-accion="verificar-equipo"]').addEventListener('click', function () {
+      retroEq.innerHTML = '';
+      evaluarEquipo().forEach(function (n) { retroEq.appendChild(n); });
+    });
+    document.querySelector('[data-accion="charter-equipo"]').addEventListener('click', function () {
+      asign = JSON.parse(JSON.stringify(CHARTER_EQUIPO));
+      Curso.almacen.guardar(CLAVE_EQ, asign);
+      dibujarEquipo();
+      retroEq.innerHTML = '';
+      evaluarEquipo().forEach(function (n) { retroEq.appendChild(n); });
+    });
+    document.querySelector('[data-accion="limpiar-equipo"]').addEventListener('click', function () {
+      asign = {}; Curso.almacen.borrar(CLAVE_EQ); dibujarEquipo();
+      retroEq.innerHTML = '<p class="pequeno">Tabla limpia. Asigna las responsabilidades y pulsa «Verificar».</p>';
+    });
+    dibujarEquipo();
+
+    // =====================================================================
+    // 3. Simulador B · Calendario
+    // =====================================================================
+    var MAX_MES = { plan: 480, daily: 15, rev: 240, retro: 180 }; // minutos, Sprint de un mes
+    var NOMBRE_EV = { plan: 'Sprint Planning', daily: 'Daily Scrum', rev: 'Sprint Review', retro: 'Sprint Retrospective' };
+    var DIAS = ['Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb', 'Dom'];
+    var DIAS_LARGOS = ['lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado', 'domingo'];
+    function maxProp(ev, semanas) { return ev === 'daily' ? 15 : Math.round(MAX_MES[ev] * semanas / 4); }
+
+    var selLargo = document.querySelector('[data-largo]');
+    var tablaProp = document.querySelector('[data-tabla-prop]');
+    function dibujarProp() {
+      var n = Number(selLargo.value);
+      var filasP = ['plan', 'daily', 'rev', 'retro'].map(function (ev) {
+        var calc = ev === 'daily' ? 'no se reduce' : fmtMin(MAX_MES[ev]) + ' × ' + n + '/4';
+        return '<tr><th scope="row">' + NOMBRE_EV[ev] + '</th><td class="centro">' + fmtMin(MAX_MES[ev]) + '</td><td>' + calc + '</td><td class="centro"><strong>' + fmtMin(maxProp(ev, n)) + '</strong></td></tr>';
+      }).join('');
+      tablaProp.innerHTML = '<thead><tr><th scope="col">Evento</th><th scope="col" class="centro">Máximo de la Guía (Sprint de 1 mes)</th><th scope="col">Cálculo</th><th scope="col" class="centro">Máximo para ' + n + (n === 1 ? ' semana' : ' semanas') + '</th></tr></thead><tbody>' + filasP + '</tbody>';
+      Curso.almacen.guardar('s06-largo', n);
+    }
+    selLargo.value = String(Curso.almacen.leer('s06-largo', 1));
+    selLargo.addEventListener('change', dibujarProp);
+    dibujarProp();
+
+    var CHARTER_CAL = { plan: { dia: 0, min: 120 }, daily: { dias: [1, 2, 3, 4], min: 15 }, rev: { dia: 6, min: 60 }, retro: { dia: 6, min: 45 } };
+    var VACIO_CAL = { plan: { dia: -1, min: 0 }, daily: { dias: [], min: 0 }, rev: { dia: -1, min: 0 }, retro: { dia: -1, min: 0 } };
+    var CLAVE_CAL = 's06-calendario';
+    var cal = Curso.almacen.leer(CLAVE_CAL, null) || JSON.parse(JSON.stringify(VACIO_CAL));
+    var controles = document.querySelector('[data-controles-ev]');
+    var semanaCal = document.querySelector('[data-semana-cal]');
+    var retroCal = document.querySelector('[data-cal-retro]');
+    var tablaComp = document.querySelector('[data-cal-comparar]');
+
+    function guardarCal() { Curso.almacen.guardar(CLAVE_CAL, cal); }
+
+    function selectorDia(ev, etiqueta) {
+      var id = 'dia-' + ev;
+      var sel = el('select', { id: id });
+      sel.appendChild(el('option', { value: '-1', texto: '— sin programar —' }));
+      DIAS_LARGOS.forEach(function (d, i) { sel.appendChild(el('option', { value: String(i), texto: d })); });
+      sel.value = String(cal[ev].dia);
+      sel.addEventListener('change', function () { cal[ev].dia = Number(sel.value); guardarCal(); dibujarSemana(); });
+      return el('label', { for: id }, [document.createTextNode(etiqueta + ' '), sel]);
+    }
+    function entradaMin(ev) {
+      var id = 'min-' + ev;
+      var inp = el('input', { type: 'number', id: id, min: '0', max: '600', step: '5', inputmode: 'numeric' });
+      inp.value = cal[ev].min || '';
+      inp.addEventListener('input', function () { cal[ev].min = Math.max(0, Number(inp.value) || 0); guardarCal(); dibujarSemana(); });
+      return el('label', { for: id }, [document.createTextNode('Duración máxima (min) '), inp]);
+    }
+    function dibujarControles() {
+      controles.innerHTML = '';
+      ['plan', 'daily', 'rev', 'retro'].forEach(function (ev) {
+        var fs = el('fieldset', {}, [el('legend', { texto: NOMBRE_EV[ev] })]);
+        if (ev === 'daily') {
+          var cont = el('div', { class: 'dias-daily', role: 'group', 'aria-label': 'Días de la Daily Scrum' });
+          DIAS.forEach(function (d, i) {
+            var cb = el('input', { type: 'checkbox', 'aria-label': 'Daily Scrum el ' + DIAS_LARGOS[i] });
+            cb.checked = cal.daily.dias.indexOf(i) >= 0;
+            cb.addEventListener('change', function () {
+              cal.daily.dias = cal.daily.dias.filter(function (x) { return x !== i; });
+              if (cb.checked) cal.daily.dias.push(i);
+              cal.daily.dias.sort(); guardarCal(); dibujarSemana();
+            });
+            var lab = el('label', {}, [cb]); lab.appendChild(document.createTextNode(d));
+            cont.appendChild(lab);
+          });
+          fs.appendChild(el('span', { class: 'pequeno', texto: 'Días:' }));
+          fs.appendChild(cont);
+        } else {
+          fs.appendChild(selectorDia(ev, 'Día'));
+        }
+        fs.appendChild(entradaMin(ev));
+        controles.appendChild(fs);
+      });
+    }
+
+    function excede(ev) { return cal[ev].min > maxProp(ev, 1); }
+    function dibujarSemana() {
+      semanaCal.innerHTML = '';
+      DIAS_LARGOS.forEach(function (d, i) {
+        var col = el('div', { class: 'dia' }, [el('h4', { texto: d })]);
+        function tarjeta(ev) {
+          var m = cal[ev].min;
+          col.appendChild(el('div', { class: 'evento ev-' + ev + (excede(ev) ? ' excede' : '') }, [
+            el('strong', { texto: NOMBRE_EV[ev] }), el('br'), el('span', { texto: m ? fmtMin(m) + (excede(ev) ? ' ⚠' : '') : 'sin duración' })
+          ]));
+        }
+        if (cal.plan.dia === i) tarjeta('plan');
+        if (cal.daily.dias.indexOf(i) >= 0) tarjeta('daily');
+        if (cal.rev.dia === i) tarjeta('rev');
+        if (cal.retro.dia === i) tarjeta('retro');
+        semanaCal.appendChild(col);
+      });
+    }
+
+    function verificarCal() {
+      var out = [], errores = 0;
+      function E(t, x) { errores++; out.push(estado('error', t, x)); }
+      function A(t, x) { out.push(estado('aviso', t, x)); }
+      // Programación
+      if (cal.plan.dia < 0) E('Falta la Sprint Planning.', 'Sin Planning no hay Objetivo del Sprint ni Sprint Backlog.');
+      else if (cal.plan.dia !== 0) E('La Sprint Planning va el lunes.', 'La Planning <strong>inicia</strong> el Sprint. Si el Sprint va de lunes a domingo, la Planning es lo primero del lunes; ponerla el ' + DIAS_LARGOS[cal.plan.dia] + ' deja días sin plan.');
+      if (cal.rev.dia < 0) E('Falta la Sprint Review.', 'Sin Review, Rosa no inspecciona el Increment y el Product Backlog no se adapta.');
+      if (cal.retro.dia < 0) E('Falta la Sprint Retrospective.', 'Sin Retrospective el equipo no mejora su forma de trabajar.');
+      if (cal.rev.dia >= 0 && cal.retro.dia >= 0 && cal.retro.dia < cal.rev.dia) E('La Retrospective va después de la Review.', 'Primero se inspecciona el producto con los interesados (Review) y luego el equipo inspecciona cómo trabajó (Retrospective), que cierra el Sprint.');
+      if (cal.rev.dia >= 0 && cal.rev.dia < 5) A('La Review está muy temprano.', 'Si la Review es el ' + DIAS_LARGOS[cal.rev.dia] + ', el trabajo de los días siguientes no se revisa en este Sprint. El Charter la pone el domingo.');
+      if (cal.plan.dia >= 0 && cal.rev.dia >= 0 && cal.rev.dia === cal.plan.dia) E('Review y Planning el mismo día.', 'En un Sprint de lunes a domingo, la Review del mismo lunes en que empieza el Sprint no tiene Increment que mostrar.');
+      var ultimo = Math.max(cal.rev.dia, cal.retro.dia);
+      var dailyDespues = cal.daily.dias.filter(function (d) { return cal.retro.dia >= 0 && d > cal.retro.dia; });
+      if (dailyDespues.length) E('Hay Daily Scrum después de la Retrospective.', 'La Retrospective concluye el Sprint: después ya no hay Dailies de este Sprint.');
+      if (!cal.daily.dias.length) E('Falta la Daily Scrum.', 'Es diaria: los Developers inspeccionan el avance hacia el Objetivo del Sprint cada día.');
+      else if (cal.daily.dias.length < 4) A('Pocas Daily Scrum (' + cal.daily.dias.length + ').', 'La Daily es un evento de todos los días de trabajo. El Charter la programa de martes a viernes.');
+      if (cal.daily.dias.indexOf(cal.plan.dia) >= 0 && cal.plan.dia >= 0) A('Daily el mismo día de la Planning.', 'Es posible, pero el Charter la omite el lunes porque la Planning ya coordina el trabajo de ese día.');
+      // Duraciones
+      ['plan', 'daily', 'rev', 'retro'].forEach(function (ev) {
+        var m = cal[ev].min, max = maxProp(ev, 1);
+        if (!m) E('Falta la duración de la ' + NOMBRE_EV[ev] + '.', 'Cada evento tiene una duración máxima (<em>timebox</em>).');
+        else if (m > max) E(NOMBRE_EV[ev] + ': ' + fmtMin(m) + ' supera el máximo.', 'Para un Sprint de una semana el máximo proporcional es <strong>' + fmtMin(max) + '</strong>' + (ev === 'daily' ? ' (la Daily siempre dura 15 min).' : ' (' + fmtMin(MAX_MES[ev]) + ' para un mes ÷ 4).'));
+      });
+      // Carga total
+      var total = cal.plan.min + cal.daily.min * cal.daily.dias.length + cal.rev.min + cal.retro.min;
+      if (total) A('Tiempo máximo en eventos: ' + fmtMin(total) + ' por semana.', 'Compáralo con la dedicación del Charter (§7): 6 h por integrante a la semana. Recuerda que son <strong>máximos</strong>: un evento puede terminar antes.');
+      if (errores === 0) out.unshift(estado('ok', 'Calendario válido.', 'Planning al inicio, Daily cada día de trabajo, Review y Retrospective al final, y ninguna duración supera el máximo proporcional.'));
+      retroCal.innerHTML = '';
+      out.forEach(function (n) { retroCal.appendChild(n); });
+      dibujarComparacion();
+    }
+
+    function descr(ev, c) {
+      if (ev === 'daily') return c.daily.dias.length ? c.daily.dias.map(function (d) { return DIAS[d]; }).join(', ') + ' · ' + (c.daily.min ? fmtMin(c.daily.min) : '—') : '—';
+      return c[ev].dia >= 0 ? DIAS_LARGOS[c[ev].dia] + ' · ' + (c[ev].min ? fmtMin(c[ev].min) : '—') : '—';
+    }
+    function dibujarComparacion() {
+      var f = ['plan', 'daily', 'rev', 'retro'].map(function (ev) {
+        var ok = cal[ev].min && !excede(ev);
+        return '<tr><th scope="row">' + NOMBRE_EV[ev] + '</th><td class="centro">' + fmtMin(MAX_MES[ev]) + '</td><td class="centro">' + fmtMin(maxProp(ev, 1)) + '</td><td>' + descr(ev, cal) + ' ' + (cal[ev].min ? (ok ? '<span class="chip ok">dentro</span>' : '<span class="chip error">excede</span>') : '') + '</td><td>' + descr(ev, CHARTER_CAL) + '</td></tr>';
+      }).join('');
+      tablaComp.innerHTML = '<caption class="pequeno" style="text-align:left;caption-side:top;margin:.5rem 0">Comparación con el Charter v1.2, sección 16.3</caption><thead><tr><th scope="col">Evento</th><th scope="col" class="centro">Guía (1 mes)</th><th scope="col" class="centro">Proporcional (1 semana)</th><th scope="col">Tu calendario</th><th scope="col">Charter §16.3</th></tr></thead><tbody>' + f + '<tr><th scope="row">Sprint</th><td class="centro">1 mes</td><td class="centro">1 semana</td><td>lunes a domingo</td><td>lunes a domingo</td></tr></tbody>';
+    }
+
+    document.querySelector('[data-accion="verificar-cal"]').addEventListener('click', verificarCal);
+    document.querySelector('[data-accion="charter-cal"]').addEventListener('click', function () {
+      cal = JSON.parse(JSON.stringify(CHARTER_CAL)); guardarCal(); dibujarControles(); dibujarSemana(); verificarCal();
+      retroCal.insertBefore(estado('aviso', 'Nota del Charter.', 'La sección 16.3 permite hacer la Review «el domingo, o el lunes antes de la Planning». Aquí se cargó la opción del domingo, que deja la Review y la Retrospective dentro del Sprint.'), retroCal.firstChild);
+    });
+    document.querySelector('[data-accion="limpiar-cal"]').addEventListener('click', function () {
+      cal = JSON.parse(JSON.stringify(VACIO_CAL)); Curso.almacen.borrar(CLAVE_CAL);
+      dibujarControles(); dibujarSemana(); retroCal.innerHTML = ''; tablaComp.innerHTML = '';
+    });
+    dibujarControles();
+    dibujarSemana();
+
+    // =====================================================================
+    // 4. Simulador C · Sustentación
+    // =====================================================================
+    // 4a. Ensayo de los 10 minutos (bloques del guion-sustentacion-u1.md)
+    var BLOQUES = [
+      { ini: 0, fin: 90, q: 'Bruno', t: 'Problema y propósito (§1–2)' },
+      { ini: 90, fin: 180, q: 'Ana', t: 'Objetivos SMART y trazabilidad (§3 + matriz v1.1)' },
+      { ini: 180, fin: 270, q: 'Carla', t: 'Alcance, EDT y control de cambios (§4–5, SC-001)' },
+      { ini: 270, fin: 360, q: 'Elena', t: 'Estimación, presupuesto y riesgos (§9–10)' },
+      { ini: 360, fin: 420, q: 'Diego', t: 'Hitos y plan de comunicación (§6 y §15)' },
+      { ini: 420, fin: 540, q: 'Ana y Bruno', t: 'Marco Scrum previsto (§16)' },
+      { ini: 540, fin: 600, q: 'Bruno', t: 'Observaciones levantadas' }
+    ];
+    var TOTAL_EXPO = 600;
+    var listaB = document.querySelector('[data-bloques-guion]');
+    var relojExpo = document.querySelector('[data-reloj-expo]');
+    var medExpo = document.querySelector('[data-medidor-expo]');
+    var estExpo = document.querySelector('[data-estado-expo]');
+    var btnExpo = document.querySelector('[data-accion="expo-iniciar"]');
+    BLOQUES.forEach(function (b) {
+      listaB.appendChild(el('li', {}, [el('span', { class: 'min', texto: fmtReloj(b.ini) }), el('span', { texto: b.q + ' · ' + b.t })]));
+    });
+    var expo = { corriendo: false, acumulado: 0, desde: 0, timer: null, bloque: -1, avisos: {} };
+    function segExpo() { return expo.acumulado + (expo.corriendo ? (Date.now() - expo.desde) / 1000 : 0); }
+    function pintarExpo() {
+      var t = Math.min(segExpo(), TOTAL_EXPO);
+      relojExpo.textContent = fmtReloj(t);
+      relojExpo.classList.toggle('alerta', t >= 540);
+      medExpo.style.width = (t / TOTAL_EXPO * 100) + '%';
+      var idx = -1;
+      BLOQUES.forEach(function (b, i) { if (t >= b.ini && t < b.fin) idx = i; });
+      if (t >= TOTAL_EXPO) idx = BLOQUES.length;
+      Array.prototype.forEach.call(listaB.children, function (li, i) {
+        li.classList.toggle('actual', i === idx);
+        li.classList.toggle('hecho', i < idx);
+        if (i === idx) li.setAttribute('aria-current', 'step'); else li.removeAttribute('aria-current');
+      });
+      if (idx !== expo.bloque) {
+        expo.bloque = idx;
+        if (idx >= 0 && idx < BLOQUES.length && (expo.corriendo || t > 0)) estExpo.textContent = 'Ahora: ' + BLOQUES[idx].q + ' · ' + BLOQUES[idx].t + '.';
+      }
+      if (t >= 540 && t < TOTAL_EXPO && !expo.avisos.uno) { expo.avisos.uno = true; estExpo.textContent = 'Queda 1 minuto. ' + estExpo.textContent; }
+      if (t >= TOTAL_EXPO) {
+        if (!expo.avisos.fin) { expo.avisos.fin = true; estExpo.textContent = 'Tiempo: terminan los 10 minutos. Empiezan las preguntas del jurado.'; }
+        pararExpo();
+      }
+    }
+    function pararExpo() {
+      if (expo.corriendo) { expo.acumulado = segExpo(); expo.corriendo = false; }
+      clearInterval(expo.timer); expo.timer = null;
+      btnExpo.textContent = segExpo() >= TOTAL_EXPO ? 'Terminado' : 'Reanudar';
+      btnExpo.disabled = segExpo() >= TOTAL_EXPO;
+    }
+    btnExpo.addEventListener('click', function () {
+      if (expo.corriendo) { pararExpo(); estExpo.textContent = 'En pausa.'; return; }
+      expo.corriendo = true; expo.desde = Date.now();
+      btnExpo.textContent = 'Pausar';
+      expo.timer = setInterval(pintarExpo, 250);
+      pintarExpo();
+    });
+    document.querySelector('[data-accion="expo-saltar"]').addEventListener('click', function () {
+      var t = segExpo();
+      var sig = BLOQUES.filter(function (b) { return b.ini > t; })[0];
+      var destino = sig ? sig.ini : TOTAL_EXPO;
+      expo.acumulado = destino; if (expo.corriendo) expo.desde = Date.now();
+      pintarExpo();
+    });
+    document.querySelector('[data-accion="expo-reiniciar"]').addEventListener('click', function () {
+      clearInterval(expo.timer);
+      expo = { corriendo: false, acumulado: 0, desde: 0, timer: null, bloque: -1, avisos: {} };
+      btnExpo.textContent = 'Iniciar'; btnExpo.disabled = false;
+      estExpo.textContent = 'Reiniciado. Pulsa «Iniciar» cuando estén listos.';
+      pintarExpo();
+    });
+    pintarExpo();
+
+    // 4b. Preguntas del jurado
+    var PREGUNTAS = [
+      { id: 'p1', tema: 'Scrum Team', q: '¿Por qué la patrocinadora no es la Product Owner?', quien: 'Ana',
+        r: 'Porque el PO debe estar disponible para el equipo y ordenar el Product Backlog semana a semana; Rosa no tiene ese tiempo. Ana la representa, ya era el enlace con ella (§7) y valida con ella cada semana. Rosa es la principal stakeholder y participa en la Sprint Review.' },
+      { id: 'p2', tema: 'Eventos', q: '¿Por qué Sprints de una semana?', quien: 'Bruno',
+        r: 'Para cerrar y abrir un Sprint en cada sesión de clase y recibir retroalimentación frecuente con pocas horas disponibles por semana (6 h por integrante, §7).' },
+      { id: 'p3', tema: 'Eventos', q: '¿De dónde salen las duraciones de los eventos de la sección 16.3?', quien: 'Bruno',
+        r: 'De los máximos de la Guía para un Sprint de un mes (8 h, 15 min, 4 h, 3 h) reducidos en proporción a una semana: 2 h, 15 min, 1 h y 45 min. La Daily no se reduce. Son máximos: un evento puede durar menos.' },
+      { id: 'p4', tema: 'Artefactos', q: '¿Qué compromiso tiene cada artefacto en su Charter?', quien: 'Ana',
+        r: 'Product Backlog → Objetivo del Producto; Sprint Backlog → Objetivo del Sprint (se define en cada Sprint Planning); Increment → Definición de Terminado (preliminar). Están en la §16.2.' },
+      { id: 'p5', tema: 'Artefactos', q: 'Lean su Objetivo del Producto. ¿Cómo se relaciona con el Charter?', quien: 'Ana',
+        r: '«Que el Minimarket El Puente registre cada venta con su stock actualizado al instante y decida sus compras con datos, antes de abrir nuevas cajas en 2028». Es el propósito de la §1 convertido en la meta hacia la que se ordena el Product Backlog.' },
+      { id: 'p6', tema: 'Artefactos', q: 'Su Definición de Terminado dice «preliminar». ¿Está incompleta?', quien: 'Elena',
+        r: 'Es intencional y está registrado como OB-06: se revisará al definir el proceso Scrum en la semana 7. Ya es verificable: PR aprobado, criterios de aceptación verificados, documentación actualizada y sin defectos críticos abiertos.' },
+      { id: 'p7', tema: 'Scrum Team', q: '¿Puede Bruno ser Scrum Master y Product Owner a la vez?', quien: 'Bruno',
+        r: 'En el curso, no: el PO decide qué conviene construir y el SM cuida cómo trabaja el equipo. Si la misma persona prioriza y facilita, nadie equilibra sus decisiones. Por eso el Charter las separa en Ana y Bruno.' },
+      { id: 'p8', tema: 'Calendario', q: '¿Por qué el primer Sprint empieza el 10/05 y no ya?', quien: 'Ana',
+        r: 'Porque el Sprint necesita un Product Backlog ordenado; se arma con las historias de usuario de la semana 8 y el hito H3 (Product Backlog listo) es el 10/05/2027, el día en que empieza el Sprint 1 (§16.4).' },
+      { id: 'p9', tema: 'Objetivos', q: '¿Cómo saben que OE-3 se cumplió?', quien: 'Ana',
+        r: 'Midiendo el cierre de caja con el reporte del día: hoy toma 40 minutos y la meta es ≤ 10 minutos. Antes de OB-01, el indicador medía la tecnología (reporte en ≤ 5 s), no el beneficio.' },
+      { id: 'p10', tema: 'Riesgos', q: '¿Qué pasa si la conexión a internet falla?', quien: 'Carla',
+        r: 'Se activa el plan B de R-05 (puntaje 15, el más alto): servidor en la red local del minimarket. Antes se mide la conexión en caja 3 días seguidos.' },
+      { id: 'p11', tema: 'Alcance', q: '¿Dónde está el mantenimiento del sistema?', quien: 'Bruno',
+        r: 'Fuera del alcance (§4 y §12). El minimarket opera el sistema con el manual de usuario; si necesita mantenimiento o evolución, será un proyecto nuevo.' },
+      { id: 'p12', tema: 'Observaciones', q: '¿Alguna observación de la semana 5 cambió el alcance?', quien: 'Bruno',
+        r: 'No. OB-01 a OB-05 mejoraron la calidad del Charter sin agregar ni quitar requerimientos, entregables ni fechas; por eso no requirieron solicitud de cambio y la línea base sigue siendo LB-01.1.' },
+      { id: 'p13', tema: 'Alcance', q: '¿Cómo entró el registro de clientes al alcance?', quien: 'Carla',
+        r: 'Por la solicitud de cambio SC-001, aprobada por el comité, que agregó RF-11, RF-12 y RNF-07 y generó la línea base LB-01.1. No entró «por un mensaje de voz».' },
+      { id: 'p14', tema: 'Scrum', q: '¿Qué diferencia hay entre el SWEBOK y Scrum?', quien: 'Elena',
+        r: 'El SWEBOK es el cuerpo de conocimiento de la profesión (18 áreas); Scrum es un marco de trabajo para organizar al equipo. Scrum se estudia dentro de Modelos y métodos y aporta a la Gestión del proyecto.' },
+      { id: 'p15', tema: 'Eventos', q: '¿Quiénes participan en la Daily Scrum?', quien: 'Diego',
+        r: 'Los Developers: Carla, Diego y Elena. Ana y Bruno asisten si hace falta (§16.3). Dura 15 minutos, de martes a viernes a las 21:00.' }
+    ];
+    var CLAVE_P = 's06-sustentacion';
+    var reg = Curso.almacen.leer(CLAVE_P, { vistas: [], ok: 0, medio: 0, no: 0 });
+    var selT = document.querySelector('[data-tiempo-resp]');
+    var pPreg = document.querySelector('[data-pregunta]');
+    var pTema = document.querySelector('[data-tema-preg]');
+    var relojR = document.querySelector('[data-reloj-resp]');
+    var medR = document.querySelector('[data-medidor-resp]');
+    var estR = document.querySelector('[data-estado-resp]');
+    var cajaModelo = document.querySelector('[data-modelo]');
+    var autoeval = document.querySelector('[data-autoeval]');
+    var btnPausa = document.querySelector('[data-accion="pausar-resp"]');
+    var btnModelo = document.querySelector('[data-accion="ver-modelo"]');
+    var marcador = document.querySelector('[data-marcador]');
+    var resp = { actual: null, total: 60, restante: 60, corriendo: false, desde: 0, timer: null, aviso: false };
+
+    function restanteR() { return resp.corriendo ? resp.restante - (Date.now() - resp.desde) / 1000 : resp.restante; }
+    function pintarR() {
+      var r = Math.max(0, restanteR());
+      relojR.textContent = fmtReloj(r);
+      relojR.classList.toggle('alerta', r <= 10);
+      medR.style.width = (r / resp.total * 100) + '%';
+      if (resp.corriendo && r <= 10 && !resp.aviso) { resp.aviso = true; estR.textContent = 'Quedan 10 segundos: cierra con la evidencia.'; }
+      if (resp.corriendo && r <= 0) {
+        resp.restante = 0; resp.corriendo = false; clearInterval(resp.timer);
+        estR.textContent = 'Tiempo. Compara tu respuesta con la respuesta modelo.';
+        btnPausa.disabled = true; mostrarModelo();
+      }
+    }
+    function mostrarModelo() {
+      if (!resp.actual) return;
+      cajaModelo.innerHTML = '';
+      cajaModelo.appendChild(el('div', { class: 'respuesta-modelo' }, [
+        el('strong', { texto: 'Respuesta modelo (responde ' + resp.actual.quien + ' en el caso guía): ' }),
+        el('span', { texto: resp.actual.r })
+      ]));
+      autoeval.classList.remove('oculto');
+      btnModelo.disabled = true;
+    }
+    function dibujarMarcador() {
+      var total = reg.ok + reg.medio + reg.no;
+      marcador.innerHTML = '';
+      marcador.appendChild(el('p', { html: '<strong>Tus resultados:</strong> ' + total + (total === 1 ? ' respuesta evaluada' : ' respuestas evaluadas') + ' · preguntas vistas: ' + reg.vistas.length + ' de ' + PREGUNTAS.length + '.' }));
+      marcador.appendChild(el('p', {}, [
+        el('span', { class: 'chip ok', texto: 'Con evidencia: ' + reg.ok }), document.createTextNode(' '),
+        el('span', { class: 'chip aviso', texto: 'A medias: ' + reg.medio }), document.createTextNode(' '),
+        el('span', { class: 'chip error', texto: 'No la supe: ' + reg.no })
+      ]));
+      if (total >= 5) {
+        var pct = Math.round(reg.ok / total * 100);
+        marcador.appendChild(estado(pct >= 70 ? 'ok' : 'aviso', pct + ' % con evidencia.', pct >= 70 ? 'Estás listo para el jurado.' : 'Repasa las respuestas que fallaste y vuelve a sortear.'));
+      }
+    }
+    document.querySelector('[data-accion="sortear"]').addEventListener('click', function () {
+      var pendientes = PREGUNTAS.filter(function (p) { return reg.vistas.indexOf(p.id) < 0; });
+      if (!pendientes.length) { reg.vistas = []; pendientes = PREGUNTAS.slice(); estR.textContent = 'Ya viste todas las preguntas: empieza una nueva vuelta.'; }
+      var p = pendientes[Math.floor(Math.random() * pendientes.length)];
+      reg.vistas.push(p.id); Curso.almacen.guardar(CLAVE_P, reg);
+      clearInterval(resp.timer);
+      resp = { actual: p, total: Number(selT.value), restante: Number(selT.value), corriendo: true, desde: Date.now(), timer: null, aviso: false };
+      pTema.textContent = 'Tema: ' + p.tema;
+      pPreg.textContent = p.q;
+      cajaModelo.innerHTML = '';
+      autoeval.classList.add('oculto');
+      btnPausa.disabled = false; btnPausa.textContent = 'Pausar';
+      btnModelo.disabled = false;
+      estR.textContent = 'El tiempo corre.';
+      resp.timer = setInterval(pintarR, 250);
+      pintarR(); dibujarMarcador();
+    });
+    btnPausa.addEventListener('click', function () {
+      if (resp.corriendo) {
+        resp.restante = restanteR(); resp.corriendo = false; clearInterval(resp.timer);
+        btnPausa.textContent = 'Reanudar'; estR.textContent = 'En pausa.';
+      } else if (resp.actual && resp.restante > 0) {
+        resp.corriendo = true; resp.desde = Date.now(); resp.timer = setInterval(pintarR, 250);
+        btnPausa.textContent = 'Pausar'; estR.textContent = 'El tiempo corre.';
+      }
+    });
+    btnModelo.addEventListener('click', function () {
+      if (resp.corriendo) { resp.restante = restanteR(); resp.corriendo = false; clearInterval(resp.timer); btnPausa.disabled = true; estR.textContent = 'Reloj detenido.'; }
+      pintarR(); mostrarModelo();
+    });
+    Array.prototype.forEach.call(autoeval.querySelectorAll('[data-nota]'), function (b) {
+      b.addEventListener('click', function () {
+        reg[b.getAttribute('data-nota')]++; Curso.almacen.guardar(CLAVE_P, reg);
+        autoeval.classList.add('oculto');
+        estR.textContent = 'Anotado. Sortea la siguiente pregunta.';
+        dibujarMarcador();
+      });
+    });
+    var btnReiniciarP = document.querySelector('[data-accion="reiniciar-preg"]');
+    var confirmarP = false, timerConf = null;
+    btnReiniciarP.addEventListener('click', function () {
+      if (!confirmarP) {
+        confirmarP = true; btnReiniciarP.textContent = '¿Seguro? Pulsa otra vez para borrar';
+        timerConf = setTimeout(function () { confirmarP = false; btnReiniciarP.textContent = 'Reiniciar mis resultados'; }, 4000);
+        return;
+      }
+      clearTimeout(timerConf); confirmarP = false; btnReiniciarP.textContent = 'Reiniciar mis resultados';
+      reg = { vistas: [], ok: 0, medio: 0, no: 0 }; Curso.almacen.borrar(CLAVE_P);
+      estR.textContent = 'Resultados borrados.';
+      dibujarMarcador();
+    });
+    selT.addEventListener('change', function () { if (!resp.actual) { resp.total = resp.restante = Number(selT.value); pintarR(); } });
+    pintarR();
+    dibujarMarcador();
+
+    // =====================================================================
+    // 5. Quiz
+    // =====================================================================
+    Curso.quiz(document.querySelector('[data-quiz]'), {
+      semana: SEMANA,
+      preguntas: [
+        { texto: '¿Cuál es el compromiso del <strong>Sprint Backlog</strong>?',
+          opciones: ['El Objetivo del Producto', 'El Objetivo del Sprint', 'La Definición de Terminado', 'El Project Charter'],
+          correcta: 1, explicacion: 'Product Backlog → Objetivo del Producto; Sprint Backlog → <strong>Objetivo del Sprint</strong>; Increment → Definición de Terminado.' },
+        { texto: 'En el caso guía, ¿qué lugar ocupa Rosa, la patrocinadora?',
+          opciones: ['Es la Product Owner, porque es la dueña del negocio', 'Es la Scrum Master, porque aprueba los cambios', 'No es parte del Scrum Team: es stakeholder y participa en la Sprint Review', 'Es Developer, porque usará el sistema'],
+          correcta: 2, explicacion: 'Rosa no tiene tiempo para ordenar el backlog cada semana; Ana es la PO y la representa. Rosa es la principal interesada (§16.1).' },
+        { texto: 'La Guía fija 8 h como máximo de la Sprint Planning en un Sprint de un mes. Con la regla proporcional del Equipo Puente, ¿cuál es el máximo para un Sprint de una semana?',
+          opciones: ['15 minutos', '1 hora', '2 horas', '8 horas'],
+          correcta: 2, explicacion: '8 h ÷ 4 = <strong>2 h</strong>. Igual: Review 4 h → 1 h y Retrospective 3 h → 45 min. La Daily Scrum se queda en 15 min.' },
+        { texto: '¿Cuál de estos <strong>no</strong> es un evento de Scrum?',
+          opciones: ['Sprint', 'Daily Scrum', 'Product Backlog', 'Sprint Retrospective'],
+          correcta: 2, explicacion: 'El Product Backlog es un <strong>artefacto</strong>. Los cinco eventos son Sprint, Sprint Planning, Daily Scrum, Sprint Review y Sprint Retrospective.' },
+        { texto: '¿Por qué el Sprint 1 del caso guía empieza el 10/05/2027 y no en la semana 6?',
+          opciones: ['Porque la Guía exige esperar un mes después del Charter', 'Porque primero se necesita un Product Backlog ordenado (hito H3), armado con las historias de usuario de la semana 8', 'Porque Rosa todavía no firma el Charter', 'Porque los Sprints solo empiezan a inicio de mes'],
+          correcta: 1, explicacion: 'Sin Product Backlog no hay de dónde elegir el trabajo del Sprint. El hito H3 (Product Backlog listo) es el 10/05/2027, el mismo día que empieza el Sprint 1.' }
+      ]
+    });
+  })();
+  </script>
+</body>
+</html>
