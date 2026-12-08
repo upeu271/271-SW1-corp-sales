@@ -15,4 +15,7 @@ Plantillas listas para copiar al repositorio de tu equipo. Cada una trae instruc
 | [Plan de gestión de la configuración](plan-gcs.md) | S3 | `proyecto/03-configuracion/plan-gcs.md` |
 | [Solicitud de cambio](solicitud-cambio.md) | S3 | `proyecto/03-configuracion/solicitudes/SC-NNN.md` |
 | [Enunciado de trabajo](enunciado-trabajo.md) | S3 | `proyecto/02-requerimientos/enunciado-trabajo.md` |
+| [Project Charter](project-charter.md) | S4 | `proyecto/04-charter/project-charter.md` |
+| [Estructura de desglose del trabajo (EDT)](edt.md) | S4 | `proyecto/04-charter/edt.md` |
+| [Registro de riesgos](registro-riesgos.md) | S4 | `proyecto/04-charter/riesgos.csv` |
 <!-- lista:plantillas -->
