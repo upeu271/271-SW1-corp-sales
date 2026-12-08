@@ -1,0 +1,12 @@
+%% Diagrama de contexto del Sistema de Ventas (semana 2)
+%% Muestra el sistema como una caja negra y quién interactúa con él.
+flowchart LR
+    G(["👤 Gerente<br/>(ADMIN)"])
+    S(["👤 Supervisora<br/>(SUPERVISOR)"])
+    V(["👤 Vendedor<br/>(VENDEDOR)"])
+    SV["🖥️ Sistema de Ventas<br/>Minimarket El Puente"]
+    G -- "catálogo, precios, usuarios, reportes" --> SV
+    S -- "anulaciones, reportes del día" --> SV
+    V -- "ventas, búsqueda de productos" --> SV
+    SV -- "total de la venta, stock disponible" --> V
+    SV -- "ventas por fecha, más vendidos" --> G

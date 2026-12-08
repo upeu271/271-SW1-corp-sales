@@ -1,0 +1,64 @@
+# Matriz de requerimientos
+
+| Campo | Valor |
+|---|---|
+| Proyecto | Sistema de Ventas del Minimarket El Puente |
+| Fuente de datos | [`matriz-requerimientos.csv`](matriz-requerimientos.csv) (la tabla de abajo es su vista legible) |
+| Fecha | 22/03/2027 (semana 2) |
+| Versión | 1.0 |
+
+**Prioridad (MoSCoW):** Must = imprescindible · Should = importante · Could = deseable · Won't = no en esta versión.
+
+> **Requerimiento ambiguo reformulado.** La patrocinadora pidió que el sistema sea "rápido y fácil de usar" (entrevista 01, P8). El equipo lo dividió en dos requerimientos verificables: **RNF-03** (rendimiento: 2 s o menos) y **RNF-04** (usabilidad: venta de 3 productos en 2 min o menos).
+
+## 1. Requerimientos funcionales
+
+| ID | Requerimiento | Categoría | Prioridad | Fuente | Necesidad | Criterio de aceptación | Estado |
+|---|---|---|---|---|---|---|---|
+| **RF-01** | Registrar, editar, listar y eliminar categorías de productos; no se elimina una categoría con productos | Catálogo | Must | Entrevista 01 (P5) | N-05 | Al eliminar una categoría con productos, el sistema lo impide y explica el motivo | Propuesto |
+| **RF-02** | Registrar, editar, listar y eliminar productos con nombre, precio, stock y categoría | Catálogo | Must | Entrevista 01 (observación) | N-05, N-02 | No se acepta precio ni stock negativo; todo producto tiene una categoría | Propuesto |
+| **RF-03** | Buscar productos por nombre o por categoría | Catálogo | Must | Observación en caja | N-01 | Al escribir 3 letras del nombre, aparecen los productos que las contienen | Propuesto |
+| **RF-04** | Registrar una venta con uno o más productos, calculando subtotales y total | Ventas | Must | Entrevista 01 (P1) | N-01 | El total es la suma de cantidad × precio de cada línea, sin intervención manual | Propuesto |
+| **RF-05** | Descontar el stock al registrar una venta y rechazarla si algún producto no tiene stock suficiente | Ventas | Must | Entrevista 01 (P2) | N-02 | Con stock 2 y una venta de 3 unidades, la venta se rechaza y el stock sigue en 2 | Propuesto |
+| **RF-06** | Anular una venta registrada, reponiendo el stock y guardando quién la anuló | Ventas | Should | Entrevista 01 (P6) | N-02, N-04 | Solo SUPERVISOR o ADMIN pueden anular; la venta queda en estado ANULADA | Propuesto |
+| **RF-07** | Consultar las ventas de un rango de fechas con su total | Reportes | Must | Entrevista 01 (P4) | N-03 | Las ventas anuladas no suman al total del rango | Propuesto |
+| **RF-08** | Mostrar los productos más vendidos en un periodo | Reportes | Should | Entrevista 01 (P4) | N-03 | Lista ordenada por cantidad vendida, de mayor a menor | Propuesto |
+| **RF-09** | Iniciar y cerrar sesión con usuario y contraseña | Seguridad | Must | Entrevista 01 (P5) | N-04 | Con credenciales incorrectas no se ingresa y no se indica cuál dato falló | Propuesto |
+| **RF-10** | Restringir las funciones según el rol del usuario (ADMIN, SUPERVISOR, VENDEDOR) | Seguridad | Must | Entrevista 01 (P6) | N-04 | Un VENDEDOR no ve las opciones de anular ventas ni de editar precios | Propuesto |
+
+## 2. Requerimientos no funcionales
+
+| ID | Requerimiento | Categoría | Prioridad | Fuente | Necesidad | Criterio de aceptación | Estado |
+|---|---|---|---|---|---|---|---|
+| **RNF-01** | Las contraseñas se almacenan con una función de hash; nunca en texto plano | Seguridad | Must | Equipo (buena práctica) | N-04 | Revisión de la tabla de usuarios: ninguna contraseña legible | Propuesto |
+| **RNF-02** | La sesión expira tras 30 minutos sin actividad | Seguridad | Should | Equipo (buena práctica) | N-04 | Tras 30 minutos inactivo, la siguiente acción pide iniciar sesión | Propuesto |
+| **RNF-03** | Registrar una venta responde en 2 segundos o menos (percentil 95) con 5 cajas simultáneas | Rendimiento | Must | Entrevista 01 (P7 y P8) | N-01 | Prueba con 5 usuarios simultáneos: 95 % de las ventas en 2 s o menos | Propuesto |
+| **RNF-04** | Un vendedor nuevo, tras 15 minutos de capacitación, registra una venta de 3 productos en 2 minutos o menos | Usabilidad | Should | Entrevista 01 (P8) | N-01 | Prueba con un vendedor que no usó el sistema: 2 min o menos | Propuesto |
+| **RNF-05** | La venta y el descuento de stock se guardan juntos o no se guarda nada (operación atómica) | Integridad | Must | Equipo (análisis de RF-05) | N-02 | Si falla el descuento de stock, la venta no queda registrada | Propuesto |
+| **RNF-06** | Funciona en las versiones actuales de Chrome y Edge en pantallas desde 1366 px y en tabletas de 10 pulgadas | Compatibilidad | Could | Entrevista 01 (P7) | N-01 | Prueba visual en los tres dispositivos sin desplazamiento horizontal | Propuesto |
+
+## 3. Trazabilidad necesidad → requerimiento
+
+Cada necesidad del [problema de negocio](problema.md) debe estar cubierta por al menos un requerimiento, y cada requerimiento debe tener una necesidad que lo justifique.
+
+| Requerimiento | N-01 | N-02 | N-03 | N-04 | N-05 |
+|---|:---:|:---:|:---:|:---:|:---:|
+| RF-01 |  |  |  |  | ● |
+| RF-02 |  | ● |  |  | ● |
+| RF-03 | ● |  |  |  |  |
+| RF-04 | ● |  |  |  |  |
+| RF-05 |  | ● |  |  |  |
+| RF-06 |  | ● |  | ● |  |
+| RF-07 |  |  | ● |  |  |
+| RF-08 |  |  | ● |  |  |
+| RF-09 |  |  |  | ● |  |
+| RF-10 |  |  |  | ● |  |
+| RNF-01 |  |  |  | ● |  |
+| RNF-02 |  |  |  | ● |  |
+| RNF-03 | ● |  |  |  |  |
+| RNF-04 | ● |  |  |  |  |
+| RNF-05 |  | ● |  |  |  |
+| RNF-06 | ● |  |  |  |  |
+| **Cobertura** | 5 | 4 | 2 | 5 | 2 |
+
+**Resumen:** 10 requerimientos funcionales y 6 no funcionales; 11 con prioridad Must. Ninguna necesidad queda sin cubrir.
