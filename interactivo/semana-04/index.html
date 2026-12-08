@@ -1,0 +1,1159 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Semana 4 · Operaciones, Mantenimiento y Project Charter · SW1 Sistema de Ventas</title>
+  <meta name="description" content="Recorre el camino del problema al Project Charter, construye el Charter de tu proyecto paso a paso, explora la EDT del caso guía y mueve riesgos en una matriz de probabilidad por impacto.">
+  <link rel="stylesheet" href="../assets/curso.css">
+  <style>
+    /* ---- Constructor de Charter ---- */
+    .asistente-pasos { display: flex; flex-wrap: wrap; gap: .3rem; margin-bottom: 1rem; padding: 0; list-style: none; }
+    .asistente-pasos button {
+      font: inherit; font-size: .8rem; padding: .25rem .6rem; min-height: 32px; border-radius: 999px;
+      border: 1px solid var(--borde); background: var(--superficie); color: var(--texto-suave); cursor: pointer;
+    }
+    .asistente-pasos button[aria-current="step"] { background: var(--acento); border-color: var(--acento); color: var(--acento-texto); }
+    .asistente-pasos button.con-error { border-color: var(--error); }
+    .asistente-pasos button.completo { border-color: var(--ok); color: var(--texto); }
+    .ayuda { font-size: .82rem; color: var(--texto-suave); margin: 0; }
+    .fila-oe { border: 1px solid var(--borde); border-radius: 8px; padding: .6rem; margin-bottom: .6rem; background: var(--superficie-2); }
+    .fila-oe .campo { margin-bottom: .5rem; }
+    .fila-oe h4 { margin: 0 0 .4rem; font-size: .95rem; display: flex; justify-content: space-between; align-items: center; gap: .5rem; }
+    .dos-col { display: grid; gap: .5rem; grid-template-columns: 1fr 1fr; }
+    @media (max-width: 520px) { .dos-col { grid-template-columns: 1fr; } }
+    .vista-md { max-height: 520px; overflow: auto; white-space: pre-wrap; word-break: break-word; font-size: .8rem; }
+    .barra-acciones { display: flex; flex-wrap: wrap; gap: .4rem; margin: .6rem 0; }
+    .validaciones { margin-top: .75rem; }
+    .validaciones .estado { margin-bottom: .4rem; font-size: .9rem; }
+    .calculo { font-family: var(--mono); font-size: .85rem; background: var(--superficie-2); padding: .5rem .7rem; border-radius: 8px; }
+    /* ---- Árbol EDT ---- */
+    .arbol, .arbol ul { list-style: none; margin: 0; padding: 0; }
+    .arbol ul { padding-left: 1.1rem; border-left: 1px dashed var(--borde); margin-left: .55rem; }
+    .arbol [role="treeitem"] { outline: none; }
+    .arbol .rotulo {
+      display: flex; gap: .4rem; align-items: center; padding: .3rem .45rem; margin: .1rem 0; border-radius: 6px; cursor: pointer;
+      border: 1px solid transparent; font-size: .92rem;
+    }
+    .arbol .rotulo:hover { border-color: var(--borde); }
+    .arbol [role="treeitem"]:focus-visible > .rotulo { outline: 3px solid var(--acento); outline-offset: 1px; }
+    .arbol [aria-selected="true"] > .rotulo { background: var(--acento-suave); border-color: var(--acento); }
+    .arbol .flechita { width: 1rem; display: inline-block; color: var(--texto-suave); font-family: var(--mono); }
+    .arbol .codigo { font-family: var(--mono); font-size: .8rem; color: var(--texto-suave); }
+    .arbol [aria-expanded="false"] > ul { display: none; }
+    .dl-dic { display: grid; grid-template-columns: max-content 1fr; gap: .3rem .8rem; margin: 0; font-size: .92rem; }
+    .dl-dic dt { font-weight: 700; color: var(--texto-suave); }
+    .dl-dic dd { margin: 0; }
+    /* ---- Matriz de riesgos ---- */
+    table.matriz-riesgos { border-collapse: separate; border-spacing: 3px; width: 100%; min-width: 420px; table-layout: fixed; }
+    table.matriz-riesgos th { font-size: .8rem; background: var(--superficie-2); border-radius: 6px; padding: .3rem; }
+    table.matriz-riesgos td { border-radius: 6px; padding: .25rem; height: 62px; vertical-align: top; border: 1px solid var(--borde); }
+    table.matriz-riesgos .valor { display: block; font-size: .7rem; color: var(--texto-suave); text-align: right; }
+    .ficha-riesgo {
+      font: inherit; font-size: .72rem; font-weight: 700; padding: .05rem .35rem; margin: .1rem; min-height: 24px;
+      border-radius: 6px; border: 1px solid var(--texto-suave); background: var(--superficie); color: var(--texto); cursor: pointer;
+    }
+    .ficha-riesgo.propio { border-style: dashed; }
+    .ficha-riesgo.movido { border-color: var(--acento); }
+    tr.resaltado td { background: var(--acento-suave); }
+    .leyenda-niveles { display: flex; flex-wrap: wrap; gap: .5rem; font-size: .82rem; margin: .5rem 0; }
+    .leyenda-niveles span { padding: .1rem .5rem; border-radius: 6px; border: 1px solid var(--borde); }
+    .eje-titulo { font-size: .8rem; font-weight: 700; color: var(--texto-suave); }
+    table.tabla select { min-height: 34px; padding: .1rem .3rem; }
+  </style>
+</head>
+<body>
+  <a class="saltar" href="#principal">Saltar al contenido</a>
+
+  <header class="barra">
+    <div class="contenedor">
+      <a class="marca" href="../index.html">SW1 · <span>Sistema de Ventas</span></a>
+      <a class="boton chico" data-enlace="guia" href="#">📘 Guía</a>
+      <button class="boton chico" type="button" data-accion="tema" aria-pressed="false">🌙 Oscuro</button>
+    </div>
+  </header>
+
+  <main id="principal" class="contenedor">
+    <div class="portada">
+      <span class="etiqueta">Unidad 1 · Semana 4 · <span data-dato="fecha"></span></span>
+      <h1>Operaciones, Mantenimiento y Project Charter</h1>
+      <p>Sigue el camino que recorrió el Equipo Puente desde el enunciado del trabajo hasta el Charter listo para firmar. Luego construye el Charter de tu proyecto con validaciones, explora la EDT del caso y mueve los riesgos en la matriz de probabilidad × impacto.</p>
+      <div class="acciones">
+        <a class="boton primario" data-enlace="guia" href="#">Abrir la guía paso a paso</a>
+        <a class="boton" data-enlace="rama" href="#">Ver los artefactos de la rama <code>semana-04</code></a>
+      </div>
+    </div>
+
+    <!-- ===================== 0. Antes: operaciones y mantenimiento ===================== -->
+    <section id="despues" aria-labelledby="t-despues">
+      <h2 id="t-despues">Antes de empezar: ¿y después de la entrega?</h2>
+      <p class="bajada">SWEBOK v4.0 dedica dos áreas a la vida del software después de entregarlo. En este curso solo las conoces: no generan artefactos y el Charter las deja fuera del alcance (sección 12).</p>
+      <div class="rejilla-2">
+        <div class="tarjeta">
+          <h3>KA 6 · Operaciones <span class="chip error">nueva en v4.0</span></h3>
+          <p>Poner el software en funcionamiento y mantenerlo operando: planificar la operación, preparar ambientes, desplegar versiones, monitorear, atender incidentes y respaldar y recuperar datos.</p>
+          <h3>KA 7 · Mantenimiento</h3>
+          <p>Las modificaciones después de la entrega, en cuatro categorías:</p>
+          <div class="tabla-marco">
+            <table class="tabla">
+              <thead><tr><th scope="col">Categoría</th><th scope="col">Ejemplo hipotético en el minimarket</th></tr></thead>
+              <tbody>
+                <tr><td><strong>Correctivo</strong></td><td>El total del día suma una venta anulada: se corrige la falla.</td></tr>
+                <tr><td><strong>Adaptativo</strong></td><td>Una nueva obligación de comprobantes electrónicos exige conectar el sistema con otro servicio.</td></tr>
+                <tr><td><strong>Perfectivo</strong></td><td>La gerente pide un reporte nuevo de ventas por hora.</td></tr>
+                <tr><td><strong>Preventivo</strong></td><td>Se actualiza una biblioteca vulnerable antes de que alguien la explote.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div class="tarjeta">
+          <h3>Sección 12 del Charter del caso</h3>
+          <blockquote style="margin:0;padding-left:.8rem;border-left:4px solid var(--acento)">
+            <p>La <strong>operación</strong> diaria del sistema la asume el minimarket con el manual de usuario. El <strong>mantenimiento</strong> y la evolución del sistema quedan fuera del alcance de este proyecto: si la patrocinadora los necesita, se formularán como un proyecto nuevo.</p>
+          </blockquote>
+          <div class="estado aviso" style="margin-top:1rem"><span class="icono">💡</span><div><strong>¿Por qué escribirlo?</strong>Lo que no está escrito, cada interesado lo imagina a su manera. Esta sección evita que la patrocinadora suponga soporte gratuito después de la semana 16.</div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 1. Recorrido ===================== -->
+    <section id="recorrido" aria-labelledby="t-recorrido">
+      <h2 id="t-recorrido">1. Del problema al Charter, paso a paso</h2>
+      <p class="bajada">Diez pasos con los datos reales del Charter del Equipo Puente (rama <code>semana-04</code>). Avanza con los botones o con las flechas ← →.</p>
+
+      <div class="tarjeta" data-recorrido tabindex="0" aria-label="Recorrido paso a paso; usa las flechas izquierda y derecha">
+        <div class="diagrama-marco" role="region" aria-label="Diagrama del camino al Charter (desliza horizontalmente en pantallas pequeñas)" tabindex="0">
+          <svg class="diagrama" viewBox="0 0 900 250" role="img" aria-labelledby="svg-titulo svg-desc">
+            <title id="svg-titulo">Camino del enunciado del trabajo al Project Charter aprobado</title>
+            <desc id="svg-desc">Fila superior, de izquierda a derecha: enunciado del trabajo, propósito, objetivos, alcance y EDT. Fila inferior, de derecha a izquierda: hitos, equipo, presupuesto, riesgos y aprobación.</desc>
+            <g data-flechas></g>
+            <g data-nodos></g>
+            <g class="paquete" data-paquete>
+              <circle r="15" data-paquete-circulo></circle>
+              <text y="4" data-paquete-texto>PC</text>
+            </g>
+          </svg>
+        </div>
+        <div class="paso-panel" aria-live="polite">
+          <h3><span class="numero" data-paso-numero></span><span data-paso-titulo></span></h3>
+          <div data-paso-cuerpo></div>
+        </div>
+        <div class="controles-paso">
+          <button class="boton" type="button" data-paso="anterior">← Anterior</button>
+          <div class="puntos" data-paso-puntos aria-label="Ir a un paso"></div>
+          <button class="boton primario" type="button" data-paso="siguiente">Siguiente →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 2. Simulador A ===================== -->
+    <section id="constructor" aria-labelledby="t-constructor">
+      <h2 id="t-constructor">2. Simulador A · Constructor de Project Charter</h2>
+      <p class="bajada">Llena los 8 pasos con los datos de tu proyecto. Las validaciones te avisan de objetivos sin indicador, alcance sin exclusiones o paquetes redactados como actividades. Todo se guarda en este navegador; la vista previa en Markdown se puede copiar o descargar.</p>
+
+      <div class="barra-acciones">
+        <button class="boton chico" type="button" data-accion="ejemplo">📥 Cargar el ejemplo del caso guía</button>
+        <button class="boton chico" type="button" data-accion="vaciar">🗑️ Empezar en blanco</button>
+      </div>
+      <p class="pequeno" data-aviso-carga aria-live="polite"></p>
+
+      <div class="rejilla-2">
+        <div class="tarjeta">
+          <ol class="asistente-pasos" data-asistente-pasos aria-label="Pasos del constructor"></ol>
+          <form data-asistente-form onsubmit="return false" novalidate>
+            <h3 data-asistente-titulo></h3>
+            <p class="ayuda" data-asistente-ayuda></p>
+            <div data-asistente-campos style="margin-top:.75rem"></div>
+          </form>
+          <div class="validaciones" data-validaciones aria-live="polite"></div>
+          <div class="controles-paso">
+            <button class="boton" type="button" data-asistente="anterior">← Anterior</button>
+            <span class="pequeno" data-asistente-contador style="margin:0 auto"></span>
+            <button class="boton primario" type="button" data-asistente="siguiente">Siguiente →</button>
+          </div>
+        </div>
+        <div class="tarjeta">
+          <h3>Vista previa · <code>project-charter.md</code></h3>
+          <div data-resumen-validacion aria-live="polite"></div>
+          <div class="barra-acciones">
+            <button class="boton chico primario" type="button" data-accion="copiar">📋 Copiar Markdown</button>
+            <button class="boton chico" type="button" data-accion="descargar">⬇️ Descargar .md</button>
+          </div>
+          <p class="pequeno" data-aviso-copia aria-live="polite"></p>
+          <pre class="vista-md" data-vista-md tabindex="0" aria-label="Vista previa del Charter en Markdown"></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 3. Simulador B ===================== -->
+    <section id="edt" aria-labelledby="t-edt">
+      <h2 id="t-edt">3. Simulador B · EDT desplegable del caso guía</h2>
+      <p class="bajada">Es la EDT real de <code>proyecto/04-charter/edt.md</code>: 6 entregables y 16 paquetes de trabajo. Despliega y colapsa con el mouse o con el teclado (↑ ↓ para moverte, → para abrir, ← para cerrar, Inicio y Fin). Al seleccionar un paquete verás su diccionario.</p>
+      <div class="rejilla-2">
+        <div class="tarjeta">
+          <div class="barra-acciones">
+            <button class="boton chico" type="button" data-accion="expandir">Desplegar todo</button>
+            <button class="boton chico" type="button" data-accion="colapsar">Colapsar todo</button>
+          </div>
+          <ul class="arbol" role="tree" aria-label="EDT del Sistema de Ventas" data-arbol></ul>
+        </div>
+        <div class="tarjeta" aria-live="polite" data-diccionario>
+          <p class="bajada">Selecciona un elemento de la EDT.</p>
+        </div>
+      </div>
+
+      <div class="tarjeta" style="margin-top:1rem" data-ejercicio-edt>
+        <h3>Mini-ejercicio · ¿Cuál está mal redactado?</h3>
+        <p>Un compañero de otro equipo propone esta rama para su EDT. Uno de los paquetes está redactado como <strong>actividad</strong> y no como <strong>entregable</strong>. Encuéntralo.</p>
+        <fieldset class="campo">
+          <legend>Elige el paquete mal redactado</legend>
+          <div class="opciones" data-opciones-edt></div>
+        </fieldset>
+        <div data-retro-edt aria-live="polite"></div>
+        <div class="campo oculto" data-reescribir>
+          <label for="reescrito">Reescríbelo como entregable (un sustantivo que se pueda revisar):</label>
+          <input type="text" id="reescrito" autocomplete="off" placeholder="Por ejemplo: Reporte de …">
+          <button class="boton chico" type="button" data-accion="verificar-edt" style="justify-self:start">Verificar</button>
+          <div data-retro-reescrito aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 4. Simulador C ===================== -->
+    <section id="riesgos" aria-labelledby="t-riesgos">
+      <h2 id="t-riesgos">4. Simulador C · Matriz de riesgos 5 × 5</h2>
+      <p class="bajada">Los 7 riesgos reales de <code>riesgos.csv</code> ubicados por probabilidad (P) e impacto (I). Cambia P o I en la tabla y mira cómo se mueve el riesgo, su nivel y la respuesta sugerida. También puedes agregar riesgos de tu proyecto.</p>
+      <div class="leyenda-niveles" aria-hidden="true">
+        <span class="nivel-1">Bajo · 1 a 5</span><span class="nivel-2">Medio · 6 a 11</span><span class="nivel-3">Alto · 12 a 25</span>
+        <span>Borde discontinuo = riesgo propio · borde azul = movido</span>
+      </div>
+      <div class="rejilla-2">
+        <div class="tarjeta">
+          <div class="tabla-marco">
+            <table class="matriz-riesgos" data-matriz>
+              <caption class="pequeno" style="caption-side:bottom;padding-top:.4rem">Filas: probabilidad (5 arriba). Columnas: impacto. Cada celda muestra P × I.</caption>
+            </table>
+          </div>
+        </div>
+        <div class="tarjeta">
+          <h3>Riesgo seleccionado</h3>
+          <div data-detalle-riesgo aria-live="polite"><p class="bajada">Elige un riesgo en la matriz o en la tabla.</p></div>
+          <div data-altos></div>
+        </div>
+      </div>
+
+      <div class="tarjeta" style="margin-top:1rem">
+        <div class="tabla-marco">
+          <table class="tabla" data-tabla-riesgos>
+            <thead><tr><th scope="col">ID</th><th scope="col">Riesgo</th><th scope="col">P</th><th scope="col">I</th><th scope="col" class="centro">P × I</th><th scope="col">Nivel</th><th scope="col">Acción</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <p class="pequeno" data-anuncio-riesgo aria-live="polite"></p>
+        <button class="boton chico" type="button" data-accion="restaurar-riesgos">Restaurar los valores del caso</button>
+      </div>
+
+      <form class="tarjeta" style="margin-top:1rem" data-form-riesgo novalidate>
+        <h3>Agrega un riesgo de tu proyecto</h3>
+        <div class="campo">
+          <label for="r-texto">Riesgo (formato «Si…, entonces…»)</label>
+          <input type="text" id="r-texto" autocomplete="off" placeholder="Si el servidor gratuito se suspende, entonces no se puede hacer la demostración">
+        </div>
+        <div class="dos-col">
+          <div class="campo"><label for="r-p">Probabilidad (1–5)</label><select id="r-p"></select></div>
+          <div class="campo"><label for="r-i">Impacto (1–5)</label><select id="r-i"></select></div>
+        </div>
+        <button class="boton primario" type="submit">Agregar a la matriz</button>
+        <div data-retro-riesgo aria-live="polite" style="margin-top:.6rem"></div>
+      </form>
+    </section>
+
+    <!-- ===================== 5. Quiz ===================== -->
+    <section id="quiz" aria-labelledby="t-quiz">
+      <h2 id="t-quiz">5. Mini-quiz</h2>
+      <p class="bajada">La retroalimentación es inmediata. Tu mejor puntaje se guarda en este navegador y aparece en la portada del curso.</p>
+      <div class="tarjeta" data-quiz>
+        <div data-quiz-preguntas></div>
+        <p class="puntaje" data-quiz-puntaje aria-live="polite"></p>
+        <button class="boton" type="button" data-quiz-reiniciar>Reintentar</button>
+      </div>
+    </section>
+
+    <nav class="nav-semanas" data-nav-semanas aria-label="Otras semanas"></nav>
+  </main>
+
+  <footer>
+    <div class="contenedor">
+      Ingeniería de Software I · UPeU · Fuentes: <em>SWEBOK Guide v4.0</em> (IEEE Computer Society, 2024), áreas KA 6, 7, 9 y 15; conceptos de acta de constitución y EDT según la literatura del Project Management Institute (guía PMBOK).
+      Datos del caso guía: <code>proyecto/04-charter/</code> de la rama <code>semana-04</code> (organización y equipo ficticios).
+    </div>
+  </footer>
+
+  <script src="../assets/calendario.js"></script>
+  <script src="../assets/curso.js"></script>
+  <script>
+  (function () {
+    'use strict';
+    var SEMANA = 4;
+    var el = Curso.el;
+    var esc = Curso.escapar;
+    Curso.navegacion(SEMANA);
+
+    // =====================================================================
+    // 1. Recorrido: del problema al Charter
+    // =====================================================================
+    var NODOS = [
+      { id: 'enu', x: 90, y: 60, t: 'Enunciado', s: 'trabajo (S3)' },
+      { id: 'pro', x: 270, y: 60, t: 'Propósito', s: 'secc. 1–2' },
+      { id: 'obj', x: 450, y: 60, t: 'Objetivos', s: 'secc. 3' },
+      { id: 'alc', x: 630, y: 60, t: 'Alcance', s: 'secc. 4' },
+      { id: 'edt', x: 810, y: 60, t: 'EDT', s: 'secc. 5' },
+      { id: 'hit', x: 810, y: 190, t: 'Hitos', s: 'secc. 6' },
+      { id: 'equ', x: 630, y: 190, t: 'Equipo', s: 'secc. 7–8' },
+      { id: 'pre', x: 450, y: 190, t: 'Presupuesto', s: 'secc. 9' },
+      { id: 'rie', x: 270, y: 190, t: 'Riesgos', s: 'secc. 10–11' },
+      { id: 'apr', x: 90, y: 190, t: 'Aprobación', s: 'secc. 12–14' }
+    ];
+    var svgNS = 'http://www.w3.org/2000/svg';
+    function s(tag, at) { var n = document.createElementNS(svgNS, tag); Object.keys(at || {}).forEach(function (k) { n.setAttribute(k, at[k]); }); return n; }
+    var gN = document.querySelector('[data-nodos]'), gF = document.querySelector('[data-flechas]');
+    for (var k = 0; k < NODOS.length - 1; k++) {
+      var a = NODOS[k], b = NODOS[k + 1], d;
+      if (a.y === b.y && b.x > a.x) d = 'M' + (a.x + 68) + ' ' + a.y + ' H' + (b.x - 68);
+      else if (a.y === b.y) d = 'M' + (a.x - 68) + ' ' + a.y + ' H' + (b.x + 68);
+      else d = 'M' + a.x + ' ' + (a.y + 26) + ' V' + (b.y - 26);
+      gF.appendChild(s('path', { class: 'flecha ida', 'data-f': b.id, d: d }));
+    }
+    var nodosSvg = {};
+    NODOS.forEach(function (n) {
+      var g = s('g', { class: 'nodo', 'data-n': n.id });
+      g.appendChild(s('rect', { x: n.x - 68, y: n.y - 26, width: 136, height: 52, rx: 10 }));
+      var t = s('text', { x: n.x, y: n.y - 2 }); t.textContent = n.t; g.appendChild(t);
+      var u = s('text', { x: n.x, y: n.y + 15, class: 'sub' }); u.textContent = n.s; g.appendChild(u);
+      gN.appendChild(g); nodosSvg[n.id] = g;
+    });
+
+    var PASOS = [
+      { titulo: 'Enunciado del trabajo: la materia prima', nodo: 'enu', color: 'var(--acento)', txt: 'S3',
+        html: '<p>El Charter no empieza de cero. El <strong>enunciado del trabajo</strong> de la semana 3 ya dice qué se entrega (sistema instalado, manual, capacitación, informe), qué módulos tiene (Catálogo, Ventas, Reportes, Seguridad), los supuestos, las restricciones y las exclusiones.</p><p class="pequeno">Base del Charter: enunciado del trabajo · línea base LB-01.1 (12 RF y 7 RNF).</p>' },
+      { titulo: 'Propósito y justificación con datos', nodo: 'pro', color: 'var(--acento)', txt: '1',
+        html: '<p>El proyecto existe para que <em>«cada venta quede registrada con sus productos, el stock se actualice al instante y la gerente decida sus compras con datos»</em>, antes de abrir dos cajas más en 2028.</p><p>La justificación tiene un número: el cierre de caja de 40 minutos diarios equivale a unas <strong>20 horas al mes</strong> de la supervisora.</p>' },
+      { titulo: 'Objetivos SMART trazados', nodo: 'obj', color: 'var(--acento)', txt: 'OE',
+        html: '<p>Un objetivo general con fecha (28/06/2027) y cinco específicos, cada uno con indicador, meta, necesidad y requerimientos. Ejemplo:</p><div class="tabla-marco"><table class="tabla"><tr><th>OE-1</th><td>Reducir el tiempo de registro de una venta</td></tr><tr><th>Meta</th><td>Venta de 6 productos en ≤ 1 min (hoy 3 min 40 s)</td></tr><tr><th>Traza</th><td>N-01 → RF-03, RF-04, RNF-03, RNF-04, RNF-06</td></tr></table></div><p class="pequeno">Punto de control: los 19 RF/RNF de la matriz v1.1 están en al menos un OE.</p>' },
+      { titulo: 'Alcance: dentro y fuera', nodo: 'alc', color: 'var(--aviso)', txt: '⇄',
+        html: '<p><strong>Dentro:</strong> catálogo, venta cabecera–detalle con descuento de stock, anulación controlada, reportes, inicio de sesión por rol, manual y capacitación.</p><p><strong>Fuera:</strong> facturación electrónica ante la SUNAT, compras a proveedores, venta en línea, <strong>mantenimiento y evolución después de la entrega</strong> e integración con balanzas o lectores de código de barras.</p>' },
+      { titulo: 'EDT: entregables, no actividades', nodo: 'edt', color: 'var(--acento)', txt: 'EDT',
+        html: '<p>6 entregables principales y 16 paquetes de trabajo. Cada caja es un sustantivo («Matriz de requerimientos») y la suma de los hijos es el 100 % del padre. El <strong>diccionario</strong> da a cada paquete su criterio de terminado, requerimientos, responsable y semana.</p><p class="pequeno">Explóralo en el simulador B.</p>' },
+      { titulo: 'Hitos con criterio verificable', nodo: 'hit', color: 'var(--aviso)', txt: 'H',
+        html: '<p>8 hitos, de <strong>H1 · Charter aprobado (12/04/2027)</strong> a <strong>H8 · Entrega y sustentación (28/06/2027)</strong>. Cada uno tiene un criterio: H7 se cumple cuando <em>todos los casos Must están aprobados</em>.</p>' },
+      { titulo: 'Equipo e interesados', nodo: 'equ', color: 'var(--acento)', txt: '👥',
+        html: '<p>Cinco integrantes con responsabilidad y <strong>6 h/semana</strong> cada uno (los roles de Scrum llegan en la versión 1.2, semana 6). Cuatro interesados con estrategia: la patrocinadora, la supervisora, los 4 vendedores y el docente.</p>' },
+      { titulo: 'Estimación y presupuesto (KA 15)', nodo: 'pre', color: 'var(--ok)', txt: 'S/',
+        html: '<p>Juicio de expertos sobre la EDT: 5 × 6 h × 13 semanas = <strong>390 horas-persona</strong>.</p><p>390 h × S/ 15 = S/ 5 850 + servidor S/ 240 + capacitación S/ 50 = S/ 6 140; contingencia 10 % = S/ 614; <strong>total referencial S/ 6 754</strong> (montos ficticios con fines académicos).</p>' },
+      { titulo: 'Riesgos, supuestos y restricciones', nodo: 'rie', color: 'var(--error)', txt: '!',
+        html: '<p>Siete riesgos con P × I (1 a 5). Los cuatro <strong>Altos</strong> pasan al Charter: R-05 (internet inestable, 15), R-01 (patrocinadora no disponible, 12), R-02 (cambios de alcance, 12) y R-07 (carga académica, 12).</p><p>R-05 nace de un <strong>supuesto</strong>: «conexión a internet estable». Muévelos en el simulador C.</p>' },
+      { titulo: 'Después de la entrega, éxito y aprobación', nodo: 'apr', color: 'var(--ok)', txt: '✍',
+        html: '<p><strong>Sección 12:</strong> la operación la asume el minimarket; el mantenimiento y la evolución quedan fuera del alcance.</p><p><strong>Éxito:</strong> los 5 OE alcanzan su meta en la semana 16, los requerimientos <em>Must</em> pasan sus pruebas y la patrocinadora firma el acta.</p><p><strong>Aprobación:</strong> Bruno firmó el 09/04/2027; la firma de Rosa queda pendiente para la evaluación del 12/04/2027 (H1).</p>' }
+    ];
+    var paquete = document.querySelector('[data-paquete]');
+    var circulo = document.querySelector('[data-paquete-circulo]');
+    var textoP = document.querySelector('[data-paquete-texto]');
+    textoP.setAttribute('fill', '#ffffff');
+    Curso.recorrido(document.querySelector('[data-recorrido]'), {
+      semana: SEMANA,
+      pasos: PASOS,
+      alMostrar: function (i, paso) {
+        var n = NODOS.filter(function (x) { return x.id === paso.nodo; })[0];
+        var vis = {};
+        PASOS.slice(0, i + 1).forEach(function (p) { vis[p.nodo] = true; });
+        Object.keys(nodosSvg).forEach(function (id) {
+          nodosSvg[id].classList.toggle('activo', id === paso.nodo);
+          nodosSvg[id].classList.toggle('visitado', !!vis[id] && id !== paso.nodo);
+        });
+        gF.querySelectorAll('[data-f]').forEach(function (f) { f.classList.toggle('activa', !!vis[f.getAttribute('data-f')]); });
+        paquete.setAttribute('transform', 'translate(' + n.x + ',' + (n.y - 40) + ')');
+        circulo.setAttribute('fill', paso.color);
+        circulo.style.fill = paso.color;
+        textoP.textContent = paso.txt;
+      }
+    });
+
+    // =====================================================================
+    // 2. Simulador A: constructor de Project Charter
+    // =====================================================================
+    var CLAVE_CHARTER = 's04-charter';
+    function vacio() {
+      return {
+        proyecto: '', organizacion: '', patrocinador: '', equipo: '', fecha: '', version: '1.0', base: '',
+        proposito: '', problema: '',
+        general: '', oes: [{ o: '', m: '', n: '', r: '' }],
+        dentro: '', fuera: '',
+        entregables: '', hitos: '',
+        integrantes: '', interesados: '',
+        metodo: '', nInt: 0, horas: 0, semanas: 0, costoHora: 0, recursos: '', contingencia: 10,
+        riesgos: '', supuestos: '', despues: '', exito: '', aprobadores: ''
+      };
+    }
+    var EJEMPLO = {
+      proyecto: 'Sistema de Ventas del Minimarket El Puente', organizacion: 'Minimarket El Puente (ficticio)',
+      patrocinador: 'Rosa, gerente y propietaria', equipo: 'Equipo Puente (Ana, Bruno, Carla, Diego, Elena)',
+      fecha: '09/04/2027 (semana 4)', version: '1.0', base: 'Enunciado del trabajo · Línea base LB-01.1',
+      proposito: 'El minimarket registra sus ventas a mano y no conoce su stock real. El proyecto existe para que cada venta quede registrada con sus productos, el stock se actualice al instante y la gerente decida sus compras con datos, antes de abrir dos cajas más en 2028. Justificación económica: el cierre de caja de 40 minutos diarios equivale a unas 20 horas al mes de trabajo de la supervisora, y las roturas de stock generan ventas perdidas que hoy no se miden.',
+      problema: 'Registrar las ventas a mano y sin control de stock provoca errores de cálculo en caja, cierres que no cuadran, productos agotados sin aviso y compras decididas sin datos.',
+      general: 'Implementar un sistema web de ventas que registre las ventas con descuento automático de stock, controle el acceso por roles y entregue reportes de ventas, al 28/06/2027.',
+      oes: [
+        { o: 'Reducir el tiempo de registro de una venta', m: 'Venta de 6 productos en ≤ 1 min (hoy 3 min 40 s)', n: 'N-01', r: 'RF-03, RF-04, RNF-03, RNF-04, RNF-06' },
+        { o: 'Mantener el stock actualizado en tiempo real', m: '0 ventas registradas con stock insuficiente', n: 'N-02', r: 'RF-02, RF-05, RF-06, RNF-05' },
+        { o: 'Entregar información para decidir compras', m: 'Reporte diario y de más vendidos en ≤ 5 s', n: 'N-03', r: 'RF-07, RF-08, RF-11, RF-12' },
+        { o: 'Controlar las operaciones sensibles por rol', m: '100 % de anulaciones con usuario y motivo registrados', n: 'N-04', r: 'RF-06, RF-09, RF-10, RNF-01, RNF-02, RNF-07' },
+        { o: 'Ordenar el catálogo de productos', m: '350 productos cargados con categoría, precio y stock', n: 'N-05', r: 'RF-01, RF-02' }
+      ],
+      dentro: 'Catálogo de categorías y productos\nVenta cabecera–detalle con descuento de stock y cliente opcional\nAnulación controlada de ventas\nReportes de ventas por fecha, por producto y por cliente\nInicio de sesión y permisos por rol (ADMIN, SUPERVISOR, VENDEDOR)\nManual de usuario, capacitación e instalación',
+      fuera: 'Facturación electrónica ante la SUNAT\nCompras a proveedores y cuentas por pagar\nVenta en línea\nMantenimiento y evolución después de la entrega\nIntegración con balanzas o lectores de código de barras',
+      entregables: 'Gestión del proyecto\nRequerimientos\nArquitectura y diseño\nSistema construido\nPruebas\nEntrega',
+      hitos: 'H1 · Charter aprobado | 12/04/2027 | Firma de la patrocinadora (evaluación de la Unidad 1)\nH2 · Charter sustentado con el marco Scrum | 19/04/2027 | Roles, artefactos y eventos definidos\nH3 · Product Backlog listo | 10/05/2027 | Historias priorizadas y estimadas\nH4 · Sprint 1 cerrado | 17/05/2027 | Incremento revisado en la Sprint Review\nH5 · Avance Scrum evaluado | 24/05/2027 | Evaluación de la Unidad 2\nH6 · Arquitectura estabilizada | 14/06/2027 | Documento de arquitectura aprobado\nH7 · Pruebas ejecutadas | 21/06/2027 | Todos los casos Must aprobados\nH8 · Entrega y sustentación | 28/06/2027 | Acta de aceptación e informe final',
+      integrantes: 'Ana | Enlace con la patrocinadora; requerimientos | 6 h/semana\nBruno | Coordinación, cronograma y seguimiento | 6 h/semana\nCarla | Gestión de la configuración y arquitectura | 6 h/semana\nDiego | Diseño, diagramas y prototipos | 6 h/semana\nElena | Pruebas, documentación y formato APA | 6 h/semana',
+      interesados: 'Rosa, gerente (patrocinadora) | Control del negocio, reportes | Reunión semanal; aprueba cambios y entregables\nSupervisora de turno | Cierre de caja y anulaciones | Valida los reportes y la anulación\nVendedores (4) | Rapidez en caja | Pruebas de usabilidad (RNF-04) y capacitación\nDocente del curso | Aplicación de SWEBOK, Scrum y OpenUP | Evaluaciones de unidad',
+      metodo: 'Juicio de expertos del equipo sobre la EDT', nInt: 5, horas: 6, semanas: 13, costoHora: 15,
+      recursos: 'Servidor en la nube (4 meses) | 240\nCapacitación (material impreso) | 50', contingencia: 10,
+      riesgos: 'R-05 | Si la conexión a internet del minimarket es inestable, no se pueden registrar ventas | 3 | 5 | Mitigar: verificar en S7; plan B en red local\nR-01 | Si la patrocinadora no está disponible para validar, los requerimientos se aprueban tarde | 3 | 4 | Mitigar: reunión fija los jueves\nR-02 | Si llegan cambios de alcance frecuentes, el cronograma se extiende | 4 | 3 | Mitigar: control de cambios\nR-07 | Si la carga académica de fin de ciclo es alta, las tareas de las semanas 13 a 16 se atrasan | 4 | 3 | Mitigar: adelantar arquitectura y pruebas',
+      supuestos: 'Supuesto: una computadora por caja con conexión a internet estable\nSupuesto: la gerente entrega la lista de productos antes de la semana 7\nRestricción: fin del proyecto el 28/06/2027\nRestricción: 6 h semanales por integrante\nRestricción: sin presupuesto para licencias',
+      despues: 'La operación diaria del sistema la asume el minimarket con el manual de usuario. El mantenimiento y la evolución del sistema quedan fuera del alcance de este proyecto: si la patrocinadora los necesita, se formularán como un proyecto nuevo.',
+      exito: 'Los cinco objetivos específicos alcanzan su meta, medida en la semana 16.\nTodos los requerimientos Must de la línea base vigente pasan sus casos de prueba.\nLa patrocinadora firma el acta de aceptación.',
+      aprobadores: 'Rosa | Patrocinadora | Pendiente (evaluación del 12/04/2027) |\nBruno | Coordinador del equipo | ✔ | 09/04/2027'
+    };
+
+    var guardado = Curso.almacen.leer(CLAVE_CHARTER, null);
+    var est = { paso: 0, d: vacio() };
+    if (guardado && guardado.d) {
+      est.paso = guardado.paso || 0;
+      var base = vacio();
+      Object.keys(base).forEach(function (kk) { if (guardado.d[kk] !== undefined) base[kk] = guardado.d[kk]; });
+      est.d = base;
+    }
+    function guardar() { Curso.almacen.guardar(CLAVE_CHARTER, est); }
+
+    function lineas(t) { return String(t || '').split('\n').map(function (x) { return x.trim(); }).filter(function (x) { return x; }); }
+    function partes(l) { return l.split('|').map(function (x) { return x.trim(); }); }
+    function num(v) { var n = parseFloat(String(v).replace(',', '.')); return isNaN(n) ? 0 : n; }
+    function soles(n) {
+      var f = n.toFixed(2).split('.');
+      return f[0].replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + '.' + f[1];
+    }
+    var TIENE_NUM = /\d/;
+    var TIENE_FECHA = /(\d{1,2}\/\d{1,2}\/\d{2,4})|(\b20\d\d\b)|(semana\s*\d+)/i;
+    var REQ = /\bR(N)?F-\d+/gi;
+    var NO_VERBOS = ['hogar', 'lugar', 'bienestar', 'taller', 'poder', 'deber', 'mujer', 'alquiler', 'altar', 'collar', 'militar', 'familiar', 'popular', 'escolar', 'titular', 'auxiliar', 'similar', 'celular', 'modular', 'regular', 'tutor', 'acer'];
+    function pareceActividad(l) {
+      var p = l.replace(/^[\d.\s·-]+/, '').split(/\s+/)[0] || '';
+      p = p.toLowerCase().replace(/[^a-záéíóúñü]/g, '');
+      return p.length > 3 && /(ar|er|ir)$/.test(p) && NO_VERBOS.indexOf(p) < 0;
+    }
+    function nivelDe(pt) { return pt >= 12 ? 'Alto' : pt >= 6 ? 'Medio' : 'Bajo'; }
+
+    function calcPresupuesto(d) {
+      var horas = num(d.nInt) * num(d.horas) * num(d.semanas);
+      var mHoras = horas * num(d.costoHora);
+      var recursos = lineas(d.recursos).map(function (l) { var p = partes(l); return { c: p[0], m: num(p[1]) }; });
+      var sub = mHoras + recursos.reduce(function (acc, r) { return acc + r.m; }, 0);
+      var cont = sub * num(d.contingencia) / 100;
+      return { horas: horas, mHoras: mHoras, recursos: recursos, sub: sub, cont: cont, total: sub + cont };
+    }
+
+    var PASOS_A = [
+      { t: 'Identificación', ayuda: 'Los datos de la tabla inicial del Charter.',
+        campos: [
+          { k: 'proyecto', l: 'Nombre del proyecto', ph: 'Sistema de … de …' },
+          { k: 'organizacion', l: 'Organización', ph: 'Nombre de la organización' },
+          { k: 'patrocinador', l: 'Patrocinador(a)', ph: 'Nombre y cargo de quien autoriza el proyecto' },
+          { k: 'equipo', l: 'Equipo', ph: 'Nombre del equipo (integrantes)' },
+          { k: 'fecha', l: 'Fecha', ph: 'dd/mm/aaaa (semana 4)' },
+          { k: 'base', l: 'Base', ph: 'Enunciado del trabajo · Línea base LB-…' }
+        ] },
+      { t: 'Propósito y problema', ayuda: 'Secciones 1 y 2. La justificación debe tener al menos un dato medible de tu organización.',
+        campos: [
+          { k: 'proposito', l: 'Propósito y justificación', tipo: 'area', ph: 'El proyecto existe para… Justificación: hoy se pierden … horas/soles/clientes…' },
+          { k: 'problema', l: 'Problema', tipo: 'area', ph: 'El problema de … afecta a … cuyo impacto es …' }
+        ] },
+      { t: 'Objetivos', ayuda: 'Sección 3. Objetivo general con fecha y de 3 a 5 específicos con indicador numérico, necesidad (N-xx) y requerimientos (RF-xx, RNF-xx).',
+        campos: [{ k: 'general', l: 'Objetivo general', tipo: 'area', ph: 'Implementar … que … al dd/mm/aaaa.' }, { k: 'oes', tipo: 'oes' }] },
+      { t: 'Alcance', ayuda: 'Sección 4. Una línea por elemento. La columna «Fuera del alcance» es la que evita discusiones.',
+        campos: [
+          { k: 'dentro', l: 'Dentro del alcance (una línea por elemento)', tipo: 'area' },
+          { k: 'fuera', l: 'Fuera del alcance (una línea por elemento)', tipo: 'area', ph: 'Mantenimiento y evolución después de la entrega' }
+        ] },
+      { t: 'Entregables e hitos', ayuda: 'Secciones 5 y 6. Entregables como sustantivos. Hitos con el formato: Hito | fecha | criterio.',
+        campos: [
+          { k: 'entregables', l: 'Entregables principales de la EDT (uno por línea)', tipo: 'area', ph: 'Gestión del proyecto\nRequerimientos\n…' },
+          { k: 'hitos', l: 'Hitos (Hito | fecha | criterio)', tipo: 'area', ph: 'H1 · Charter aprobado | 12/04/2027 | Firma del patrocinador' }
+        ] },
+      { t: 'Equipo e interesados', ayuda: 'Secciones 7 y 8. Formato: Nombre | responsabilidad | dedicación  ·  Interesado | interés | estrategia.',
+        campos: [
+          { k: 'integrantes', l: 'Equipo (Nombre | responsabilidad | dedicación)', tipo: 'area', ph: 'Ana | Requerimientos | 6 h/semana' },
+          { k: 'interesados', l: 'Interesados (Interesado | interés | estrategia)', tipo: 'area', ph: 'Gerente (patrocinador) | Reportes | Reunión semanal' }
+        ] },
+      { t: 'Estimación y presupuesto', ayuda: 'Sección 9. Declara el método. Recursos con el formato: concepto | monto en soles.',
+        campos: [
+          { k: 'metodo', l: 'Método de estimación', ph: 'Juicio de expertos sobre la EDT' },
+          { k: 'nInt', l: 'Integrantes', tipo: 'num' }, { k: 'horas', l: 'Horas por semana por integrante', tipo: 'num' },
+          { k: 'semanas', l: 'Semanas', tipo: 'num' }, { k: 'costoHora', l: 'Costo referencial por hora (S/)', tipo: 'num' },
+          { k: 'recursos', l: 'Otros recursos (concepto | monto)', tipo: 'area', ph: 'Servidor en la nube (4 meses) | 240' },
+          { k: 'contingencia', l: 'Reserva de contingencia (%)', tipo: 'num' },
+          { k: '_calculo', tipo: 'calculo' }
+        ] },
+      { t: 'Riesgos y cierre', ayuda: 'Secciones 10 a 14. Riesgos: ID | Si…, entonces… | P | I | respuesta. Aprobación: Nombre | rol | firma | fecha.',
+        campos: [
+          { k: 'riesgos', l: 'Riesgos principales (ID | riesgo | P | I | respuesta)', tipo: 'area', ph: 'R-01 | Si …, entonces … | 3 | 4 | Mitigar: …' },
+          { k: 'supuestos', l: 'Supuestos y restricciones (uno por línea)', tipo: 'area', ph: 'Supuesto: …\nRestricción: …' },
+          { k: 'despues', l: 'Después de la entrega (operación y mantenimiento)', tipo: 'area' },
+          { k: 'exito', l: 'Criterios de éxito (uno por línea)', tipo: 'area' },
+          { k: 'aprobadores', l: 'Aprobación (Nombre | rol | firma | fecha)', tipo: 'area', ph: 'Patrocinador | Patrocinador | Pendiente |' }
+        ] }
+    ];
+
+    // ---------- Validaciones por paso ----------
+    function validar(d) {
+      var v = PASOS_A.map(function () { return []; });
+      function e(i, m) { v[i].push({ t: 'error', m: m }); }
+      function w(i, m) { v[i].push({ t: 'aviso', m: m }); }
+      if (!d.proyecto.trim()) e(0, 'Falta el nombre del proyecto.');
+      if (!d.patrocinador.trim()) w(0, 'Sin patrocinador nadie puede aprobar el Charter.');
+      if (!d.proposito.trim()) e(1, 'Falta el propósito y la justificación.');
+      else {
+        if (d.proposito.trim().length < 60) w(1, 'El propósito es muy corto: explica para qué existe el proyecto y por qué ahora.');
+        if (!TIENE_NUM.test(d.proposito)) w(1, 'La justificación no tiene ningún dato numérico (horas, soles, errores, clientes).');
+      }
+      if (!d.problema.trim()) e(1, 'Falta el problema.');
+      if (!d.general.trim()) e(2, 'Falta el objetivo general.');
+      else if (!TIENE_FECHA.test(d.general)) w(2, 'El objetivo general no tiene plazo (fecha o semana): le falta la T de SMART.');
+      var oes = d.oes.filter(function (o) { return o.o.trim() || o.m.trim() || o.r.trim(); });
+      if (oes.length < 3) w(2, 'Tienes ' + oes.length + ' objetivo(s) específico(s); lo usual es de 3 a 5.');
+      oes.forEach(function (o, i) {
+        var id = 'OE-' + (i + 1);
+        if (!o.m.trim()) e(2, id + ': no tiene indicador ni meta.');
+        else if (!TIENE_NUM.test(o.m)) e(2, id + ': el indicador «' + o.m + '» no tiene número; no es medible.');
+        if (!o.n.trim()) w(2, id + ': no indica la necesidad (N-xx) de la que nace.');
+        if (!o.r.trim()) w(2, id + ': no tiene requerimientos trazados; nadie lo va a construir.');
+        else if (!o.r.match(REQ)) w(2, id + ': usa identificadores como RF-01 o RNF-03 en los requerimientos.');
+        if (/^(mejorar|optimizar|agilizar|facilitar)\b/i.test(o.o.trim()) && o.m && !TIENE_NUM.test(o.m)) w(2, id + ': «' + o.o.split(' ')[0] + '» es un verbo vago si no va con una meta numérica.');
+      });
+      if (!lineas(d.dentro).length) e(3, 'El alcance no dice qué está dentro.');
+      var fuera = lineas(d.fuera);
+      if (!fuera.length) e(3, 'El alcance no tiene exclusiones: escribe qué NO incluye el proyecto.');
+      else if (fuera.length < 3) w(3, 'Solo ' + fuera.length + ' exclusión(es). Piensa qué podría suponer incluido el patrocinador.');
+      if (fuera.length && !/manten/i.test(d.fuera)) w(3, 'Agrega «Mantenimiento y evolución después de la entrega» a las exclusiones: en este curso queda fuera.');
+      var ent = lineas(d.entregables);
+      if (ent.length < 3) w(4, 'La EDT debería tener al menos 3 entregables principales.');
+      ent.forEach(function (l) { if (pareceActividad(l)) w(4, '«' + l + '» parece una actividad (empieza con verbo). Escríbelo como entregable: un sustantivo que se pueda revisar.'); });
+      var hitos = lineas(d.hitos);
+      if (!hitos.length) e(4, 'Faltan los hitos.');
+      hitos.forEach(function (l) {
+        var p = partes(l);
+        if (!TIENE_FECHA.test(p[1] || '')) w(4, 'El hito «' + p[0] + '» no tiene fecha.');
+        if (!p[2]) w(4, 'El hito «' + p[0] + '» no tiene criterio verificable.');
+      });
+      if (!lineas(d.integrantes).length) e(5, 'Falta el equipo.');
+      lineas(d.integrantes).forEach(function (l) { var p = partes(l); if (!p[2] || !TIENE_NUM.test(p[2])) w(5, p[0] + ': indica la dedicación en horas (base de la estimación).'); });
+      if (!lineas(d.interesados).length) w(5, 'Faltan los interesados.');
+      else lineas(d.interesados).forEach(function (l) { var p = partes(l); if (!p[2]) w(5, p[0] + ': falta la estrategia.'); });
+      if (!d.metodo.trim()) w(6, 'Declara el método de estimación (por ejemplo, juicio de expertos).');
+      if (!num(d.nInt) || !num(d.horas) || !num(d.semanas)) w(6, 'Completa integrantes, horas y semanas para calcular el esfuerzo.');
+      if (!num(d.costoHora)) w(6, 'Sin costo por hora el esfuerzo no se valoriza.');
+      if (!num(d.contingencia)) w(6, 'No hay reserva de contingencia para los riesgos.');
+      var rs = lineas(d.riesgos);
+      if (!rs.length) e(7, 'Faltan los riesgos principales.');
+      rs.forEach(function (l) {
+        var p = partes(l), txt = p[1] || p[0];
+        if (!/^si\b/i.test(txt)) w(7, (p[0] || 'Riesgo') + ': redáctalo como «Si…, entonces…».');
+        var P = num(p[2]), I = num(p[3]);
+        if (!(P >= 1 && P <= 5 && I >= 1 && I <= 5)) w(7, (p[0] || 'Riesgo') + ': P e I deben ser números de 1 a 5.');
+        if (!p[4]) w(7, (p[0] || 'Riesgo') + ': falta la respuesta (evitar, mitigar, transferir o aceptar).');
+      });
+      if (!lineas(d.supuestos).length) w(7, 'Faltan los supuestos y restricciones.');
+      if (!d.despues.trim()) w(7, 'Falta la sección «Después de la entrega»: ¿quién opera y quién mantiene el sistema?');
+      if (!lineas(d.exito).length) e(7, 'Faltan los criterios de éxito.');
+      if (!lineas(d.aprobadores).length) e(7, 'Falta la tabla de aprobación.');
+      return v;
+    }
+
+    // ---------- Markdown ----------
+    function tabla(cab, filas) {
+      return '| ' + cab.join(' | ') + ' |\n|' + cab.map(function (c) { return c === 'Monto (S/)' ? '---:' : '---'; }).join('|') + '|\n' +
+        filas.map(function (f) { return '| ' + f.map(function (x) { return String(x === undefined ? '' : x).replace(/\|/g, '/'); }).join(' | ') + ' |'; }).join('\n');
+    }
+    function o(x, ph) { return x && String(x).trim() ? String(x).trim() : '<' + ph + '>'; }
+    function markdown(d) {
+      var md = [];
+      md.push('# Project Charter · ' + o(d.proyecto, 'nombre del proyecto'), '');
+      md.push(tabla(['Campo', 'Valor'], [
+        ['Proyecto', o(d.proyecto, 'nombre')], ['Organización', o(d.organizacion, 'organización')], ['Patrocinador(a)', o(d.patrocinador, 'nombre y cargo')],
+        ['Equipo', o(d.equipo, 'equipo e integrantes')], ['Fecha', o(d.fecha, 'dd/mm/aaaa')], ['Versión', o(d.version, '1.0')], ['Base', o(d.base, 'enunciado del trabajo y línea base')]
+      ]), '');
+      md.push('## 1. Propósito y justificación', '', o(d.proposito, 'para qué existe el proyecto y por qué ahora, con datos'), '');
+      md.push('## 2. Problema', '', o(d.problema, 'problema de negocio'), '');
+      md.push('## 3. Objetivos', '', '**Objetivo general:** ' + o(d.general, 'objetivo general con fecha'), '');
+      var oes = d.oes.filter(function (x) { return x.o.trim() || x.m.trim() || x.r.trim(); });
+      md.push(tabla(['ID', 'Objetivo específico (SMART)', 'Indicador y meta', 'Necesidad', 'Requerimientos'],
+        (oes.length ? oes : [{ o: '', m: '', n: '', r: '' }]).map(function (x, i) { return ['OE-' + (i + 1), o(x.o, 'objetivo'), o(x.m, 'indicador y meta'), o(x.n, 'N-xx'), o(x.r, 'RF-xx, RNF-xx')]; })), '');
+      var dentro = lineas(d.dentro), fuera = lineas(d.fuera), n = Math.max(dentro.length, fuera.length, 1), filas = [];
+      for (var i = 0; i < n; i++) filas.push([dentro[i] || '', fuera[i] || '']);
+      md.push('## 4. Alcance', '', tabla(['Dentro del alcance', 'Fuera del alcance'], filas), '');
+      md.push('## 5. Entregables y EDT', '', 'La [EDT](edt.md) descompone el proyecto en estos entregables principales:', '');
+      var ent = lineas(d.entregables);
+      md.push((ent.length ? ent : ['<entregable>']).map(function (x, j) { return (j + 1) + '. ' + x; }).join('\n'), '');
+      md.push('## 6. Hitos', '', tabla(['Hito', 'Fecha', 'Criterio'], (lineas(d.hitos).length ? lineas(d.hitos) : ['<H1> | <fecha> | <criterio>']).map(partes)), '');
+      md.push('## 7. Equipo', '', tabla(['Integrante', 'Responsabilidad en el proyecto', 'Dedicación'], (lineas(d.integrantes).length ? lineas(d.integrantes) : ['<nombre> | <responsabilidad> | <h/semana>']).map(partes)), '');
+      md.push('## 8. Interesados', '', tabla(['Interesado', 'Interés', 'Estrategia'], (lineas(d.interesados).length ? lineas(d.interesados) : ['<interesado> | <interés> | <estrategia>']).map(partes)), '');
+      var c = calcPresupuesto(d);
+      md.push('## 9. Estimación y presupuesto referencial', '',
+        'Estimación por **' + o(d.metodo, 'método') + '**: ' + num(d.nInt) + ' integrantes × ' + num(d.horas) + ' h/semana × ' + num(d.semanas) + ' semanas = **' + c.horas + ' horas-persona**.', '');
+      var fp = [['Horas del equipo (costo referencial)', c.horas + ' h × S/ ' + num(d.costoHora), soles(c.mHoras)]];
+      c.recursos.forEach(function (r) { fp.push([r.c, '', soles(r.m)]); });
+      fp.push(['**Subtotal**', '', '**' + soles(c.sub) + '**'], ['Reserva de contingencia (' + num(d.contingencia) + ' %)', '', soles(c.cont)], ['**Total referencial**', '', '**' + soles(c.total) + '**']);
+      md.push(tabla(['Concepto', 'Cálculo', 'Monto (S/)'], fp), '', '> Montos referenciales con fines académicos.', '');
+      var rs = lineas(d.riesgos).map(partes).map(function (p) { var P = num(p[2]), I = num(p[3]); return [p[0], p[1], P || '', I || '', P && I ? '**' + (P * I) + '**' : '', p[4] || '']; });
+      md.push('## 10. Riesgos principales', '', 'Del [registro de riesgos](riesgos.csv) (probabilidad × impacto, escala 1 a 5; Alto ≥ 12):', '',
+        tabla(['ID', 'Riesgo', 'P', 'I', 'Puntaje', 'Respuesta'], rs.length ? rs : [['R-01', '<Si…, entonces…>', '', '', '', '']]), '');
+      md.push('## 11. Supuestos y restricciones', '', (lineas(d.supuestos).length ? lineas(d.supuestos) : ['<supuesto o restricción>']).map(function (x) { return '- ' + x; }).join('\n'), '');
+      md.push('## 12. Después de la entrega', '', o(d.despues, 'quién opera el sistema; el mantenimiento queda fuera del alcance'), '');
+      md.push('## 13. Criterios de éxito', '', (lineas(d.exito).length ? lineas(d.exito) : ['<criterio>']).map(function (x, j) { return (j + 1) + '. ' + x; }).join('\n'), '');
+      md.push('## 14. Aprobación', '', tabla(['Nombre', 'Rol', 'Firma', 'Fecha'], (lineas(d.aprobadores).length ? lineas(d.aprobadores) : ['<patrocinador> | Patrocinador | Pendiente |']).map(partes)), '');
+      return md.join('\n');
+    }
+
+    // ---------- Interfaz del asistente ----------
+    var ulPasos = document.querySelector('[data-asistente-pasos]');
+    var titA = document.querySelector('[data-asistente-titulo]');
+    var ayudaA = document.querySelector('[data-asistente-ayuda]');
+    var camposA = document.querySelector('[data-asistente-campos]');
+    var valA = document.querySelector('[data-validaciones]');
+    var contA = document.querySelector('[data-asistente-contador]');
+    var antA = document.querySelector('[data-asistente="anterior"]');
+    var sigA = document.querySelector('[data-asistente="siguiente"]');
+    var vista = document.querySelector('[data-vista-md]');
+    var resumenVal = document.querySelector('[data-resumen-validacion]');
+    var botonesPaso = PASOS_A.map(function (p, i) {
+      var b = el('button', { type: 'button', texto: (i + 1) + '. ' + p.t });
+      b.addEventListener('click', function () { irA(i); });
+      ulPasos.appendChild(el('li', {}, [b]));
+      return b;
+    });
+
+    function campoTexto(c) {
+      var id = 'f-' + c.k;
+      var inp;
+      if (c.tipo === 'area') inp = el('textarea', { id: id, rows: '4' });
+      else if (c.tipo === 'num') inp = el('input', { id: id, type: 'number', min: '0', step: 'any', inputmode: 'decimal' });
+      else inp = el('input', { id: id, type: 'text', autocomplete: 'off' });
+      if (c.ph) inp.setAttribute('placeholder', c.ph);
+      inp.value = est.d[c.k] === undefined ? '' : est.d[c.k];
+      inp.addEventListener('input', function () {
+        est.d[c.k] = c.tipo === 'num' ? num(inp.value) : inp.value;
+        cambio();
+      });
+      return el('div', { class: 'campo' }, [el('label', { for: id, texto: c.l }), inp]);
+    }
+
+    function dibujarOes() {
+      var cont = el('div', { 'data-oes': '' });
+      cont.appendChild(el('p', { class: 'ayuda', texto: 'Objetivos específicos (cada uno con indicador numérico, necesidad y requerimientos):' }));
+      est.d.oes.forEach(function (x, i) {
+        var caja = el('div', { class: 'fila-oe', role: 'group', 'aria-label': 'Objetivo específico OE-' + (i + 1) });
+        var quitar = el('button', { type: 'button', class: 'boton chico', texto: 'Quitar', 'aria-label': 'Quitar OE-' + (i + 1) });
+        quitar.addEventListener('click', function () { est.d.oes.splice(i, 1); if (!est.d.oes.length) est.d.oes.push({ o: '', m: '', n: '', r: '' }); cambio(); dibujarCampos(); });
+        caja.appendChild(el('h4', {}, [el('span', { texto: 'OE-' + (i + 1) }), quitar]));
+        [['o', 'Objetivo', 'Reducir el tiempo de …'], ['m', 'Indicador y meta', '… en ≤ 1 min (hoy …)'], ['n', 'Necesidad', 'N-01'], ['r', 'Requerimientos', 'RF-03, RF-04, RNF-03']].forEach(function (f) {
+          var id = 'oe-' + i + '-' + f[0];
+          var inp = el('input', { type: 'text', id: id, placeholder: f[2], autocomplete: 'off' });
+          inp.value = x[f[0]] || '';
+          inp.addEventListener('input', function () { x[f[0]] = inp.value; cambio(); });
+          caja.appendChild(el('div', { class: 'campo' }, [el('label', { for: id, texto: f[1] + ' (OE-' + (i + 1) + ')' }), inp]));
+        });
+        cont.appendChild(caja);
+      });
+      var agregar = el('button', { type: 'button', class: 'boton chico', texto: '+ Agregar objetivo específico' });
+      agregar.addEventListener('click', function () {
+        if (est.d.oes.length >= 6) return;
+        est.d.oes.push({ o: '', m: '', n: '', r: '' }); cambio(); dibujarCampos();
+        var nuevo = document.getElementById('oe-' + (est.d.oes.length - 1) + '-o'); if (nuevo) nuevo.focus();
+      });
+      cont.appendChild(agregar);
+      cont.appendChild(el('div', { 'data-traza': '', class: 'pequeno', style: 'margin-top:.6rem' }));
+      return cont;
+    }
+
+    function dibujarTraza() {
+      var t = camposA.querySelector('[data-traza]');
+      if (!t) return;
+      var ids = {};
+      est.d.oes.forEach(function (x, i) { (x.r.match(REQ) || []).forEach(function (r) { r = r.toUpperCase(); (ids[r] = ids[r] || []).push('OE-' + (i + 1)); }); });
+      var lista = Object.keys(ids).sort();
+      t.innerHTML = lista.length ? '<strong>Trazabilidad:</strong> ' + lista.length + ' requerimientos distintos trazados (' + lista.map(function (r) { return esc(r); }).join(', ') +
+        '). Compáralos con tu matriz: ninguno debe quedar sin objetivo.' : '';
+    }
+
+    function dibujarCalculo() {
+      var t = camposA.querySelector('[data-calculo]');
+      if (!t) return;
+      var c = calcPresupuesto(est.d);
+      t.innerHTML = num(est.d.nInt) + ' × ' + num(est.d.horas) + ' h × ' + num(est.d.semanas) + ' sem = <strong>' + c.horas + ' h-persona</strong><br>' +
+        'Esfuerzo: S/ ' + soles(c.mHoras) + ' · Recursos: S/ ' + soles(c.sub - c.mHoras) + '<br>Subtotal: S/ ' + soles(c.sub) +
+        ' · Contingencia: S/ ' + soles(c.cont) + '<br><strong>Total referencial: S/ ' + soles(c.total) + '</strong>';
+    }
+
+    function dibujarCampos() {
+      var p = PASOS_A[est.paso];
+      camposA.innerHTML = '';
+      var grupoNum = null;
+      p.campos.forEach(function (c) {
+        if (c.tipo === 'oes') { camposA.appendChild(dibujarOes()); return; }
+        if (c.tipo === 'calculo') { camposA.appendChild(el('div', { class: 'calculo', 'data-calculo': '', 'aria-live': 'polite' })); return; }
+        var nodo = campoTexto(c);
+        if (c.tipo === 'num') {
+          if (!grupoNum) { grupoNum = el('div', { class: 'dos-col' }); camposA.appendChild(grupoNum); }
+          grupoNum.appendChild(nodo);
+        } else { grupoNum = null; camposA.appendChild(nodo); }
+      });
+      dibujarTraza(); dibujarCalculo();
+    }
+
+    function dibujarValidaciones() {
+      var v = validar(est.d);
+      var actual = v[est.paso];
+      valA.innerHTML = '';
+      if (!actual.length) valA.appendChild(el('div', { class: 'estado ok', html: '<span class="icono">✅</span><div><strong>Este paso se ve bien.</strong>Revisa que todo sea verdad para tu proyecto.</div>' }));
+      actual.forEach(function (x) {
+        valA.appendChild(el('div', { class: 'estado ' + x.t, html: '<span class="icono">' + (x.t === 'error' ? '⛔' : '⚠️') + '</span><div>' + esc(x.m) + '</div>' }));
+      });
+      var errores = 0, avisos = 0;
+      v.forEach(function (lst, i) {
+        var e = lst.filter(function (x) { return x.t === 'error'; }).length;
+        errores += e; avisos += lst.length - e;
+        botonesPaso[i].classList.toggle('con-error', e > 0);
+        botonesPaso[i].classList.toggle('completo', lst.length === 0);
+        botonesPaso[i].setAttribute('aria-label', 'Paso ' + (i + 1) + ': ' + PASOS_A[i].t + (e ? ', ' + e + ' error(es)' : lst.length ? ', ' + lst.length + ' aviso(s)' : ', sin observaciones'));
+      });
+      resumenVal.innerHTML = errores + avisos === 0
+        ? '<div class="estado ok"><span class="icono">🎉</span><div><strong>Sin observaciones.</strong>Copia el Markdown a <code>proyecto/04-charter/project-charter.md</code>.</div></div>'
+        : '<p class="pequeno"><span class="chip error">' + errores + ' por completar</span> <span class="chip aviso">' + avisos + ' por revisar</span> Los pasos marcados en rojo tienen pendientes.</p>';
+    }
+
+    function cambio() {
+      guardar();
+      vista.textContent = markdown(est.d);
+      dibujarValidaciones(); dibujarTraza(); dibujarCalculo();
+    }
+
+    function irA(i) {
+      est.paso = Math.max(0, Math.min(PASOS_A.length - 1, i));
+      var p = PASOS_A[est.paso];
+      titA.textContent = 'Paso ' + (est.paso + 1) + ' · ' + p.t;
+      ayudaA.textContent = p.ayuda;
+      contA.textContent = (est.paso + 1) + ' de ' + PASOS_A.length;
+      antA.disabled = est.paso === 0;
+      sigA.disabled = est.paso === PASOS_A.length - 1;
+      botonesPaso.forEach(function (b, j) { if (j === est.paso) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current'); });
+      dibujarCampos();
+      cambio();
+    }
+    antA.addEventListener('click', function () { irA(est.paso - 1); titA.focus && titA.setAttribute('tabindex', '-1'); titA.focus(); });
+    sigA.addEventListener('click', function () { irA(est.paso + 1); titA.setAttribute('tabindex', '-1'); titA.focus(); });
+
+    var avisoCarga = document.querySelector('[data-aviso-carga]');
+    document.querySelector('[data-accion="ejemplo"]').addEventListener('click', function () {
+      var tiene = JSON.stringify(est.d) !== JSON.stringify(vacio());
+      if (tiene && !window.confirm('Esto reemplaza lo que escribiste por el ejemplo del caso guía. ¿Continuar?')) return;
+      est.d = JSON.parse(JSON.stringify(EJEMPLO));
+      irA(0);
+      avisoCarga.textContent = 'Se cargó el Charter del Equipo Puente. Recorre los pasos y luego reemplázalo con tu proyecto.';
+    });
+    document.querySelector('[data-accion="vaciar"]').addEventListener('click', function () {
+      if (!window.confirm('¿Borrar todo lo escrito en el constructor?')) return;
+      est.d = vacio();
+      irA(0);
+      avisoCarga.textContent = 'Constructor en blanco.';
+    });
+
+    var avisoCopia = document.querySelector('[data-aviso-copia]');
+    function copiarRespaldo(texto) {
+      var ta = el('textarea', { style: 'position:fixed;left:-9999px', 'aria-hidden': 'true' });
+      ta.value = texto; document.body.appendChild(ta); ta.select();
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (x) { ok = false; }
+      document.body.removeChild(ta);
+      avisoCopia.textContent = ok ? 'Markdown copiado al portapapeles.' : 'No se pudo copiar automáticamente: selecciona la vista previa y usa Ctrl+C.';
+    }
+    document.querySelector('[data-accion="copiar"]').addEventListener('click', function () {
+      var texto = markdown(est.d);
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(texto).then(function () { avisoCopia.textContent = 'Markdown copiado al portapapeles.'; }, function () { copiarRespaldo(texto); });
+      } else copiarRespaldo(texto);
+    });
+    document.querySelector('[data-accion="descargar"]').addEventListener('click', function () {
+      try {
+        var blob = new Blob([markdown(est.d)], { type: 'text/markdown;charset=utf-8' });
+        var url = URL.createObjectURL(blob);
+        var a = el('a', { href: url, download: 'project-charter.md' });
+        document.body.appendChild(a); a.click(); document.body.removeChild(a);
+        setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+        avisoCopia.textContent = 'Se descargó project-charter.md.';
+      } catch (x) { avisoCopia.textContent = 'Tu navegador no permitió la descarga: usa «Copiar Markdown».'; }
+    });
+    irA(est.paso);
+
+    // =====================================================================
+    // 3. Simulador B: EDT desplegable
+    // =====================================================================
+    var EDT = { c: '1.0', t: 'Sistema de Ventas · Minimarket El Puente', h: [
+      { c: '1.1', t: 'Gestión del proyecto', h: [
+        { c: '1.1.1', t: 'Project Charter', ct: 'Aprobado y firmado por la patrocinadora', rq: '—', r: 'Bruno', s: '4–6' },
+        { c: '1.1.2', t: 'Plan de gestión de la configuración', ct: 'Línea base vigente registrada', rq: '—', r: 'Carla', s: '3' },
+        { c: '1.1.3', t: 'Informes de seguimiento', ct: 'Uno por Sprint o iteración', rq: '—', r: 'Bruno', s: '10–15' } ] },
+      { c: '1.2', t: 'Requerimientos', h: [
+        { c: '1.2.1', t: 'Matriz de requerimientos', ct: 'En línea base, sin necesidades sin cubrir', rq: 'Todos', r: 'Ana', s: '2–3' },
+        { c: '1.2.2', t: 'Historias de usuario', ct: 'Cumplen INVEST y tienen criterios de aceptación', rq: 'Todos los RF', r: 'Ana', s: '8' } ] },
+      { c: '1.3', t: 'Arquitectura y diseño', h: [
+        { c: '1.3.1', t: 'Documento de arquitectura', ct: 'Revisado por el equipo; decisiones justificadas', rq: 'RNF-01 a RNF-07', r: 'Carla', s: '14' },
+        { c: '1.3.2', t: 'Modelos de diseño y datos', ct: 'Diagramas coherentes con la matriz', rq: 'RF-01 a RF-12', r: 'Diego', s: '14' } ] },
+      { c: '1.4', t: 'Sistema construido', h: [
+        { c: '1.4.1', t: 'Módulo Catálogo', ct: 'Pruebas aprobadas', rq: 'RF-01, RF-02, RF-03', r: 'Developers', s: '9–10' },
+        { c: '1.4.2', t: 'Módulo Ventas', ct: 'Pruebas aprobadas', rq: 'RF-04, RF-05, RF-06, RF-11', r: 'Developers', s: '10–13' },
+        { c: '1.4.3', t: 'Módulo Reportes', ct: 'Pruebas aprobadas', rq: 'RF-07, RF-08, RF-12', r: 'Developers', s: '13' },
+        { c: '1.4.4', t: 'Módulo Seguridad', ct: 'Pruebas aprobadas', rq: 'RF-09, RF-10', r: 'Developers', s: '11–13' } ] },
+      { c: '1.5', t: 'Pruebas', h: [
+        { c: '1.5.1', t: 'Plan y casos de prueba', ct: 'Un caso por criterio de aceptación Must', rq: 'Todos', r: 'Elena', s: '15' },
+        { c: '1.5.2', t: 'Reporte de ejecución', ct: 'Todos los casos ejecutados con evidencia', rq: 'Todos', r: 'Elena', s: '15' } ] },
+      { c: '1.6', t: 'Entrega', h: [
+        { c: '1.6.1', t: 'Sistema instalado', ct: 'Funciona en la caja del minimarket', rq: 'Todos', r: 'Carla', s: '16' },
+        { c: '1.6.2', t: 'Manual de usuario y capacitación', ct: 'Un vendedor nuevo cumple RNF-04', rq: 'RNF-04', r: 'Elena', s: '16' },
+        { c: '1.6.3', t: 'Informe final y acta de aceptación', ct: 'Informe APA 7 y acta firmada', rq: '—', r: 'Bruno', s: '16' } ] }
+    ] };
+    var arbol = document.querySelector('[data-arbol]');
+    var dic = document.querySelector('[data-diccionario]');
+    var porCodigo = {};
+    function nodoArbol(n, nivel, padre) {
+      porCodigo[n.c] = { n: n, padre: padre };
+      var li = el('li', { role: 'treeitem', 'aria-level': String(nivel), 'aria-selected': 'false', tabindex: '-1', 'data-c': n.c });
+      var rot = el('span', { class: 'rotulo' }, [
+        el('span', { class: 'flechita', 'aria-hidden': 'true', texto: n.h ? '▾' : '•' }),
+        el('span', { class: 'codigo', texto: n.c }), el('span', { texto: n.t })
+      ]);
+      li.appendChild(rot);
+      if (n.h) {
+        li.setAttribute('aria-expanded', nivel < 2 ? 'true' : 'false');
+        var ul = el('ul', { role: 'group' });
+        n.h.forEach(function (x) { ul.appendChild(nodoArbol(x, nivel + 1, n)); });
+        li.appendChild(ul);
+      }
+      rot.addEventListener('click', function () {
+        if (n.h) alternar(li);
+        seleccionar(li);
+      });
+      return li;
+    }
+    arbol.appendChild(nodoArbol(EDT, 1, null));
+    var items = function () { return Array.prototype.slice.call(arbol.querySelectorAll('[role="treeitem"]')); };
+    function visibles() {
+      return items().filter(function (li) {
+        var p = li.parentElement.closest('[role="treeitem"]');
+        while (p) { if (p.getAttribute('aria-expanded') === 'false') return false; p = p.parentElement.closest('[role="treeitem"]'); }
+        return true;
+      });
+    }
+    function actualizarFlechita(li) {
+      var f = li.querySelector(':scope > .rotulo .flechita');
+      if (li.hasAttribute('aria-expanded')) f.textContent = li.getAttribute('aria-expanded') === 'true' ? '▾' : '▸';
+    }
+    function alternar(li, valor) {
+      if (!li.hasAttribute('aria-expanded')) return;
+      var v = valor === undefined ? li.getAttribute('aria-expanded') !== 'true' : valor;
+      li.setAttribute('aria-expanded', v ? 'true' : 'false');
+      actualizarFlechita(li);
+    }
+    function enfocar(li) {
+      items().forEach(function (x) { x.setAttribute('tabindex', '-1'); });
+      li.setAttribute('tabindex', '0'); li.focus();
+    }
+    function seleccionar(li) {
+      items().forEach(function (x) { x.setAttribute('aria-selected', 'false'); });
+      li.setAttribute('aria-selected', 'true');
+      enfocar(li);
+      mostrarDic(porCodigo[li.getAttribute('data-c')].n);
+    }
+    function contarPaquetes(n) { return n.h ? n.h.reduce(function (a, x) { return a + contarPaquetes(x); }, 0) : 1; }
+    function mostrarDic(n) {
+      if (!n.h) {
+        dic.innerHTML = '<h3><span class="chip acento">Paquete de trabajo</span> ' + esc(n.c) + ' · ' + esc(n.t) + '</h3>' +
+          '<dl class="dl-dic"><dt>Criterio de terminado</dt><dd>' + esc(n.ct) + '</dd><dt>Requerimientos</dt><dd>' + esc(n.rq) + '</dd>' +
+          '<dt>Responsable</dt><dd>' + esc(n.r) + '</dd><dt>Semana</dt><dd>' + esc(n.s) + '</dd></dl>' +
+          '<p class="pequeno" style="margin-top:.75rem">Es un <strong>sustantivo</strong> que se puede revisar: cuando termina, existe algo que la patrocinadora o el docente pueden inspeccionar.</p>' +
+          (n.r === 'Developers' ? '<p class="pequeno">«Developers» anticipa la responsabilidad de Scrum que se asigna en la semana 6. El código se construyó en LP2; aquí se gestiona y documenta.</p>' : '');
+        return;
+      }
+      var filas = n.h.map(function (x) { return '<tr><td>' + esc(x.c) + '</td><td>' + esc(x.t) + '</td><td class="centro">' + contarPaquetes(x) + '</td></tr>'; }).join('');
+      dic.innerHTML = '<h3><span class="chip">' + (n.c === '1.0' ? 'Proyecto' : 'Entregable principal') + '</span> ' + esc(n.c) + ' · ' + esc(n.t) + '</h3>' +
+        '<p>Se descompone en <strong>' + n.h.length + '</strong> elementos y <strong>' + contarPaquetes(n) + '</strong> paquete(s) de trabajo. Por la <strong>regla del 100 %</strong>, sus hijos suman exactamente su trabajo.</p>' +
+        '<div class="tabla-marco"><table class="tabla"><thead><tr><th>Código</th><th>Elemento</th><th class="centro">Paquetes</th></tr></thead><tbody>' + filas + '</tbody></table></div>' +
+        (n.c === '1.4' ? '<p class="pequeno">Los 4 módulos cubren RF-01 a RF-12 sin repetir ninguno.</p>' : '') +
+        (n.c === '1.6' ? '<p class="pequeno">Cubre los 4 entregables del enunciado del trabajo: sistema instalado, manual, capacitación e informe.</p>' : '');
+    }
+    arbol.addEventListener('keydown', function (e) {
+      var li = e.target.closest('[role="treeitem"]');
+      if (!li) return;
+      var vis = visibles(), i = vis.indexOf(li), hecho = true;
+      switch (e.key) {
+        case 'ArrowDown': if (i < vis.length - 1) enfocar(vis[i + 1]); break;
+        case 'ArrowUp': if (i > 0) enfocar(vis[i - 1]); break;
+        case 'Home': enfocar(vis[0]); break;
+        case 'End': enfocar(vis[vis.length - 1]); break;
+        case 'ArrowRight':
+          if (li.getAttribute('aria-expanded') === 'false') alternar(li, true);
+          else if (li.getAttribute('aria-expanded') === 'true') enfocar(li.querySelector('[role="treeitem"]'));
+          break;
+        case 'ArrowLeft':
+          if (li.getAttribute('aria-expanded') === 'true') alternar(li, false);
+          else { var p = li.parentElement.closest('[role="treeitem"]'); if (p) enfocar(p); }
+          break;
+        case 'Enter': case ' ': seleccionar(li); break;
+        default: hecho = false;
+      }
+      if (hecho) e.preventDefault();
+    });
+    items().forEach(actualizarFlechita);
+    arbol.querySelector('[role="treeitem"]').setAttribute('tabindex', '0');
+    document.querySelector('[data-accion="expandir"]').addEventListener('click', function () { items().forEach(function (li) { alternar(li, true); }); });
+    document.querySelector('[data-accion="colapsar"]').addEventListener('click', function () {
+      items().forEach(function (li) { if (li.getAttribute('aria-level') !== '1') alternar(li, false); });
+    });
+
+    // Mini-ejercicio
+    var OPC_EDT = [
+      { t: '1.5.1 Plan y casos de prueba', ok: false },
+      { t: '1.5.2 Ejecutar las pruebas del sistema', ok: true },
+      { t: '1.6.1 Sistema instalado', ok: false },
+      { t: '1.6.2 Manual de usuario y capacitación', ok: false },
+      { t: '1.6.3 Informe final y acta de aceptación', ok: false }
+    ];
+    var contOpc = document.querySelector('[data-opciones-edt]');
+    var retroEdt = document.querySelector('[data-retro-edt]');
+    var bloqueRe = document.querySelector('[data-reescribir]');
+    OPC_EDT.forEach(function (op, i) {
+      var inp = el('input', { type: 'radio', name: 'edt-mala', value: String(i) });
+      inp.addEventListener('change', function () {
+        if (op.ok) {
+          retroEdt.innerHTML = '<div class="estado ok"><span class="icono">✅</span><div><strong>¡Exacto!</strong>«Ejecutar las pruebas» es una actividad (verbo). ¿Qué queda cuando termina? Reescríbelo abajo.</div></div>';
+          bloqueRe.classList.remove('oculto');
+        } else {
+          retroEdt.innerHTML = '<div class="estado aviso"><span class="icono">💬</span><div><strong>Ese sí es un entregable.</strong>«' + esc(op.t.replace(/^[\d.]+\s/, '')) + '» es un sustantivo que se puede revisar. Busca el que empieza con un verbo.</div></div>';
+          bloqueRe.classList.add('oculto');
+        }
+      });
+      var lab = el('label', {}, [inp]); lab.appendChild(document.createTextNode(' ' + op.t));
+      contOpc.appendChild(lab);
+    });
+    document.querySelector('[data-accion="verificar-edt"]').addEventListener('click', function () {
+      var v = document.getElementById('reescrito').value.trim();
+      var r = document.querySelector('[data-retro-reescrito]');
+      if (!v) { r.innerHTML = '<div class="estado aviso"><span class="icono">✍️</span><div>Escribe una propuesta.</div></div>'; return; }
+      if (pareceActividad(v)) { r.innerHTML = '<div class="estado error"><span class="icono">❌</span><div><strong>Sigue empezando con un verbo.</strong>Piensa en el documento o producto que existe al terminar.</div></div>'; return; }
+      var buena = /reporte|informe|registro|resultado|evidencia|acta/i.test(v);
+      r.innerHTML = '<div class="estado ' + (buena ? 'ok' : 'aviso') + '"><span class="icono">' + (buena ? '🎉' : '👍') + '</span><div><strong>' +
+        (buena ? 'Bien redactado.' : 'Ya es un sustantivo.') + '</strong>En el caso guía se llama «1.5.2 Reporte de ejecución», con el criterio «Todos los casos ejecutados con evidencia».</div></div>';
+    });
+
+    // =====================================================================
+    // 4. Simulador C: matriz de riesgos 5 × 5
+    // =====================================================================
+    var CASO = [
+      { id: 'R-01', t: 'Si la patrocinadora no está disponible para validar, los requerimientos se aprueban tarde', cat: 'Interesados', p: 3, i: 4, resp: 'Mitigar', acc: 'Reunión fija los jueves; validación por mensaje con plazo de 48 h', r: 'Ana' },
+      { id: 'R-02', t: 'Si llegan cambios de alcance frecuentes, el cronograma se extiende', cat: 'Alcance', p: 4, i: 3, resp: 'Mitigar', acc: 'Todo cambio pasa por solicitud y comité de control de cambios', r: 'Carla' },
+      { id: 'R-03', t: 'Si un integrante abandona el curso, sus tareas quedan sin responsable', cat: 'Equipo', p: 2, i: 4, resp: 'Mitigar', acc: 'Revisión cruzada: cada artefacto lo conocen al menos dos integrantes', r: 'Bruno' },
+      { id: 'R-04', t: 'Si la lista de productos llega tarde, no se puede probar con datos reales', cat: 'Datos', p: 3, i: 3, resp: 'Aceptar (plan de contingencia)', acc: 'Usar 50 productos de prueba hasta recibir la lista real', r: 'Diego' },
+      { id: 'R-05', t: 'Si la conexión a internet del minimarket es inestable, no se pueden registrar ventas', cat: 'Tecnología', p: 3, i: 5, resp: 'Mitigar', acc: 'Verificar la conexión en la semana 7; plan B: servidor en la red local del minimarket', r: 'Carla' },
+      { id: 'R-06', t: 'Si se exponen los datos personales de los clientes, se afecta su privacidad y la reputación del negocio', cat: 'Seguridad', p: 2, i: 5, resp: 'Evitar', acc: 'Cumplir RNF-07 y RF-10; no usar datos reales en pruebas', r: 'Elena' },
+      { id: 'R-07', t: 'Si la carga académica de fin de ciclo es alta, las tareas de las semanas 13 a 16 se atrasan', cat: 'Cronograma', p: 4, i: 3, resp: 'Mitigar', acc: 'Adelantar el documento de arquitectura y el plan de pruebas una semana', r: 'Bruno' }
+    ];
+    var CLAVE_R = 's04-riesgos';
+    var estR = Curso.almacen.leer(CLAVE_R, { mov: {}, propios: [] });
+    if (!estR || typeof estR !== 'object') estR = { mov: {}, propios: [] };
+    estR.mov = estR.mov || {}; estR.propios = estR.propios || [];
+    var selR = null;
+    function guardarR() { Curso.almacen.guardar(CLAVE_R, estR); }
+    function todos() {
+      return CASO.map(function (r) {
+        var m = estR.mov[r.id];
+        return { id: r.id, t: r.t, cat: r.cat, resp: r.resp, acc: r.acc, r: r.r, p: m ? m.p : r.p, i: m ? m.i : r.i, p0: r.p, i0: r.i, caso: true };
+      }).concat(estR.propios.map(function (r) { return { id: r.id, t: r.t, p: r.p, i: r.i, propio: true }; }));
+    }
+    var CLASE_NIVEL = { Bajo: 'nivel-1', Medio: 'nivel-2', Alto: 'nivel-3' };
+    var CHIP_NIVEL = { Bajo: 'ok', Medio: 'aviso', Alto: 'error' };
+    function sugerencia(p, i) {
+      var pt = p * i, nv = nivelDe(pt);
+      if (nv === 'Alto') return '<strong>Respuesta inmediata.</strong> Mitigar (bajar P o I con una acción concreta) o Evitar (cambiar el plan para que no pueda ocurrir). Debe aparecer en la sección 10 del Charter, con responsable.';
+      if (nv === 'Medio' && i >= 5) return '<strong>Impacto severo, probabilidad baja.</strong> Considera Evitar (cambiar el plan) o Transferir el impacto a un tercero (proveedor, garantía, contrato). Si no se puede, Mitigar.';
+      if (nv === 'Medio') return '<strong>Respuesta planificada.</strong> Mitigar con una acción y responsable, o Aceptar con un plan de contingencia preparado.';
+      return '<strong>Aceptar y vigilar.</strong> Se registra y se revisa en el seguimiento; no requiere acción ahora.';
+    }
+    var matriz = document.querySelector('[data-matriz]');
+    var tbody = document.querySelector('[data-tabla-riesgos] tbody');
+    var detR = document.querySelector('[data-detalle-riesgo]');
+    var altosR = document.querySelector('[data-altos]');
+    var anuncio = document.querySelector('[data-anuncio-riesgo]');
+
+    function dibujarMatriz() {
+      var rs = todos();
+      Array.prototype.slice.call(matriz.querySelectorAll('thead, tbody')).forEach(function (x) { x.remove(); });
+      var cuerpo = el('tbody');
+      for (var p = 5; p >= 1; p--) {
+        var tr = el('tr');
+        tr.appendChild(el('th', { scope: 'row', texto: 'P ' + p }));
+        for (var i = 1; i <= 5; i++) {
+          var pt = p * i, nv = nivelDe(pt);
+          var td = el('td', { class: CLASE_NIVEL[nv] });
+          td.appendChild(el('span', { class: 'valor', texto: String(pt), 'aria-hidden': 'true' }));
+          rs.filter(function (r) { return r.p === p && r.i === i; }).forEach(function (r) {
+            var movido = r.caso && (r.p !== r.p0 || r.i !== r.i0);
+            var b = el('button', { type: 'button', class: 'ficha-riesgo' + (r.propio ? ' propio' : '') + (movido ? ' movido' : ''), texto: r.id,
+              'aria-label': r.id + ', probabilidad ' + p + ', impacto ' + i + ', puntaje ' + pt + ', nivel ' + nv });
+            b.addEventListener('click', function () { selR = r.id; refrescarR(); var s1 = tbody.querySelector('[data-sel-p="' + r.id + '"]'); if (s1) s1.focus(); });
+            td.appendChild(b);
+          });
+          tr.appendChild(td);
+        }
+        cuerpo.appendChild(tr);
+      }
+      var cab = el('thead');
+      var trc = el('tr', {}, [el('th', { scope: 'col', html: '<span class="eje-titulo">P \\ I</span>' })]);
+      for (var j = 1; j <= 5; j++) trc.appendChild(el('th', { scope: 'col', texto: 'I ' + j }));
+      cab.appendChild(trc);
+      matriz.appendChild(cab); matriz.appendChild(cuerpo);
+    }
+
+    function selectEscala(valor, etiqueta, alCambiar, attr) {
+      var s1 = el('select', { 'aria-label': etiqueta });
+      if (attr) s1.setAttribute(attr[0], attr[1]);
+      for (var v = 1; v <= 5; v++) { var o1 = el('option', { value: String(v), texto: String(v) }); if (v === valor) o1.selected = true; s1.appendChild(o1); }
+      s1.addEventListener('change', function () { alCambiar(parseInt(s1.value, 10)); });
+      return s1;
+    }
+
+    function cambiarR(r, campo, v) {
+      var antes = nivelDe(r.p * r.i);
+      if (r.caso) {
+        var m = estR.mov[r.id] || { p: r.p, i: r.i }; m[campo] = v;
+        if (m.p === r.p0 && m.i === r.i0) delete estR.mov[r.id]; else estR.mov[r.id] = m;
+      } else {
+        estR.propios.forEach(function (x) { if (x.id === r.id) x[campo] = v; });
+      }
+      guardarR();
+      selR = r.id;
+      var nuevo = todos().filter(function (x) { return x.id === r.id; })[0];
+      var pt = nuevo.p * nuevo.i, ahora = nivelDe(pt);
+      anuncio.textContent = r.id + ' ahora: ' + nuevo.p + ' × ' + nuevo.i + ' = ' + pt + ', nivel ' + ahora + (ahora !== antes ? ' (antes ' + antes + ').' : '.');
+      refrescarR();
+    }
+
+    function dibujarTablaR() {
+      tbody.innerHTML = '';
+      todos().forEach(function (r) {
+        var pt = r.p * r.i, nv = nivelDe(pt);
+        var tr = el('tr', { class: selR === r.id ? 'resaltado' : '' });
+        tr.appendChild(el('th', { scope: 'row', texto: r.id }));
+        tr.appendChild(el('td', { texto: r.t }));
+        tr.appendChild(el('td', {}, [selectEscala(r.p, 'Probabilidad de ' + r.id, function (v) { cambiarR(r, 'p', v); }, ['data-sel-p', r.id])]));
+        tr.appendChild(el('td', {}, [selectEscala(r.i, 'Impacto de ' + r.id, function (v) { cambiarR(r, 'i', v); })]));
+        tr.appendChild(el('td', { class: 'centro', html: '<strong>' + pt + '</strong>' }));
+        tr.appendChild(el('td', {}, [el('span', { class: 'chip ' + CHIP_NIVEL[nv], texto: nv })]));
+        var acc = el('td');
+        var ver = el('button', { type: 'button', class: 'boton chico', texto: 'Ver' , 'aria-label': 'Ver detalle de ' + r.id });
+        ver.addEventListener('click', function () { selR = r.id; refrescarR(); });
+        acc.appendChild(ver);
+        if (r.propio) {
+          var del = el('button', { type: 'button', class: 'boton chico', texto: 'Quitar', 'aria-label': 'Quitar ' + r.id });
+          del.addEventListener('click', function () {
+            estR.propios = estR.propios.filter(function (x) { return x.id !== r.id; });
+            if (selR === r.id) selR = null;
+            guardarR(); anuncio.textContent = r.id + ' eliminado.'; refrescarR();
+          });
+          acc.appendChild(del);
+        }
+        tr.appendChild(acc);
+        tbody.appendChild(tr);
+      });
+    }
+
+    function dibujarDetalleR() {
+      var r = todos().filter(function (x) { return x.id === selR; })[0];
+      if (!r) { detR.innerHTML = '<p class="bajada">Elige un riesgo en la matriz o en la tabla.</p>'; }
+      else {
+        var pt = r.p * r.i, nv = nivelDe(pt);
+        var html = '<h3>' + esc(r.id) + ' <span class="chip ' + CHIP_NIVEL[nv] + '">' + nv + ' · ' + pt + '</span></h3><p>' + esc(r.t) + '</p>' +
+          '<p class="pequeno">P ' + r.p + ' × I ' + r.i + ' = ' + pt + '</p>' +
+          '<div class="estado ' + (nv === 'Alto' ? 'error' : nv === 'Medio' ? 'aviso' : 'ok') + '"><span class="icono">🧭</span><div>' + sugerencia(r.p, r.i) + '</div></div>';
+        if (r.caso) {
+          var p0 = r.p0 * r.i0;
+          html += '<p class="pequeno"><strong>En el caso guía:</strong> P ' + r.p0 + ' × I ' + r.i0 + ' = ' + p0 + ' (' + nivelDe(p0) + ') · categoría ' + esc(r.cat) +
+            ' · respuesta <strong>' + esc(r.resp) + '</strong>: ' + esc(r.acc) + ' · responsable ' + esc(r.r) + '.</p>';
+          if (nivelDe(pt) !== nivelDe(p0)) html += '<p class="pequeno">⚠️ Con tus valores cambió de nivel: revisa si la respuesta del equipo sigue siendo adecuada' + (nv === 'Alto' ? ' y agrégalo a la sección 10 del Charter.' : '.') + '</p>';
+        } else if (!/^si\b/i.test(r.t)) {
+          html += '<p class="pequeno">💡 Redáctalo como «Si…, entonces…».</p>';
+        }
+        detR.innerHTML = html;
+      }
+      var altos = todos().filter(function (x) { return x.p * x.i >= 12; }).sort(function (a1, b1) { return b1.p * b1.i - a1.p * a1.i; });
+      altosR.innerHTML = '<h3 style="margin-top:1rem">Pasan a la sección 10 del Charter (Alto)</h3>' +
+        (altos.length ? '<p>' + altos.map(function (x) { return '<span class="chip error">' + esc(x.id) + ' · ' + (x.p * x.i) + '</span>'; }).join(' ') + '</p>' : '<p class="pequeno">Ningún riesgo es Alto.</p>');
+    }
+
+    function refrescarR() { dibujarMatriz(); dibujarTablaR(); dibujarDetalleR(); }
+
+    var rp = document.getElementById('r-p'), ri = document.getElementById('r-i');
+    [rp, ri].forEach(function (s1) { for (var v = 1; v <= 5; v++) s1.appendChild(el('option', { value: String(v), texto: String(v) })); s1.value = '3'; });
+    document.querySelector('[data-form-riesgo]').addEventListener('submit', function (e) {
+      e.preventDefault();
+      var txt = document.getElementById('r-texto').value.trim();
+      var retro = document.querySelector('[data-retro-riesgo]');
+      if (txt.length < 10) { retro.innerHTML = '<div class="estado error"><span class="icono">⛔</span><div>Escribe el riesgo completo (causa y consecuencia).</div></div>'; return; }
+      var n = 1, usados = todos().map(function (x) { return x.id; });
+      while (usados.indexOf('P-' + String(n).padStart(2, '0')) >= 0) n++;
+      var id = 'P-' + String(n).padStart(2, '0');
+      var p = parseInt(rp.value, 10), i = parseInt(ri.value, 10);
+      estR.propios.push({ id: id, t: txt, p: p, i: i });
+      guardarR(); selR = id; refrescarR();
+      var nv = nivelDe(p * i);
+      retro.innerHTML = '<div class="estado ' + (/^si\b/i.test(txt) ? 'ok' : 'aviso') + '"><span class="icono">' + (/^si\b/i.test(txt) ? '✅' : '💡') + '</span><div><strong>' + id + ' agregado: ' + p + ' × ' + i + ' = ' + (p * i) + ' (' + nv + ').</strong>' +
+        (/^si\b/i.test(txt) ? 'Bien redactado. Cópialo a tu riesgos.csv.' : 'Agregado, pero conviene redactarlo como «Si…, entonces…».') + '</div></div>';
+      document.getElementById('r-texto').value = '';
+    });
+    document.querySelector('[data-accion="restaurar-riesgos"]').addEventListener('click', function () {
+      estR.mov = {}; guardarR(); anuncio.textContent = 'Se restauraron los valores del caso guía (tus riesgos propios se conservan).'; refrescarR();
+    });
+    refrescarR();
+
+    // =====================================================================
+    // 5. Quiz
+    // =====================================================================
+    Curso.quiz(document.querySelector('[data-quiz]'), {
+      semana: SEMANA,
+      preguntas: [
+        { texto: 'Un año después de la entrega, una nueva norma obliga al minimarket a emitir comprobantes electrónicos y el sistema debe conectarse a ese servicio. ¿Qué tipo de mantenimiento es y qué dice el Charter?',
+          opciones: ['Correctivo; el equipo debe hacerlo gratis', 'Adaptativo; queda fuera del alcance y se formularía como un proyecto nuevo', 'Perfectivo; está incluido en el módulo Ventas', 'Preventivo; lo cubre la reserva de contingencia'],
+          correcta: 1, explicacion: 'Cambió el <strong>entorno</strong> (una norma), no hubo una falla: es mantenimiento <strong>adaptativo</strong>. La sección 12 del Charter deja el mantenimiento fuera del alcance y la facturación electrónica ya estaba excluida en la sección 4.' },
+        { texto: '¿Cuál de estos objetivos específicos es SMART?',
+          opciones: ['Agilizar las ventas del minimarket', 'Implementar un buen sistema de ventas', 'Registrar una venta de 6 productos en 1 minuto o menos (hoy 3 min 40 s), medido en la semana 16', 'Mejorar la satisfacción de la gerente'],
+          correcta: 2, explicacion: 'Solo la tercera tiene <strong>indicador, meta numérica y plazo</strong>. Es el OE-1 del caso guía, trazado a N-01 y a RF-03, RF-04, RNF-03, RNF-04 y RNF-06.' },
+        { texto: '¿Cuál de estos elementos está bien escrito como paquete de trabajo de una EDT?',
+          opciones: ['Levantar los requerimientos con la gerente', 'Matriz de requerimientos', 'Reunirse con la patrocinadora los jueves', 'Programar el módulo de ventas'],
+          correcta: 1, explicacion: 'Un paquete de trabajo es un <strong>entregable</strong> (sustantivo) que se puede revisar. Los demás son actividades: empiezan con un verbo.' },
+        { texto: 'R-02 tiene probabilidad 4 e impacto 3. ¿Qué nivel tiene con la escala del caso?',
+          opciones: ['Bajo (≤ 5)', 'Medio (6 a 11)', 'Alto (≥ 12)', 'No se puede calcular sin el costo'],
+          correcta: 2, explicacion: '4 × 3 = <strong>12</strong>, nivel <strong>Alto</strong>. Por eso aparece en la sección 10 del Charter con la respuesta Mitigar (control de cambios).' },
+        { texto: 'Revisas tu Charter y RNF-06 no aparece en ningún objetivo específico. ¿Qué haces?',
+          opciones: ['Nada: los RNF no necesitan trazarse', 'Lo borras de la matriz sin consultar', 'Revisas su necesidad en la matriz y lo trazas al objetivo de esa necesidad (o decides si sobra)', 'Creas un objetivo nuevo solo para él sin necesidad que lo justifique'],
+          correcta: 2, explicacion: 'Todo RF y RNF debe estar trazado a un objetivo. En el caso, RNF-06 tiene la necesidad N-01 y por eso está en <strong>OE-1</strong>. Si un requerimiento no tiene necesidad, se discute si sobra mediante el control de cambios.' }
+      ]
+    });
+  })();
+  </script>
+</body>
+</html>

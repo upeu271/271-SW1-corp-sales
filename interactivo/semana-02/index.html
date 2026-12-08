@@ -1,0 +1,746 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Semana 2 · SWEBOK: Requerimientos, Arquitectura y Diseño · SW1 Sistema de Ventas</title>
+  <meta name="description" content="Recorre el proceso de requerimientos del Sistema de Ventas, clasifica requerimientos funcionales, no funcionales y ambiguos, y construye una matriz con trazabilidad a las necesidades.">
+  <link rel="stylesheet" href="../assets/curso.css">
+  <style>
+    .clasif-tarjeta {
+      border: 1px solid var(--borde); border-left: 5px solid var(--acento); border-radius: 10px;
+      background: var(--superficie-2); padding: 1rem 1.1rem; margin: .5rem 0 1rem;
+    }
+    .clasif-tarjeta .enunciado { font-size: 1.12rem; font-weight: 600; line-height: 1.45; margin: .25rem 0 .4rem; }
+    .clasif-tarjeta .origen { font-size: .8rem; color: var(--texto-suave); }
+    .botones-clasif { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: 1rem; }
+    .botones-clasif .boton { flex: 1 1 150px; }
+    .botones-clasif .boton.elegida-ok { border-color: var(--ok); background: var(--ok-suave); }
+    .botones-clasif .boton.elegida-mal { border-color: var(--error); background: var(--error-suave); }
+    .reformulacion { border: 1px dashed var(--ok); border-radius: 8px; padding: .6rem .8rem; margin-top: .5rem; background: var(--superficie); }
+    .historial { display: flex; flex-wrap: wrap; gap: .3rem; margin: .5rem 0 0; padding: 0; list-style: none; }
+    .historial li { width: 28px; height: 28px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center;
+      font-size: .75rem; border: 1px solid var(--borde); background: var(--superficie); color: var(--texto-suave); }
+    .historial li.ok { border-color: var(--ok); background: var(--ok-suave); color: var(--texto); }
+    .historial li.mal { border-color: var(--error); background: var(--error-suave); color: var(--texto); }
+    .historial li.actual { outline: 2px solid var(--acento); outline-offset: 1px; }
+    .fila-campos { display: grid; gap: .6rem; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); }
+    .fila-campos .campo { margin-bottom: .6rem; }
+    .necesidades-check { display: grid; gap: .3rem; }
+    .necesidades-check label { display: flex; gap: .45rem; align-items: flex-start; font-weight: 400; font-size: .88rem; cursor: pointer; }
+    .necesidades-check input { margin-top: .3rem; accent-color: var(--acento); }
+    .acciones-matriz { display: flex; flex-wrap: wrap; gap: .5rem; margin: .75rem 0; }
+    .resumen-matriz { font-size: .92rem; margin: .25rem 0 .75rem; }
+    table.tabla td .boton.chico { margin: 0 .2rem .2rem 0; }
+    table.traza td, table.traza th { text-align: center; }
+    table.traza td:first-child, table.traza th:first-child { text-align: left; white-space: nowrap; }
+    table.traza td.marca { font-size: 1.05rem; color: var(--acento); font-weight: 700; }
+    table.traza tfoot td { font-weight: 700; }
+    .resaltado-ambiguo { background: var(--aviso-suave); border-bottom: 2px solid var(--aviso); padding: 0 .1rem; }
+    .alertas .estado { margin-bottom: .5rem; }
+    .muestra-error { font-size: .85rem; color: var(--error); min-height: 1.2em; margin: 0 0 .5rem; }
+  </style>
+</head>
+<body>
+  <a class="saltar" href="#principal">Saltar al contenido</a>
+
+  <header class="barra">
+    <div class="contenedor">
+      <a class="marca" href="../index.html">SW1 · <span>Sistema de Ventas</span></a>
+      <a class="boton chico" data-enlace="guia" href="#">📘 Guía</a>
+      <button class="boton chico" type="button" data-accion="tema" aria-pressed="false">🌙 Oscuro</button>
+    </div>
+  </header>
+
+  <main id="principal" class="contenedor">
+    <div class="portada">
+      <span class="etiqueta">Unidad 1 · Semana 2 · <span data-dato="fecha"></span></span>
+      <h1>SWEBOK: Requerimientos, Arquitectura y Diseño</h1>
+      <p>Sigue al Equipo Puente desde la entrevista con la patrocinadora hasta una matriz de requerimientos trazada a las necesidades del Minimarket El Puente. Después clasifica enunciados reales y ambiguos, y construye tu propia matriz con alertas en vivo.</p>
+      <div class="acciones">
+        <a class="boton primario" data-enlace="guia" href="#">Abrir la guía paso a paso</a>
+        <a class="boton" data-enlace="rama" href="#">Ver los artefactos de la rama <code>semana-02</code></a>
+      </div>
+    </div>
+
+    <!-- ===================== 1. Recorrido ===================== -->
+    <section id="recorrido" aria-labelledby="t-recorrido">
+      <h2 id="t-recorrido">1. El proceso de requerimientos, aplicado al caso</h2>
+      <p class="bajada">Cinco actividades que se repiten durante todo el proyecto. Avanza con los botones o con las flechas ← → y mira qué artefacto produjo el Equipo Puente en cada momento.</p>
+
+      <div class="tarjeta" data-recorrido tabindex="0" aria-label="Recorrido paso a paso; usa las flechas izquierda y derecha">
+        <div class="diagrama-marco" role="region" aria-label="Diagrama del proceso (desliza horizontalmente en pantallas pequeñas)" tabindex="0">
+          <svg class="diagrama" viewBox="0 0 900 220" role="img" aria-labelledby="svg-titulo svg-desc">
+            <title id="svg-titulo">Proceso de requerimientos</title>
+            <desc id="svg-desc">Cinco actividades en secuencia: obtener, analizar, especificar, validar, y gestionar y trazar. Una flecha punteada vuelve desde gestionar hasta obtener, porque los cambios y las nuevas necesidades reinician el ciclo.</desc>
+            <g data-flechas></g>
+            <g data-nodos></g>
+            <g class="paquete" data-paquete>
+              <circle r="15" data-paquete-circulo></circle>
+              <text y="4" data-paquete-texto>RQ</text>
+            </g>
+          </svg>
+        </div>
+
+        <div class="paso-panel" aria-live="polite">
+          <h3><span class="numero" data-paso-numero></span><span data-paso-titulo></span></h3>
+          <div data-paso-cuerpo></div>
+        </div>
+
+        <div class="controles-paso">
+          <button class="boton" type="button" data-paso="anterior">← Anterior</button>
+          <div class="puntos" data-paso-puntos aria-label="Ir a un paso"></div>
+          <button class="boton primario" type="button" data-paso="siguiente">Siguiente →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 2. Simulador A ===================== -->
+    <section id="clasificador" aria-labelledby="t-clasificador">
+      <h2 id="t-clasificador">2. Simulador A · Clasificador de requerimientos</h2>
+      <p class="bajada">Cada tarjeta trae un enunciado: algunos son reales de la matriz del caso y otros son inventados para la práctica. Decide si es <strong>funcional</strong>, <strong>no funcional</strong> o <strong>ambiguo</strong> (no se puede verificar tal como está escrito).</p>
+
+      <div class="tarjeta" data-clasificador>
+        <p class="pequeno" data-clasif-progreso></p>
+        <div class="clasif-tarjeta">
+          <span class="origen" data-clasif-origen></span>
+          <p class="enunciado" data-clasif-enunciado></p>
+        </div>
+        <div class="botones-clasif" role="group" aria-label="¿Cómo clasificas este enunciado?">
+          <button class="boton" type="button" data-opcion="F">⚙️ Funcional</button>
+          <button class="boton" type="button" data-opcion="NF">📏 No funcional</button>
+          <button class="boton" type="button" data-opcion="A">🌫️ Ambiguo</button>
+        </div>
+        <div data-clasif-retro aria-live="polite"></div>
+        <div class="acciones">
+          <button class="boton primario" type="button" data-clasif-siguiente disabled>Siguiente tarjeta →</button>
+          <button class="boton" type="button" data-clasif-reiniciar>Volver a empezar</button>
+        </div>
+        <ul class="historial" data-clasif-historial aria-label="Resultado por tarjeta"></ul>
+        <p class="puntaje" data-clasif-puntaje aria-live="polite"></p>
+      </div>
+    </section>
+
+    <!-- ===================== 3. Simulador B ===================== -->
+    <section id="matriz" aria-labelledby="t-matriz">
+      <h2 id="t-matriz">3. Simulador B · Constructor de matriz con trazabilidad</h2>
+      <p class="bajada">Agrega requerimientos y mira en vivo la cuadrícula necesidad × requerimiento. Las necesidades N-01 a N-05 son las del <a href="https://github.com/upeu271/271-SW1-corp-sales/blob/semana-02/proyecto/02-requerimientos/problema.md">problema de negocio del caso</a>. Tu matriz se guarda en este navegador y puedes exportarla como CSV.</p>
+
+      <div class="rejilla-2">
+        <form class="tarjeta" data-form-req novalidate>
+          <h3 data-form-titulo>Nuevo requerimiento</h3>
+          <div class="fila-campos">
+            <div class="campo">
+              <label for="r-id">ID</label>
+              <input type="text" id="r-id" placeholder="RF-11" autocomplete="off">
+            </div>
+            <div class="campo">
+              <label for="r-tipo">Tipo</label>
+              <select id="r-tipo">
+                <option>Funcional</option>
+                <option>No funcional</option>
+              </select>
+            </div>
+            <div class="campo">
+              <label for="r-prioridad">Prioridad (MoSCoW)</label>
+              <select id="r-prioridad">
+                <option>Must</option>
+                <option selected>Should</option>
+                <option>Could</option>
+                <option>Won't</option>
+              </select>
+            </div>
+          </div>
+          <div class="campo">
+            <label for="r-texto">Requerimiento</label>
+            <textarea id="r-texto" placeholder="Registrar una venta con uno o más productos…"></textarea>
+          </div>
+          <div class="fila-campos">
+            <div class="campo">
+              <label for="r-categoria">Categoría <span class="pequeno">(opcional)</span></label>
+              <input type="text" id="r-categoria" placeholder="Ventas">
+            </div>
+            <div class="campo">
+              <label for="r-fuente">Fuente <span class="pequeno">(opcional)</span></label>
+              <input type="text" id="r-fuente" placeholder="Entrevista 01 (P4)">
+            </div>
+          </div>
+          <fieldset class="campo">
+            <legend>Necesidades que cubre</legend>
+            <div class="necesidades-check" data-necesidades></div>
+          </fieldset>
+          <div class="campo">
+            <label for="r-criterio">Criterio de aceptación</label>
+            <input type="text" id="r-criterio" placeholder="Con stock 2 y una venta de 3 unidades, la venta se rechaza">
+          </div>
+          <p class="muestra-error" data-form-error aria-live="assertive"></p>
+          <div class="acciones">
+            <button class="boton primario" type="submit" data-form-enviar>➕ Agregar a la matriz</button>
+            <button class="boton oculto" type="button" data-form-cancelar>Cancelar edición</button>
+          </div>
+        </form>
+
+        <div class="tarjeta">
+          <h3>Alertas de calidad</h3>
+          <p class="resumen-matriz" data-resumen></p>
+          <div class="alertas" data-alertas aria-live="polite"></div>
+          <div class="acciones-matriz">
+            <button class="boton" type="button" data-accion="cargar-caso">📥 Cargar la matriz del caso</button>
+            <button class="boton" type="button" data-accion="exportar">⬇️ Exportar CSV</button>
+            <button class="boton" type="button" data-accion="vaciar">🗑️ Vaciar</button>
+          </div>
+          <p class="pequeno" data-estado-accion aria-live="polite"></p>
+        </div>
+      </div>
+
+      <div class="tarjeta" style="margin-top:1rem">
+        <h3>Cuadrícula de trazabilidad necesidad × requerimiento</h3>
+        <p class="pequeno">Lee por columnas (¿alguna necesidad sin cubrir?) y por filas (¿algún requerimiento sin necesidad?).</p>
+        <div class="tabla-marco" data-traza></div>
+      </div>
+
+      <div class="tarjeta" style="margin-top:1rem">
+        <h3>Tu matriz</h3>
+        <div class="tabla-marco" data-tabla-req></div>
+      </div>
+    </section>
+
+    <!-- ===================== 4. Quiz ===================== -->
+    <section id="quiz" aria-labelledby="t-quiz">
+      <h2 id="t-quiz">4. Mini-quiz</h2>
+      <p class="bajada">La retroalimentación es inmediata. Tu mejor puntaje se guarda en este navegador y aparece en la portada del curso.</p>
+      <div class="tarjeta" data-quiz>
+        <div data-quiz-preguntas></div>
+        <p class="puntaje" data-quiz-puntaje aria-live="polite"></p>
+        <button class="boton" type="button" data-quiz-reiniciar>Reintentar</button>
+      </div>
+    </section>
+
+    <nav class="nav-semanas" data-nav-semanas aria-label="Otras semanas"></nav>
+  </main>
+
+  <footer>
+    <div class="contenedor">
+      Ingeniería de Software I · UPeU · Fuentes: <em>SWEBOK Guide v4.0</em> (IEEE Computer Society, 2024), KA 1–3; ISO/IEC/IEEE 29148:2018 (ingeniería de requerimientos).
+      Los requerimientos y necesidades provienen de la rama <code>semana-02</code> del caso guía (organización ficticia); los enunciados marcados como «inventado» son solo para practicar.
+    </div>
+  </footer>
+
+  <script src="../assets/calendario.js"></script>
+  <script src="../assets/curso.js"></script>
+  <script>
+  (function () {
+    'use strict';
+    var SEMANA = 2;
+    var el = Curso.el;
+    var esc = Curso.escapar;
+    Curso.navegacion(SEMANA);
+
+    // ---------------- Datos del caso (rama semana-02) ----------------
+    var NECESIDADES = [
+      { id: 'N-01', t: 'Registrar ventas rápido y sin errores de cálculo' },
+      { id: 'N-02', t: 'Conocer el stock real de cada producto' },
+      { id: 'N-03', t: 'Saber cuánto se vende por día y qué productos se venden más' },
+      { id: 'N-04', t: 'Controlar quién hace qué (anulaciones, precios)' },
+      { id: 'N-05', t: 'Mantener ordenado el catálogo de productos y precios' }
+    ];
+    // Copia de proyecto/02-requerimientos/matriz-requerimientos.csv
+    var CASO = [
+      ['RF-01', 'Registrar, editar, listar y eliminar categorías de productos; no se elimina una categoría con productos', 'Funcional', 'Catálogo', 'Must', 'Entrevista 01 (P5)', 'N-05', 'Al eliminar una categoría con productos, el sistema lo impide y explica el motivo'],
+      ['RF-02', 'Registrar, editar, listar y eliminar productos con nombre, precio, stock y categoría', 'Funcional', 'Catálogo', 'Must', 'Entrevista 01 (observación)', 'N-05;N-02', 'No se acepta precio ni stock negativo; todo producto tiene una categoría'],
+      ['RF-03', 'Buscar productos por nombre o por categoría', 'Funcional', 'Catálogo', 'Must', 'Observación en caja', 'N-01', 'Al escribir 3 letras del nombre, aparecen los productos que las contienen'],
+      ['RF-04', 'Registrar una venta con uno o más productos, calculando subtotales y total', 'Funcional', 'Ventas', 'Must', 'Entrevista 01 (P1)', 'N-01', 'El total es la suma de cantidad × precio de cada línea, sin intervención manual'],
+      ['RF-05', 'Descontar el stock al registrar una venta y rechazarla si algún producto no tiene stock suficiente', 'Funcional', 'Ventas', 'Must', 'Entrevista 01 (P2)', 'N-02', 'Con stock 2 y una venta de 3 unidades, la venta se rechaza y el stock sigue en 2'],
+      ['RF-06', 'Anular una venta registrada, reponiendo el stock y guardando quién la anuló', 'Funcional', 'Ventas', 'Should', 'Entrevista 01 (P6)', 'N-02;N-04', 'Solo SUPERVISOR o ADMIN pueden anular; la venta queda en estado ANULADA'],
+      ['RF-07', 'Consultar las ventas de un rango de fechas con su total', 'Funcional', 'Reportes', 'Must', 'Entrevista 01 (P4)', 'N-03', 'Las ventas anuladas no suman al total del rango'],
+      ['RF-08', 'Mostrar los productos más vendidos en un periodo', 'Funcional', 'Reportes', 'Should', 'Entrevista 01 (P4)', 'N-03', 'Lista ordenada por cantidad vendida, de mayor a menor'],
+      ['RF-09', 'Iniciar y cerrar sesión con usuario y contraseña', 'Funcional', 'Seguridad', 'Must', 'Entrevista 01 (P5)', 'N-04', 'Con credenciales incorrectas no se ingresa y no se indica cuál dato falló'],
+      ['RF-10', 'Restringir las funciones según el rol del usuario (ADMIN, SUPERVISOR, VENDEDOR)', 'Funcional', 'Seguridad', 'Must', 'Entrevista 01 (P6)', 'N-04', 'Un VENDEDOR no ve las opciones de anular ventas ni de editar precios'],
+      ['RNF-01', 'Las contraseñas se almacenan con una función de hash; nunca en texto plano', 'No funcional', 'Seguridad', 'Must', 'Equipo (buena práctica)', 'N-04', 'Revisión de la tabla de usuarios: ninguna contraseña legible'],
+      ['RNF-02', 'La sesión expira tras 30 minutos sin actividad', 'No funcional', 'Seguridad', 'Should', 'Equipo (buena práctica)', 'N-04', 'Tras 30 minutos inactivo, la siguiente acción pide iniciar sesión'],
+      ['RNF-03', 'Registrar una venta responde en 2 segundos o menos (percentil 95) con 5 cajas simultáneas', 'No funcional', 'Rendimiento', 'Must', 'Entrevista 01 (P7 y P8)', 'N-01', 'Prueba con 5 usuarios simultáneos: 95 % de las ventas en 2 s o menos'],
+      ['RNF-04', 'Un vendedor nuevo, tras 15 minutos de capacitación, registra una venta de 3 productos en 2 minutos o menos', 'No funcional', 'Usabilidad', 'Should', 'Entrevista 01 (P8)', 'N-01', 'Prueba con un vendedor que no usó el sistema: 2 min o menos'],
+      ['RNF-05', 'La venta y el descuento de stock se guardan juntos o no se guarda nada (operación atómica)', 'No funcional', 'Integridad', 'Must', 'Equipo (análisis de RF-05)', 'N-02', 'Si falla el descuento de stock, la venta no queda registrada'],
+      ['RNF-06', 'Funciona en las versiones actuales de Chrome y Edge en pantallas desde 1366 px y en tabletas de 10 pulgadas', 'No funcional', 'Compatibilidad', 'Could', 'Entrevista 01 (P7)', 'N-01', 'Prueba visual en los tres dispositivos sin desplazamiento horizontal']
+    ].map(function (f) {
+      return { id: f[0], texto: f[1], tipo: f[2], categoria: f[3], prioridad: f[4], fuente: f[5], necesidades: f[6].split(';'), criterio: f[7] };
+    });
+    function delCaso(id) { return CASO.filter(function (r) { return r.id === id; })[0]; }
+
+    // ---------------- 1. Recorrido ----------------
+    var NODOS = [
+      { id: 'obt', x: 90, t: '1. Obtener', s: 'entrevista-01.md' },
+      { id: 'ana', x: 270, t: '2. Analizar', s: 'problema.md' },
+      { id: 'esp', x: 450, t: '3. Especificar', s: 'matriz .csv y .md' },
+      { id: 'val', x: 630, t: '4. Validar', s: 'reunión 25/03' },
+      { id: 'ges', x: 810, t: '5. Gestionar y trazar', s: 'cuadrícula N × R' }
+    ];
+    var Y = 80;
+    var svgNS = 'http://www.w3.org/2000/svg';
+    function s(tag, at) { var n = document.createElementNS(svgNS, tag); Object.keys(at || {}).forEach(function (k) { n.setAttribute(k, at[k]); }); return n; }
+    var gN = document.querySelector('[data-nodos]'), gF = document.querySelector('[data-flechas]');
+    var defs = s('defs');
+    var marca = s('marker', { id: 'punta', viewBox: '0 0 10 10', refX: '9', refY: '5', markerWidth: '7', markerHeight: '7', orient: 'auto-start-reverse' });
+    marca.appendChild(s('path', { d: 'M0 0 L10 5 L0 10 z', style: 'fill:var(--texto-suave)' }));
+    defs.appendChild(marca);
+    gF.appendChild(defs);
+    for (var i = 0; i < NODOS.length - 1; i++) {
+      gF.appendChild(s('path', { class: 'flecha ida', 'data-f': NODOS[i].id, 'marker-end': 'url(#punta)', d: 'M' + (NODOS[i].x + 72) + ' ' + Y + ' H' + (NODOS[i + 1].x - 74) }));
+    }
+    gF.appendChild(s('path', { class: 'flecha vuelta', 'data-f': 'vuelta', 'stroke-dasharray': '6 6', 'marker-end': 'url(#punta)',
+      d: 'M810 ' + (Y + 30) + ' V165 H90 V' + (Y + 34) }));
+    var tv = s('text', { x: 450, y: 190, 'text-anchor': 'middle', style: 'fill:var(--texto-suave);font-family:var(--fuente);font-size:12px' });
+    tv.textContent = 'Se itera: cambios y nuevas necesidades vuelven a empezar el ciclo';
+    gF.appendChild(tv);
+    var nodosSvg = {};
+    NODOS.forEach(function (n) {
+      var g = s('g', { class: 'nodo', 'data-n': n.id });
+      g.appendChild(s('rect', { x: n.x - 72, y: Y - 28, width: 144, height: 56, rx: 10 }));
+      var t = s('text', { x: n.x, y: Y - 3 }); t.textContent = n.t; g.appendChild(t);
+      var u = s('text', { x: n.x, y: Y + 15, class: 'sub' }); u.textContent = n.s; g.appendChild(u);
+      gN.appendChild(g); nodosSvg[n.id] = g;
+    });
+
+    var URL_RAMA = 'https://github.com/upeu271/271-SW1-corp-sales/blob/semana-02/proyecto/';
+    function enlace(ruta, texto) { return '<a href="' + URL_RAMA + ruta + '">' + texto + '</a>'; }
+    var PASOS = [
+      { titulo: 'Obtener: la entrevista', nodo: 'obt', color: 'var(--acento)', txt: '?',
+        html: '<p>El 18/03/2027, Ana conduce y Elena anota una <strong>entrevista semiestructurada</strong> de 45 minutos con Rosa, la gerente y patrocinadora. Ocho preguntas: cómo se vende hoy, qué preocupa más, quiénes usarán el sistema, qué no debe poder hacer un vendedor, cuántas cajas atienden…</p>' +
+          '<p>La respuesta clave de la pregunta 2: <em>«No sé cuánto tengo en el almacén. Me entero de que se acabó el aceite cuando un cliente lo pide.»</em></p>' +
+          '<p class="pequeno">Artefacto: ' + enlace('02-requerimientos/entrevista-01.md', 'entrevista-01.md') + '</p>' },
+      { titulo: 'Obtener: la observación en caja', nodo: 'obt', color: 'var(--acento)', txt: '👀',
+        html: '<p>El equipo mira la caja durante 30 minutos. Ve cosas que nadie dijo:</p><ul><li>Una venta de 6 productos tomó <strong>3 min 40 s</strong>, con doble suma en calculadora.</li><li>La lista de precios impresa tiene correcciones a mano.</li><li>Una devolución se tachó en el cuaderno <strong>sin registrar quién ni por qué</strong>.</li></ul><p class="pequeno">La observación muestra lo que la gente hace, no solo lo que dice.</p>' },
+      { titulo: 'Analizar: el problema y sus necesidades', nodo: 'ana', color: 'var(--aviso)', txt: 'N',
+        html: '<p>El equipo escribe el enunciado del problema: <em>«registrar las ventas a mano y sin control de stock»</em>, que afecta a gerente, supervisora y vendedores. Lo descompone en cinco necesidades con evidencia, de <strong>N-01</strong> (registrar ventas rápido y sin errores) a <strong>N-05</strong> (catálogo ordenado).</p>' +
+          '<p>Analizar también es decidir qué <strong>no</strong> entra: facturación electrónica ante la SUNAT, compras a proveedores y venta en línea quedan fuera del alcance.</p>' +
+          '<p class="pequeno">Artefacto: ' + enlace('02-requerimientos/problema.md', 'problema.md') + '</p>' },
+      { titulo: 'Analizar: la frase ambigua y los diagramas', nodo: 'ana', color: 'var(--aviso)', txt: '🌫️',
+        html: '<p>En la pregunta 8, Rosa pide: <em>«Que sea rápido y fácil de usar.»</em> No se puede probar. El equipo pregunta cuántas cajas habrá (3 hoy, 2 más el próximo año) y compara con los 3 min 40 s observados. Así nacen <strong>RNF-03</strong> (2 s o menos con 5 cajas) y <strong>RNF-04</strong> (venta de 3 productos en 2 min o menos).</p>' +
+          '<p>Para ver la frontera del sistema, Diego dibuja el ' + enlace('diagramas/contexto.mmd', 'diagrama de contexto') + ' y el ' + enlace('diagramas/casos-uso.mmd', 'de casos de uso') + ' (CU-01 a CU-08) como código Mermaid.</p>' },
+      { titulo: 'Especificar: la matriz', nodo: 'esp', color: 'var(--acento)', txt: 'RF',
+        html: '<p>Cada requerimiento queda como una fila del CSV con diez columnas: <code>id, requerimiento, tipo, categoria, prioridad, fuente, necesidad, criterio_aceptacion, estado, version</code>. Resultado: <strong>10 funcionales y 6 no funcionales, 11 con prioridad Must</strong>.</p>' +
+          '<p>Ejemplo: <strong>RF-05</strong> · Descontar el stock al registrar una venta y rechazarla si algún producto no tiene stock suficiente · Must · N-02 · <em>Criterio:</em> con stock 2 y una venta de 3 unidades, la venta se rechaza y el stock sigue en 2.</p>' +
+          '<p class="pequeno">El CSV es la fuente; el ' + enlace('02-requerimientos/matriz-requerimientos.md', '.md') + ' es su vista legible.</p>' },
+      { titulo: 'Validar: ¿es lo que el negocio necesita?', nodo: 'val', color: 'var(--ok)', txt: '✓',
+        html: '<p>Validar es comprobar con los interesados que los requerimientos describen el problema correcto, <strong>antes</strong> de construir. En los acuerdos de la entrevista, el equipo se comprometió a presentar la matriz a la patrocinadora el <strong>25/03/2027</strong>.</p>' +
+          '<p>Preguntas de validación: ¿falta algo?, ¿alguna prioridad está mal?, ¿los criterios de aceptación reflejan cómo trabaja la caja?</p>' },
+      { titulo: 'Gestionar y trazar: la cuadrícula', nodo: 'ges', color: 'var(--ok)', txt: '●',
+        html: '<p>La cuadrícula necesidad × requerimiento muestra la cobertura: N-01 → 5, N-02 → 4, N-03 → 2, N-04 → 5, N-05 → 2. <strong>Ninguna necesidad queda sin cubrir</strong> y ningún requerimiento queda sin necesidad.</p>' +
+          '<p>Gestionar significa que, desde ahora, cada cambio se controla. La próxima semana la matriz se congela como <strong>línea base</strong> y cualquier cambio pasa por una solicitud. Pruébalo en el simulador B.</p>' }
+    ];
+
+    var paquete = document.querySelector('[data-paquete]');
+    var circulo = document.querySelector('[data-paquete-circulo]');
+    var textoP = document.querySelector('[data-paquete-texto]');
+    textoP.setAttribute('fill', '#ffffff');
+    Curso.recorrido(document.querySelector('[data-recorrido]'), {
+      semana: SEMANA,
+      pasos: PASOS,
+      alMostrar: function (i, paso) {
+        var n = NODOS.filter(function (x) { return x.id === paso.nodo; })[0];
+        var visitados = {};
+        PASOS.slice(0, i + 1).forEach(function (p) { visitados[p.nodo] = true; });
+        Object.keys(nodosSvg).forEach(function (k) {
+          nodosSvg[k].classList.toggle('activo', k === paso.nodo);
+          nodosSvg[k].classList.toggle('visitado', !!visitados[k] && k !== paso.nodo);
+        });
+        gF.querySelectorAll('[data-f]').forEach(function (f) {
+          var k = f.getAttribute('data-f');
+          f.classList.toggle('activa', k === 'vuelta' ? i === PASOS.length - 1 : (!!visitados[k] && k !== paso.nodo));
+        });
+        paquete.setAttribute('transform', 'translate(' + n.x + ',' + (Y - 46) + ')');
+        circulo.setAttribute('fill', paso.color);
+        circulo.style.fill = paso.color;
+        textoP.textContent = paso.txt;
+      }
+    });
+
+    // ---------------- 2. Simulador A: clasificador ----------------
+    var NOMBRE = { F: 'Funcional', NF: 'No funcional', A: 'Ambiguo' };
+    var TARJETAS = [
+      { t: delCaso('RF-04').texto, o: 'RF-04 · matriz del caso', r: 'F',
+        exp: 'Describe una acción del sistema (registrar y calcular) y tiene criterio verificable: el total es la suma de cantidad × precio de cada línea.' },
+      { t: 'Que sea rápido y fácil de usar.', o: 'Entrevista 01, pregunta 8 (frase real de la patrocinadora)', r: 'A',
+        exp: '«Rápido» y «fácil» dependen de quién opine: no hay forma de decir sí o no al probarlo. Además mezcla dos cualidades distintas.',
+        reform: '<strong>RNF-03:</strong> ' + delCaso('RNF-03').texto + '.<br><strong>RNF-04:</strong> ' + delCaso('RNF-04').texto + '.' },
+      { t: delCaso('RNF-03').texto, o: 'RNF-03 · matriz del caso', r: 'NF',
+        exp: 'No agrega una función nueva: fija cuán rápido debe ser registrar una venta (rendimiento), con un número y una condición medibles.' },
+      { t: 'El sistema debe ser amigable para los vendedores.', o: 'Inventado para practicar', r: 'A',
+        exp: '«Amigable» es una opinión. Es un deseo de usabilidad, pero sin medida no se puede verificar.',
+        reform: 'Como en <strong>RNF-04</strong>: «Un vendedor nuevo, tras 15 minutos de capacitación, registra una venta de 3 productos en 2 minutos o menos».' },
+      { t: delCaso('RF-05').texto, o: 'RF-05 · matriz del caso', r: 'F',
+        exp: 'Es una regla de negocio que el sistema ejecuta: descontar stock y rechazar la venta si no alcanza. Su criterio: con stock 2 y una venta de 3, se rechaza.' },
+      { t: delCaso('RNF-01').texto, o: 'RNF-01 · matriz del caso', r: 'NF',
+        exp: 'Es una restricción de seguridad sobre cómo se guardan los datos, no una acción que el usuario realiza. Se verifica revisando la tabla de usuarios.' },
+      { t: 'Los reportes deben mostrar ventas, productos, clientes, etc.', o: 'Inventado para practicar', r: 'A',
+        exp: '«etc.» deja la lista abierta: nadie sabe cuándo está completa. Además, los clientes no aparecen entre las necesidades del caso.',
+        reform: 'Dos requerimientos cerrados: <strong>RF-07</strong> «Consultar las ventas de un rango de fechas con su total» y <strong>RF-08</strong> «Mostrar los productos más vendidos en un periodo».' },
+      { t: delCaso('RF-10').texto, o: 'RF-10 · matriz del caso', r: 'F',
+        exp: 'Aunque es de la categoría Seguridad, describe un comportamiento del sistema (mostrar u ocultar funciones según el rol). Criterio: un VENDEDOR no ve la opción de anular.' },
+      { t: 'El sistema debe ser seguro.', o: 'Inventado para practicar', r: 'A',
+        exp: '¿«Seguro» frente a qué amenaza y cómo se comprueba? Así escrito no se puede probar.',
+        reform: 'En el caso se concretó en <strong>RF-09</strong> (inicio de sesión), <strong>RF-10</strong> (funciones por rol), <strong>RNF-01</strong> (contraseñas con hash) y <strong>RNF-02</strong> (la sesión expira tras 30 minutos sin actividad).' },
+      { t: delCaso('RNF-02').texto, o: 'RNF-02 · matriz del caso', r: 'NF',
+        exp: 'Es una restricción de seguridad con un número claro (30 minutos). Compárala con RF-09, que es la función de iniciar y cerrar sesión.' },
+      { t: 'El sistema debe soportar muchos usuarios a la vez.', o: 'Inventado para practicar', r: 'A',
+        exp: '«Muchos» puede ser 5 o 5000. Sin una cifra, el equipo no sabe qué arquitectura necesita ni cómo probarlo.',
+        reform: 'Usa el dato de la entrevista (3 cajas hoy y 2 más el próximo año), como en <strong>RNF-03</strong>: «… con 5 cajas simultáneas».' },
+      { t: delCaso('RF-07').texto, o: 'RF-07 · matriz del caso', r: 'F',
+        exp: 'Es una consulta que el usuario pide y el sistema responde. Criterio: las ventas anuladas no suman al total del rango.' },
+      { t: delCaso('RNF-05').texto, o: 'RNF-05 · matriz del caso', r: 'NF',
+        exp: 'Parece funcional, pero no agrega una acción nueva: exige integridad (todo o nada) a la función de RF-05. Se prueba forzando un fallo en el descuento de stock.' },
+      { t: 'La pantalla de ventas debe cargar rápido y verse moderna.', o: 'Inventado para practicar', r: 'A',
+        exp: '«Rápido» y «moderna» no se pueden medir, y «moderna» ni siquiera es una necesidad del negocio.',
+        reform: '«La pantalla de registro de venta queda lista para usar en 2 s o menos en Chrome y Edge» (ejemplo inventado; la apariencia se acuerda con un prototipo, no con un adjetivo).' }
+    ];
+    var raizA = document.querySelector('[data-clasificador]');
+    var aProg = raizA.querySelector('[data-clasif-progreso]');
+    var aOrig = raizA.querySelector('[data-clasif-origen]');
+    var aEnun = raizA.querySelector('[data-clasif-enunciado]');
+    var aRetro = raizA.querySelector('[data-clasif-retro]');
+    var aSig = raizA.querySelector('[data-clasif-siguiente]');
+    var aHist = raizA.querySelector('[data-clasif-historial]');
+    var aPunt = raizA.querySelector('[data-clasif-puntaje]');
+    var aBotones = Array.prototype.slice.call(raizA.querySelectorAll('[data-opcion]'));
+    var estadoA = Curso.almacen.leer('s02-clasificador', { actual: 0, res: {} });
+    if (typeof estadoA.actual !== 'number' || !estadoA.res) estadoA = { actual: 0, res: {} };
+
+    function guardarA() { Curso.almacen.guardar('s02-clasificador', estadoA); }
+
+    function dibujarHistorial() {
+      aHist.innerHTML = '';
+      TARJETAS.forEach(function (c, i) {
+        var r = estadoA.res[i];
+        var li = el('li', { class: (r === undefined ? '' : (r.ok ? 'ok' : 'mal')) + (i === estadoA.actual ? ' actual' : ''), texto: String(i + 1),
+          'aria-label': 'Tarjeta ' + (i + 1) + ': ' + (r === undefined ? 'sin responder' : (r.ok ? 'correcta' : 'incorrecta')) });
+        aHist.appendChild(li);
+      });
+      var resp = Object.keys(estadoA.res).length;
+      var ok = Object.keys(estadoA.res).filter(function (k) { return estadoA.res[k].ok; }).length;
+      aPunt.textContent = 'Clasificaste ' + resp + ' de ' + TARJETAS.length + ' · Correctas: ' + ok +
+        (resp === TARJETAS.length ? (ok === TARJETAS.length ? ' · ¡Ojo de analista! 🎉' : ' · Revisa las que fallaste y vuelve a empezar.') : '');
+    }
+
+    function retroHtml(c, elegida) {
+      var ok = elegida === c.r;
+      var h = '<div class="estado ' + (ok ? 'ok' : 'error') + '"><span class="icono">' + (ok ? '✅' : '❌') + '</span><div><strong>' +
+        (ok ? 'Correcto: ' + NOMBRE[c.r] + '.' : 'Elegiste «' + NOMBRE[elegida] + '», pero es ' + NOMBRE[c.r] + '.') + '</strong>' + c.exp + '</div></div>';
+      if (c.reform) h += '<div class="reformulacion"><strong>Reformulación verificable:</strong><br>' + c.reform + '</div>';
+      return h;
+    }
+
+    function mostrarTarjeta() {
+      var i = estadoA.actual;
+      var c = TARJETAS[i];
+      aProg.textContent = 'Tarjeta ' + (i + 1) + ' de ' + TARJETAS.length;
+      aOrig.textContent = c.o;
+      aEnun.textContent = '«' + c.t + '»';
+      var r = estadoA.res[i];
+      aBotones.forEach(function (b) {
+        b.disabled = !!r;
+        b.classList.remove('elegida-ok', 'elegida-mal');
+        if (r && b.getAttribute('data-opcion') === r.elegida) b.classList.add(r.ok ? 'elegida-ok' : 'elegida-mal');
+        if (r && !r.ok && b.getAttribute('data-opcion') === c.r) b.classList.add('elegida-ok');
+      });
+      aRetro.innerHTML = r ? retroHtml(c, r.elegida) : '';
+      aSig.disabled = !r || i === TARJETAS.length - 1;
+      dibujarHistorial();
+    }
+
+    aBotones.forEach(function (b) {
+      b.addEventListener('click', function () {
+        var i = estadoA.actual, c = TARJETAS[i], elegida = b.getAttribute('data-opcion');
+        if (estadoA.res[i]) return;
+        estadoA.res[i] = { elegida: elegida, ok: elegida === c.r };
+        guardarA();
+        mostrarTarjeta();
+        if (!aSig.disabled) aSig.focus();
+      });
+    });
+    aSig.addEventListener('click', function () {
+      if (estadoA.actual < TARJETAS.length - 1) { estadoA.actual++; guardarA(); mostrarTarjeta(); aBotones[0].focus(); }
+    });
+    raizA.querySelector('[data-clasif-reiniciar]').addEventListener('click', function () {
+      estadoA = { actual: 0, res: {} }; guardarA(); mostrarTarjeta();
+    });
+    if (estadoA.actual >= TARJETAS.length) estadoA.actual = 0;
+    mostrarTarjeta();
+
+    // ---------------- 3. Simulador B: matriz con trazabilidad ----------------
+    var CLAVE = 's02-matriz';
+    var lista = Curso.almacen.leer(CLAVE, []);
+    if (!Array.isArray(lista)) lista = [];
+    var editando = -1;
+
+    var form = document.querySelector('[data-form-req]');
+    var fId = document.getElementById('r-id');
+    var fTipo = document.getElementById('r-tipo');
+    var fPrio = document.getElementById('r-prioridad');
+    var fTexto = document.getElementById('r-texto');
+    var fCat = document.getElementById('r-categoria');
+    var fFuente = document.getElementById('r-fuente');
+    var fCrit = document.getElementById('r-criterio');
+    var fError = form.querySelector('[data-form-error]');
+    var fEnviar = form.querySelector('[data-form-enviar]');
+    var fCancelar = form.querySelector('[data-form-cancelar]');
+    var fTitulo = form.querySelector('[data-form-titulo]');
+    var contNec = form.querySelector('[data-necesidades]');
+    var cajasNec = {};
+    NECESIDADES.forEach(function (n) {
+      var inp = el('input', { type: 'checkbox', value: n.id, id: 'nec-' + n.id });
+      cajasNec[n.id] = inp;
+      contNec.appendChild(el('label', { for: 'nec-' + n.id }, [inp, el('span', { html: '<strong>' + n.id + '</strong> ' + esc(n.t) })]));
+    });
+
+    var AMBIGUAS = ['rapido', 'rapida', 'rapidos', 'rapidas', 'rapidamente', 'facil', 'faciles', 'facilmente', 'amigable', 'amigables', 'etc',
+      'intuitivo', 'intuitiva', 'sencillo', 'sencilla', 'eficiente', 'adecuado', 'adecuada', 'moderno', 'moderna', 'bonito', 'bonita',
+      'robusto', 'flexible', 'optimo', 'optima', 'muchos', 'muchas', 'varios', 'varias', 'mejor', 'agradable'];
+    function normalizar(t) { return String(t).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, ''); }
+    function palabrasAmbiguas(t) {
+      var vistas = [], claves = [];
+      String(t).split(/[^A-Za-zÁÉÍÓÚÜÑáéíóúüñ0-9]+/).forEach(function (p) {
+        var k = normalizar(p);
+        if (AMBIGUAS.indexOf(k) >= 0 && claves.indexOf(k) < 0) { claves.push(k); vistas.push(p.toLowerCase()); }
+      });
+      return vistas;
+    }
+    function resaltar(t) {
+      // Escapa y resalta las palabras ambiguas conservando el texto original (con tildes).
+      return String(t).split(/([^A-Za-zÁÉÍÓÚÜÑáéíóúüñ0-9]+)/).map(function (trozo) {
+        var e = esc(trozo);
+        return AMBIGUAS.indexOf(normalizar(trozo)) >= 0 ? '<mark class="resaltado-ambiguo">' + e + '</mark>' : e;
+      }).join('');
+    }
+
+    function guardar() { Curso.almacen.guardar(CLAVE, lista); }
+
+    function limpiarForm() {
+      editando = -1;
+      form.reset();
+      fPrio.value = 'Should';
+      NECESIDADES.forEach(function (n) { cajasNec[n.id].checked = false; });
+      fError.textContent = '';
+      fTitulo.textContent = 'Nuevo requerimiento';
+      fEnviar.textContent = '➕ Agregar a la matriz';
+      fCancelar.classList.add('oculto');
+    }
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var id = fId.value.trim().toUpperCase();
+      var texto = fTexto.value.trim().replace(/\s+/g, ' ');
+      if (!id) { fError.textContent = 'Escribe un ID (por ejemplo, RF-11 o RNF-07).'; fId.focus(); return; }
+      if (!texto) { fError.textContent = 'Escribe el enunciado del requerimiento.'; fTexto.focus(); return; }
+      var req = {
+        id: id, texto: texto, tipo: fTipo.value, prioridad: fPrio.value,
+        categoria: fCat.value.trim(), fuente: fFuente.value.trim(), criterio: fCrit.value.trim(),
+        necesidades: NECESIDADES.filter(function (n) { return cajasNec[n.id].checked; }).map(function (n) { return n.id; })
+      };
+      if (editando >= 0) lista[editando] = req; else lista.push(req);
+      guardar();
+      var msg = (editando >= 0 ? 'Actualizaste ' : 'Agregaste ') + id + '.';
+      limpiarForm();
+      dibujarTodo();
+      avisar(msg);
+      fId.focus();
+    });
+    fCancelar.addEventListener('click', function () { limpiarForm(); fId.focus(); });
+
+    function editar(i) {
+      var r = lista[i];
+      if (!r) return;
+      editando = i;
+      fId.value = r.id; fTexto.value = r.texto; fTipo.value = r.tipo; fPrio.value = r.prioridad;
+      fCat.value = r.categoria || ''; fFuente.value = r.fuente || ''; fCrit.value = r.criterio || '';
+      NECESIDADES.forEach(function (n) { cajasNec[n.id].checked = (r.necesidades || []).indexOf(n.id) >= 0; });
+      fTitulo.textContent = 'Editando ' + r.id;
+      fEnviar.textContent = '💾 Guardar cambios';
+      fCancelar.classList.remove('oculto');
+      fError.textContent = '';
+      fId.focus();
+    }
+
+    function quitar(i) {
+      if (!lista[i]) return;
+      var id = lista[i].id;
+      lista.splice(i, 1);
+      if (editando === i) limpiarForm(); else if (editando > i) editando--;
+      guardar(); dibujarTodo(); avisar('Quitaste ' + id + '.');
+    }
+
+    var estadoAccion = document.querySelector('[data-estado-accion]');
+    function avisar(t) { estadoAccion.textContent = t; }
+
+    function calcularAlertas() {
+      var alertas = [];
+      if (!lista.length) return alertas;
+      // ID repetido
+      var cuenta = {};
+      lista.forEach(function (r) { cuenta[r.id] = (cuenta[r.id] || 0) + 1; });
+      var rep = Object.keys(cuenta).filter(function (k) { return cuenta[k] > 1; });
+      if (rep.length) alertas.push({ tipo: 'error', icono: '🆔', titulo: 'ID repetido: ' + rep.join(', '),
+        texto: 'Cada requerimiento necesita un identificador único; si no, la trazabilidad y los cambios apuntan a dos cosas a la vez.' });
+      // Necesidad sin cubrir
+      var sinCubrir = NECESIDADES.filter(function (n) { return !lista.some(function (r) { return (r.necesidades || []).indexOf(n.id) >= 0; }); });
+      if (sinCubrir.length) alertas.push({ tipo: 'error', icono: '🕳️', titulo: 'Necesidad sin cubrir: ' + sinCubrir.map(function (n) { return n.id; }).join(', '),
+        texto: sinCubrir.map(function (n) { return n.id + ' (' + n.t + ')'; }).join('; ') + '. Falta al menos un requerimiento, o la necesidad debe pasar a «fuera del alcance».' });
+      // Requerimiento sin necesidad
+      var huerfanos = lista.filter(function (r) { return !(r.necesidades || []).length; });
+      if (huerfanos.length) alertas.push({ tipo: 'error', icono: '🔗', titulo: 'Requerimiento sin necesidad: ' + huerfanos.map(function (r) { return r.id; }).join(', '),
+        texto: 'Si ninguna necesidad lo justifica, nadie lo pidió: trázalo a una necesidad o retíralo.' });
+      // Palabras ambiguas
+      lista.forEach(function (r) {
+        var p = palabrasAmbiguas(r.texto);
+        if (p.length) alertas.push({ tipo: 'aviso', icono: '🌫️', titulo: r.id + ' tiene palabras ambiguas: ' + p.map(function (x) { return '«' + x + '»'; }).join(', '),
+          texto: 'Reemplázalas por un número o una condición verificable (como RNF-03: «2 segundos o menos con 5 cajas simultáneas»).' });
+      });
+      // Prefijo vs tipo
+      var mal = lista.filter(function (r) { return (/^RNF-/.test(r.id) && r.tipo === 'Funcional') || (/^RF-/.test(r.id) && r.tipo === 'No funcional'); });
+      if (mal.length) alertas.push({ tipo: 'aviso', icono: '🏷️', titulo: 'El prefijo no coincide con el tipo: ' + mal.map(function (r) { return r.id; }).join(', '),
+        texto: 'Por convención, RF- es funcional y RNF- es no funcional.' });
+      // Sin criterio
+      var sinCrit = lista.filter(function (r) { return !r.criterio; });
+      if (sinCrit.length) alertas.push({ tipo: 'aviso', icono: '🧪', titulo: 'Sin criterio de aceptación: ' + sinCrit.map(function (r) { return r.id; }).join(', '),
+        texto: 'Sin criterio no sabrás cómo probarlo. Describe una situación concreta y su resultado esperado.' });
+      return alertas;
+    }
+
+    function dibujarAlertas() {
+      var cont = document.querySelector('[data-alertas]');
+      var res = document.querySelector('[data-resumen]');
+      var f = lista.filter(function (r) { return r.tipo === 'Funcional'; }).length;
+      var must = lista.filter(function (r) { return r.prioridad === 'Must'; }).length;
+      var cubiertas = NECESIDADES.filter(function (n) { return lista.some(function (r) { return (r.necesidades || []).indexOf(n.id) >= 0; }); }).length;
+      res.innerHTML = '<span class="chip acento">' + lista.length + ' requerimientos</span> <span class="chip">' + f + ' F · ' + (lista.length - f) + ' NF</span> ' +
+        '<span class="chip">' + must + ' Must</span> <span class="chip ' + (cubiertas === NECESIDADES.length ? 'ok' : 'error') + '">Cobertura ' + cubiertas + '/' + NECESIDADES.length + ' necesidades</span>';
+      cont.innerHTML = '';
+      if (!lista.length) {
+        cont.innerHTML = '<p class="pequeno">Aún no hay requerimientos. Agrega el primero o carga la matriz del caso como ejemplo.</p>';
+        return;
+      }
+      var al = calcularAlertas();
+      if (!al.length) {
+        cont.innerHTML = '<div class="estado ok"><span class="icono">✅</span><div><strong>Sin alertas.</strong>Todas las necesidades están cubiertas, todos los requerimientos tienen necesidad y criterio, y no se detectaron palabras ambiguas. Exporta tu CSV.</div></div>';
+        return;
+      }
+      al.forEach(function (a) {
+        cont.appendChild(el('div', { class: 'estado ' + a.tipo }, [
+          el('span', { class: 'icono', 'aria-hidden': 'true', texto: a.icono }),
+          el('div', {}, [el('strong', { texto: a.titulo }), document.createTextNode(a.texto)])
+        ]));
+      });
+    }
+
+    function dibujarTraza() {
+      var cont = document.querySelector('[data-traza]');
+      if (!lista.length) { cont.innerHTML = '<p class="pequeno">La cuadrícula aparecerá cuando agregues requerimientos.</p>'; return; }
+      var cobertura = {};
+      NECESIDADES.forEach(function (n) { cobertura[n.id] = 0; });
+      var h = '<table class="tabla traza"><caption class="pequeno" style="text-align:left;caption-side:bottom;padding-top:.4rem">● = el requerimiento cubre la necesidad. En rojo: necesidad sin cubrir o requerimiento sin necesidad.</caption><thead><tr><th scope="col">Requerimiento</th>';
+      NECESIDADES.forEach(function (n) { h += '<th scope="col" title="' + esc(n.t) + '"><abbr title="' + esc(n.t) + '">' + n.id + '</abbr></th>'; });
+      h += '</tr></thead><tbody>';
+      lista.forEach(function (r) {
+        var nec = r.necesidades || [];
+        h += '<tr><th scope="row" class="' + (nec.length ? '' : 'nivel-3') + '">' + esc(r.id) + '</th>';
+        NECESIDADES.forEach(function (n) {
+          var si = nec.indexOf(n.id) >= 0;
+          if (si) cobertura[n.id]++;
+          h += si ? '<td class="marca"><span aria-hidden="true">●</span><span class="oculto">cubre</span></td>' : '<td></td>';
+        });
+        h += '</tr>';
+      });
+      h += '</tbody><tfoot><tr><td>Cobertura</td>';
+      NECESIDADES.forEach(function (n) { h += '<td class="' + (cobertura[n.id] ? 'nivel-1' : 'nivel-3') + '">' + cobertura[n.id] + '</td>'; });
+      h += '</tr></tfoot></table>';
+      cont.innerHTML = h;
+    }
+
+    function dibujarTabla() {
+      var cont = document.querySelector('[data-tabla-req]');
+      cont.innerHTML = '';
+      if (!lista.length) { cont.innerHTML = '<p class="pequeno">Tu matriz está vacía.</p>'; return; }
+      var tabla = el('table', { class: 'tabla' });
+      tabla.innerHTML = '<thead><tr><th scope="col">ID</th><th scope="col">Requerimiento</th><th scope="col">Tipo</th><th scope="col">Prioridad</th><th scope="col">Necesidad</th><th scope="col">Criterio de aceptación</th><th scope="col">Acciones</th></tr></thead>';
+      var tb = el('tbody');
+      lista.forEach(function (r, i) {
+        var tr = el('tr');
+        tr.appendChild(el('th', { scope: 'row', texto: r.id }));
+        tr.appendChild(el('td', { html: resaltar(r.texto) }));
+        tr.appendChild(el('td', { texto: r.tipo }));
+        tr.appendChild(el('td', { texto: r.prioridad }));
+        tr.appendChild(el('td', { texto: (r.necesidades || []).join(', ') || '—' }));
+        tr.appendChild(el('td', { class: 'pequeno', texto: r.criterio || '—' }));
+        var bE = el('button', { type: 'button', class: 'boton chico', 'aria-label': 'Editar ' + r.id, texto: '✏️ Editar' });
+        var bQ = el('button', { type: 'button', class: 'boton chico', 'aria-label': 'Quitar ' + r.id, texto: '✖ Quitar' });
+        bE.addEventListener('click', function () { editar(i); });
+        bQ.addEventListener('click', function () { quitar(i); });
+        tr.appendChild(el('td', {}, [bE, bQ]));
+        tb.appendChild(tr);
+      });
+      tabla.appendChild(tb);
+      cont.appendChild(tabla);
+    }
+
+    function dibujarTodo() { dibujarAlertas(); dibujarTraza(); dibujarTabla(); }
+
+    function campoCsv(v) {
+      var t = String(v == null ? '' : v);
+      return /[",\n\r]/.test(t) ? '"' + t.replace(/"/g, '""') + '"' : t;
+    }
+    function aCsv() {
+      var filas = [['id', 'requerimiento', 'tipo', 'categoria', 'prioridad', 'fuente', 'necesidad', 'criterio_aceptacion', 'estado', 'version']];
+      lista.forEach(function (r) {
+        filas.push([r.id, r.texto, r.tipo, r.categoria || '', r.prioridad, r.fuente || '', (r.necesidades || []).join(';'), r.criterio || '', 'Propuesto', '1.0']);
+      });
+      return filas.map(function (f) { return f.map(campoCsv).join(','); }).join('\n') + '\n';
+    }
+
+    document.querySelector('[data-accion="cargar-caso"]').addEventListener('click', function () {
+      if (lista.length && !window.confirm('Esto reemplaza tu matriz actual por la del caso guía. ¿Continuar?')) return;
+      lista = CASO.map(function (r) { return JSON.parse(JSON.stringify(r)); });
+      limpiarForm(); guardar(); dibujarTodo();
+      avisar('Cargaste los 16 requerimientos del caso guía (rama semana-02). Prueba a quitar RF-07 y RF-08 para ver qué pasa con N-03.');
+    });
+    document.querySelector('[data-accion="vaciar"]').addEventListener('click', function () {
+      if (lista.length && !window.confirm('¿Vaciar tu matriz? Esta acción no se puede deshacer.')) return;
+      lista = []; limpiarForm(); guardar(); dibujarTodo(); avisar('Tu matriz está vacía.');
+    });
+    document.querySelector('[data-accion="exportar"]').addEventListener('click', function () {
+      if (!lista.length) { avisar('No hay requerimientos que exportar.'); return; }
+      var blob = new Blob([aCsv()], { type: 'text/csv;charset=utf-8' });
+      var url = URL.createObjectURL(blob);
+      var a = el('a', { href: url, download: 'matriz-requerimientos.csv' });
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+      avisar('Descargaste matriz-requerimientos.csv con ' + lista.length + ' filas. Guárdalo en proyecto/02-requerimientos/ de tu repositorio.');
+    });
+
+    dibujarTodo();
+
+    // ---------------- 4. Quiz ----------------
+    Curso.quiz(document.querySelector('[data-quiz]'), {
+      semana: SEMANA,
+      preguntas: [
+        { texto: '«La sesión expira tras 30 minutos sin actividad» (RNF-02). ¿Qué tipo de requerimiento es?',
+          opciones: ['Funcional, porque trata de la sesión', 'No funcional: es una restricción de seguridad sobre cómo se comporta el sistema', 'Ambiguo, porque no tiene criterio', 'No es un requerimiento, es una decisión de diseño'],
+          correcta: 1, explicacion: 'No agrega una acción nueva para el usuario: limita cómo funciona la sesión. La función de iniciar y cerrar sesión es RF-09.' },
+        { texto: '¿Por qué el Equipo Puente dividió «que sea rápido y fácil de usar» en RNF-03 y RNF-04?',
+          opciones: ['Porque la matriz necesitaba más filas', 'Porque era ambiguo y mezclaba dos cualidades: rendimiento y usabilidad, cada una con su medida', 'Porque la patrocinadora lo pidió así', 'Porque los RNF siempre van de dos en dos'],
+          correcta: 1, explicacion: 'Un buen requerimiento es singular y verificable: RNF-03 mide segundos con 5 cajas; RNF-04 mide minutos para un vendedor nuevo.' },
+        { texto: 'En la cuadrícula de trazabilidad, la columna N-03 queda con cobertura 0. ¿Qué significa?',
+          opciones: ['Que N-03 es la necesidad menos importante', 'Que hay un requerimiento sin necesidad', 'Que ningún requerimiento atiende «saber cuánto se vende por día y qué productos se venden más»', 'Nada: la cobertura solo es informativa'],
+          correcta: 2, explicacion: 'Una necesidad sin cubrir es parte del problema que el sistema no resolvería. Falta al menos un requerimiento (en el caso, RF-07 y RF-08).' },
+        { texto: '¿Qué técnica de obtención reveló que una venta de 6 productos tomaba 3 min 40 s?',
+          opciones: ['La entrevista', 'La observación en caja', 'La revisión de documentos', 'Una encuesta'],
+          correcta: 1, explicacion: 'El dato lo midió el equipo mirando la caja durante 30 minutos. La observación muestra lo que la gente hace, no solo lo que dice.' },
+        { texto: '«El cliente web pide los datos a una API REST, y la API usa una base de datos central.» ¿A qué área pertenece esta decisión?',
+          opciones: ['Requerimientos (KA 1)', 'Arquitectura (KA 2)', 'Diseño (KA 3), porque menciona clases', 'Construcción (KA 4)'],
+          correcta: 1, explicacion: 'Es una decisión estructural de alto nivel: qué partes tiene el sistema y cómo se comunican. El diseño baja a clases como <code>Venta</code> y <code>DetalleVenta</code>.' }
+      ]
+    });
+  })();
+  </script>
+</body>
+</html>

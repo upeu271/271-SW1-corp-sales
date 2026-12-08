@@ -1,0 +1,2635 @@
+
+<!doctype html>
+<html lang="es" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="UPeU · EP Ingeniería de Sistemas · SWEBOK, Scrum y OpenUP aplicados a un proyecto de software">
+      
+      
+        <meta name="author" content="Noe Wilber Tipo Mamani">
+      
+      
+        <link rel="canonical" href="https://upeu271.github.io/271-SW1-corp-sales/curso/sesiones/semana-02-requerimientos-arquitectura-diseno.html">
+      
+      
+        <link rel="prev" href="semana-01-introduccion-swebok.html">
+      
+      
+        <link rel="next" href="semana-03-construccion-pruebas-configuracion.html">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+  
+    <title>Ingeniería de Software I · Sistema de Ventas - S2 · SWEBOK: Requerimientos, Arquitectura y Diseño</title>
+  
+
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/extra.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="amber">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#semana-2-swebok-requerimientos-arquitectura-y-diseno" class="md-skip">
+          Saltar a contenido
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Cabecera">
+    <a href="../../index.html" title="Ingeniería de Software I · Sistema de Ventas" class="md-header__button md-logo" aria-label="Ingeniería de Software I · Sistema de Ventas" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Ingeniería de Software I · Sistema de Ventas
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              S2 · SWEBOK: Requerimientos, Arquitectura y Diseño
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="amber"  aria-label="Cambiar a tema oscuro"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Cambiar a tema oscuro" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="amber"  aria-label="Cambiar a tema claro"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Cambiar a tema claro" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Búsqueda" placeholder="Búsqueda" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Buscar">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Limpiar" aria-label="Limpiar" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Inicializando búsqueda
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/upeu271/271-SW1-corp-sales" title="Ir al repositorio" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    upeu271/271-SW1-corp-sales
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navegación" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../index.html" title="Ingeniería de Software I · Sistema de Ventas" class="md-nav__button md-logo" aria-label="Ingeniería de Software I · Sistema de Ventas" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Ingeniería de Software I · Sistema de Ventas
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/upeu271/271-SW1-corp-sales" title="Ir al repositorio" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    upeu271/271-SW1-corp-sales
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Inicio
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Índice del curso
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../interactivo/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Explicaciones interactivas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../fuentes.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Fuentes verificadas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../plantillas/index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Plantillas
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_5" id="__nav_5_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Plantillas
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../plantillas/acta-equipo.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Acta de constitución del equipo
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../plantillas/edt.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Estructura de desglose del trabajo (EDT)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../plantillas/enunciado-trabajo.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Enunciado del trabajo (Statement of Work)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../plantillas/especificacion-requerimientos.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Especificación de requerimientos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../plantillas/mapa-swebok.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Mapa de áreas SWEBOK aplicables
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../plantillas/matriz-requerimientos.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Matriz de requerimientos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../plantillas/plan-gcs.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Plan de gestión de la configuración del software
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../plantillas/problema-negocio.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Problema de negocio
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../plantillas/project-charter.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Project Charter
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../plantillas/registro-riesgos.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Registro de riesgos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../plantillas/solicitud-cambio.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Solicitud de cambio
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    U1. Cuerpo de Conocimiento de Ingeniería de Software
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    U1. Cuerpo de Conocimiento de Ingeniería de Software
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="semana-01-introduccion-swebok.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S1 · Introducción al curso y SWEBOK
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S2 · SWEBOK: Requerimientos, Arquitectura y Diseño
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="semana-02-requerimientos-arquitectura-diseno.html" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S2 · SWEBOK: Requerimientos, Arquitectura y Diseño
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Tabla de contenidos">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Tabla de contenidos
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#meditacion-35-min-pronto-para-oir" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🙏 Meditación (3–5 min) · Pronto para oír
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#meta-de-hoy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🎯 Meta de hoy
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#reto-de-arranque" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🔥 Reto de arranque
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ruta-de-la-sesion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🗺️ Ruta de la sesión
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#teoria-en-corto" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        📚 Teoría en corto
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="📚 Teoría en corto">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#requerimientos-ka-1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Requerimientos (KA 1)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#arquitectura-ka-2-y-diseno-ka-3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Arquitectura (KA 2) y Diseño (KA 3)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#taller-guiado-el-caso-guia" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🛠️ Taller guiado: el caso guía
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="🛠️ Taller guiado: el caso guía">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#bloque-a-obtener-la-entrevista-y-la-observacion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bloque A · Obtener: la entrevista y la observación
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bloque-b-analizar-del-problema-a-las-necesidades" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bloque B · Analizar: del problema a las necesidades
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bloque-c-especificar-la-matriz-de-requerimientos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bloque C · Especificar: la matriz de requerimientos
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bloque-d-validar-y-trazar-la-cuadricula-de-trazabilidad" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bloque D · Validar y trazar: la cuadrícula de trazabilidad
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bloque-e-arquitectura-y-diseno-contexto-y-casos-de-uso" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bloque E · Arquitectura y diseño: contexto y casos de uso
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ahora-tu-proyecto" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🚀 Ahora tu proyecto
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#dinamica-de-equipo-el-cazador-de-ambiguedades-25-min" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🤝 Dinámica de equipo: "El cazador de ambigüedades" (25 min)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#te-atascaste" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🆘 ¿Te atascaste?
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#retos-por-niveles" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🏆 Retos por niveles
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="🏆 Retos por niveles">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#basico-tres-ambiguos-tres-verificables" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🥉 Básico · Tres ambiguos, tres verificables
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#intermedio-matriz-con-cobertura-completa" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🥈 Intermedio · Matriz con cobertura completa
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#avanzado-auditoria-del-caso-guia" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🥇 Avanzado · Auditoría del caso guía
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#autoevaluacion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ✅ Autoevaluación
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#actividad-autonoma-2-h" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🏠 Actividad autónoma (2 h)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cierre" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🏁 Cierre
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="semana-03-construccion-pruebas-configuracion.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S3 · SWEBOK: Construcción, Pruebas y Gestión de la Configuración
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="semana-04-operaciones-mantenimiento-charter.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S4 · SWEBOK: Operaciones y Mantenimiento · Project Charter
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Meditaciones
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Meditaciones
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../meditaciones.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Índice
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../meditaciones/semana-01.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S1 · Una casa edificada con sabiduría
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../meditaciones/semana-02.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S2 · Pronto para oír
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../meditaciones/semana-03.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S3 · Que tu sí sea sí
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../meditaciones/semana-04.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S4 · Calcular el costo antes de edificar
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Tabla de contenidos">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Tabla de contenidos
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#meditacion-35-min-pronto-para-oir" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🙏 Meditación (3–5 min) · Pronto para oír
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#meta-de-hoy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🎯 Meta de hoy
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#reto-de-arranque" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🔥 Reto de arranque
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ruta-de-la-sesion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🗺️ Ruta de la sesión
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#teoria-en-corto" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        📚 Teoría en corto
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="📚 Teoría en corto">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#requerimientos-ka-1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Requerimientos (KA 1)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#arquitectura-ka-2-y-diseno-ka-3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Arquitectura (KA 2) y Diseño (KA 3)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#taller-guiado-el-caso-guia" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🛠️ Taller guiado: el caso guía
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="🛠️ Taller guiado: el caso guía">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#bloque-a-obtener-la-entrevista-y-la-observacion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bloque A · Obtener: la entrevista y la observación
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bloque-b-analizar-del-problema-a-las-necesidades" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bloque B · Analizar: del problema a las necesidades
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bloque-c-especificar-la-matriz-de-requerimientos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bloque C · Especificar: la matriz de requerimientos
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bloque-d-validar-y-trazar-la-cuadricula-de-trazabilidad" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bloque D · Validar y trazar: la cuadrícula de trazabilidad
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bloque-e-arquitectura-y-diseno-contexto-y-casos-de-uso" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bloque E · Arquitectura y diseño: contexto y casos de uso
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ahora-tu-proyecto" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🚀 Ahora tu proyecto
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#dinamica-de-equipo-el-cazador-de-ambiguedades-25-min" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🤝 Dinámica de equipo: "El cazador de ambigüedades" (25 min)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#te-atascaste" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🆘 ¿Te atascaste?
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#retos-por-niveles" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🏆 Retos por niveles
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="🏆 Retos por niveles">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#basico-tres-ambiguos-tres-verificables" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🥉 Básico · Tres ambiguos, tres verificables
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#intermedio-matriz-con-cobertura-completa" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🥈 Intermedio · Matriz con cobertura completa
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#avanzado-auditoria-del-caso-guia" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🥇 Avanzado · Auditoría del caso guía
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#autoevaluacion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ✅ Autoevaluación
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#actividad-autonoma-2-h" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🏠 Actividad autónoma (2 h)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cierre" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🏁 Cierre
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+    
+      
+    
+    <a href="https://github.com/upeu271/271-SW1-corp-sales/raw/main/docs/curso/sesiones/semana-02-requerimientos-arquitectura-diseno.md" title="Ver código fuente de esta página" class="md-content__button md-icon">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M17 18c.56 0 1 .44 1 1s-.44 1-1 1-1-.44-1-1 .44-1 1-1m0-3c-2.73 0-5.06 1.66-6 4 .94 2.34 3.27 4 6 4s5.06-1.66 6-4c-.94-2.34-3.27-4-6-4m0 6.5a2.5 2.5 0 0 1-2.5-2.5 2.5 2.5 0 0 1 2.5-2.5 2.5 2.5 0 0 1 2.5 2.5 2.5 2.5 0 0 1-2.5 2.5M9.27 20H6V4h7v5h5v4.07c.7.08 1.36.25 2 .49V8l-6-6H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h4.5a8.2 8.2 0 0 1-1.23-2"/></svg>
+    </a>
+  
+
+
+<h1 id="semana-2-swebok-requerimientos-arquitectura-y-diseno">Semana 2 · SWEBOK: Requerimientos, Arquitectura y Diseño<a class="headerlink" href="#semana-2-swebok-requerimientos-arquitectura-y-diseno" title="Permanent link">&para;</a></h1>
+<!-- gen:encabezado -->
+<table>
+<thead>
+<tr>
+<th>Unidad</th>
+<th style="text-align: center;">Semana</th>
+<th>Fechas</th>
+<th>Rama de inicio</th>
+<th>Rama de llegada</th>
+<th>Tiempo total</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. Cuerpo de Conocimiento de Ingeniería de Software</td>
+<td style="text-align: center;">2 de 16</td>
+<td>22/03–28/03/2027</td>
+<td><a href="https://github.com/upeu271/271-SW1-corp-sales/tree/semana-01"><code>semana-01</code></a></td>
+<td><a href="https://github.com/upeu271/271-SW1-corp-sales/tree/semana-02"><code>semana-02</code></a></td>
+<td>4 h académicas (2 h teoría + 2 h práctica) + 2 h autónomas</td>
+</tr>
+</tbody>
+</table>
+<!-- /gen:encabezado -->
+
+<!-- gen:meditacion -->
+<h2 id="meditacion-35-min-pronto-para-oir">🙏 Meditación (3–5 min) · Pronto para oír<a class="headerlink" href="#meditacion-35-min-pronto-para-oir" title="Permanent link">&para;</a></h2>
+<p><strong>Lectura:</strong> Santiago 1:19</p>
+<p><strong>Idea central del pasaje:</strong> Santiago aconseja un orden sencillo para las relaciones: escuchar con rapidez, hablar con calma y no dejarse llevar por el enojo. Quien escucha primero entiende mejor y se equivoca menos.</p>
+<p>La mayoría de los proyectos de software que fracasan no lo hacen por un error de programación, sino porque el equipo construyó con mucho esfuerzo algo que nadie había pedido. Levantar requerimientos es, ante todo, un ejercicio de escucha. Cuando la gerente del minimarket dice «quiero que el sistema sea rápido», el ingeniero apurado ya está pensando en la base de datos; el ingeniero que escucha pregunta: «¿rápido para quién, en qué momento, cuántos segundos?». Ser «pronto para oír» significa resistir la tentación de proponer la solución antes de entender el problema. Significa también escuchar al vendedor que atiende la caja, y no solo al jefe. Escuchar así es una forma de respeto: le dices a la otra persona que su experiencia vale. Y es, además, la técnica de ingeniería más barata que existe, porque un malentendido corregido en una entrevista cuesta minutos y el mismo malentendido descubierto en producción cuesta semanas.</p>
+<p><strong>Para dialogar:</strong> Recuerda una vez en que respondiste antes de entender la pregunta. ¿Qué te costó?</p>
+<p><strong>Aplicación práctica:</strong> En la entrevista de esta semana, por cada requerimiento que anotes, haz al menos una pregunta de aclaración antes de escribir la versión final.</p>
+<p><sub>Esta meditación forma parte de las <a href="../../meditaciones.html">16 meditaciones del curso</a>.</sub></p>
+<!-- /gen:meditacion -->
+
+<h2 id="meta-de-hoy">🎯 Meta de hoy<a class="headerlink" href="#meta-de-hoy" title="Permanent link">&para;</a></h2>
+<p>Al terminar la sesión, tu equipo tendrá <strong>tres artefactos</strong> nuevos en su repositorio:</p>
+<ol>
+<li>El <strong>registro de la entrevista</strong> con el usuario o patrocinador de tu organización: preguntas, respuestas y observaciones.</li>
+<li>El <strong>enunciado del problema de negocio</strong>: qué problema resuelve el sistema, a quién afecta, qué necesidades hay detrás y qué queda fuera del alcance.</li>
+<li>La <strong>matriz de requerimientos</strong> funcionales y no funcionales, priorizados con MoSCoW, con criterio de aceptación y <strong>trazados a las necesidades</strong>.</li>
+</ol>
+<p>Como apoyo, dibujarás dos diagramas sencillos como código: el <strong>diagrama de contexto</strong> y el <strong>diagrama de casos de uso</strong>. Todo esto alimenta el Project Charter de la Unidad 1: sin un problema claro y unos requerimientos verificables no hay alcance que planificar.</p>
+<h2 id="reto-de-arranque">🔥 Reto de arranque<a class="headerlink" href="#reto-de-arranque" title="Permanent link">&para;</a></h2>
+<p>Lee esta frase. La dijo de verdad la patrocinadora del caso guía en su entrevista (pregunta 8):</p>
+<blockquote>
+<p><strong>"Que sea rápido y fácil de usar."</strong></p>
+</blockquote>
+<p>En grupos de tres, durante <strong>5 minutos</strong>:</p>
+<ol>
+<li>Imagina que eres quien probará el sistema al final del semestre. ¿Cómo decides si el sistema <strong>cumple</strong> o <strong>no cumple</strong> esa frase?</li>
+<li>Escribe <strong>dos</strong> versiones de la frase que alguien pueda comprobar con un cronómetro o con una prueba, sin discutir opiniones.</li>
+<li>¿Qué preguntas le harías a la patrocinadora para completar tus versiones? (¿rápido para quién?, ¿rápido haciendo qué?, ¿con cuántas cajas a la vez?)</li>
+</ol>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Acabas de hacer <strong>ingeniería de requerimientos</strong>: convertir un deseo en un enunciado <strong>verificable</strong>. El Equipo Puente partió esta frase en dos requerimientos no funcionales, RNF-03 y RNF-04. Al final del taller compararás tu versión con la suya.</p>
+</div>
+<h2 id="ruta-de-la-sesion">🗺️ Ruta de la sesión<a class="headerlink" href="#ruta-de-la-sesion" title="Permanent link">&para;</a></h2>
+<!-- gen:ruta -->
+<table>
+<thead>
+<tr>
+<th>Bloque</th>
+<th style="text-align: center;">Duración</th>
+<th style="text-align: center;">Reloj</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Meditación y reto de arranque</td>
+<td style="text-align: center;">15 min</td>
+<td style="text-align: center;">0:00 – 0:15</td>
+</tr>
+<tr>
+<td>Teoría en corto + explicación interactiva</td>
+<td style="text-align: center;">60 min</td>
+<td style="text-align: center;">0:15 – 1:15</td>
+</tr>
+<tr>
+<td>Taller guiado sobre el caso</td>
+<td style="text-align: center;">60 min</td>
+<td style="text-align: center;">1:15 – 2:15</td>
+</tr>
+<tr>
+<td>Ahora tu proyecto</td>
+<td style="text-align: center;">50 min</td>
+<td style="text-align: center;">2:15 – 3:05</td>
+</tr>
+<tr>
+<td>Dinámica de equipo</td>
+<td style="text-align: center;">25 min</td>
+<td style="text-align: center;">3:05 – 3:30</td>
+</tr>
+<tr>
+<td>Retos por niveles</td>
+<td style="text-align: center;">15 min</td>
+<td style="text-align: center;">3:30 – 3:45</td>
+</tr>
+<tr>
+<td>Autoevaluación y cierre</td>
+<td style="text-align: center;">15 min</td>
+<td style="text-align: center;">3:45 – 4:00</td>
+</tr>
+</tbody>
+</table>
+<!-- /gen:ruta -->
+
+<h2 id="teoria-en-corto">📚 Teoría en corto<a class="headerlink" href="#teoria-en-corto" title="Permanent link">&para;</a></h2>
+<p>Hoy recorres las tres primeras áreas de SWEBOK v4.0: <strong>KA 1 Software Requirements</strong>, <strong>KA 2 Software Architecture</strong> (nueva en la v4) y <strong>KA 3 Software Design</strong>. El peso de la sesión está en requerimientos; arquitectura y diseño se presentan para que veas a dónde van los requerimientos (las retomarás en la semana 14).</p>
+<h3 id="requerimientos-ka-1">Requerimientos (KA 1)<a class="headerlink" href="#requerimientos-ka-1" title="Permanent link">&para;</a></h3>
+<p><strong>Un requerimiento es una condición o capacidad que el software debe cumplir</strong> para resolver un problema o satisfacer una necesidad de alguien. No describe <em>cómo</em> se programa, sino <em>qué</em> debe lograr el sistema y bajo qué condiciones.</p>
+<p><strong>Hay dos grandes tipos:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Tipo</th>
+<th>Pregunta que responde</th>
+<th>Ejemplo del caso guía</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Funcional (RF)</strong></td>
+<td>¿Qué debe <strong>hacer</strong> el sistema?</td>
+<td>RF-05: Descontar el stock al registrar una venta y rechazarla si algún producto no tiene stock suficiente</td>
+</tr>
+<tr>
+<td><strong>No funcional (RNF)</strong></td>
+<td>¿Con qué <strong>calidad o restricción</strong> debe hacerlo? (rendimiento, seguridad, usabilidad, integridad, compatibilidad…)</td>
+<td>RNF-03: Registrar una venta responde en 2 segundos o menos (percentil 95) con 5 cajas simultáneas</td>
+</tr>
+</tbody>
+</table>
+<p>Un truco: si puedes escribirlo como "el usuario <em>hace</em> X y el sistema <em>responde</em> Y", suele ser funcional. Si describe <em>cuán bien</em>, <em>cuán rápido</em>, <em>cuán seguro</em> o <em>en qué entorno</em>, suele ser no funcional.</p>
+<p><strong>Un buen requerimiento se puede verificar.</strong> La norma ISO/IEC/IEEE 29148:2018 (ingeniería de requerimientos) describe las características de un requerimiento bien escrito. En el curso nos quedamos con las que más fallan en los proyectos de estudiantes:</p>
+<!-- PENDIENTE: contrastar la lista de características con el texto de la norma ISO/IEC/IEEE 29148:2018 (de pago); la lista completa de la edición 2018 es: necesario, apropiado, no ambiguo, completo, singular, factible, verificable, correcto y conforme. -->
+
+<table>
+<thead>
+<tr>
+<th>Característica</th>
+<th>Qué significa</th>
+<th>Señal de alarma</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Necesario</strong></td>
+<td>Si lo quitas, falta algo que alguien necesita</td>
+<td>No puedes decir qué necesidad lo justifica</td>
+</tr>
+<tr>
+<td><strong>No ambiguo</strong></td>
+<td>Solo se puede entender de una manera</td>
+<td>Palabras como "rápido", "fácil", "amigable", "etc."</td>
+</tr>
+<tr>
+<td><strong>Singular</strong></td>
+<td>Expresa una sola cosa</td>
+<td>Muchos "y" que mezclan funciones distintas</td>
+</tr>
+<tr>
+<td><strong>Factible</strong></td>
+<td>Se puede construir con el tiempo y la tecnología disponibles</td>
+<td>"El sistema nunca fallará"</td>
+</tr>
+<tr>
+<td><strong>Verificable</strong></td>
+<td>Existe una prueba que dice <em>sí cumple</em> o <em>no cumple</em></td>
+<td>No hay número, condición ni criterio de aceptación</td>
+</tr>
+</tbody>
+</table>
+<p>Además, el <strong>conjunto</strong> de requerimientos debe ser <strong>trazable</strong>: cada requerimiento apunta a la necesidad que lo origina (y a la fuente que lo pidió), y cada necesidad está cubierta por al menos un requerimiento. Esa doble relación es la <strong>trazabilidad necesidad → requerimiento</strong>, y más adelante se extiende a casos de prueba y cambios.</p>
+<p><strong>Los requerimientos se obtienen, no se inventan.</strong> Las técnicas de obtención (<em>elicitation</em>) más usadas en un proyecto pequeño son:</p>
+<table>
+<thead>
+<tr>
+<th>Técnica</th>
+<th>Para qué sirve</th>
+<th>En el caso guía</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Entrevista</strong> (semiestructurada)</td>
+<td>Conocer objetivos, problemas y reglas del negocio de boca del interesado</td>
+<td>8 preguntas a Rosa, la patrocinadora</td>
+</tr>
+<tr>
+<td><strong>Observación</strong></td>
+<td>Ver cómo se trabaja de verdad (lo que la gente hace, no lo que dice que hace)</td>
+<td>30 minutos mirando la caja en el turno de tarde</td>
+</tr>
+<tr>
+<td>Revisión de documentos</td>
+<td>Entender formularios, listas de precios y reportes existentes</td>
+<td>La lista de precios impresa con correcciones a mano</td>
+</tr>
+<tr>
+<td>Taller o lluvia de ideas</td>
+<td>Poner de acuerdo a varios interesados a la vez</td>
+<td>Lo usarás en la dinámica de hoy</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Priorizar con MoSCoW.</strong> No todo pesa igual. La técnica MoSCoW clasifica cada requerimiento en:</p>
+<ul>
+<li><strong>Must</strong> (imprescindible): sin esto el sistema no sirve.</li>
+<li><strong>Should</strong> (importante): duele no tenerlo, pero hay una alternativa temporal.</li>
+<li><strong>Could</strong> (deseable): mejora la experiencia si sobra tiempo.</li>
+<li><strong>Won't</strong> (no en esta versión): se acuerda explícitamente que no entra ahora.</li>
+</ul>
+<p><strong>El proceso de requerimientos tiene cinco actividades</strong> que se repiten a lo largo del proyecto (el curso las resume así a partir de la KA 1):</p>
+<pre class="mermaid"><code>flowchart LR
+    O["1. Obtener&lt;br/&gt;entrevista, observación"] --&gt; A["2. Analizar&lt;br/&gt;necesidades, conflictos,&lt;br/&gt;ambigüedades"]
+    A --&gt; E["3. Especificar&lt;br/&gt;matriz con ID, tipo,&lt;br/&gt;prioridad y criterio"]
+    E --&gt; V["4. Validar&lt;br/&gt;¿es lo que el negocio&lt;br/&gt;necesita?"]
+    V --&gt; G["5. Gestionar y trazar&lt;br/&gt;necesidad → requerimiento,&lt;br/&gt;cambios controlados"]
+    G -. "nuevas necesidades&lt;br/&gt;o cambios" .-&gt; O</code></pre>
+<h3 id="arquitectura-ka-2-y-diseno-ka-3">Arquitectura (KA 2) y Diseño (KA 3)<a class="headerlink" href="#arquitectura-ka-2-y-diseno-ka-3" title="Permanent link">&para;</a></h3>
+<p><strong>La arquitectura son las decisiones estructurales de alto nivel</strong>: qué partes grandes tiene el sistema, cómo se comunican y por qué se eligió esa organización. Para el Sistema de Ventas, el mapa SWEBOK del equipo ya anticipó tres piezas: un <strong>cliente web</strong>, una <strong>API REST</strong> y una <strong>base de datos</strong>. Esas decisiones se justifican con los requerimientos: por ejemplo, RNF-03 (5 cajas simultáneas en 2 s o menos) obliga a que todas las cajas trabajen contra una misma base de datos central, y RNF-05 (venta y stock juntos o nada) exige transacciones en esa base de datos. La norma ISO/IEC/IEEE 42010:2022 trata la descripción de arquitecturas; la usarás en la semana 14.</p>
+<p><strong>El diseño descompone cada parte en elementos más pequeños</strong> y define cómo colaboran: módulos (catálogo, ventas, reportes, seguridad), clases como <code>Venta</code> y <code>DetalleVenta</code>, tablas y mensajes. Si la arquitectura dice <em>"hay una API"</em>, el diseño dice <em>"la API tiene estos recursos y estas clases los atienden"</em>.</p>
+<p><strong>Dos diagramas conectan requerimientos con arquitectura y diseño:</strong></p>
+<ul>
+<li>El <strong>diagrama de contexto</strong> muestra el sistema como una <strong>caja negra</strong> y a quién intercambia información con él. Fija la frontera: lo que está dentro se construye; lo que está fuera, no.</li>
+<li>El <strong>diagrama de casos de uso</strong> (UML) muestra los <strong>actores</strong> y los <strong>objetivos</strong> que cada uno logra con el sistema. Cada caso de uso se apoya en uno o más requerimientos funcionales.</li>
+</ul>
+<pre class="mermaid"><code>flowchart TB
+    N["Necesidad&lt;br/&gt;N-02: conocer el stock real"] --&gt; R["Requerimiento&lt;br/&gt;RF-05: descontar stock al vender"]
+    R --&gt; CU["Caso de uso&lt;br/&gt;CU-03: Registrar venta"]
+    R --&gt; AR["Arquitectura&lt;br/&gt;API REST + base de datos central"]
+    AR --&gt; D["Diseño&lt;br/&gt;Venta, DetalleVenta, Producto.stock"]
+    R --&gt; P["Prueba (semana 15)&lt;br/&gt;stock 2, venta de 3 → rechazada"]</code></pre>
+<!-- gen:enlaces -->
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p><strong>Explicación interactiva de la semana 2:</strong> <a href="https://upeu271.github.io/271-SW1-corp-sales/interactivo/semana-02/">ábrela en GitHub Pages</a>
+o, si clonaste el repositorio, con doble clic en <a href="../../interactivo/semana-02/index.html"><code>docs/interactivo/semana-02/index.html</code></a>.</p>
+</div>
+<!-- /gen:enlaces -->
+
+<h2 id="taller-guiado-el-caso-guia">🛠️ Taller guiado: el caso guía<a class="headerlink" href="#taller-guiado-el-caso-guia" title="Permanent link">&para;</a></h2>
+<p>Sigues con el <strong>Sistema de Ventas del Minimarket El Puente</strong> (organización ficticia). Esta semana el Equipo Puente entrevistó a la patrocinadora, escribió el problema de negocio, armó la matriz de requerimientos y dibujó dos diagramas. Todo está en la rama <code>semana-02</code>.</p>
+<div class="highlight"><pre><span></span><code>git<span class="w"> </span>switch<span class="w"> </span>semana-02
+git<span class="w"> </span>diff<span class="w"> </span>semana-01<span class="w"> </span>semana-02<span class="w"> </span>--stat<span class="w"> </span>--<span class="w"> </span>proyecto
+ls<span class="w"> </span>proyecto/02-requerimientos<span class="w"> </span>proyecto/diagramas
+</code></pre></div>
+<h3 id="bloque-a-obtener-la-entrevista-y-la-observacion">Bloque A · Obtener: la entrevista y la observación<a class="headerlink" href="#bloque-a-obtener-la-entrevista-y-la-observacion" title="Permanent link">&para;</a></h3>
+<p>Abre <a href="https://github.com/upeu271/271-SW1-corp-sales/blob/semana-02/proyecto/02-requerimientos/entrevista-01.md"><code>proyecto/02-requerimientos/entrevista-01.md</code></a>.</p>
+<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Fíjate en el encabezado: el equipo combinó <strong>dos técnicas</strong> (entrevista semiestructurada y observación de la caja durante 30 minutos) y repartió roles: Ana conduce y Elena toma notas.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Lee las ocho preguntas. Cada una apunta a algo distinto del negocio:</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th style="text-align: center;">#</th>
+<th>Pregunta</th>
+<th>Qué buscaba el equipo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;">1</td>
+<td>¿Cómo registran hoy una venta?</td>
+<td>La situación actual</td>
+</tr>
+<tr>
+<td style="text-align: center;">2</td>
+<td>¿Qué problema le preocupa más?</td>
+<td>El dolor principal ("No sé cuánto tengo en el almacén")</td>
+</tr>
+<tr>
+<td style="text-align: center;">5</td>
+<td>¿Quiénes usarían el sistema?</td>
+<td>Los interesados y los futuros roles</td>
+</tr>
+<tr>
+<td style="text-align: center;">6</td>
+<td>¿Qué no debería poder hacer un vendedor?</td>
+<td>Reglas de seguridad</td>
+</tr>
+<tr>
+<td style="text-align: center;">7</td>
+<td>¿Cuántas cajas atienden a la vez?</td>
+<td>Datos para un requerimiento de rendimiento (hasta 3 hoy, 2 más el próximo año)</td>
+</tr>
+</tbody>
+</table>
+<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Ahora lee las <strong>observaciones en caja</strong>. Ninguna de ellas la dijo la patrocinadora: el equipo las <strong>vio</strong>.</li>
+<li>Una venta de 6 productos tomó <strong>3 min 40 s</strong> con doble suma en calculadora.</li>
+<li>La lista de precios impresa tiene correcciones a mano.</li>
+<li>Una devolución se tachó en el cuaderno <strong>sin registrar quién ni por qué</strong>.</li>
+</ul>
+<div class="admonition important">
+<p class="admonition-title">Important</p>
+<p><strong>Punto de control A.</strong> Explica con un ejemplo del caso por qué la observación aporta algo que la entrevista no da. (Pista: la gerente nunca dijo que las anulaciones no tuvieran responsable; el equipo lo vio en el cuaderno.)</p>
+</div>
+<h3 id="bloque-b-analizar-del-problema-a-las-necesidades">Bloque B · Analizar: del problema a las necesidades<a class="headerlink" href="#bloque-b-analizar-del-problema-a-las-necesidades" title="Permanent link">&para;</a></h3>
+<p>Abre <a href="https://github.com/upeu271/271-SW1-corp-sales/blob/semana-02/proyecto/02-requerimientos/problema.md"><code>proyecto/02-requerimientos/problema.md</code></a>.</p>
+<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Lee el <strong>enunciado del problema</strong>. Tiene cuatro piezas que puedes reutilizar en tu proyecto:</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Elemento</th>
+<th>Descripción en el caso guía</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>El problema de</strong></td>
+<td>registrar las ventas a mano y sin control de stock</td>
+</tr>
+<tr>
+<td><strong>afecta a</strong></td>
+<td>la gerente, la supervisora y los vendedores del minimarket</td>
+</tr>
+<tr>
+<td><strong>cuyo impacto es</strong></td>
+<td>errores de cálculo en caja, cierres de 40 minutos que no cuadran, productos agotados sin aviso y compras decididas "a ojo"</td>
+</tr>
+<tr>
+<td><strong>una solución exitosa sería</strong></td>
+<td>un sistema web que registre cada venta con sus productos, calcule los totales, descuente el stock al instante, controle qué puede hacer cada usuario y muestre cuánto se vende por día y por producto</td>
+</tr>
+</tbody>
+</table>
+<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Revisa las <strong>cinco necesidades</strong>. Cada una tiene una <strong>evidencia</strong> que sale de la entrevista o de la observación:</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Necesidad</th>
+<th>Evidencia</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>N-01</td>
+<td>Registrar ventas rápido y sin errores de cálculo</td>
+<td>Venta de 6 productos en 3 min 40 s con doble suma manual</td>
+</tr>
+<tr>
+<td>N-02</td>
+<td>Conocer el stock real de cada producto</td>
+<td>"Me entero de que se acabó cuando un cliente lo pide"</td>
+</tr>
+<tr>
+<td>N-03</td>
+<td>Saber cuánto se vende por día y qué productos se venden más</td>
+<td>Pedido explícito de la gerente para decidir compras</td>
+</tr>
+<tr>
+<td>N-04</td>
+<td>Controlar quién hace qué (anulaciones, precios)</td>
+<td>Anulación tachada sin registro de quién ni por qué</td>
+</tr>
+<tr>
+<td>N-05</td>
+<td>Mantener ordenado el catálogo de productos y precios</td>
+<td>Lista impresa con correcciones a mano</td>
+</tr>
+</tbody>
+</table>
+<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Ubica la sección <strong>Fuera del alcance</strong>: facturación electrónica ante la SUNAT, compras a proveedores y venta en línea. Decir qué <strong>no</strong> se hará también es analizar.</li>
+</ul>
+<div class="admonition important">
+<p class="admonition-title">Important</p>
+<p><strong>Punto de control B.</strong> Una necesidad describe un <strong>problema del negocio</strong>, no una pantalla. ¿Por qué "N-02: Conocer el stock real" es una necesidad y "un botón de stock en la pantalla de ventas" no lo es?</p>
+</div>
+<h3 id="bloque-c-especificar-la-matriz-de-requerimientos">Bloque C · Especificar: la matriz de requerimientos<a class="headerlink" href="#bloque-c-especificar-la-matriz-de-requerimientos" title="Permanent link">&para;</a></h3>
+<p>Abre <a href="https://github.com/upeu271/271-SW1-corp-sales/blob/semana-02/proyecto/02-requerimientos/matriz-requerimientos.md"><code>matriz-requerimientos.md</code></a> y su fuente de datos <a href="https://github.com/upeu271/271-SW1-corp-sales/blob/semana-02/proyecto/02-requerimientos/matriz-requerimientos.csv"><code>matriz-requerimientos.csv</code></a>.</p>
+<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Observa que el <strong>CSV es la fuente</strong> y el <code>.md</code> es su <strong>vista legible</strong>. El CSV tiene diez columnas:</li>
+</ul>
+<div class="highlight"><pre><span></span><code>id,requerimiento,tipo,categoria,prioridad,fuente,necesidad,criterio_aceptacion,estado,version
+</code></pre></div>
+<p>Con el CSV puedes ordenar, filtrar y contar con una hoja de cálculo o un script; el <code>.md</code> es lo que lee la patrocinadora en GitHub.</p>
+<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Lee una fila completa y nombra cada campo:</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Requerimiento</th>
+<th>Categoría</th>
+<th>Prioridad</th>
+<th>Fuente</th>
+<th>Necesidad</th>
+<th>Criterio de aceptación</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>RF-05</strong></td>
+<td>Descontar el stock al registrar una venta y rechazarla si algún producto no tiene stock suficiente</td>
+<td>Ventas</td>
+<td>Must</td>
+<td>Entrevista 01 (P2)</td>
+<td>N-02</td>
+<td>Con stock 2 y una venta de 3 unidades, la venta se rechaza y el stock sigue en 2</td>
+</tr>
+</tbody>
+</table>
+<p>El <strong>criterio de aceptación</strong> es lo que hace verificable al requerimiento: describe una situación concreta y su resultado esperado.</p>
+<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Compara el requerimiento ambiguo con su reformulación:</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>❌ Lo que dijo la patrocinadora (P8)</th>
+<th>✅ Lo que quedó en la matriz</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>"Que sea <strong>rápido</strong>…"</td>
+<td><strong>RNF-03</strong> · Rendimiento · Must: Registrar una venta responde en 2 segundos o menos (percentil 95) con 5 cajas simultáneas. <em>Criterio:</em> prueba con 5 usuarios simultáneos: 95 % de las ventas en 2 s o menos.</td>
+</tr>
+<tr>
+<td>"…y <strong>fácil de usar</strong>"</td>
+<td><strong>RNF-04</strong> · Usabilidad · Should: Un vendedor nuevo, tras 15 minutos de capacitación, registra una venta de 3 productos en 2 minutos o menos. <em>Criterio:</em> prueba con un vendedor que no usó el sistema: 2 min o menos.</td>
+</tr>
+</tbody>
+</table>
+<p>Fíjate en de dónde salieron los números: las <strong>5 cajas</strong> vienen de la pregunta 7 (3 hoy + 2 el próximo año) y los <strong>2 minutos</strong> se comparan con los <strong>3 min 40 s</strong> observados en caja.</p>
+<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Cuenta los tipos y prioridades. El resumen de la matriz dice: <strong>10 funcionales y 6 no funcionales; 11 con prioridad Must</strong>. Verifícalo tú mismo en el CSV:</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Prioridad</th>
+<th style="text-align: center;">Funcionales</th>
+<th style="text-align: center;">No funcionales</th>
+<th style="text-align: center;">Total</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Must</td>
+<td style="text-align: center;">8 (RF-01 a RF-05, RF-07, RF-09, RF-10)</td>
+<td style="text-align: center;">3 (RNF-01, RNF-03, RNF-05)</td>
+<td style="text-align: center;">11</td>
+</tr>
+<tr>
+<td>Should</td>
+<td style="text-align: center;">2 (RF-06, RF-08)</td>
+<td style="text-align: center;">2 (RNF-02, RNF-04)</td>
+<td style="text-align: center;">4</td>
+</tr>
+<tr>
+<td>Could</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">1 (RNF-06)</td>
+<td style="text-align: center;">1</td>
+</tr>
+<tr>
+<td>Won't</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+</tr>
+</tbody>
+</table>
+<p>No hay ningún <em>Won't</em> en la matriz: lo que no entra en esta versión quedó en la sección <strong>Fuera del alcance</strong> del problema de negocio. Ambas formas son válidas; lo importante es que quede escrito.</p>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p>Puedes contar sin abrir una hoja de cálculo: <code>git show semana-02:proyecto/02-requerimientos/matriz-requerimientos.csv | grep -c ",Must,"</code> devuelve 11.
+- [ ] Busca los requerimientos que vienen del <strong>equipo</strong> y no de la patrocinadora: RNF-01 (contraseñas con hash), RNF-02 (sesión de 30 minutos) y RNF-05 (venta y stock en una operación atómica). Un buen analista también aporta requerimientos que el cliente no sabe pedir, y anota esa fuente con honestidad.</p>
+</div>
+<div class="admonition important">
+<p class="admonition-title">Important</p>
+<p><strong>Punto de control C.</strong> Toma <strong>RF-07</strong> ("Consultar las ventas de un rango de fechas con su total") y responde: ¿qué tipo es?, ¿qué prioridad tiene?, ¿qué necesidad cubre? y ¿cómo lo probarías? (Respuesta: funcional, Must, N-03; con una venta anulada en el rango, el total no la incluye.)</p>
+</div>
+<h3 id="bloque-d-validar-y-trazar-la-cuadricula-de-trazabilidad">Bloque D · Validar y trazar: la cuadrícula de trazabilidad<a class="headerlink" href="#bloque-d-validar-y-trazar-la-cuadricula-de-trazabilidad" title="Permanent link">&para;</a></h3>
+<p>Al final de la matriz está la <strong>cuadrícula necesidad × requerimiento</strong>. Este es un extracto:</p>
+<table>
+<thead>
+<tr>
+<th>Requerimiento</th>
+<th style="text-align: center;">N-01</th>
+<th style="text-align: center;">N-02</th>
+<th style="text-align: center;">N-03</th>
+<th style="text-align: center;">N-04</th>
+<th style="text-align: center;">N-05</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>RF-02</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;">●</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;">●</td>
+</tr>
+<tr>
+<td>RF-06</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;">●</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;">●</td>
+<td style="text-align: center;"></td>
+</tr>
+<tr>
+<td>RF-07</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;">●</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+</tr>
+<tr>
+<td>RNF-03</td>
+<td style="text-align: center;">●</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+</tr>
+<tr>
+<td>RNF-05</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;">●</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+</tr>
+<tr>
+<td><strong>Cobertura (16 requerimientos)</strong></td>
+<td style="text-align: center;">5</td>
+<td style="text-align: center;">4</td>
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">5</td>
+<td style="text-align: center;">2</td>
+</tr>
+</tbody>
+</table>
+<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Lee la cuadrícula <strong>por columnas</strong>: ¿alguna necesidad tiene cobertura 0? Si así fuera, el sistema no resolvería parte del problema.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Léela <strong>por filas</strong>: ¿algún requerimiento no tiene ninguna ●? Si así fuera, nadie lo pidió y es candidato a salir (o falta una necesidad).</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Observa que un requerimiento puede cubrir <strong>varias</strong> necesidades: RF-06 (anular venta) repone stock (N-02) y registra quién anuló (N-04).</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Ubica en la entrevista el <strong>acuerdo de validación</strong>: el equipo presentará la matriz a la patrocinadora el <strong>25/03/2027</strong> para que la valide. Validar es preguntar <em>"¿es esto lo que necesitas?"</em> antes de construir.</li>
+</ul>
+<div class="admonition important">
+<p class="admonition-title">Important</p>
+<p><strong>Punto de control D.</strong> N-03 y N-05 tienen la cobertura más baja (2). ¿Es un problema? Argumenta. (No necesariamente: la cobertura no se mide por cantidad, sino porque cada necesidad quede resuelta. Lo grave es una necesidad con 0.)</p>
+</div>
+<h3 id="bloque-e-arquitectura-y-diseno-contexto-y-casos-de-uso">Bloque E · Arquitectura y diseño: contexto y casos de uso<a class="headerlink" href="#bloque-e-arquitectura-y-diseno-contexto-y-casos-de-uso" title="Permanent link">&para;</a></h3>
+<p>Abre los dos diagramas como código Mermaid: <a href="https://github.com/upeu271/271-SW1-corp-sales/blob/semana-02/proyecto/diagramas/contexto.mmd"><code>proyecto/diagramas/contexto.mmd</code></a> y <a href="https://github.com/upeu271/271-SW1-corp-sales/blob/semana-02/proyecto/diagramas/casos-uso.mmd"><code>proyecto/diagramas/casos-uso.mmd</code></a>.</p>
+<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> El <strong>diagrama de contexto</strong> pone al Sistema de Ventas como caja negra y muestra qué intercambia con cada usuario:</li>
+</ul>
+<pre class="mermaid"><code>flowchart LR
+    G(["👤 Gerente&lt;br/&gt;(ADMIN)"])
+    S(["👤 Supervisora&lt;br/&gt;(SUPERVISOR)"])
+    V(["👤 Vendedor&lt;br/&gt;(VENDEDOR)"])
+    SV["🖥️ Sistema de Ventas&lt;br/&gt;Minimarket El Puente"]
+    G -- "catálogo, precios, usuarios, reportes" --&gt; SV
+    S -- "anulaciones, reportes del día" --&gt; SV
+    V -- "ventas, búsqueda de productos" --&gt; SV
+    SV -- "total de la venta, stock disponible" --&gt; V
+    SV -- "ventas por fecha, más vendidos" --&gt; G</code></pre>
+<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> En el <strong>diagrama de casos de uso</strong>, cuenta los ocho casos (CU-01 a CU-08) y empareja cada uno con su requerimiento. Por ejemplo: CU-03 Registrar venta ↔ RF-04 y RF-05; CU-04 Anular venta ↔ RF-06; CU-05 Consultar ventas por fecha ↔ RF-07.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Observa la relación <code>«include»</code>: registrar una venta <strong>siempre</strong> incluye buscar un producto (CU-03 → CU-02).</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Mermaid no tiene notación UML de casos de uso: el equipo la aproximó con óvalos y un <code>subgraph</code> como frontera, y lo dejó escrito en un comentario del archivo. Documentar las limitaciones de una herramienta es parte del oficio.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Vuelve a la arquitectura: el contexto muestra <strong>tres tipos de usuarios</strong> que trabajan a la vez desde varias cajas. Por eso el sistema es <strong>web</strong> (un cliente en cada caja) y habla con <strong>una API</strong> que usa <strong>una base de datos</strong> central.</li>
+</ul>
+<div class="admonition important">
+<p class="admonition-title">Important</p>
+<p><strong>Punto de control E.</strong> Elige un caso de uso del diagrama que <strong>no</strong> tenga un requerimiento funcional claro en la matriz. ¿Qué harías? (Pista: busca CU-08 Gestionar usuarios y roles. Un hallazgo así se registra y se resuelve con control de cambios, que verás la próxima semana.)</p>
+</div>
+<h2 id="ahora-tu-proyecto">🚀 Ahora tu proyecto<a class="headerlink" href="#ahora-tu-proyecto" title="Permanent link">&para;</a></h2>
+<p>Repite el taller con <strong>tu proyecto</strong>. Necesitas haber hablado con al menos una persona real de tu organización.</p>
+<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <strong>1. Prepara la entrevista.</strong> Crea <code>proyecto/02-requerimientos/</code> y copia la <a href="../../plantillas/especificacion-requerimientos.html">plantilla de especificación de requerimientos</a>; usa su guion de preguntas (mínimo 8) y reparte los roles: quien conduce y quien anota.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <strong>2. Entrevista y observa.</strong> Registra preguntas, respuestas literales importantes y, si puedes, 20–30 minutos de observación del trabajo real. Guárdalo en <code>proyecto/02-requerimientos/entrevista-01.md</code>.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <strong>3. Escribe el problema de negocio</strong> con la <a href="../../plantillas/problema-negocio.html">plantilla del problema de negocio</a>: enunciado de cuatro piezas, de 3 a 6 necesidades con evidencia, interesados y fuera del alcance.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <strong>4. Arma la matriz</strong> con la <a href="../../plantillas/matriz-requerimientos.html">plantilla de la matriz de requerimientos</a>: primero el CSV (<code>matriz-requerimientos.csv</code>) y luego su vista <code>.md</code>. Mínimo 8 RF y 4 RNF, cada uno con prioridad MoSCoW, fuente, necesidad y criterio de aceptación.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <strong>5. Caza ambigüedades.</strong> Busca en tu matriz las palabras "rápido", "fácil", "amigable", "intuitivo", "etc." y reformula cada caso con un número o una condición. Puedes revisarla con el simulador de la explicación interactiva.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <strong>6. Traza.</strong> Completa la cuadrícula necesidad × requerimiento: ninguna necesidad en 0 y ningún requerimiento sin necesidad.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <strong>7. Dibuja</strong> <code>proyecto/diagramas/contexto.mmd</code> y <code>proyecto/diagramas/casos-uso.mmd</code> con Mermaid.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <strong>8. Agenda la validación</strong> con tu patrocinador y anótala en los acuerdos de la entrevista.</li>
+</ul>
+<p><strong>Evidencia que debe quedar en el repositorio de tu equipo:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Archivo</th>
+<th>Contenido mínimo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>proyecto/02-requerimientos/entrevista-01.md</code></td>
+<td>Fecha, técnica(s), entrevistado, 8 o más preguntas con respuesta, observaciones y acuerdos</td>
+</tr>
+<tr>
+<td><code>proyecto/02-requerimientos/problema.md</code></td>
+<td>Enunciado de cuatro piezas, necesidades N-xx con evidencia, interesados y fuera del alcance</td>
+</tr>
+<tr>
+<td><code>proyecto/02-requerimientos/matriz-requerimientos.csv</code></td>
+<td>Fuente de la matriz con las 10 columnas</td>
+</tr>
+<tr>
+<td><code>proyecto/02-requerimientos/matriz-requerimientos.md</code></td>
+<td>Vista legible: RF, RNF y cuadrícula de trazabilidad con fila de cobertura</td>
+</tr>
+<tr>
+<td><code>proyecto/diagramas/contexto.mmd</code> y <code>casos-uso.mmd</code></td>
+<td>Diagramas como código Mermaid</td>
+</tr>
+</tbody>
+</table>
+<h2 id="dinamica-de-equipo-el-cazador-de-ambiguedades-25-min">🤝 Dinámica de equipo: "El cazador de ambigüedades" (25 min)<a class="headerlink" href="#dinamica-de-equipo-el-cazador-de-ambiguedades-25-min" title="Permanent link">&para;</a></h2>
+<p><strong>Objetivo:</strong> que todo el equipo aprenda a detectar y reformular requerimientos ambiguos, y que la matriz no dependa de una sola persona.</p>
+<table>
+<thead>
+<tr>
+<th>Rol</th>
+<th>Quién</th>
+<th>Qué hace</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Patrocinador simulado</td>
+<td>1 integrante</td>
+<td>Responde como el cliente: con frases vagas al principio, más concreto si le preguntan bien</td>
+</tr>
+<tr>
+<td>Entrevistadores</td>
+<td>2 integrantes</td>
+<td>Hacen preguntas abiertas y de seguimiento ("¿cuánto?", "¿quién?", "¿cuándo?")</td>
+</tr>
+<tr>
+<td>Cazador</td>
+<td>1 integrante</td>
+<td>Levanta la mano cada vez que oye una palabra ambigua y la anota</td>
+</tr>
+<tr>
+<td>Relator</td>
+<td>1 integrante</td>
+<td>Escribe en vivo la reformulación verificable de cada frase cazada</td>
+</tr>
+</tbody>
+</table>
+<ol>
+<li><strong>(3 min)</strong> El patrocinador simulado lee en voz alta tres deseos vagos de su organización (por ejemplo: "que sea seguro", "que no se cuelgue", "que los reportes salgan bien").</li>
+<li><strong>(10 min)</strong> Los entrevistadores preguntan hasta poder escribir un número o una condición para cada deseo. El cazador interrumpe cada vez que escucha "rápido", "fácil", "bonito", "etc.", "muchos" o "siempre".</li>
+<li><strong>(7 min)</strong> El relator lee sus reformulaciones; el equipo decide para cada una el tipo (RF o RNF), la prioridad MoSCoW y la necesidad que cubre.</li>
+<li><strong>(5 min)</strong> Agreguen las reformulaciones a la matriz del proyecto y anoten como fuente "Taller de equipo".</li>
+</ol>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p>Roten los roles si hacen la dinámica otra vez con su patrocinador real. Quien hizo de cazador suele convertirse en el mejor revisor de la matriz.</p>
+</div>
+<h2 id="te-atascaste">🆘 ¿Te atascaste?<a class="headerlink" href="#te-atascaste" title="Permanent link">&para;</a></h2>
+<details>
+<summary><b>No conseguimos una entrevista con nadie de la organización</b></summary>
+<p>Escribe hoy mismo a tu contacto proponiendo <strong>dos horarios</strong> y una duración corta (30–45 min). Mientras tanto, usa la <strong>observación</strong> (ir como cliente, mirar el proceso) y la <strong>revisión de documentos</strong> (formularios, boletas, reportes). Anota en la matriz la fuente real de cada requerimiento: nunca pongas "Entrevista" si no la hubo.</p>
+</details>
+<details>
+<summary><b>No sé si un requerimiento es funcional o no funcional</b></summary>
+<p>Pregúntate si describe una <strong>acción</strong> del sistema (registrar, buscar, anular, calcular, mostrar → funcional) o una <strong>cualidad</strong> de esa acción (en cuántos segundos, para cuántos usuarios, con qué seguridad, en qué navegador → no funcional). RF-09 "Iniciar y cerrar sesión" es funcional; RNF-02 "La sesión expira tras 30 minutos" es no funcional, aunque ambos sean de seguridad.</p>
+</details>
+<details>
+<summary><b>Nuestros requerimientos parecen una lista de pantallas</b></summary>
+<p>Cambia "Pantalla de productos" por lo que el usuario logra: "Registrar, editar, listar y eliminar productos con nombre, precio, stock y categoría" (RF-02). La pantalla es una decisión de <strong>diseño</strong>; el requerimiento dice <strong>qué</strong> debe poder hacerse.</p>
+</details>
+<details>
+<summary><b>Todo nos sale "Must"</b></summary>
+<p>Haz la prueba del lunes: si el sistema saliera el lunes sin ese requerimiento, ¿la organización podría trabajar igual con una alternativa manual? Si la respuesta es sí, es <strong>Should</strong> o <strong>Could</strong>. En el caso guía, anular ventas (RF-06) es Should: es importante, pero las ventas se pueden registrar sin él.</p>
+</details>
+<details>
+<summary><b>¿Por qué el CSV y el .md? ¿No es trabajo doble?</b></summary>
+<p>El <strong>CSV es la fuente</strong>: se edita en una hoja de cálculo, se ordena, se cuenta y sus cambios se ven línea por línea en un <code>git diff</code>. El <strong>.md es la vista</strong> que lee el patrocinador en GitHub. Si difieren, manda el CSV y se regenera la vista. La próxima semana el CSV se convierte en parte de la <strong>línea base</strong>.</p>
+</details>
+<details>
+<summary><b>El diagrama Mermaid no se ve en GitHub</b></summary>
+<p>Los archivos <code>.mmd</code> se muestran como texto. Para verlos dibujados, copia el código dentro de un bloque de código con el lenguaje <code>mermaid</code> en un <code>.md</code>, o pégalo en el editor en línea de Mermaid. Si da error, revisa que las etiquetas con espacios o símbolos estén entre comillas dobles.</p>
+</details>
+<h2 id="retos-por-niveles">🏆 Retos por niveles<a class="headerlink" href="#retos-por-niveles" title="Permanent link">&para;</a></h2>
+<h3 id="basico-tres-ambiguos-tres-verificables">🥉 Básico · Tres ambiguos, tres verificables<a class="headerlink" href="#basico-tres-ambiguos-tres-verificables" title="Permanent link">&para;</a></h3>
+<p>Escribe tres requerimientos ambiguos que hayas escuchado en tu organización (o invéntalos si aún no entrevistaste) y reformula cada uno con un <strong>número</strong>, una <strong>condición</strong> y un <strong>criterio de aceptación</strong>.</p>
+<details>
+<summary>Pista</summary>
+<p>Sigue el patrón de RNF-03: <em>qué acción</em> + <em>qué medida</em> + <em>en qué condiciones</em>. "Los reportes cargan rápido" → "El reporte de ventas de un mes se muestra en 3 s o menos con 10 000 ventas registradas".</p>
+</details>
+<h3 id="intermedio-matriz-con-cobertura-completa">🥈 Intermedio · Matriz con cobertura completa<a class="headerlink" href="#intermedio-matriz-con-cobertura-completa" title="Permanent link">&para;</a></h3>
+<p>Carga tu matriz en el simulador B de la explicación interactiva, corrige todas las alertas y exporta el CSV. Súbelo como <code>proyecto/02-requerimientos/matriz-requerimientos.csv</code> y explica en el pull request qué alertas encontraste.</p>
+<details>
+<summary>Pista</summary>
+<p>Las alertas más comunes son: un ID repetido al copiar filas, una necesidad sin ningún requerimiento y un RNF con la palabra "rápido". Corrige primero las de necesidades sin cubrir: indican que falta un requerimiento, no que sobra una necesidad.</p>
+</details>
+<h3 id="avanzado-auditoria-del-caso-guia">🥇 Avanzado · Auditoría del caso guía<a class="headerlink" href="#avanzado-auditoria-del-caso-guia" title="Permanent link">&para;</a></h3>
+<p>Revisa con ojo crítico los artefactos de la rama <code>semana-02</code>: compara los ocho casos de uso con los diez requerimientos funcionales y con el diagrama de contexto. Escribe al menos <strong>dos hallazgos</strong> (un caso de uso sin requerimiento, un actor que debería poder hacer algo y no aparece, una fuente poco precisa…) con la propuesta de corrección.</p>
+<details>
+<summary>Pista</summary>
+<p>Mira qué roles pueden anular según RF-06 y qué actores están unidos a CU-04; y busca qué requerimiento respalda CU-08 Gestionar usuarios y roles. No corrijas la rama: tus hallazgos serán el insumo de una solicitud de cambio en la semana 3.</p>
+</details>
+<h2 id="autoevaluacion">✅ Autoevaluación<a class="headerlink" href="#autoevaluacion" title="Permanent link">&para;</a></h2>
+<details>
+<summary><b>1. ¿Cuál es la diferencia entre un requerimiento funcional y uno no funcional?</b></summary>
+<p>El <strong>funcional</strong> dice qué debe hacer el sistema (RF-04: registrar una venta con uno o más productos, calculando subtotales y total). El <strong>no funcional</strong> dice con qué calidad o bajo qué restricción lo hace (RNF-03: registrar una venta responde en 2 s o menos con 5 cajas simultáneas).</p>
+</details>
+<details>
+<summary><b>2. ¿Por qué "Que sea rápido y fácil de usar" no puede entrar tal cual en la matriz?</b></summary>
+<p>Porque es <strong>ambiguo</strong> y <strong>no verificable</strong>: no hay forma de decir sí o no al probarlo. Además no es <strong>singular</strong>: mezcla rendimiento y usabilidad. Por eso se dividió en RNF-03 (2 s, 5 cajas) y RNF-04 (venta de 3 productos en 2 min tras 15 min de capacitación).</p>
+</details>
+<details>
+<summary><b>3. ¿Qué aporta la observación que no aporta la entrevista?</b></summary>
+<p>Muestra lo que la gente <strong>hace</strong>, no lo que dice que hace. En el caso guía, la observación dio la medida de 3 min 40 s por venta y reveló que las anulaciones no tenían responsable: dos evidencias de N-01 y N-04.</p>
+</details>
+<details>
+<summary><b>4. ¿Qué indica una columna vacía en la cuadrícula de trazabilidad?</b></summary>
+<p>Que hay una <strong>necesidad sin cubrir</strong>: el sistema, tal como está especificado, no resuelve esa parte del problema. Falta al menos un requerimiento (o la necesidad está fuera del alcance y debe pasar a esa sección).</p>
+</details>
+<details>
+<summary><b>5. ¿Qué diferencia hay entre arquitectura y diseño?</b></summary>
+<p>La <strong>arquitectura</strong> toma las decisiones estructurales de alto nivel (cliente web, API REST, base de datos y cómo se comunican). El <strong>diseño</strong> descompone cada parte en elementos más pequeños y define cómo colaboran (clases <code>Venta</code> y <code>DetalleVenta</code>, tablas, mensajes).</p>
+</details>
+<h2 id="actividad-autonoma-2-h">🏠 Actividad autónoma (2 h)<a class="headerlink" href="#actividad-autonoma-2-h" title="Permanent link">&para;</a></h2>
+<p><strong>Determinar el problema a resolver.</strong></p>
+<p>Entrega en el repositorio de tu equipo:</p>
+<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <code>proyecto/02-requerimientos/entrevista-01.md</code> con la entrevista realizada (y la observación, si la hubo).</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <code>proyecto/02-requerimientos/problema.md</code> con el enunciado de cuatro piezas, al menos <strong>3 necesidades</strong> con evidencia, la tabla de interesados y al menos <strong>2 elementos fuera del alcance</strong>.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <code>proyecto/02-requerimientos/matriz-requerimientos.csv</code> y su vista <code>.md</code> con al menos 8 RF y 4 RNF, todos con criterio de aceptación y necesidad.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> La cuadrícula de trazabilidad sin necesidades en 0.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <code>proyecto/diagramas/contexto.mmd</code> y <code>proyecto/diagramas/casos-uso.mmd</code>.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Un <strong>pull request</strong> revisado por otro integrante, con un comentario que señale al menos un requerimiento ambiguo corregido.</li>
+</ul>
+<h2 id="cierre">🏁 Cierre<a class="headerlink" href="#cierre" title="Permanent link">&para;</a></h2>
+<p><strong>Ya sé hacer…</strong></p>
+<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Distinguir requerimientos funcionales y no funcionales con ejemplos reales.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Reconocer un requerimiento ambiguo y reformularlo de forma verificable con un criterio de aceptación.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Preparar y registrar una entrevista y una observación.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Priorizar con MoSCoW y trazar cada requerimiento a una necesidad.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Explicar la diferencia entre arquitectura y diseño, y dibujar diagramas de contexto y de casos de uso con Mermaid.</li>
+</ul>
+<p><strong>Guarda tu avance:</strong></p>
+<div class="highlight"><pre><span></span><code>git<span class="w"> </span>switch<span class="w"> </span>-c<span class="w"> </span>semana-02-requerimientos
+git<span class="w"> </span>add<span class="w"> </span>proyecto/
+git<span class="w"> </span>commit<span class="w"> </span>-m<span class="w"> </span><span class="s2">"Registra la entrevista, el problema de negocio y la matriz de requerimientos"</span>
+git<span class="w"> </span>push<span class="w"> </span>-u<span class="w"> </span>origin<span class="w"> </span>semana-02-requerimientos<span class="w">   </span><span class="c1"># luego abre el pull request en GitHub</span>
+</code></pre></div>
+<p>Compara con el caso guía: <code>git diff origin/semana-01 origin/semana-02 -- proyecto/</code> desde el repositorio del curso.</p>
+<p><strong>La próxima semana:</strong> verás Construcción, Pruebas y Gestión de la configuración. La matriz que hoy escribiste se congelará como <strong>línea base</strong>, y cualquier cambio (como un requerimiento que faltaba) tendrá que pasar por una <strong>solicitud de cambio</strong>.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Volver al principio
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.instant", "navigation.tracking", "navigation.top", "navigation.sections", "navigation.indexes", "search.highlight", "content.code.copy", "content.action.view"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copiado al portapapeles", "clipboard.copy": "Copiar al portapapeles", "search.result.more.one": "1 m\u00e1s en esta p\u00e1gina", "search.result.more.other": "# m\u00e1s en esta p\u00e1gina", "search.result.none": "No se encontraron documentos", "search.result.one": "1 documento encontrado", "search.result.other": "# documentos encontrados", "search.result.placeholder": "Teclee para comenzar b\u00fasqueda", "search.result.term.missing": "Falta", "select.version": "Seleccionar versi\u00f3n"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>
