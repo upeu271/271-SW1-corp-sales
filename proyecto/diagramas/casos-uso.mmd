@@ -1,4 +1,4 @@
-%% Diagrama de casos de uso del Sistema de Ventas (semana 2; CU-09 agregado por la SC-001 en la semana 3)
+%% Diagrama de casos de uso del Sistema de Ventas (semana 2; CU-09 agregado por la SC-001 en la semana 3; actores corregidos por la auditoría AC-02 y AC-03 y CU-10 por AC-06 en la semana 13)
 %% Mermaid no tiene notación UML de casos de uso: los actores son nodos redondeados,
 %% los casos de uso son óvalos y la frontera del sistema es un subgraph.
 flowchart LR
@@ -15,16 +15,21 @@ flowchart LR
         CU7(["CU-07 Gestionar catálogo"])
         CU8(["CU-08 Gestionar usuarios y roles"])
         CU9(["CU-09 Registrar cliente"])
+        CU10(["CU-10 Consultar ventas por cliente"])
     end
     V --- CU1
     V --- CU2
     V --- CU3
+    S --- CU1
     S --- CU4
     S --- CU5
+    G --- CU1
+    G --- CU4
     G --- CU5
     G --- CU6
     G --- CU7
     G --- CU8
     V --- CU9
+    G --- CU10
     CU3 -. "«include»" .-> CU2
     CU9 -. "«extend»" .-> CU3

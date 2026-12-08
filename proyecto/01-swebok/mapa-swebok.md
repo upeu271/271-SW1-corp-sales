@@ -5,7 +5,7 @@
 | Proyecto | Sistema de Ventas del Minimarket El Puente |
 | Fuente | *Guide to the Software Engineering Body of Knowledge (SWEBOK Guide)*, versión 4.0 (IEEE Computer Society, 2024) |
 | Fecha | 15/03/2027 (semana 1) |
-| Versión | 1.0 |
+| Versión | 1.1 (corrección de redacción por la auditoría AC-05, semana 13) |
 
 ## Cómo leer este mapa
 
@@ -24,7 +24,7 @@ El curso cubre el **desarrollo** del software; el mantenimiento y la evolución 
 
 | N.º | Área de conocimiento (KA) | Aplicación | Cómo se evidencia en el Sistema de Ventas | Semana |
 |:---:|---|:---:|---|:---:|
-| 1 | Software Requirements · Requerimientos | **Alta** | Matriz de requerimientos con RF y RNF trazados a los objetivos; historias de usuario | 2, 8 |
+| 1 | Software Requirements · Requerimientos | **Alta** | Matriz de requerimientos con RF y RNF trazados a las necesidades; historias de usuario | 2, 8 |
 | 2 | Software Architecture · Arquitectura | **Alta** | Documento de arquitectura: vistas y decisiones (cliente web, API REST, base de datos) | 2, 14 |
 | 3 | Software Design · Diseño | **Alta** | Modelo de dominio, diagramas de clases, secuencia y entidad-relación | 2, 14 |
 | 4 | Software Construction · Construcción | Media | Estrategia de ramas, convención de commits y revisión por pull request (el código se construyó en LP2) | 3 |
