@@ -20,6 +20,8 @@ idea central del pasaje, reflexión breve, una pregunta para dialogar y una apli
 | 7 | 26/04–02/05/2027 | Fundamentos ágiles: Scrum, Kanban y XP | [Mejores son dos que uno](curso/meditaciones/semana-07.md) | Eclesiastés 4:9-12 |
 | 8 | 03/05–09/05/2027 | Scrum: roles y eventos | [Diversidad de dones, un mismo propósito](curso/meditaciones/semana-08.md) | 1 Corintios 12:4-7 |
 | 9 | 10/05–16/05/2027 | Scrum: artefactos y herramientas | [Administradores de talentos](curso/meditaciones/semana-09.md) | Mateo 25:14-21 |
+| 10 | 17/05–23/05/2027 | Scrum: sprints, retrospectiva y métricas | [Escudriñemos nuestros caminos](curso/meditaciones/semana-10.md) | Lamentaciones 3:40 |
+| 11 | 24/05–30/05/2027 | Evaluación de la Unidad II | [No nos cansemos de hacer el bien](curso/meditaciones/semana-11.md) | Gálatas 6:9 |
 | 12 | 31/05–06/06/2027 | Ciclo de vida OpenUP | [Todo tiene su tiempo](curso/meditaciones/semana-12.md) | Eclesiastés 3:1-8 |
 | 13 | 07/06–13/06/2027 | OpenUP: fases y disciplinas | [Nehemías recorre los muros](curso/meditaciones/semana-13.md) | Nehemías 2:11-18 |
 

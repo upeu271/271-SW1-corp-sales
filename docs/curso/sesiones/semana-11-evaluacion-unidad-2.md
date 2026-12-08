@@ -1,9 +1,25 @@
 # Semana 11 · Evaluación de la Unidad II
 
 <!-- gen:encabezado -->
+| Unidad | Semana | Fechas | Rama de inicio | Rama de llegada | Tiempo total |
+|---|:---:|---|---|---|---|
+| 2. Metodología ágil Scrum | 11 de 16 | 24/05–30/05/2027 | [`semana-10`](https://github.com/upeu271/271-SW1-corp-sales/tree/semana-10) | [`semana-11`](https://github.com/upeu271/271-SW1-corp-sales/tree/semana-11) | 4 h académicas (2 h teoría + 2 h práctica) + 2 h autónomas |
 <!-- /gen:encabezado -->
 
 <!-- gen:meditacion -->
+## 🙏 Meditación (3–5 min) · No nos cansemos de hacer el bien
+
+**Lectura:** Gálatas 6:9
+
+**Idea central del pasaje:** Pablo anima a no desanimarse en hacer el bien, porque la cosecha llega a su tiempo para quien no abandona. La perseverancia es la condición de la cosecha.
+
+A mitad del semestre el cansancio se nota: hay entregas de otros cursos, los artefactos se acumulan y el entusiasmo de la primera semana ya pasó. Justo ahora llega la evaluación de la Unidad II, en la que muestras tu avance con Scrum: el backlog, los Sprints, las métricas y las evidencias de los eventos. Scrum está pensado para el largo plazo: no premia el esfuerzo heroico de una noche, sino el ritmo sostenible, Sprint tras Sprint. Por eso las evidencias pequeñas —el acta de una Daily, el burndown actualizado— valen tanto: son la prueba de que el equipo no se cansó de hacer bien lo cotidiano. La cosecha de este curso no es solo una nota; es el hábito profesional de terminar lo que se empieza.
+
+**Para dialogar:** ¿Qué te ayuda a seguir cuando un trabajo se vuelve rutinario o pesado?
+
+**Aplicación práctica:** Revisa la lista de evidencias de la evaluación y completa hoy la que más has postergado.
+
+<sub>Esta meditación forma parte de las [16 meditaciones del curso](../../meditaciones.md).</sub>
 <!-- /gen:meditacion -->
 
 ## 🎯 Meta de hoy
@@ -22,6 +38,14 @@ El producto de la Unidad II es el **avance del proyecto gestionado con Scrum** y
 ## 🗺️ Ruta de la sesión
 
 <!-- gen:ruta -->
+| Bloque | Duración | Reloj |
+|---|:---:|:---:|
+| Meditación | 5 min | 0:00 – 0:05 |
+| Repaso integrador | 25 min | 0:05 – 0:30 |
+| Verificación del producto | 20 min | 0:30 – 0:50 |
+| Evaluación escrita o caso práctico | 70 min | 0:50 – 2:00 |
+| Exposiciones y sustentación | 100 min | 2:00 – 3:40 |
+| Retroalimentación y cierre | 20 min | 3:40 – 4:00 |
 <!-- /gen:ruta -->
 
 ## 🔁 Repaso integrador
@@ -87,6 +111,9 @@ flowchart LR
 | Acciones de la retrospectiva | AM-01, AM-02, AM-03 | AM-01 a AM-03 cumplidas ✅ · nueva AM-04 |
 
 <!-- gen:enlaces -->
+> [!TIP]
+> **Explicación interactiva de la semana 11:** [ábrela en GitHub Pages](https://upeu271.github.io/271-SW1-corp-sales/interactivo/semana-11/)
+> o, si clonaste el repositorio, con doble clic en [`docs/interactivo/semana-11/index.html`](../../interactivo/semana-11/index.html).
 <!-- /gen:enlaces -->
 
 ## ✅ Lista de verificación del producto

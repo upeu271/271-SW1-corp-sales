@@ -13,7 +13,7 @@
 |---|---|
 | Sprint | `<n>` · `<dd/mm>` – `<dd/mm/aaaa>` |
 | Responsable | `<nombre (normalmente el Scrum Master)>` |
-| Datos | [`burndown.csv`](burndown.csv) · [Sprint Backlog](sprint-backlog.md) · [Dailies](dailies.md) |
+| Datos | `burndown.csv` · `sprint-backlog.md` · `dailies.md` |
 
 ## 1. Resumen
 

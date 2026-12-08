@@ -1,9 +1,25 @@
 # Semana 10 · Scrum: sprints, retrospectiva y métricas
 
 <!-- gen:encabezado -->
+| Unidad | Semana | Fechas | Rama de inicio | Rama de llegada | Tiempo total |
+|---|:---:|---|---|---|---|
+| 2. Metodología ágil Scrum | 10 de 16 | 17/05–23/05/2027 | [`semana-09`](https://github.com/upeu271/271-SW1-corp-sales/tree/semana-09) | [`semana-10`](https://github.com/upeu271/271-SW1-corp-sales/tree/semana-10) | 4 h académicas (2 h teoría + 2 h práctica) + 2 h autónomas |
 <!-- /gen:encabezado -->
 
 <!-- gen:meditacion -->
+## 🙏 Meditación (3–5 min) · Escudriñemos nuestros caminos
+
+**Lectura:** Lamentaciones 3:40
+
+**Idea central del pasaje:** En medio de la crisis, el autor invita a examinar con honestidad el propio camino y a volver al Señor. La revisión sincera no es para hundirse en la culpa, sino para corregir el rumbo.
+
+La Sprint Retrospective es el momento en que el equipo escudriña sus caminos: qué funcionó, qué no y qué cambiará en el siguiente Sprint. Las métricas —la velocidad, el gráfico burndown— son un espejo: no mienten, pero tampoco cuentan toda la historia. Un burndown plano durante tres días puede significar pereza, pero también una tarea mal estimada o un compañero que estuvo enfermo. Examinar el camino exige honestidad para mirar los datos sin maquillarlos y misericordia para no convertir la retrospectiva en un juicio. El texto bíblico une ambas cosas: examen sincero y regreso confiado. Un equipo que se revisa así no teme a sus errores, porque sabe que cada Sprint es una nueva oportunidad para mejorar un poco. La meta no es un equipo perfecto, sino uno que aprende.
+
+**Para dialogar:** ¿Te resulta más fácil examinar el trabajo del equipo o tu propio trabajo? ¿Por qué?
+
+**Aplicación práctica:** En la retrospectiva de tu equipo, antes de señalar algo que «hicieron mal los demás», menciona una cosa que tú harás distinto en el próximo Sprint.
+
+<sub>Esta meditación forma parte de las [16 meditaciones del curso](../../meditaciones.md).</sub>
 <!-- /gen:meditacion -->
 
 ## 🎯 Meta de hoy
@@ -42,6 +58,15 @@ Lee este caso (hipotético, pero muy común) y discútelo en grupos de tres dura
 ## 🗺️ Ruta de la sesión
 
 <!-- gen:ruta -->
+| Bloque | Duración | Reloj |
+|---|:---:|:---:|
+| Meditación y reto de arranque | 15 min | 0:00 – 0:15 |
+| Teoría en corto + explicación interactiva | 60 min | 0:15 – 1:15 |
+| Taller guiado sobre el caso | 60 min | 1:15 – 2:15 |
+| Ahora tu proyecto | 50 min | 2:15 – 3:05 |
+| Dinámica de equipo | 25 min | 3:05 – 3:30 |
+| Retos por niveles | 15 min | 3:30 – 3:45 |
+| Autoevaluación y cierre | 15 min | 3:45 – 4:00 |
 <!-- /gen:ruta -->
 
 ## 📚 Teoría en corto
@@ -125,6 +150,9 @@ La primera línea es la **ideal** y la segunda la **real**. Si tu visor no dibuj
 Fuentes y terminología: [fuentes verificadas del curso](../fuentes.md).
 
 <!-- gen:enlaces -->
+> [!TIP]
+> **Explicación interactiva de la semana 10:** [ábrela en GitHub Pages](https://upeu271.github.io/271-SW1-corp-sales/interactivo/semana-10/)
+> o, si clonaste el repositorio, con doble clic en [`docs/interactivo/semana-10/index.html`](../../interactivo/semana-10/index.html).
 <!-- /gen:enlaces -->
 
 ## 🛠️ Taller guiado: el caso guía

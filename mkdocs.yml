@@ -36,8 +36,10 @@ nav:
       - "Product Backlog": plantillas/product-backlog.md
       - "Project Charter": plantillas/project-charter.md
       - "Registro de riesgos": plantillas/registro-riesgos.md
+      - "Reporte de métricas del Sprint": plantillas/reporte-metricas.md
       - "Solicitud de cambio": plantillas/solicitud-cambio.md
       - "Sprint Backlog": plantillas/sprint-backlog.md
+      - "Acta de Sprint Review y Sprint Retrospective": plantillas/sprint-review-retrospectiva.md
   - "U1. Cuerpo de Conocimiento de Ingeniería de Software":
       - "S1 · Introducción al curso y SWEBOK": curso/sesiones/semana-01-introduccion-swebok.md
       - "S2 · SWEBOK: Requerimientos, Arquitectura y Diseño": curso/sesiones/semana-02-requerimientos-arquitectura-diseno.md
@@ -49,6 +51,8 @@ nav:
       - "S7 · Fundamentos ágiles: Scrum, Kanban y XP": curso/sesiones/semana-07-fundamentos-agiles.md
       - "S8 · Scrum: roles y eventos": curso/sesiones/semana-08-scrum-roles-eventos.md
       - "S9 · Scrum: artefactos y herramientas": curso/sesiones/semana-09-scrum-artefactos.md
+      - "S10 · Scrum: sprints, retrospectiva y métricas": curso/sesiones/semana-10-sprint-retrospectiva-metricas.md
+      - "S11 · Evaluación de la Unidad II": curso/sesiones/semana-11-evaluacion-unidad-2.md
   - "U3. Metodología ágil OpenUP":
       - "S12 · Ciclo de vida OpenUP": curso/sesiones/semana-12-ciclo-vida-openup.md
       - "S13 · OpenUP: fases y disciplinas": curso/sesiones/semana-13-openup-fases-disciplinas.md
@@ -63,6 +67,8 @@ nav:
       - "S7 · Mejores son dos que uno": curso/meditaciones/semana-07.md
       - "S8 · Diversidad de dones, un mismo propósito": curso/meditaciones/semana-08.md
       - "S9 · Administradores de talentos": curso/meditaciones/semana-09.md
+      - "S10 · Escudriñemos nuestros caminos": curso/meditaciones/semana-10.md
+      - "S11 · No nos cansemos de hacer el bien": curso/meditaciones/semana-11.md
       - "S12 · Todo tiene su tiempo": curso/meditaciones/semana-12.md
       - "S13 · Nehemías recorre los muros": curso/meditaciones/semana-13.md
   # /gen:nav
