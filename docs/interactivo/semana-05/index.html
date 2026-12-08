@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Semana 5 · Evaluación de la Unidad I · SW1 Sistema de Ventas</title>
+  <meta name="description" content="Repasa la Unidad I del SWEBOK al Project Charter, evalúa extractos del Charter v1.0 del caso guía con la rúbrica y compara tus observaciones con las cinco reales y con la versión 1.1.">
+  <link rel="stylesheet" href="../assets/curso.css">
+  <style>
+    .rubrica-lista { margin: 0; padding-left: 1.2rem; font-size: .92rem; }
+    .rubrica-lista li { margin-bottom: .2rem; }
+    .barra-acciones { display: flex; flex-wrap: wrap; gap: .4rem; align-items: center; margin: .6rem 0; }
+    .extractos { display: grid; gap: 1rem; grid-template-columns: minmax(0, 1fr); }
+    .extractos > *, .extracto fieldset { min-width: 0; }
+    .extracto select, .extracto textarea { max-width: 100%; }
+    .extracto { border-left: 4px solid var(--borde); }
+    .extracto.res-ok { border-left-color: var(--ok); }
+    .extracto.res-error { border-left-color: var(--error); }
+    .extracto.res-aviso { border-left-color: var(--aviso); }
+    .extracto h3 { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; margin-top: 0; }
+    .extracto .cita { background: var(--superficie-2); border-radius: 8px; padding: .6rem .8rem; font-size: .9rem; margin-bottom: .8rem; }
+    .extracto .cita p { margin: .2rem 0; }
+    .extracto .cita table.tabla { font-size: .85rem; }
+    .dos-col { display: grid; gap: .8rem; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+    @media (max-width: 640px) { .dos-col { grid-template-columns: minmax(0, 1fr); } }
+    .dos-col > *, .comparacion > * { min-width: 0; }
+    .extracto { overflow-wrap: anywhere; }
+    .extracto select, .extracto textarea { width: 100%; }
+    .extracto textarea { min-height: 3.2rem; }
+    .comparacion { margin-top: .8rem; display: grid; gap: .6rem; grid-template-columns: minmax(0, 1fr); }
+    .comparacion h4 { margin: .2rem 0; font-size: .92rem; }
+    .version { border: 1px solid var(--borde); border-radius: 8px; padding: .5rem .7rem; font-size: .85rem; background: var(--superficie); }
+    .version.v11 { border-color: var(--ok); }
+    .resumen-cifras { display: flex; flex-wrap: wrap; gap: .5rem; margin: .5rem 0; }
+    .resumen-cifras .chip { font-size: .9rem; }
+    .contador { font-size: .9rem; color: var(--texto-suave); }
+  </style>
+</head>
+<body>
+  <a class="saltar" href="#principal">Saltar al contenido</a>
+
+  <header class="barra">
+    <div class="contenedor">
+      <a class="marca" href="../index.html">SW1 · <span>Sistema de Ventas</span></a>
+      <a class="boton chico" data-enlace="guia" href="#">📘 Guía</a>
+      <button class="boton chico" type="button" data-accion="tema" aria-pressed="false">🌙 Oscuro</button>
+    </div>
+  </header>
+
+  <main id="principal" class="contenedor">
+    <div class="portada">
+      <span class="etiqueta">Unidad 1 · Semana 5 · Evaluación · <span data-dato="fecha"></span></span>
+      <h1>Evaluación de la Unidad I</h1>
+      <p>Repasa en ocho pasos cómo el Equipo Puente llegó del SWEBOK al Project Charter firmado. Luego ponte en el lugar del jurado: evalúa extractos reales del Charter v1.0 con la rúbrica, marca tus observaciones y compáralas con las cinco que recibió el equipo y con la versión 1.1.</p>
+      <div class="acciones">
+        <a class="boton primario" data-enlace="guia" href="#">Abrir la guía de la evaluación</a>
+        <a class="boton" data-enlace="rama" href="#">Ver los artefactos de la rama <code>semana-05</code></a>
+      </div>
+    </div>
+
+    <!-- ===================== 1. Recorrido ===================== -->
+    <section id="recorrido" aria-labelledby="t-recorrido">
+      <h2 id="t-recorrido">1. Repaso de la Unidad I, paso a paso</h2>
+      <p class="bajada">Del SWEBOK a los requerimientos, de los requerimientos a la gestión de la configuración y de ahí al Charter. Datos reales de las ramas <code>semana-01</code> a <code>semana-05</code>. Avanza con los botones o con las flechas ← →.</p>
+
+      <div class="tarjeta" data-recorrido tabindex="0" aria-label="Recorrido paso a paso; usa las flechas izquierda y derecha">
+        <div class="diagrama-marco" role="region" aria-label="Diagrama del repaso de la Unidad I (desliza horizontalmente en pantallas pequeñas)" tabindex="0">
+          <svg class="diagrama" viewBox="0 0 900 250" role="img" aria-labelledby="svg-titulo svg-desc">
+            <title id="svg-titulo">Camino de la Unidad I: del SWEBOK al Project Charter firmado</title>
+            <desc id="svg-desc">Fila superior, de izquierda a derecha: SWEBOK y mapa, acta del equipo, problema de negocio y matriz de requerimientos LB-01. Fila inferior, de derecha a izquierda: solicitud de cambio SC-001 y línea base LB-01.1, plan de configuración y enunciado del trabajo, Project Charter v1.0 y, al final, evaluación con observaciones y Charter v1.1 firmado.</desc>
+            <g data-flechas></g>
+            <g data-nodos></g>
+            <g class="paquete" data-paquete>
+              <circle r="15" data-paquete-circulo></circle>
+              <text y="4" data-paquete-texto>S1</text>
+            </g>
+          </svg>
+        </div>
+        <div class="paso-panel" aria-live="polite">
+          <h3><span class="numero" data-paso-numero></span><span data-paso-titulo></span></h3>
+          <div data-paso-cuerpo></div>
+        </div>
+        <div class="controles-paso">
+          <button class="boton" type="button" data-paso="anterior">← Anterior</button>
+          <div class="puntos" data-paso-puntos aria-label="Ir a un paso"></div>
+          <button class="boton primario" type="button" data-paso="siguiente">Siguiente →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 2. Simulador ===================== -->
+    <section id="revisor" aria-labelledby="t-revisor">
+      <h2 id="t-revisor">2. Simulador · Revisor de Charter</h2>
+      <p class="bajada">Eres parte del jurado del 12/04/2027. Abajo tienes nueve extractos del Charter <strong>v1.0</strong> del caso guía (rama <code>semana-04</code>). Para cada uno decide si <em>cumple</em> o si merece una <em>observación</em>; si lo observas, elige el criterio de la rúbrica que incumple y, si quieres, redacta tu observación. Después compara con las observaciones reales OB-01 a OB-05 y mira cómo quedó la v1.1.</p>
+
+      <div class="rejilla-2">
+        <div class="tarjeta">
+          <h3>Criterios de la rúbrica (20 pts)</h3>
+          <ol class="rubrica-lista" data-lista-criterios></ol>
+          <p class="pequeno">El criterio 6 (exposición y respuestas) no se puede evaluar leyendo el documento.</p>
+        </div>
+        <div class="tarjeta">
+          <h3>Tu revisión</h3>
+          <p class="contador" data-contador aria-live="polite"></p>
+          <div class="barra-acciones">
+            <button class="boton primario" type="button" data-accion="comparar">🔍 Comparar con las observaciones reales</button>
+            <button class="boton" type="button" data-accion="reiniciar">↺ Reiniciar mi revisión</button>
+          </div>
+          <div data-resumen aria-live="polite"></div>
+        </div>
+      </div>
+
+      <div class="extractos" data-extractos style="margin-top:1rem"></div>
+    </section>
+
+    <!-- ===================== 3. Quiz ===================== -->
+    <section id="quiz" aria-labelledby="t-quiz">
+      <h2 id="t-quiz">3. Mini-quiz de repaso</h2>
+      <p class="bajada">La retroalimentación es inmediata. Tu mejor puntaje se guarda en este navegador y aparece en la portada del curso.</p>
+      <div class="tarjeta" data-quiz>
+        <div data-quiz-preguntas></div>
+        <p class="puntaje" data-quiz-puntaje aria-live="polite"></p>
+        <button class="boton" type="button" data-quiz-reiniciar>Reintentar</button>
+      </div>
+    </section>
+
+    <nav class="nav-semanas" data-nav-semanas aria-label="Otras semanas"></nav>
+  </main>
+
+  <footer>
+    <div class="contenedor">
+      Ingeniería de Software I · UPeU · Fuentes: <em>SWEBOK Guide v4.0</em> (IEEE Computer Society, 2024), áreas KA 1, 8, 9 y 15; conceptos de acta de constitución según la literatura del Project Management Institute (guía PMBOK).
+      Datos del caso guía: <code>proyecto/04-charter/project-charter.md</code> de las ramas <code>semana-04</code> (v1.0) y <code>semana-05</code> (v1.1) y <code>proyecto/04-charter/observaciones-u1.md</code> (organización y equipo ficticios).
+    </div>
+  </footer>
+
+  <script src="../assets/calendario.js"></script>
+  <script src="../assets/curso.js"></script>
+  <script>
+  (function () {
+    'use strict';
+    var SEMANA = 5;
+    var el = Curso.el;
+    var esc = Curso.escapar;
+    Curso.navegacion(SEMANA);
+
+    // =====================================================================
+    // 1. Recorrido: SWEBOK → requerimientos → configuración → Charter
+    // =====================================================================
+    var NODOS = [
+      { id: 'swe', x: 110, y: 60, t: 'SWEBOK v4.0', s: '18 KA · mapa (S1)' },
+      { id: 'equ', x: 336, y: 60, t: 'Acta del equipo', s: 'KA 14 (S1)' },
+      { id: 'pro', x: 562, y: 60, t: 'Problema', s: 'N-01 … N-05 (S2)' },
+      { id: 'mat', x: 788, y: 60, t: 'Matriz LB-01', s: '10 RF · 6 RNF (S2)' },
+      { id: 'sc', x: 788, y: 190, t: 'SC-001 → LB-01.1', s: '12 RF · 7 RNF (S3)' },
+      { id: 'gcs', x: 562, y: 190, t: 'Plan GCS + enunciado', s: 'KA 8 (S3)' },
+      { id: 'cha', x: 336, y: 190, t: 'Charter v1.0', s: '14 secciones (S4)' },
+      { id: 'eva', x: 110, y: 190, t: 'Evaluación → v1.1', s: 'OB-01 … 05 (S5)' }
+    ];
+    var ANCHO = 90;
+    var svgNS = 'http://www.w3.org/2000/svg';
+    function s(tag, at) { var n = document.createElementNS(svgNS, tag); Object.keys(at || {}).forEach(function (k) { n.setAttribute(k, at[k]); }); return n; }
+    var gN = document.querySelector('[data-nodos]'), gF = document.querySelector('[data-flechas]');
+    for (var k = 0; k < NODOS.length - 1; k++) {
+      var a = NODOS[k], b = NODOS[k + 1], d;
+      if (a.y === b.y && b.x > a.x) d = 'M' + (a.x + ANCHO) + ' ' + a.y + ' H' + (b.x - ANCHO);
+      else if (a.y === b.y) d = 'M' + (a.x - ANCHO) + ' ' + a.y + ' H' + (b.x + ANCHO);
+      else d = 'M' + a.x + ' ' + (a.y + 26) + ' V' + (b.y - 26);
+      gF.appendChild(s('path', { class: 'flecha ida', 'data-f': b.id, d: d }));
+    }
+    var nodosSvg = {};
+    NODOS.forEach(function (n) {
+      var g = s('g', { class: 'nodo', 'data-n': n.id });
+      g.appendChild(s('rect', { x: n.x - ANCHO, y: n.y - 26, width: ANCHO * 2, height: 52, rx: 10 }));
+      var t = s('text', { x: n.x, y: n.y - 2 }); t.textContent = n.t; g.appendChild(t);
+      var u = s('text', { x: n.x, y: n.y + 15, class: 'sub' }); u.textContent = n.s; g.appendChild(u);
+      gN.appendChild(g); nodosSvg[n.id] = g;
+    });
+
+    var PASOS = [
+      { titulo: 'SWEBOK: el mapa de la profesión', nodo: 'swe', color: 'var(--acento)', txt: 'S1',
+        html: '<p>SWEBOK v4.0 (IEEE Computer Society, 2024) organiza la ingeniería de software en <strong>18 áreas de conocimiento</strong>. Es un cuerpo de conocimiento, no una metodología. La v4.0 agrega Arquitectura, Operaciones y Seguridad.</p><p>El <strong>mapa SWEBOK</strong> del Equipo Puente clasificó las 18 áreas: <strong>7 Alta</strong> (generan artefacto propio), 6 Media, 2 Conceptual (Operaciones y Mantenimiento) y 3 Base.</p><p class="pequeno">En la exposición: «fundamentado en SWEBOK» significa que puedes señalar qué área sostiene cada sección del Charter.</p>' },
+      { titulo: 'El equipo y sus acuerdos (KA 14)', nodo: 'equ', color: 'var(--acento)', txt: 'S1',
+        html: '<p>El <strong>acta de constitución</strong> fija integrantes, fortalezas y acuerdos verificables, por ejemplo: «ningún artefacto se da por terminado sin la revisión de otro integrante (pull request aprobado)».</p><p>Esas responsabilidades reaparecen en el Charter (§7): Ana es enlace con la patrocinadora, Bruno coordina, Carla gestiona la configuración, Diego hace los diagramas y Elena pruebas y documentación.</p>' },
+      { titulo: 'El problema de negocio (KA 1)', nodo: 'pro', color: 'var(--aviso)', txt: 'S2',
+        html: '<p>Cinco necesidades con evidencia, obtenidas por entrevista y observación en caja:</p><ul><li><strong>N-01</strong> Registrar ventas rápido y sin errores (hoy 3 min 40 s por venta de 6 productos)</li><li><strong>N-02</strong> Conocer el stock real</li><li><strong>N-03</strong> Saber cuánto se vende y qué se vende más</li><li><strong>N-04</strong> Controlar quién hace qué</li><li><strong>N-05</strong> Ordenar el catálogo</li></ul><p class="pequeno">El impacto declarado incluye «cierres de 40 minutos que no cuadran»: ese dato salvará al OE-3 en la v1.1.</p>' },
+      { titulo: 'La matriz de requerimientos y la LB-01', nodo: 'mat', color: 'var(--acento)', txt: 'RF',
+        html: '<p>Cada necesidad se convirtió en RF y RNF con prioridad MoSCoW, fuente y <strong>criterio de aceptación</strong>. Ejemplo: <em>RF-05 · Descontar el stock al registrar una venta y rechazarla si algún producto no tiene stock suficiente</em>: «con stock 2 y una venta de 3 unidades, la venta se rechaza y el stock sigue en 2».</p><p>El 25/03/2027 Rosa y Ana aprobaron la <strong>línea base LB-01</strong>: 10 RF y 6 RNF.</p>' },
+      { titulo: 'Un cambio controlado: SC-001 → LB-01.1 (KA 8)', nodo: 'sc', color: 'var(--error)', txt: 'SC',
+        html: '<p>Rosa pidió por mensaje de voz registrar al cliente en la venta. El equipo no lo implementó «porque lo pidió la jefa»: Ana lo formalizó como <strong>SC-001</strong>, Carla y Bruno analizaron el impacto y el comité la aprobó con ajuste el 31/03/2027.</p><p>Resultado: <strong>RF-11</strong> (Should), <strong>RF-12</strong> (Could) y <strong>RNF-07</strong>. Nueva línea base <strong>LB-01.1</strong>: 12 RF y 7 RNF.</p>' },
+      { titulo: 'Plan de configuración y enunciado del trabajo', nodo: 'gcs', color: 'var(--acento)', txt: 'S3',
+        html: '<p>El <strong>plan de gestión de la configuración</strong> define los elementos de configuración, las versiones <code>mayor.menor</code> (la menor cambia con un cambio aprobado), las ramas <code>docs/…</code> y la regla: <em>todo llega a main por pull request con una aprobación</em>.</p><p>El <strong>enunciado del trabajo</strong> recoge entregables, supuestos, restricciones y exclusiones: la materia prima del Charter.</p>' },
+      { titulo: 'Project Charter v1.0 (KA 9 y KA 15)', nodo: 'cha', color: 'var(--aviso)', txt: 'v1.0',
+        html: '<p>El 09/04/2027 el equipo cerró la <strong>v1.0</strong>: 14 secciones, 5 objetivos SMART trazados a la LB-01.1, alcance con 5 exclusiones, EDT de 6 entregables y 16 paquetes, 8 hitos, 390 horas-persona, total referencial S/ 6 754 y 4 riesgos altos (R-05, R-01, R-02, R-07).</p><p>Bruno firmó; la firma de Rosa quedó <strong>pendiente</strong> para la evaluación del 12/04/2027.</p>' },
+      { titulo: 'Evaluación: observaciones y Charter v1.1', nodo: 'eva', color: 'var(--ok)', txt: 'v1.1',
+        html: '<p>En la exposición del 12/04/2027 el jurado dejó <strong>cinco observaciones</strong> (OB-01 a OB-05): un indicador técnico en OE-3, hitos sin responsable, una respuesta vaga a R-05, falta de un plan de comunicación y una estimación sin reparto por entregable.</p><p>Ninguna cambia el alcance: se corrigieron con un pull request y la línea base siguió siendo LB-01.1. El <strong>14/04/2027</strong> Rosa firmó la <strong>v1.1</strong> (hito H1).</p><p class="pequeno">Ahora te toca ser jurado: baja al simulador.</p>' }
+    ];
+    var paquete = document.querySelector('[data-paquete]');
+    var circulo = document.querySelector('[data-paquete-circulo]');
+    var textoP = document.querySelector('[data-paquete-texto]');
+    textoP.setAttribute('fill', '#ffffff');
+    Curso.recorrido(document.querySelector('[data-recorrido]'), {
+      semana: SEMANA,
+      pasos: PASOS,
+      alMostrar: function (i, paso) {
+        var n = NODOS.filter(function (x) { return x.id === paso.nodo; })[0];
+        var vis = {};
+        PASOS.slice(0, i + 1).forEach(function (p) { vis[p.nodo] = true; });
+        Object.keys(nodosSvg).forEach(function (id) {
+          nodosSvg[id].classList.toggle('activo', id === paso.nodo);
+          nodosSvg[id].classList.toggle('visitado', !!vis[id] && id !== paso.nodo);
+        });
+        gF.querySelectorAll('[data-f]').forEach(function (f) { f.classList.toggle('activa', !!vis[f.getAttribute('data-f')]); });
+        paquete.setAttribute('transform', 'translate(' + n.x + ',' + (n.y - 40) + ')');
+        circulo.setAttribute('fill', paso.color);
+        circulo.style.fill = paso.color;
+        textoP.textContent = paso.txt;
+      }
+    });
+
+    // =====================================================================
+    // 2. Simulador: Revisor de Charter
+    // =====================================================================
+    var CRITERIOS = [
+      { id: 'c1', t: 'Problema y objetivos SMART trazados', pts: 4 },
+      { id: 'c2', t: 'Alcance, EDT e hitos', pts: 4 },
+      { id: 'c3', t: 'Estimación, presupuesto y riesgos', pts: 4 },
+      { id: 'c4', t: 'Fundamentación SWEBOK y gestión de la configuración', pts: 3 },
+      { id: 'c5', t: 'Interesados, comunicación y aprobación', pts: 2 }
+    ];
+    var listaCrit = document.querySelector('[data-lista-criterios]');
+    CRITERIOS.forEach(function (c) { listaCrit.appendChild(el('li', { texto: c.t + ' · ' + c.pts + ' pts' })); });
+    listaCrit.appendChild(el('li', { texto: 'Exposición y respuestas · 3 pts' }));
+    function nombreCrit(id) { var c = CRITERIOS.filter(function (x) { return x.id === id; })[0]; return c ? c.t : ''; }
+
+    function tabla(cab, filas) {
+      return '<div class="tabla-marco"><table class="tabla"><thead><tr>' + cab.map(function (h) { return '<th scope="col">' + h + '</th>'; }).join('') +
+        '</tr></thead><tbody>' + filas.map(function (f) { return '<tr>' + f.map(function (c) { return '<td>' + c + '</td>'; }).join('') + '</tr>'; }).join('') + '</tbody></table></div>';
+    }
+    var CAB_OE = ['ID', 'Objetivo específico', 'Indicador y meta', 'Necesidad', 'Requerimientos'];
+    var CAB_R = ['ID', 'Riesgo', 'P', 'I', 'Puntaje', 'Respuesta'];
+
+    // Extractos reales: v1.0 = rama semana-04; v1.1 = rama semana-05; OB = observaciones-u1.md
+    var EXTRACTOS = [
+      { id: 'e1', sec: '§3 Objetivos · OE-1', ob: null, crit: 'c1',
+        v10: tabla(CAB_OE, [['OE-1', 'Reducir el tiempo de registro de una venta', 'Venta de 6 productos en <strong>≤ 1 min</strong> (hoy 3 min 40 s)', 'N-01', 'RF-03, RF-04, RNF-03, RNF-04, RNF-06']]),
+        porque: 'Cumple: el indicador mide un resultado para el negocio (tiempo de la venta en caja), tiene valor actual y meta, y está trazado a N-01 y a cinco requerimientos.' },
+      { id: 'e2', sec: '§3 Objetivos · OE-3', ob: 'OB-01', crit: 'c1',
+        v10: tabla(CAB_OE, [['OE-3', 'Entregar información para decidir compras', 'Reporte diario y de más vendidos en <strong>≤ 5 s</strong>', 'N-03', 'RF-07, RF-08, RF-11, RF-12']]),
+        obs: 'El indicador de OE-3 ("reporte en ≤ 5 s") mide la tecnología, no el beneficio para el negocio',
+        correccion: 'OE-3 se mide ahora con el cierre de caja: ≤ 10 min (hoy 40 min), usando el reporte del día', resp: 'Ana',
+        v11: tabla(CAB_OE, [['OE-3', 'Entregar información para decidir compras y cerrar caja', 'Cierre de caja con el reporte del día en <strong>≤ 10 min</strong> (hoy 40 min)', 'N-03', 'RF-07, RF-08, RF-11, RF-12']]) },
+      { id: 'e3', sec: '§4 Alcance · Fuera del alcance', ob: null, crit: 'c2',
+        v10: '<p><strong>Fuera del alcance:</strong></p><ul><li>Facturación electrónica ante la SUNAT</li><li>Compras a proveedores y cuentas por pagar</li><li>Venta en línea</li><li>Mantenimiento y evolución después de la entrega</li><li>Integración con balanzas o lectores de código de barras</li></ul>',
+        porque: 'Cumple: cinco exclusiones explícitas, incluida la de mantenimiento y evolución. Lo que no está escrito, cada interesado lo imagina a su manera.' },
+      { id: 'e4', sec: '§6 Hitos', ob: 'OB-02', crit: 'c2',
+        v10: tabla(['Hito', 'Fecha', 'Criterio'], [
+          ['H1 · Charter aprobado', '12/04/2027', 'Firma de la patrocinadora (evaluación de la Unidad 1)'],
+          ['H2 · Charter sustentado con el marco Scrum', '19/04/2027', 'Roles, artefactos y eventos definidos'],
+          ['H3 · Product Backlog listo', '10/05/2027', 'Historias priorizadas y estimadas'],
+          ['…', '…', '…'],
+          ['H8 · Entrega y sustentación', '28/06/2027', 'Acta de aceptación e informe final']]),
+        obs: 'Los hitos no tienen responsable', correccion: 'Se agrega la columna Responsable', resp: 'Bruno',
+        v11: tabla(['Hito', 'Fecha', 'Criterio', 'Responsable'], [
+          ['H1 · Charter aprobado', '14/04/2027', 'Firma de la patrocinadora tras levantar las observaciones de la Unidad 1', 'Bruno'],
+          ['H2 · Charter sustentado con el marco Scrum', '19/04/2027', 'Roles, artefactos y eventos definidos', 'Bruno'],
+          ['H3 · Product Backlog listo', '10/05/2027', 'Historias priorizadas y estimadas', 'Ana'],
+          ['…', '…', '…', '…'],
+          ['H8 · Entrega y sustentación', '28/06/2027', 'Acta de aceptación e informe final', 'Bruno']]) },
+      { id: 'e5', sec: 'Índice de secciones del Charter', ob: 'OB-04', crit: 'c5',
+        v10: '<p>La v1.0 tiene 14 secciones: 1 Propósito y justificación · 2 Problema · 3 Objetivos · 4 Alcance · 5 Entregables y EDT · 6 Hitos · 7 Equipo · 8 Interesados · 9 Estimación y presupuesto · 10 Riesgos principales · 11 Supuestos y restricciones · 12 Después de la entrega · 13 Criterios de éxito · 14 Aprobación.</p><p class="pequeno">Piensa como la patrocinadora: después de firmar, ¿cómo y cada cuánto sabrá en qué va el proyecto?</p>',
+        obs: 'No se indica cómo y con qué frecuencia se informará a la patrocinadora', correccion: 'Se agrega la sección 15, Plan de comunicación', resp: 'Bruno',
+        v11: '<p><strong>15. Plan de comunicación</strong> (extracto)</p>' + tabla(['Qué', 'A quién', 'Cómo', 'Frecuencia', 'Responsable'], [
+          ['Avance del proyecto y decisiones pendientes', 'Patrocinadora', 'Reunión presencial o virtual de 20 min', 'Semanal (jueves)', 'Bruno'],
+          ['Solicitudes de cambio y su decisión', 'Comité de control de cambios', 'Documento SC en el repositorio + reunión', 'Cuando haya solicitudes', 'Carla'],
+          ['Entregables para validar', 'Patrocinadora y supervisora', 'Demostración y enlace al documento', 'En cada hito', 'Ana']]) },
+      { id: 'e6', sec: '§9 Estimación', ob: 'OB-05', crit: 'c3',
+        v10: '<p>Estimación por <strong>juicio de expertos</strong> del equipo sobre la EDT: 5 integrantes × 6 h/semana × 13 semanas (S4 a S16) = <strong>390 horas-persona</strong>.</p><p class="pequeno">(Sigue la tabla de presupuesto: 390 h × S/ 15 = S/ 5 850 … total referencial S/ 6 754.)</p>',
+        obs: 'La estimación de 390 horas no explica cómo se obtuvo por paquete de trabajo', correccion: 'Se agrega la distribución de horas por entregable de la EDT', resp: 'Elena',
+        v11: '<p>… = <strong>390 horas-persona</strong>, distribuidas así:</p>' + tabla(['Entregable de la EDT', 'Horas', '%'], [
+          ['1.1 Gestión del proyecto', '70', '18 %'], ['1.2 Requerimientos', '60', '15 %'], ['1.3 Arquitectura y diseño', '60', '15 %'],
+          ['1.4 Sistema construido (gestión y documentación de la construcción)', '90', '23 %'], ['1.5 Pruebas', '60', '15 %'], ['1.6 Entrega', '50', '13 %'],
+          ['<strong>Total</strong>', '<strong>390</strong>', '<strong>100 %</strong>']]) },
+      { id: 'e7', sec: '§10 Riesgos principales · R-05', ob: 'OB-03', crit: 'c3',
+        v10: tabla(CAB_R, [['R-05', 'Conexión a internet inestable en el minimarket', '3', '5', '<strong>15</strong>', 'Verificar en S7; plan B en red local']]),
+        obs: 'La respuesta al riesgo R-05 ("verificar la conexión") no es una acción concreta ni tiene fecha',
+        correccion: 'Acción concreta: medir la conexión en caja 3 días seguidos antes del 26/04/2027; si falla más de 2 veces al día, se activa el plan B (servidor en la red local)', resp: 'Carla',
+        v11: tabla(CAB_R, [['R-05', 'Conexión a internet inestable en el minimarket', '3', '5', '<strong>15</strong>', 'Medir la conexión 3 días antes del 26/04; si falla más de 2 veces al día, servidor en la red local']]) },
+      { id: 'e8', sec: '§12 Después de la entrega', ob: null, crit: 'c5',
+        v10: '<p>La <strong>operación</strong> diaria del sistema la asume el minimarket con el manual de usuario. El <strong>mantenimiento</strong> y la evolución del sistema quedan fuera del alcance de este proyecto: si la patrocinadora los necesita, se formularán como un proyecto nuevo.</p>',
+        porque: 'Cumple: dice quién opera el sistema (KA 6) y deja el mantenimiento (KA 7) fuera del alcance, coherente con la §4 y con el mapa SWEBOK (ambas áreas son Conceptual).' },
+      { id: 'e9', sec: '§14 Aprobación', ob: null, crit: 'c5',
+        v10: tabla(['Nombre', 'Rol', 'Firma', 'Fecha'], [['Rosa', 'Patrocinadora', 'Pendiente (evaluación del 12/04/2027)', ''], ['Bruno', 'Coordinador del equipo', '✔', '09/04/2027']]),
+        porque: 'Cumple: en la v1.0 la firma de la patrocinadora debe quedar pendiente; la aprobación es un hito (H1) que ocurre después de la revisión. En la v1.1 ya figura firmada.',
+        v11: tabla(['Nombre', 'Rol', 'Firma', 'Fecha'], [['Rosa', 'Patrocinadora', '✔', '14/04/2027'], ['Bruno', 'Coordinador del equipo', '✔', '14/04/2027']]) }
+    ];
+    var TOTAL_OB = EXTRACTOS.filter(function (x) { return x.ob; }).length;
+
+    var CLAVE = 's05-revisor';
+    var estado = Curso.almacen.leer(CLAVE, { resp: {}, comparado: false });
+    if (!estado || typeof estado !== 'object' || !estado.resp) estado = { resp: {}, comparado: false };
+    function guardar() { Curso.almacen.guardar(CLAVE, estado); }
+
+    var cont = document.querySelector('[data-extractos]');
+    var contador = document.querySelector('[data-contador]');
+    var resumen = document.querySelector('[data-resumen]');
+    var tarjetas = {};
+
+    function construir() {
+      cont.innerHTML = '';
+      EXTRACTOS.forEach(function (x, i) {
+        var r = estado.resp[x.id] || {};
+        var art = el('article', { class: 'tarjeta extracto', 'aria-labelledby': 'tx-' + x.id });
+        art.appendChild(el('h3', { id: 'tx-' + x.id, html: '<span class="chip">' + (i + 1) + ' de ' + EXTRACTOS.length + '</span> ' + esc(x.sec) + ' <span class="chip">v1.0</span>' }));
+        art.appendChild(el('div', { class: 'cita', html: x.v10 }));
+
+        var fs = el('fieldset', { class: 'campo' });
+        fs.appendChild(el('legend', { texto: 'Tu veredicto' }));
+        var ops = el('div', { class: 'opciones' });
+        [['cumple', '✔ Cumple'], ['observar', '⚠ Merece una observación']].forEach(function (o) {
+          var inp = el('input', { type: 'radio', name: 'v-' + x.id, value: o[0] });
+          if (r.v === o[0]) inp.checked = true;
+          inp.addEventListener('change', function () { fijar(x.id, 'v', o[0]); });
+          var lab = el('label', {}, [inp]);
+          lab.appendChild(document.createTextNode(' ' + o[1]));
+          ops.appendChild(lab);
+        });
+        fs.appendChild(ops);
+        art.appendChild(fs);
+
+        var dc = el('div', { class: 'dos-col' });
+        var cSel = el('div', { class: 'campo' });
+        cSel.appendChild(el('label', { for: 'c-' + x.id, texto: 'Criterio de la rúbrica que incumple' }));
+        var sel = el('select', { id: 'c-' + x.id });
+        sel.appendChild(el('option', { value: '', texto: '— Elige un criterio —' }));
+        CRITERIOS.forEach(function (c, j) { sel.appendChild(el('option', { value: c.id, texto: (j + 1) + '. ' + c.t })); });
+        sel.value = r.c || '';
+        sel.addEventListener('change', function () { fijar(x.id, 'c', sel.value); });
+        cSel.appendChild(sel);
+        var cTxt = el('div', { class: 'campo' });
+        cTxt.appendChild(el('label', { for: 't-' + x.id, texto: 'Tu observación (opcional)' }));
+        var ta = el('textarea', { id: 't-' + x.id, rows: '2', placeholder: 'Escríbela como la diría el jurado: qué falta y en qué sección' });
+        ta.value = r.t || '';
+        ta.addEventListener('input', function () { fijar(x.id, 't', ta.value, true); });
+        cTxt.appendChild(ta);
+        dc.appendChild(cSel); dc.appendChild(cTxt);
+        art.appendChild(dc);
+
+        var comp = el('div', { class: 'comparacion', 'aria-live': 'polite' });
+        art.appendChild(comp);
+        cont.appendChild(art);
+        tarjetas[x.id] = { art: art, sel: sel, ta: ta, comp: comp };
+      });
+      refrescar();
+    }
+
+    function fijar(id, campo, valor, silencioso) {
+      var r = estado.resp[id] || {};
+      r[campo] = valor;
+      estado.resp[id] = r;
+      guardar();
+      if (!silencioso) refrescar();
+    }
+
+    function evaluar(x) {
+      var r = estado.resp[x.id] || {};
+      if (!r.v) return { tipo: 'sin', ok: false };
+      if (x.ob) {
+        if (r.v === 'observar') return { tipo: 'detectada', ok: true, critOk: r.c === x.crit };
+        return { tipo: 'omitida', ok: false };
+      }
+      if (r.v === 'cumple') return { tipo: 'correcto', ok: true };
+      return { tipo: 'falso', ok: false };
+    }
+
+    function refrescar() {
+      var hechos = 0;
+      EXTRACTOS.forEach(function (x) {
+        var r = estado.resp[x.id] || {};
+        var t = tarjetas[x.id];
+        if (r.v) hechos++;
+        t.sel.disabled = r.v !== 'observar';
+        t.ta.disabled = r.v !== 'observar';
+        t.art.classList.remove('res-ok', 'res-error', 'res-aviso');
+        t.comp.innerHTML = '';
+        if (estado.comparado) pintarComparacion(x, t);
+      });
+      contador.textContent = 'Evaluaste ' + hechos + ' de ' + EXTRACTOS.length + ' extractos.';
+      if (estado.comparado) pintarResumen(); else resumen.innerHTML = '';
+    }
+
+    function bloqueEstado(clase, icono, titulo, texto) {
+      return '<div class="estado ' + clase + '"><span class="icono">' + icono + '</span><div><strong>' + titulo + '</strong>' + texto + '</div></div>';
+    }
+
+    function pintarComparacion(x, t) {
+      var ev = evaluar(x);
+      var r = estado.resp[x.id] || {};
+      var html = '';
+      if (ev.tipo === 'sin') {
+        t.art.classList.add('res-aviso');
+        html += bloqueEstado('aviso', '💡', 'No evaluaste este extracto.', x.ob ? ' El jurado sí lo observó (' + x.ob + ').' : ' El jurado no lo observó.');
+      } else if (ev.tipo === 'detectada') {
+        t.art.classList.add(ev.critOk ? 'res-ok' : 'res-aviso');
+        html += bloqueEstado(ev.critOk ? 'ok' : 'aviso', ev.critOk ? '✅' : '🟡', 'Detectaste la observación ' + x.ob + '.',
+          ev.critOk ? ' Y la ubicaste en el criterio correcto: ' + esc(nombreCrit(x.crit)) + '.' :
+            ' El criterio de la rúbrica que corresponde es «' + esc(nombreCrit(x.crit)) + '»' + (r.c ? ', no «' + esc(nombreCrit(r.c)) + '».' : '; no elegiste ninguno.'));
+      } else if (ev.tipo === 'omitida') {
+        t.art.classList.add('res-error');
+        html += bloqueEstado('error', '❌', 'Se te pasó la observación ' + x.ob + '.', ' Marcaste «Cumple», pero el jurado la observó.');
+      } else if (ev.tipo === 'correcto') {
+        t.art.classList.add('res-ok');
+        html += bloqueEstado('ok', '✅', 'Bien: no merecía observación.', ' ' + esc(x.porque));
+      } else {
+        t.art.classList.add('res-error');
+        html += bloqueEstado('error', '⚠️', 'Observación de más.', ' El jurado no la observó. ' + esc(x.porque));
+      }
+      if (x.ob) {
+        html += '<div class="tabla-marco"><table class="tabla"><thead><tr><th scope="col">ID</th><th scope="col">Observación real</th><th scope="col">Corrección realizada</th><th scope="col">Responsable</th></tr></thead><tbody><tr><td><strong>' + x.ob + '</strong></td><td>' + esc(x.obs) + '</td><td>' + esc(x.correccion) + '</td><td>' + x.resp + '</td></tr></tbody></table></div>';
+        if (r.t && r.t.trim()) html += '<p class="pequeno"><strong>Tu redacción:</strong> «' + esc(r.t.trim()) + '». Compárala: ¿dice qué falta y en qué sección?</p>';
+      }
+      if (x.v11) {
+        html += '<div class="dos-col"><div class="version"><h4>Antes · v1.0 (09/04/2027)</h4>' + x.v10 + '</div><div class="version v11"><h4>Después · v1.1 (14/04/2027)</h4>' + x.v11 + '</div></div>';
+      }
+      t.comp.innerHTML = html;
+    }
+
+    function pintarResumen() {
+      var correctos = 0, detectadas = 0, critOk = 0, falsos = 0, sin = 0;
+      EXTRACTOS.forEach(function (x) {
+        var ev = evaluar(x);
+        if (ev.ok) correctos++;
+        if (ev.tipo === 'detectada') { detectadas++; if (ev.critOk) critOk++; }
+        if (ev.tipo === 'falso') falsos++;
+        if (ev.tipo === 'sin') sin++;
+      });
+      var html = '<div class="resumen-cifras">' +
+        '<span class="chip ' + (correctos === EXTRACTOS.length ? 'ok' : 'acento') + '">Veredictos correctos: ' + correctos + '/' + EXTRACTOS.length + '</span>' +
+        '<span class="chip ' + (detectadas === TOTAL_OB ? 'ok' : 'aviso') + '">Observaciones reales detectadas: ' + detectadas + '/' + TOTAL_OB + '</span>' +
+        '<span class="chip">Con el criterio correcto: ' + critOk + '/' + TOTAL_OB + '</span>' +
+        '<span class="chip ' + (falsos ? 'error' : 'ok') + '">Observaciones de más: ' + falsos + '</span></div>';
+      if (sin) html += '<p class="pequeno">Te faltan ' + sin + ' extractos por evaluar; puedes completarlos y volver a comparar.</p>';
+      html += bloqueEstado('ok', '📌', '¿Alguna observación cambia el alcance?', ' No. Las cinco mejoran la calidad del Charter (medición, responsables, comunicación, detalle de la estimación) y no agregan ni quitan requerimientos ni entregables. Por eso se corrigieron con un pull request revisado y la línea base siguió siendo LB-01.1. Si alguien hubiera pedido agregar facturación electrónica, habría hecho falta una solicitud de cambio.');
+      resumen.innerHTML = html;
+    }
+
+    document.querySelector('[data-accion="comparar"]').addEventListener('click', function () {
+      estado.comparado = true; guardar(); refrescar();
+      var primero = cont.querySelector('.extracto');
+      if (primero && primero.scrollIntoView) primero.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+
+    var btnReiniciar = document.querySelector('[data-accion="reiniciar"]');
+    var esperaConfirmar = null;
+    btnReiniciar.addEventListener('click', function () {
+      if (!esperaConfirmar) {
+        btnReiniciar.textContent = '¿Seguro? Pulsa otra vez para borrar';
+        btnReiniciar.classList.add('primario');
+        esperaConfirmar = setTimeout(function () {
+          btnReiniciar.textContent = '↺ Reiniciar mi revisión'; btnReiniciar.classList.remove('primario'); esperaConfirmar = null;
+        }, 4000);
+        return;
+      }
+      clearTimeout(esperaConfirmar); esperaConfirmar = null;
+      btnReiniciar.textContent = '↺ Reiniciar mi revisión'; btnReiniciar.classList.remove('primario');
+      estado = { resp: {}, comparado: false };
+      Curso.almacen.borrar(CLAVE);
+      construir();
+      contador.textContent = 'Revisión reiniciada. Evaluaste 0 de ' + EXTRACTOS.length + ' extractos.';
+    });
+
+    construir();
+
+    // =====================================================================
+    // 3. Quiz
+    // =====================================================================
+    Curso.quiz(document.querySelector('[data-quiz]'), {
+      semana: SEMANA,
+      preguntas: [
+        { texto: '¿Por qué el jurado observó el indicador de OE-3 de la v1.0, «reporte diario y de más vendidos en ≤ 5 s»?',
+          opciones: ['Porque 5 segundos es demasiado lento', 'Porque mide la tecnología y no el beneficio para el negocio', 'Porque OE-3 no tenía requerimientos trazados', 'Porque los reportes estaban fuera del alcance'],
+          correcta: 1, explicacion: 'Un objetivo del proyecto mide lo que gana la organización; la velocidad del sistema es asunto de los RNF. La v1.1 mide el <strong>cierre de caja en ≤ 10 min (hoy 40 min)</strong> (OB-01).' },
+        { texto: 'En la exposición, la patrocinadora pide agregar facturación electrónica. ¿Qué corresponde?',
+          opciones: ['Anotarla como observación y corregirla con un pull request', 'Ignorarla porque ya se expuso el Charter', 'Registrar una solicitud de cambio, analizar su impacto y llevarla al comité', 'Agregarla al alcance de inmediato para no contradecirla'],
+          correcta: 2, explicacion: 'Agrega alcance (hoy está en <em>Fuera del alcance</em>), así que pasa por <strong>SC y comité</strong>, como pasó con la SC-001. Las observaciones de calidad, en cambio, se corrigen con un pull request.' },
+        { texto: 'Tras levantar las cinco observaciones, ¿qué versión del Charter corresponde según el plan de gestión de la configuración del caso?',
+          opciones: ['1.0, porque el contenido es el mismo', '1.1, porque cambia la versión menor con un cambio aprobado', '2.0, porque cambió más de una sección', 'LB-02, porque es una nueva línea base de requerimientos'],
+          correcta: 1, explicacion: 'La versión <strong>menor</strong> cambia con un cambio aprobado (1.0 → 1.1) y la mayor con una nueva línea base de todo el documento. Los requerimientos siguieron en LB-01.1.' },
+        { texto: '¿A qué área de SWEBOK v4.0 pertenecen la línea base LB-01.1 y la solicitud de cambio SC-001?',
+          opciones: ['Software Construction', 'Software Engineering Management', 'Software Configuration Management', 'Software Quality'],
+          correcta: 2, explicacion: 'Identificar elementos, fijar líneas base y controlar sus cambios es el núcleo de <strong>Software Configuration Management</strong> (KA 8).' },
+        { texto: '¿Cuál de estas respuestas al riesgo R-05 (internet inestable) satisface al jurado?',
+          opciones: ['Verificar en S7; plan B en red local', 'Estar atentos a la conexión durante el proyecto', 'Medir la conexión en caja 3 días seguidos antes del 26/04/2027; si falla más de 2 veces al día, activar el plan B', 'Contratar un mejor proveedor de internet'],
+          correcta: 2, explicacion: 'Es una <strong>acción concreta, con fecha y con un umbral</strong> que dispara el plan B. Es la corrección de OB-03, a cargo de Carla.' }
+      ]
+    });
+  })();
+  </script>
+</body>
+</html>

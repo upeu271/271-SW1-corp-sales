@@ -18,4 +18,5 @@ Plantillas listas para copiar al repositorio de tu equipo. Cada una trae instruc
 | [Project Charter](project-charter.md) | S4 | `proyecto/04-charter/project-charter.md` |
 | [Estructura de desglose del trabajo (EDT)](edt.md) | S4 | `proyecto/04-charter/edt.md` |
 | [Registro de riesgos](registro-riesgos.md) | S4 | `proyecto/04-charter/riesgos.csv` |
+| [Acta de reunión](acta-reunion.md) | S5 | `proyecto/00-equipo/actas/<aaaa-mm-dd>-<tema>.md` |
 <!-- lista:plantillas -->
