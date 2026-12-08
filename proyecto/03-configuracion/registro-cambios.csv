@@ -1,3 +1,4 @@
 id,fecha,solicitante,titulo,linea_base,impacto_dias,decision,fecha_decision,estado,artefactos_afectados
 SC-001,2027-03-29,Rosa (patrocinadora),Registrar al cliente en la venta,LB-01,2,Aprobada con ajuste: RF-11 Should; RF-12 Could; nuevo RNF-07,2027-03-31,Implementada,matriz-requerimientos v1.1; casos-uso.mmd
 SC-002,2027-05-06,Rosa (patrocinadora),Alerta de stock mínimo,LB-01.1,0,Aprobada: RF-13 Should; HU-13 al Product Backlog (no al Sprint 1),2027-05-06,Implementada,matriz-requerimientos v1.2; historias-usuario v1.1; product-backlog
+SC-003,2027-06-03,Rosa (patrocinadora),Comprobante imprimible,LB-01.2,5,Diferida: la Transición no admite nueva funcionalidad,2027-06-07,Diferida,—
