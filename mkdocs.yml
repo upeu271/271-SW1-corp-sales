@@ -18,15 +18,18 @@ nav:
   # gen:nav
   - Plantillas:
       - Todas las plantillas: plantillas/README.md
+      - "Acta de Daily Scrum": plantillas/acta-daily.md
       - "Acta de constitución del equipo": plantillas/acta-equipo.md
       - "Acta de reunión": plantillas/acta-reunion.md
       - "Estructura de desglose del trabajo (EDT)": plantillas/edt.md
       - "Enunciado del trabajo (Statement of Work)": plantillas/enunciado-trabajo.md
       - "Especificación de requerimientos": plantillas/especificacion-requerimientos.md
+      - "Historias de usuario": plantillas/historia-usuario.md
       - "Mapa de áreas SWEBOK aplicables": plantillas/mapa-swebok.md
       - "Matriz de requerimientos": plantillas/matriz-requerimientos.md
       - "Plan de gestión de la configuración del software": plantillas/plan-gcs.md
       - "Problema de negocio": plantillas/problema-negocio.md
+      - "Proceso de desarrollo con Scrum": plantillas/proceso-desarrollo.md
       - "Project Charter": plantillas/project-charter.md
       - "Registro de riesgos": plantillas/registro-riesgos.md
       - "Solicitud de cambio": plantillas/solicitud-cambio.md
@@ -36,6 +39,10 @@ nav:
       - "S3 · SWEBOK: Construcción, Pruebas y Gestión de la Configuración": curso/sesiones/semana-03-construccion-pruebas-configuracion.md
       - "S4 · SWEBOK: Operaciones y Mantenimiento · Project Charter": curso/sesiones/semana-04-operaciones-mantenimiento-charter.md
       - "S5 · Evaluación de la Unidad I": curso/sesiones/semana-05-evaluacion-unidad-1.md
+      - "S6 · Sustentación del Project Charter: roles, artefactos y eventos Scrum": curso/sesiones/semana-06-sustentacion-charter-scrum.md
+  - "U2. Metodología ágil Scrum":
+      - "S7 · Fundamentos ágiles: Scrum, Kanban y XP": curso/sesiones/semana-07-fundamentos-agiles.md
+      - "S8 · Scrum: roles y eventos": curso/sesiones/semana-08-scrum-roles-eventos.md
   - Meditaciones:
       - Índice: meditaciones.md
       - "S1 · Una casa edificada con sabiduría": curso/meditaciones/semana-01.md
@@ -43,6 +50,9 @@ nav:
       - "S3 · Que tu sí sea sí": curso/meditaciones/semana-03.md
       - "S4 · Calcular el costo antes de edificar": curso/meditaciones/semana-04.md
       - "S5 · Preparados para presentar defensa": curso/meditaciones/semana-05.md
+      - "S6 · En la multitud de consejeros": curso/meditaciones/semana-06.md
+      - "S7 · Mejores son dos que uno": curso/meditaciones/semana-07.md
+      - "S8 · Diversidad de dones, un mismo propósito": curso/meditaciones/semana-08.md
   # /gen:nav
 
 theme:

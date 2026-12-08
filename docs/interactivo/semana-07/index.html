@@ -1,0 +1,819 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Semana 7 · Fundamentos ágiles: Scrum, Kanban y XP · SW1 Sistema de Ventas</title>
+  <meta name="description" content="Recorre un Sprint del Equipo Puente con sus prácticas de Scrum, Kanban y XP, compara los tres enfoques con criterios ponderados y simula un tablero Kanban con límite de trabajo en curso.">
+  <link rel="stylesheet" href="../assets/curso.css">
+  <style>
+    /* ---- Recorrido ---- */
+    .diagrama .nodo.base rect { stroke-dasharray: 5 4; }
+    .diagrama .etiqueta-flecha { fill: var(--texto-suave); font-family: var(--fuente); font-size: 11px; text-anchor: middle; }
+    .diagrama .marca-practica { font-family: var(--fuente); font-size: 10px; font-weight: 700; text-anchor: middle; }
+    .diagrama .marca-practica.xp { fill: var(--ok); }
+    .diagrama .marca-practica.kb { fill: var(--aviso); }
+
+    /* ---- Comparador ---- */
+    table.comparador { min-width: 620px; }
+    table.comparador input[type="number"] { width: 4.2rem; min-height: 34px; padding: .15rem .35rem; text-align: center; }
+    table.comparador input[type="text"] { min-height: 34px; padding: .15rem .45rem; }
+    table.comparador td.total { font-weight: 700; text-align: center; font-variant-numeric: tabular-nums; }
+    table.comparador th.metodo, table.comparador td.metodo { text-align: center; }
+    table.comparador tr.ganador-fila td { background: var(--acento-suave); }
+    .quitar { font: inherit; font-size: .8rem; min-height: 30px; padding: .1rem .45rem; border-radius: 6px; border: 1px solid var(--borde); background: var(--superficie); color: var(--texto); cursor: pointer; }
+    .quitar:hover { border-color: var(--error); }
+    .resultado-metodo { display: grid; grid-template-columns: 4.5rem 1fr 3rem; gap: .5rem; align-items: center; margin: .35rem 0; }
+    .resultado-metodo .nombre { font-weight: 700; }
+    .resultado-metodo .valor { font-weight: 700; text-align: right; font-variant-numeric: tabular-nums; }
+    .resultado-metodo.lider .medidor span { background: var(--ok); }
+    .formula { font-family: var(--mono); font-size: .78rem; color: var(--texto-suave); margin: 0 0 .35rem 5rem; word-break: break-word; }
+    @media (max-width: 520px) { .formula { margin-left: 0; } }
+    .barra-acciones { display: flex; flex-wrap: wrap; gap: .4rem; margin: .75rem 0; }
+    .vista-md { max-height: 280px; overflow: auto; white-space: pre-wrap; word-break: break-word; font-size: .78rem; }
+
+    /* ---- Kanban ---- */
+    .controles-kanban { display: grid; gap: .75rem; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); align-items: end; margin-bottom: .75rem; }
+    .controles-kanban .campo { margin: 0; }
+    .controles-kanban label.check { display: flex; gap: .45rem; align-items: center; font-weight: 600; font-size: .92rem; }
+    .controles-kanban input[type="checkbox"] { width: 1.1rem; height: 1.1rem; accent-color: var(--acento); }
+    .tablero .columna ul { list-style: none; margin: 0; padding: 0; }
+    .tablero .columna .limite { font-size: .75rem; }
+    .columna.destello { animation: destello .9s ease-in-out 1; }
+    @keyframes destello { 0%, 100% { box-shadow: 0 0 0 0 transparent; } 40% { box-shadow: 0 0 0 4px var(--error); } }
+    .columna .aviso-columna { font-size: .78rem; color: var(--error); font-weight: 700; margin: .3rem 0 0; }
+    .tarjetita:focus-visible { outline: 3px solid var(--acento); outline-offset: 1px; }
+    .tarjetita.lista { border-color: var(--ok); }
+    .tarjetita.bloqueada { border-color: var(--error); background: var(--error-suave); }
+    .tarjetita .titulo-t { font-weight: 600; display: block; }
+    .tarjetita .meta { font-size: .75rem; color: var(--texto-suave); display: block; }
+    .tarjetita .progreso-t { height: 6px; border-radius: 3px; background: var(--superficie-2); border: 1px solid var(--borde); overflow: hidden; margin-top: .25rem; }
+    .tarjetita .progreso-t span { display: block; height: 100%; background: var(--acento); }
+    .tarjetita.lista .progreso-t span { background: var(--ok); }
+    .metricas { display: grid; gap: .5rem; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); margin: .75rem 0; }
+    .metrica { background: var(--superficie-2); border: 1px solid var(--borde); border-radius: 8px; padding: .5rem .65rem; }
+    .metrica .cifra { font-size: 1.35rem; font-weight: 700; font-variant-numeric: tabular-nums; display: block; line-height: 1.2; }
+    .metrica .que { font-size: .78rem; color: var(--texto-suave); }
+    .bitacora { list-style: none; margin: .25rem 0 0; padding: 0; font-size: .85rem; max-height: 160px; overflow: auto; }
+    .bitacora li { padding: .2rem 0; border-bottom: 1px dashed var(--borde); }
+  </style>
+</head>
+<body>
+  <a class="saltar" href="#principal">Saltar al contenido</a>
+
+  <header class="barra">
+    <div class="contenedor">
+      <a class="marca" href="../index.html">SW1 · <span>Sistema de Ventas</span></a>
+      <a class="boton chico" data-enlace="guia" href="#">📘 Guía</a>
+      <button class="boton chico" type="button" data-accion="tema" aria-pressed="false">🌙 Oscuro</button>
+    </div>
+  </header>
+
+  <main id="principal" class="contenedor">
+    <div class="portada">
+      <span class="etiqueta">Unidad 2 · Semana 7 · <span data-dato="fecha"></span></span>
+      <h1>Fundamentos ágiles: Scrum, Kanban y XP</h1>
+      <p>Recorre un Sprint del Equipo Puente y descubre de dónde viene cada práctica de su proceso. Después compara Scrum, Kanban y XP con tus propios pesos y simula un tablero Kanban para comprobar qué pasa cuando se limita (o no) el trabajo en curso.</p>
+      <div class="acciones">
+        <a class="boton primario" data-enlace="guia" href="#">Abrir la guía paso a paso</a>
+        <a class="boton" data-enlace="rama" href="#">Ver los artefactos de la rama <code>semana-07</code></a>
+      </div>
+    </div>
+
+    <!-- ===================== 1. Recorrido ===================== -->
+    <section id="recorrido" aria-labelledby="t-recorrido">
+      <h2 id="t-recorrido">1. Un Sprint del Equipo Puente, paso a paso</h2>
+      <p class="bajada">Sigue el flujo de <code>proceso-scrum.md</code>. Avanza con los botones o con las flechas ← →. Las marcas <strong>XP</strong> y <strong>Kanban</strong> indican dónde entran las prácticas que el equipo tomó de esos enfoques.</p>
+
+      <div class="tarjeta" data-recorrido tabindex="0" aria-label="Recorrido paso a paso; usa las flechas izquierda y derecha">
+        <div class="diagrama-marco" role="region" aria-label="Diagrama del flujo del Sprint (desliza horizontalmente en pantallas pequeñas)" tabindex="0">
+          <svg class="diagrama" viewBox="0 0 900 290" role="img" aria-labelledby="svg-titulo svg-desc">
+            <title id="svg-titulo">Flujo del Sprint del Equipo Puente</title>
+            <desc id="svg-desc">Fila superior: Product Backlog, Sprint Planning, Sprint Backlog con tablero Kanban, trabajo diario con Daily Scrum e Increment. Fila inferior: el Manifiesto Ágil como base, la Sprint Retrospective y la Sprint Review. La Review devuelve retroalimentación al Product Backlog y la Retrospective devuelve mejoras a la siguiente Sprint Planning.</desc>
+            <defs>
+              <marker id="punta" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                <path d="M0 0 L10 5 L0 10 z" style="fill:var(--texto-suave)"></path>
+              </marker>
+            </defs>
+            <g data-flechas></g>
+            <g data-nodos></g>
+            <g class="paquete" data-paquete>
+              <circle r="15" data-paquete-circulo></circle>
+              <text y="4" data-paquete-texto>PB</text>
+            </g>
+          </svg>
+        </div>
+
+        <div class="paso-panel" aria-live="polite">
+          <h3><span class="numero" data-paso-numero></span><span data-paso-titulo></span></h3>
+          <div data-paso-cuerpo></div>
+        </div>
+
+        <div class="controles-paso">
+          <button class="boton" type="button" data-paso="anterior">← Anterior</button>
+          <div class="puntos" data-paso-puntos aria-label="Ir a un paso"></div>
+          <button class="boton primario" type="button" data-paso="siguiente">Siguiente →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 2. Comparador ===================== -->
+    <section id="comparador" aria-labelledby="t-comparador">
+      <h2 id="t-comparador">2. Simulador A · Comparador ponderado de Scrum, Kanban y XP</h2>
+      <p class="bajada">Viene cargado con la evaluación real de <code>comparativa-scrum-kanban-xp.md</code>. Cambia pesos (0 a 5) y puntajes (1 a 5), agrega las necesidades de tu proyecto y observa cómo cambia la decisión. Tus cambios se guardan en este navegador.</p>
+
+      <div class="rejilla-2">
+        <div class="tarjeta">
+          <div class="tabla-marco" role="region" aria-label="Tabla de evaluación (desliza horizontalmente en pantallas pequeñas)" tabindex="0">
+            <table class="tabla comparador">
+              <caption class="pequeno" style="text-align:left;caption-side:top;margin-bottom:.4rem">Puntaje ponderado = suma de peso × puntaje</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Necesidad del proyecto</th>
+                  <th scope="col" class="centro">Peso</th>
+                  <th scope="col" class="metodo">Scrum</th>
+                  <th scope="col" class="metodo">Kanban</th>
+                  <th scope="col" class="metodo">XP</th>
+                  <th scope="col"><span class="pequeno">Quitar</span></th>
+                </tr>
+              </thead>
+              <tbody data-comp-filas></tbody>
+              <tfoot>
+                <tr data-comp-totales></tr>
+              </tfoot>
+            </table>
+          </div>
+          <div class="barra-acciones">
+            <button class="boton chico" type="button" data-comp="agregar">➕ Agregar necesidad</button>
+            <button class="boton chico" type="button" data-comp="caso">↺ Cargar el caso guía</button>
+            <button class="boton chico" type="button" data-comp="vaciar">Empezar con mi proyecto</button>
+          </div>
+        </div>
+
+        <div class="tarjeta">
+          <h3>Resultado</h3>
+          <div data-comp-resultado aria-live="polite"></div>
+          <div data-comp-sensibilidad aria-live="polite"></div>
+          <details style="margin-top:.75rem">
+            <summary><strong>Markdown para tu comparación</strong></summary>
+            <p class="pequeno">Pégalo en la sección 3 de <code>proyecto/05-scrum/comparativa-scrum-kanban-xp.md</code>.</p>
+            <pre class="vista-md" data-comp-md tabindex="0"></pre>
+            <div class="barra-acciones">
+              <button class="boton chico" type="button" data-comp="copiar">📋 Copiar</button>
+              <span class="pequeno" data-comp-copiado aria-live="polite"></span>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 3. Kanban ===================== -->
+    <section id="kanban" aria-labelledby="t-kanban">
+      <h2 id="t-kanban">3. Simulador B · Tablero Kanban con límite de trabajo en curso</h2>
+      <p class="bajada">Tres Developers (Carla, Diego y Elena) y diez tareas <strong>simuladas</strong> a partir de requerimientos reales de la matriz (el Sprint Backlog real llega en la semana 9). Mueve las tarjetas con sus botones o, con una tarjeta enfocada, con las flechas ← →. Pulsa «Avanzar un día» para que el equipo trabaje y mide el <strong>tiempo de ciclo</strong> y el <strong>throughput</strong>.</p>
+
+      <div class="tarjeta">
+        <div class="controles-kanban">
+          <div class="campo">
+            <label for="wip-curso">Límite WIP de «En curso»</label>
+            <input type="number" id="wip-curso" min="1" max="10" value="3">
+          </div>
+          <div class="campo">
+            <label for="wip-revision">Límite WIP de «En revisión»</label>
+            <input type="number" id="wip-revision" min="1" max="10" value="2">
+          </div>
+          <label class="check"><input type="checkbox" id="respetar" checked> Respetar los límites (bloquear al superarlos)</label>
+          <label class="check"><input type="checkbox" id="auto"> Jalar tarjetas automáticamente al empezar cada día</label>
+        </div>
+        <div class="barra-acciones">
+          <button class="boton primario" type="button" data-kb="dia">☀️ Avanzar un día</button>
+          <button class="boton" type="button" data-kb="todo">⏩ Simular hasta terminar (automático)</button>
+          <button class="boton" type="button" data-kb="reiniciar">↺ Reiniciar el tablero</button>
+        </div>
+
+        <div class="estado aviso" data-kb-mensaje aria-live="assertive" role="status"><span class="icono">💬</span><div><strong>Día 1.</strong>Jala tarjetas de «Por hacer» a «En curso» y pulsa «Avanzar un día».</div></div>
+
+        <div class="tablero" data-kb-tablero></div>
+
+        <div class="metricas" data-kb-metricas aria-live="polite"></div>
+
+        <div class="rejilla-2">
+          <div>
+            <h3>Bitácora</h3>
+            <ul class="bitacora" data-kb-bitacora></ul>
+          </div>
+          <div>
+            <h3>Tus corridas</h3>
+            <p class="pequeno">Cada vez que las diez tarjetas llegan a «Terminado» se guarda una corrida. Prueba con WIP 2, 3 y 10, o desactiva el límite, y compara.</p>
+            <div class="tabla-marco" data-kb-corridas></div>
+            <button class="boton chico" type="button" data-kb="borrar-corridas" style="margin-top:.5rem">Borrar corridas</button>
+          </div>
+        </div>
+        <details style="margin-top:.75rem">
+          <summary><strong>Supuestos del simulador</strong></summary>
+          <ul class="pequeno">
+            <li>Cada Developer aporta 1 día de trabajo por día. Con 3 tarjetas o menos en curso, cada tarjeta recibe a una persona.</li>
+            <li>Con más de 3 tarjetas, la capacidad se reparte entre todas y se pierde un 10 % por cada tarjeta extra (cambio de contexto), hasta un máximo de 50 %. Es un supuesto didáctico, no una cifra medida.</li>
+            <li>Una tarjeta bloqueada no avanza y retiene a su Developer. Cada tarjeta en revisión necesita 1 punto de revisión; hay 1 punto por día más 1 por cada Developer libre.</li>
+            <li>Políticas explícitas: solo pasa a «En revisión» lo que está listo, y solo pasa a «Terminado» lo que se revisó (Definición de Terminado). El tiempo de ciclo cuenta desde que la tarjeta entra a «En curso» hasta que llega a «Terminado».</li>
+          </ul>
+        </details>
+      </div>
+    </section>
+
+    <!-- ===================== 4. Quiz ===================== -->
+    <section id="quiz" aria-labelledby="t-quiz">
+      <h2 id="t-quiz">4. Mini-quiz</h2>
+      <p class="bajada">La retroalimentación es inmediata. Tu mejor puntaje se guarda en este navegador y aparece en la portada del curso.</p>
+      <div class="tarjeta" data-quiz>
+        <div data-quiz-preguntas></div>
+        <p class="puntaje" data-quiz-puntaje aria-live="polite"></p>
+        <button class="boton" type="button" data-quiz-reiniciar>Reintentar</button>
+      </div>
+    </section>
+
+    <nav class="nav-semanas" data-nav-semanas aria-label="Otras semanas"></nav>
+  </main>
+
+  <footer>
+    <div class="contenedor">
+      Ingeniería de Software I · UPeU · Fuentes: <em>Manifiesto por el Desarrollo Ágil de Software</em> (2001); Schwaber, K., y Sutherland, J. (2020), <em>La Guía de Scrum</em>; Anderson, D. J. (2010), <em>Kanban</em>; Beck, K., y Andres, C. (2004), <em>Extreme programming explained</em> (2.ª ed.). Caso guía: rama <code>semana-07</code>. Las tareas del tablero y los supuestos del simulador son didácticos.
+    </div>
+  </footer>
+
+  <script src="../assets/calendario.js"></script>
+  <script src="../assets/curso.js"></script>
+  <script>
+  (function () {
+    'use strict';
+    var SEMANA = 7;
+    var el = Curso.el;
+    var esc = Curso.escapar;
+    Curso.navegacion(SEMANA);
+
+    // =====================================================================
+    // 1. Recorrido del Sprint
+    // =====================================================================
+    var NODOS = [
+      { id: 'pb', x: 95, y: 80, t: 'Product Backlog', s: 'Objetivo del Producto' },
+      { id: 'sp', x: 270, y: 80, t: 'Sprint Planning', s: 'lunes · máx. 2 h' },
+      { id: 'sb', x: 445, y: 80, t: 'Sprint Backlog', s: 'Objetivo del Sprint', marca: 'Kanban · WIP 3', clase: 'kb' },
+      { id: 'dia', x: 620, y: 80, t: 'Trabajo diario', s: 'Daily 15 min (mar–vie)', marca: 'XP · pareja + IC', clase: 'xp' },
+      { id: 'inc', x: 795, y: 80, t: 'Increment', s: 'Definición de Terminado' },
+      { id: 'man', x: 95, y: 235, t: 'Manifiesto Ágil', s: '4 valores · 12 principios', base: true },
+      { id: 'ret', x: 445, y: 235, t: 'Retrospective', s: 'máx. 45 min' },
+      { id: 'rev', x: 795, y: 235, t: 'Sprint Review', s: 'con Rosa · máx. 1 h' }
+    ];
+    var svgNS = 'http://www.w3.org/2000/svg';
+    function s(tag, at) { var n = document.createElementNS(svgNS, tag); Object.keys(at || {}).forEach(function (k) { n.setAttribute(k, at[k]); }); return n; }
+    var gN = document.querySelector('[data-nodos]'), gF = document.querySelector('[data-flechas]');
+    var W = 75, H = 28;
+    var FLECHAS = [
+      { de: 'pb', d: 'M170 80 H193', clase: 'ida' },
+      { de: 'sp', d: 'M345 80 H368', clase: 'ida' },
+      { de: 'sb', d: 'M520 80 H543', clase: 'ida' },
+      { de: 'dia', d: 'M695 80 H718', clase: 'ida' },
+      { de: 'inc', d: 'M795 108 V205', clase: 'ida' },
+      { de: 'rev', d: 'M718 235 H522', clase: 'ida' },
+      { de: 'ret', d: 'M445 207 C445 160, 300 160, 280 110', clase: 'vuelta', texto: 'mejoras', tx: 360, ty: 155 },
+      { de: 'rev', d: 'M870 235 H885 V16 H95 V50', clase: 'vuelta', texto: 'retroalimentación al Product Backlog', tx: 480, ty: 11 },
+      { de: 'man', d: 'M95 207 V110', clase: 'base', texto: 'valores', tx: 125, ty: 162 }
+    ];
+    // Bucle de la Daily
+    FLECHAS.push({ de: 'dia', d: 'M660 52 C660 26, 690 26, 690 50', clase: 'ida' });
+    var flechasSvg = [];
+    FLECHAS.forEach(function (f) {
+      var p = s('path', { class: 'flecha ' + (f.clase === 'base' ? '' : f.clase), d: f.d, 'marker-end': 'url(#punta)' });
+      if (f.clase === 'base') p.setAttribute('stroke-dasharray', '5 4');
+      gF.appendChild(p);
+      flechasSvg.push({ f: f, p: p });
+      if (f.texto) {
+        var t = s('text', { x: f.tx, y: f.ty, class: 'etiqueta-flecha' });
+        t.textContent = f.texto; gF.appendChild(t);
+      }
+    });
+    var nodosSvg = {};
+    NODOS.forEach(function (n) {
+      var g = s('g', { class: 'nodo' + (n.base ? ' base' : ''), 'data-n': n.id });
+      g.appendChild(s('rect', { x: n.x - W, y: n.y - H, width: W * 2, height: H * 2, rx: 10 }));
+      var t = s('text', { x: n.x, y: n.y - 3 }); t.textContent = n.t; g.appendChild(t);
+      var u = s('text', { x: n.x, y: n.y + 14, class: 'sub' }); u.textContent = n.s; g.appendChild(u);
+      if (n.marca) {
+        var m = s('text', { x: n.x, y: n.y + H + 14, class: 'marca-practica ' + n.clase }); m.textContent = n.marca; g.appendChild(m);
+      }
+      gN.appendChild(g); nodosSvg[n.id] = g;
+    });
+
+    var URL7 = 'https://github.com/upeu271/271-SW1-corp-sales/blob/semana-07/proyecto/';
+    var PASOS = [
+      { titulo: 'La base: el Manifiesto Ágil', nodo: 'man', color: 'var(--texto-suave)', txt: '★',
+        html: '<p>Antes de elegir un marco, el equipo parte de los <strong>cuatro valores</strong> del Manifiesto: individuos e interacciones, software funcionando, colaboración con el cliente y respuesta ante el cambio, <em>sin negar</em> el valor de procesos, documentación, contratos y planes.</p><p class="pequeno">Sección 1 de <a href="' + URL7 + '05-scrum/comparativa-scrum-kanban-xp.md">comparativa-scrum-kanban-xp.md</a>.</p>' },
+      { titulo: 'Product Backlog y su Objetivo del Producto', nodo: 'pb', color: 'var(--acento)', txt: 'PB',
+        html: '<p>Ana, la <strong>Product Owner</strong>, ordena el Product Backlog. Su compromiso es el <strong>Objetivo del Producto</strong> del Charter: que el minimarket registre cada venta con su stock actualizado al instante y decida sus compras con datos.</p><p class="pequeno">Vivirá en <code>proyecto/05-scrum/product-backlog.csv</code> desde la semana 9.</p>' },
+      { titulo: 'Sprint Planning: el lunes, máximo 2 horas', nodo: 'sp', color: 'var(--acento)', txt: 'SP',
+        html: '<p>Los Sprints duran <strong>una semana</strong>. La Planning (máx. 2 h, proporcional a las 8 h de un Sprint de un mes) recibe el backlog ordenado, la velocidad y la capacidad, y produce el <strong>Sprint Backlog</strong> con su <strong>Objetivo del Sprint</strong>.</p><p class="pequeno">Pilar: <strong>transparencia</strong> (todos ven qué entra y por qué).</p>' },
+      { titulo: 'Sprint Backlog en un tablero con límite WIP (Kanban)', nodo: 'sb', color: 'var(--aviso)', txt: 'WIP',
+        html: '<p>Las tareas pasan a un tablero <em>Por hacer · En curso · En revisión · Terminado</em>. De <strong>Kanban</strong> el equipo toma el <strong>límite de trabajo en curso</strong>: como máximo <strong>3</strong> tarjetas en curso, una por Developer. Así se termina antes de empezar.</p><p class="pequeno">Kanban fue el mejor en «Pocas horas por semana y tareas que se bloquean» (5 contra 3 de Scrum). Pruébalo en el simulador B.</p>' },
+      { titulo: 'Trabajo diario: Daily Scrum y prácticas de XP', nodo: 'dia', color: 'var(--ok)', txt: 'XP',
+        html: '<p>De martes a viernes, a las 21:00, la <strong>Daily Scrum</strong> (15 min) inspecciona el avance hacia el Objetivo del Sprint. De <strong>XP</strong> vienen dos prácticas: <strong>programación en pareja</strong> para las tareas de stock y anulación, e <strong>integración continua</strong> (cada pull request ejecuta las pruebas automáticas).</p><p class="pequeno">Valor <strong>franqueza</strong>: «si una tarea está bloqueada más de un día, se dice en la Daily», y el Scrum Master asigna una pareja de apoyo ese mismo día.</p>' },
+      { titulo: 'Increment y Definición de Terminado v1.0', nodo: 'inc', color: 'var(--ok)', txt: 'DoD',
+        html: '<p>Un elemento está <strong>terminado</strong> cuando sus criterios de aceptación se verificaron con evidencia, entró a <code>main</code> por un pull request aprobado, la matriz y los diagramas están actualizados, no tiene defectos críticos ni altos abiertos y el PO lo revisó en la Review.</p><p class="pequeno">Levanta la observación <strong>OB-06</strong> de la sustentación. Sección 7 de <a href="' + URL7 + '05-scrum/proceso-scrum.md">proceso-scrum.md</a>.</p>' },
+      { titulo: 'Sprint Review con Rosa: máximo 1 hora', nodo: 'rev', color: 'var(--acento)', txt: 'SR',
+        html: '<p>El lunes a las 19:00 se muestra el Increment a <strong>Rosa</strong>, la patrocinadora, que <strong>no</strong> es parte del Scrum Team. Su retroalimentación vuelve al <strong>Product Backlog</strong>: es la <strong>inspección</strong> del producto.</p>' },
+      { titulo: 'Sprint Retrospective: máximo 45 minutos', nodo: 'ret', color: 'var(--aviso)', txt: '↻',
+        html: '<p>A las 20:00 el equipo inspecciona <em>cómo</em> trabajó (burndown, impedimentos) y sale con <strong>una o dos mejoras concretas</strong> que entran al siguiente Sprint Backlog. Ese es el pilar de <strong>adaptación</strong>, y a las 20:45 empieza la siguiente Planning.</p><p class="pequeno">Lo mismo pasó con el riesgo R-05: se midió la conexión (21–23/04/2027), bajó de Alto (15) a Medio (10) y se programó otra medición.</p>' }
+    ];
+
+    var paquete = document.querySelector('[data-paquete]');
+    var circulo = document.querySelector('[data-paquete-circulo]');
+    var textoP = document.querySelector('[data-paquete-texto]');
+    textoP.setAttribute('fill', '#ffffff');
+    Curso.recorrido(document.querySelector('[data-recorrido]'), {
+      semana: SEMANA,
+      pasos: PASOS,
+      alMostrar: function (i, paso) {
+        var n = NODOS.filter(function (x) { return x.id === paso.nodo; })[0];
+        var visitados = {};
+        PASOS.slice(0, i + 1).forEach(function (p) { visitados[p.nodo] = true; });
+        Object.keys(nodosSvg).forEach(function (k) {
+          nodosSvg[k].classList.toggle('activo', k === paso.nodo);
+          nodosSvg[k].classList.toggle('visitado', !!visitados[k] && k !== paso.nodo);
+        });
+        flechasSvg.forEach(function (x) { x.p.classList.toggle('activa', !!visitados[x.f.de] && i > 0); });
+        paquete.setAttribute('transform', 'translate(' + n.x + ',' + (n.y - H - 14) + ')');
+        circulo.style.fill = paso.color;
+        textoP.textContent = paso.txt;
+      }
+    });
+
+    // =====================================================================
+    // 2. Comparador ponderado
+    // =====================================================================
+    var METODOS = ['Scrum', 'Kanban', 'XP'];
+    var CASO = [
+      { n: 'Revisar avances con la patrocinadora en fechas fijas', p: 3, v: [5, 2, 4] },
+      { n: 'Roles claros para un equipo de estudiantes', p: 3, v: [5, 2, 3] },
+      { n: 'Pocas horas por semana y tareas que se bloquean', p: 2, v: [3, 5, 3] },
+      { n: 'Calidad técnica en las operaciones de venta', p: 2, v: [2, 2, 5] },
+      { n: 'Evidencias para la evaluación del curso', p: 2, v: [5, 3, 3] }
+    ];
+    function copiaCaso() { return JSON.parse(JSON.stringify(CASO)); }
+    var criterios = Curso.almacen.leer('s07-comparador', null) || copiaCaso();
+    var filasEl = document.querySelector('[data-comp-filas]');
+    var totalesEl = document.querySelector('[data-comp-totales]');
+    var resultadoEl = document.querySelector('[data-comp-resultado]');
+    var sensEl = document.querySelector('[data-comp-sensibilidad]');
+    var mdEl = document.querySelector('[data-comp-md]');
+
+    function acotar(x, min, max) { x = Math.round(Number(x)); if (isNaN(x)) x = min; return Math.max(min, Math.min(max, x)); }
+    function totales() {
+      return METODOS.map(function (m, j) {
+        return criterios.reduce(function (a, c) { return a + c.p * c.v[j]; }, 0);
+      });
+    }
+    function guardarComp() { Curso.almacen.guardar('s07-comparador', criterios); }
+
+    function numero(valor, min, max, etiqueta, alCambiar) {
+      var inp = el('input', { type: 'number', min: String(min), max: String(max), step: '1', value: String(valor), 'aria-label': etiqueta });
+      inp.addEventListener('change', function () { var v = acotar(inp.value, min, max); inp.value = v; alCambiar(v); });
+      inp.addEventListener('input', function () { if (inp.value === '') return; var v = acotar(inp.value, min, max); alCambiar(v, true); });
+      return inp;
+    }
+
+    function dibujarFilas() {
+      filasEl.innerHTML = '';
+      criterios.forEach(function (c, i) {
+        var tr = el('tr');
+        var nom = el('input', { type: 'text', value: c.n, 'aria-label': 'Necesidad ' + (i + 1) });
+        nom.addEventListener('input', function () { c.n = nom.value; guardarComp(); actualizarComp(); });
+        tr.appendChild(el('td', {}, [nom]));
+        tr.appendChild(el('td', { class: 'centro' }, [numero(c.p, 0, 5, 'Peso de: ' + c.n, function (v) { c.p = v; guardarComp(); actualizarComp(); })]));
+        METODOS.forEach(function (m, j) {
+          tr.appendChild(el('td', { class: 'metodo' }, [numero(c.v[j], 1, 5, m + ' en: ' + c.n, function (v) { c.v[j] = v; guardarComp(); actualizarComp(); })]));
+        });
+        var q = el('button', { type: 'button', class: 'quitar', 'aria-label': 'Quitar la necesidad ' + (i + 1), texto: '✕' });
+        q.addEventListener('click', function () { criterios.splice(i, 1); guardarComp(); dibujarFilas(); });
+        tr.appendChild(el('td', {}, [q]));
+        filasEl.appendChild(tr);
+      });
+      actualizarComp();
+    }
+
+    function actualizarComp() {
+      var t = totales();
+      var maxPosible = criterios.reduce(function (a, c) { return a + c.p * 5; }, 0) || 1;
+      totalesEl.innerHTML = '<th scope="row">Puntaje ponderado</th><td></td>' +
+        t.map(function (x) { return '<td class="total">' + x + '</td>'; }).join('') + '<td></td>';
+      var orden = [0, 1, 2].sort(function (a, b) { return t[b] - t[a]; });
+      var lider = orden[0], segundo = orden[1];
+      var empate = t[lider] === t[segundo];
+      var html = '';
+      orden.forEach(function (j) {
+        var formula = criterios.map(function (c) { return c.p + '·' + c.v[j]; }).join(' + ') || '0';
+        html += '<div class="resultado-metodo' + (j === lider && !empate ? ' lider' : '') + '"><span class="nombre">' + METODOS[j] + '</span>' +
+          '<div class="medidor" aria-hidden="true"><span style="width:' + Math.round(t[j] / maxPosible * 100) + '%"></span></div>' +
+          '<span class="valor">' + t[j] + '</span></div><p class="formula">' + esc(formula) + ' = ' + t[j] + '</p>';
+      });
+      var dif = t[lider] - t[segundo];
+      if (!criterios.length) {
+        html = '<p class="bajada">Agrega al menos una necesidad para comparar.</p>';
+      } else if (empate) {
+        html += '<div class="estado aviso"><span class="icono">⚖️</span><div><strong>Empate entre ' + METODOS[lider] + ' y ' + METODOS[segundo] + '.</strong>Revisa los pesos: una decisión empatada necesita otra razón explícita.</div></div>';
+      } else {
+        var ajustada = dif <= 3;
+        html += '<div class="estado ' + (ajustada ? 'aviso' : 'ok') + '"><span class="icono">' + (ajustada ? '⚠️' : '✅') + '</span><div><strong>Gana ' + METODOS[lider] + ' por ' + dif + ' punto' + (dif === 1 ? '' : 's') + ' sobre ' + METODOS[segundo] + '.</strong>' +
+          (ajustada ? 'Decisión ajustada: explícala en tu comparación y piensa qué prácticas tomarás del segundo.' : 'Busca abajo en qué necesidad gana cada uno de los otros: de ahí salen las prácticas que conviene adoptar.') + '</div></div>';
+      }
+      var esCaso = JSON.stringify(criterios) === JSON.stringify(CASO);
+      if (esCaso) html += '<p class="pequeno">Estás viendo la tabla real del caso guía: Scrum 48, Kanban 32, XP 43.</p>';
+      resultadoEl.innerHTML = html;
+
+      // Mejor método por necesidad y sensibilidad
+      var sens = '';
+      if (criterios.length && !empate) {
+        var mejores = criterios.map(function (c) {
+          var mx = Math.max.apply(null, c.v);
+          var quienes = METODOS.filter(function (m, j) { return c.v[j] === mx; });
+          return '<li>' + esc(c.n || '(sin nombre)') + ': <strong>' + quienes.join(', ') + '</strong></li>';
+        }).join('');
+        sens += '<h3 style="margin-top:1rem">¿Quién gana en cada necesidad?</h3><ul class="pequeno">' + mejores + '</ul>';
+        var mejorCambio = null;
+        criterios.forEach(function (c) {
+          var delta = c.v[segundo] - c.v[lider];
+          if (delta <= 0) return;
+          var k = Math.floor(dif / delta) + 1;
+          if (c.p + k > 5) return;
+          if (!mejorCambio || k < mejorCambio.k) mejorCambio = { c: c, k: k };
+        });
+        sens += '<h3>Prueba de sensibilidad</h3>';
+        if (mejorCambio) {
+          sens += '<p class="pequeno">' + METODOS[segundo] + ' superaría a ' + METODOS[lider] + ' si el peso de «' + esc(mejorCambio.c.n) + '» subiera de ' +
+            mejorCambio.c.p + ' a ' + (mejorCambio.c.p + mejorCambio.k) + '. ¿Es razonable ese peso en tu proyecto?</p>';
+        } else {
+          sens += '<p class="pequeno">Con pesos de 0 a 5, ningún cambio en un solo peso hace que ' + METODOS[segundo] + ' supere a ' + METODOS[lider] + ': la decisión es robusta.</p>';
+        }
+      }
+      sensEl.innerHTML = sens;
+
+      // Markdown
+      var md = '| Necesidad del proyecto | Peso | Scrum | Kanban | XP |\n|---|:---:|:---:|:---:|:---:|\n';
+      criterios.forEach(function (c) { md += '| ' + (c.n || '<necesidad>').replace(/\|/g, '/') + ' | ' + c.p + ' | ' + c.v.join(' | ') + ' |\n'; });
+      md += '| **Puntaje ponderado** | | **' + t[0] + '** | **' + t[1] + '** | **' + t[2] + '** |\n\n';
+      md += 'Cálculo: suma de peso × puntaje. ' + METODOS[lider] + ': ' + criterios.map(function (c) { return c.p + '·' + c.v[lider]; }).join(' + ') + ' = ' + t[lider] + '.\n';
+      mdEl.textContent = md;
+    }
+
+    document.querySelector('[data-comp="agregar"]').addEventListener('click', function () {
+      criterios.push({ n: 'Nueva necesidad', p: 1, v: [3, 3, 3] }); guardarComp(); dibujarFilas();
+      var ins = filasEl.querySelectorAll('input[type="text"]'); if (ins.length) { ins[ins.length - 1].focus(); ins[ins.length - 1].select(); }
+    });
+    document.querySelector('[data-comp="caso"]').addEventListener('click', function () { criterios = copiaCaso(); guardarComp(); dibujarFilas(); });
+    document.querySelector('[data-comp="vaciar"]').addEventListener('click', function () {
+      criterios = [{ n: 'Necesidad 1 de mi proyecto', p: 2, v: [3, 3, 3] }]; guardarComp(); dibujarFilas();
+      var i = filasEl.querySelector('input[type="text"]'); if (i) { i.focus(); i.select(); }
+    });
+    document.querySelector('[data-comp="copiar"]').addEventListener('click', function () {
+      var aviso = document.querySelector('[data-comp-copiado]');
+      var texto = mdEl.textContent;
+      function respaldo() {
+        var r = document.createRange(); r.selectNodeContents(mdEl);
+        var sel = window.getSelection(); sel.removeAllRanges(); sel.addRange(r);
+        aviso.textContent = 'Texto seleccionado: cópialo con Ctrl+C (⌘+C en Mac).';
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(texto).then(function () { aviso.textContent = 'Copiado ✔'; }, respaldo);
+      } else respaldo();
+    });
+    dibujarFilas();
+
+    // =====================================================================
+    // 3. Tablero Kanban: modelo (funciones puras sobre el estado)
+    // =====================================================================
+    /* SIM-INICIO */
+    var COLUMNAS = ['Por hacer', 'En curso', 'En revisión', 'Terminado'];
+    var DEVS = 3;
+    var TAREAS = [
+      { id: 't1', t: 'Categorías: registrar, editar, listar y eliminar', rf: 'RF-01', e: 2 },
+      { id: 't2', t: 'Productos con precio, stock y categoría', rf: 'RF-02', e: 3 },
+      { id: 't3', t: 'Buscar productos por nombre o categoría', rf: 'RF-03', e: 2 },
+      { id: 't4', t: 'Registrar una venta con subtotales y total', rf: 'RF-04', e: 3 },
+      { id: 't5', t: 'Descontar el stock al vender', rf: 'RF-05', e: 3 },
+      { id: 't6', t: 'Iniciar y cerrar sesión', rf: 'RF-09', e: 2 },
+      { id: 't7', t: 'Restringir funciones por rol', rf: 'RF-10', e: 2 },
+      { id: 't8', t: 'Ventas de un rango de fechas', rf: 'RF-07', e: 2 },
+      { id: 't9', t: 'Anular una venta reponiendo el stock', rf: 'RF-06', e: 2 },
+      { id: 't10', t: 'Productos más vendidos', rf: 'RF-08', e: 1 }
+    ];
+    function estadoInicial() {
+      return {
+        dia: 1, perdida: 0, log: [],
+        tarjetas: TAREAS.map(function (x) {
+          return { id: x.id, t: x.t, rf: x.rf, e: x.e, restante: x.e, rev: 1, col: 0, inicio: null, fin: null, bloq: false, diasBloq: 0 };
+        })
+      };
+    }
+    function enColumna(est, c) { return est.tarjetas.filter(function (x) { return x.col === c; }); }
+    function limiteDe(cfg, c) { return c === 1 ? cfg.wipCurso : (c === 2 ? cfg.wipRevision : null); }
+    function redondear(x) { return Math.round(x * 100) / 100; }
+
+    // Mueve una tarjeta una columna (dir = +1 o -1). Devuelve { ok, msg, col, excede, bloqueo }.
+    function mover(est, cfg, id, dir) {
+      var x = est.tarjetas.filter(function (k) { return k.id === id; })[0];
+      if (!x) return { ok: false, msg: 'Tarjeta no encontrada.' };
+      var nueva = x.col + dir;
+      if (nueva < 0 || nueva > 3) return { ok: false, msg: 'No hay columna en esa dirección.' };
+      if (x.col === 3) return { ok: false, msg: 'Lo que cumple la Definición de Terminado no vuelve atrás.' };
+      if (dir > 0 && x.col === 1 && x.restante > 0) return { ok: false, msg: '«' + x.rf + '» aún tiene ' + redondear(x.restante) + ' día(s) de trabajo pendiente. Política: solo pasa a revisión lo que está listo.' };
+      if (dir > 0 && x.col === 2 && x.rev > 0) return { ok: false, msg: '«' + x.rf + '» todavía no se revisó. Política: solo pasa a «Terminado» lo revisado (Definición de Terminado).' };
+      var lim = limiteDe(cfg, nueva);
+      var excede = false;
+      if (lim !== null && enColumna(est, nueva).length >= lim) {
+        if (cfg.respetar) return { ok: false, bloqueo: true, col: nueva, msg: '«' + COLUMNAS[nueva] + '» está llena (' + lim + ' de ' + lim + '). Termina o ayuda con una tarjeta antes de jalar otra.' };
+        excede = true;
+      }
+      x.col = nueva;
+      if (nueva !== 1) { x.bloq = false; }
+      if (nueva === 1 && x.inicio === null) x.inicio = est.dia;
+      if (nueva === 3) x.fin = est.dia;
+      var msg = '«' + x.rf + '» pasó a ' + COLUMNAS[nueva] + '.';
+      if (excede) msg += ' ⚠️ La columna supera su límite WIP.';
+      est.log.unshift('Día ' + est.dia + ': ' + msg);
+      return { ok: true, msg: msg, col: nueva, excede: excede };
+    }
+
+    // Movimientos automáticos al empezar el día: terminar lo revisado, pasar lo listo a revisión y jalar trabajo nuevo.
+    function jalarAutomatico(est, cfg) {
+      enColumna(est, 2).forEach(function (x) { if (x.rev <= 0) mover(est, cfg, x.id, 1); });
+      enColumna(est, 1).forEach(function (x) { if (x.restante <= 0) mover(est, cfg, x.id, 1); });
+      var pendientes = enColumna(est, 0);
+      for (var i = 0; i < pendientes.length; i++) {
+        if (cfg.respetar && enColumna(est, 1).length >= cfg.wipCurso) break;
+        mover(est, cfg, pendientes[i].id, 1);
+      }
+    }
+
+    // Un día de trabajo. Devuelve un resumen del día.
+    function simularDia(est, cfg) {
+      if (cfg.auto) {
+        jalarAutomatico(est, cfg);
+        if (enColumna(est, 3).length === est.tarjetas.length) return { dia: est.dia, activas: 0, libres: DEVS, perdida: 0, bloqueadas: [], completo: true };
+      }
+      var curso = enColumna(est, 1);
+      var bloqueadas = curso.filter(function (x) { return x.bloq; });
+      var activas = curso.filter(function (x) { return !x.bloq && x.restante > 0; });
+      var n = activas.length;
+      var factor = n > DEVS ? Math.max(0.5, 1 - 0.1 * (n - DEVS)) : 1;
+      var porTarjeta = n ? Math.min(1, DEVS / n) * factor : 0;
+      activas.forEach(function (x) { x.restante = Math.max(0, redondear(x.restante - porTarjeta)); });
+      var perdidaHoy = n > DEVS ? redondear(DEVS * (1 - factor)) : 0;
+      est.perdida = redondear(est.perdida + perdidaHoy);
+      var ocupados = Math.min(DEVS, n + bloqueadas.length);
+      var libres = DEVS - ocupados;
+      var puntosRevision = 1 + libres;
+      enColumna(est, 2).forEach(function (x) { if (x.rev > 0 && puntosRevision > 0) { x.rev = 0; puntosRevision--; } });
+      bloqueadas.forEach(function (x) { x.diasBloq++; });
+      var resumen = { dia: est.dia, activas: n, libres: libres, perdida: perdidaHoy, bloqueadas: bloqueadas, completo: false };
+      est.log.unshift('Día ' + est.dia + ': trabajaron ' + n + ' tarjeta(s)' + (perdidaHoy ? ', se perdieron ' + perdidaHoy + ' día(s)-persona por cambio de contexto' : '') + (libres ? ', ' + libres + ' Developer(s) libre(s) ayudaron a revisar' : '') + '.');
+      est.dia++;
+      return resumen;
+    }
+
+    function metricas(est) {
+      var hechas = enColumna(est, 3);
+      var dias = est.dia - 1;
+      var ciclos = hechas.map(function (x) { return x.fin - x.inicio; });
+      var prom = ciclos.length ? redondear(ciclos.reduce(function (a, b) { return a + b; }, 0) / ciclos.length) : null;
+      return {
+        dias: dias,
+        terminadas: hechas.length,
+        throughput: dias ? redondear(hechas.length / dias) : 0,
+        cicloProm: prom,
+        cicloMax: ciclos.length ? Math.max.apply(null, ciclos) : null,
+        wip: enColumna(est, 1).length + enColumna(est, 2).length,
+        perdida: est.perdida,
+        completo: hechas.length === est.tarjetas.length
+      };
+    }
+    /* SIM-FIN */
+
+    // =====================================================================
+    // 3. Tablero Kanban: interfaz
+    // =====================================================================
+    var tableroEl = document.querySelector('[data-kb-tablero]');
+    var mensajeEl = document.querySelector('[data-kb-mensaje]');
+    var metricasEl = document.querySelector('[data-kb-metricas]');
+    var bitacoraEl = document.querySelector('[data-kb-bitacora]');
+    var corridasEl = document.querySelector('[data-kb-corridas]');
+    var inWipCurso = document.getElementById('wip-curso');
+    var inWipRev = document.getElementById('wip-revision');
+    var inRespetar = document.getElementById('respetar');
+    var inAuto = document.getElementById('auto');
+
+    var guardado = Curso.almacen.leer('s07-kanban', null);
+    var est = guardado && guardado.est && guardado.est.tarjetas && guardado.est.tarjetas.length === TAREAS.length ? guardado.est : estadoInicial();
+    var cfg = (guardado && guardado.cfg) || { wipCurso: 3, wipRevision: 2, respetar: true, auto: false };
+    var corridaGuardada = !!(guardado && guardado.corridaGuardada);
+    inWipCurso.value = cfg.wipCurso; inWipRev.value = cfg.wipRevision; inRespetar.checked = cfg.respetar; inAuto.checked = cfg.auto;
+
+    function guardarKb() { Curso.almacen.guardar('s07-kanban', { est: est, cfg: cfg, corridaGuardada: corridaGuardada }); }
+
+    function mensaje(tipo, titulo, texto) {
+      var icono = { ok: '✅', error: '⛔', aviso: '💬' }[tipo] || '💬';
+      mensajeEl.className = 'estado ' + tipo;
+      mensajeEl.innerHTML = '<span class="icono">' + icono + '</span><div><strong>' + esc(titulo) + '</strong>' + esc(texto) + '</div>';
+    }
+
+    function destellar(col) {
+      var c = tableroEl.querySelector('[data-col="' + col + '"]');
+      if (!c) return;
+      c.classList.remove('destello'); void c.offsetWidth; c.classList.add('destello');
+    }
+
+    function tarjetaEl(x) {
+      var lista = (x.col === 1 && x.restante <= 0) || (x.col === 2 && x.rev <= 0);
+      var clases = 'tarjetita' + (x.bloq ? ' bloqueada' : '') + (lista ? ' lista' : '');
+      var estadoTxt = '';
+      if (x.col === 0) estadoTxt = 'Esfuerzo: ' + x.e + ' día(s)';
+      if (x.col === 1) estadoTxt = x.bloq ? '🚧 Bloqueada ' + x.diasBloq + ' día(s)' : (x.restante <= 0 ? '✓ Lista para revisión' : 'Faltan ' + redondear(x.restante) + ' de ' + x.e + ' día(s)');
+      if (x.col === 2) estadoTxt = x.rev <= 0 ? '✓ Revisada: puede pasar a Terminado' : 'Esperando revisión';
+      if (x.col === 3) estadoTxt = 'Tiempo de ciclo: ' + (x.fin - x.inicio) + ' día(s)';
+      var li = el('li', { class: clases, tabindex: '0', 'data-id': x.id,
+        'aria-label': x.rf + ', ' + x.t + '. ' + COLUMNAS[x.col] + '. ' + estadoTxt + '. Flechas izquierda y derecha para mover.' });
+      li.appendChild(el('span', { class: 'titulo-t', texto: x.rf + ' · ' + x.t }));
+      li.appendChild(el('span', { class: 'meta', texto: estadoTxt }));
+      if (x.col === 1) {
+        var pct = Math.round((1 - x.restante / x.e) * 100);
+        li.appendChild(el('div', { class: 'progreso-t', 'aria-hidden': 'true' }, [el('span', { style: 'width:' + pct + '%' })]));
+      }
+      var acc = el('div', { class: 'acciones-mini' });
+      if (x.col > 0 && x.col < 3) {
+        var izq = el('button', { type: 'button', 'aria-label': 'Mover ' + x.rf + ' a ' + COLUMNAS[x.col - 1], texto: '← ' + COLUMNAS[x.col - 1] });
+        izq.addEventListener('click', function () { intentar(x.id, -1); });
+        acc.appendChild(izq);
+      }
+      if (x.col < 3) {
+        var der = el('button', { type: 'button', 'aria-label': 'Mover ' + x.rf + ' a ' + COLUMNAS[x.col + 1], texto: COLUMNAS[x.col + 1] + ' →' });
+        der.addEventListener('click', function () { intentar(x.id, 1); });
+        acc.appendChild(der);
+      }
+      if (x.col === 1 && x.restante > 0) {
+        var bl = el('button', { type: 'button', 'aria-pressed': x.bloq ? 'true' : 'false', texto: x.bloq ? '🔓 Desbloquear' : '🚧 Bloquear' });
+        bl.addEventListener('click', function () {
+          x.bloq = !x.bloq; if (!x.bloq) x.diasBloq = 0;
+          est.log.unshift('Día ' + est.dia + ': «' + x.rf + '» ' + (x.bloq ? 'se bloqueó.' : 'se desbloqueó.'));
+          guardarKb(); dibujarTablero(x.id);
+          mensaje(x.bloq ? 'aviso' : 'ok', x.bloq ? x.rf + ' bloqueada.' : x.rf + ' desbloqueada.', x.bloq ? ' No avanzará y retiene a su Developer. Si sigue así más de un día, aplica el acuerdo de ayuda.' : ' Vuelve a recibir trabajo.');
+        });
+        acc.appendChild(bl);
+      }
+      li.appendChild(acc);
+      li.addEventListener('keydown', function (e) {
+        if (e.target !== li) return;
+        if (e.key === 'ArrowRight') { e.preventDefault(); intentar(x.id, 1); }
+        if (e.key === 'ArrowLeft') { e.preventDefault(); intentar(x.id, -1); }
+      });
+      return li;
+    }
+
+    function dibujarTablero(enfocar) {
+      tableroEl.innerHTML = '';
+      COLUMNAS.forEach(function (nombre, c) {
+        var tarjetas = enColumna(est, c);
+        var lim = limiteDe(cfg, c);
+        var excedida = lim !== null && tarjetas.length > lim;
+        var llena = lim !== null && tarjetas.length === lim;
+        var col = el('div', { class: 'columna' + (excedida ? ' excedida' : ''), 'data-col': String(c), role: 'group', 'aria-label': nombre + (lim !== null ? ', límite ' + lim : '') + ', ' + tarjetas.length + ' tarjeta(s)' });
+        var chip = lim !== null
+          ? el('span', { class: 'chip limite ' + (excedida ? 'error' : (llena ? 'aviso' : '')), texto: tarjetas.length + ' / ' + lim })
+          : el('span', { class: 'chip limite', texto: String(tarjetas.length) });
+        col.appendChild(el('h3', {}, [el('span', { texto: nombre }), chip]));
+        if (excedida) col.appendChild(el('p', { class: 'aviso-columna', texto: '⚠️ Supera el límite WIP: el flujo se está atascando.' }));
+        else if (llena && cfg.respetar) col.appendChild(el('p', { class: 'pequeno', texto: '🔒 Llena: no entra nada nuevo.' }));
+        var ul = el('ul');
+        tarjetas.forEach(function (x) { ul.appendChild(tarjetaEl(x)); });
+        col.appendChild(ul);
+        tableroEl.appendChild(col);
+      });
+      dibujarMetricas();
+      if (enfocar) {
+        var f = tableroEl.querySelector('[data-id="' + enfocar + '"]');
+        if (f) f.focus();
+      }
+    }
+
+    function dibujarMetricas() {
+      var m = metricas(est);
+      function caja(cifra, que) { return '<div class="metrica"><span class="cifra">' + cifra + '</span><span class="que">' + que + '</span></div>'; }
+      metricasEl.innerHTML =
+        caja(est.dia, 'día actual') +
+        caja(m.terminadas + ' / ' + est.tarjetas.length, 'tarjetas terminadas') +
+        caja(m.throughput, 'throughput (tarjetas por día)') +
+        caja(m.cicloProm === null ? '—' : m.cicloProm + ' d', 'tiempo de ciclo promedio') +
+        caja(m.wip, 'trabajo en curso (curso + revisión)') +
+        caja(m.perdida, 'días-persona perdidos por multitarea');
+      bitacoraEl.innerHTML = '';
+      est.log.slice(0, 30).forEach(function (t) { bitacoraEl.appendChild(el('li', { texto: t })); });
+    }
+
+    function corridas() { return Curso.almacen.leer('s07-corridas', []); }
+    function dibujarCorridas() {
+      var cs = corridas();
+      if (!cs.length) { corridasEl.innerHTML = '<p class="pequeno">Aún no completas ninguna corrida.</p>'; return; }
+      corridasEl.innerHTML = '<table class="tabla"><thead><tr><th>#</th><th>WIP curso / revisión</th><th>Límites</th><th class="centro">Días</th><th class="centro">Ciclo prom.</th><th class="centro">Throughput</th></tr></thead><tbody>' +
+        cs.map(function (r, i) {
+          return '<tr><td>' + (i + 1) + '</td><td>' + r.wipCurso + ' / ' + r.wipRevision + '</td><td>' + (r.respetar ? 'respetados' : 'ignorados') + '</td><td class="centro">' + r.dias + '</td><td class="centro">' + r.ciclo + ' d</td><td class="centro">' + r.throughput + '</td></tr>';
+        }).join('') + '</tbody></table>';
+    }
+
+    function revisarFin() {
+      var m = metricas(est);
+      if (m.completo && !corridaGuardada) {
+        var cs = corridas();
+        cs.push({ wipCurso: cfg.wipCurso, wipRevision: cfg.wipRevision, respetar: cfg.respetar, dias: m.dias, ciclo: m.cicloProm, throughput: m.throughput });
+        Curso.almacen.guardar('s07-corridas', cs.slice(-8));
+        corridaGuardada = true;
+        dibujarCorridas();
+        mensaje('ok', '¡Las diez tarjetas están terminadas!', ' En ' + m.dias + ' días, con un tiempo de ciclo promedio de ' + m.cicloProm + ' días. Reinicia y prueba otros límites para comparar.');
+        return true;
+      }
+      return false;
+    }
+
+    function intentar(id, dir) {
+      var r = mover(est, cfg, id, dir);
+      if (r.ok) {
+        guardarKb(); dibujarTablero(id);
+        if (r.excede) { mensaje('error', 'Límite WIP superado.', ' ' + r.msg + ' Con los límites desactivados el tablero te deja, pero mira cómo crece el tiempo de ciclo.'); destellar(r.col); }
+        else if (!revisarFin()) mensaje('ok', 'Movida.', ' ' + r.msg);
+      } else {
+        if (r.bloqueo) { destellar(r.col); mensaje('error', 'Bloqueado por el límite WIP.', ' ' + r.msg); }
+        else mensaje('aviso', 'No se puede mover.', ' ' + r.msg);
+        var f = tableroEl.querySelector('[data-id="' + id + '"]'); if (f) f.focus();
+      }
+    }
+
+    function avanzarDia() {
+      if (metricas(est).completo) { mensaje('ok', 'Ya terminaste.', ' Reinicia el tablero para otra corrida.'); return; }
+      var r = simularDia(est, cfg);
+      guardarKb();
+      dibujarTablero();
+      if (revisarFin()) return;
+      var largas = r.bloqueadas.filter(function (x) { return x.diasBloq > 1; });
+      if (largas.length) mensaje('error', 'Acuerdo de ayuda.', ' «' + largas[0].rf + '» lleva ' + largas[0].diasBloq + ' días bloqueada: dilo en la Daily; Bruno (Scrum Master) asigna hoy una pareja de apoyo.');
+      else if (r.activas === 0 && enColumna(est, 0).length) mensaje('aviso', 'Día ' + r.dia + ' sin trabajo en curso.', ' Nadie avanzó: jala tarjetas a «En curso».');
+      else if (r.perdida) mensaje('error', 'Día ' + r.dia + ': multitarea.', ' Había ' + r.activas + ' tarjetas en curso para 3 Developers: se perdieron ' + r.perdida + ' días-persona por cambio de contexto.');
+      else mensaje('ok', 'Día ' + r.dia + ' trabajado.', ' Mueve lo que esté listo (borde verde) y jala trabajo nuevo si hay espacio.');
+    }
+
+    document.querySelector('[data-kb="dia"]').addEventListener('click', avanzarDia);
+    document.querySelector('[data-kb="todo"]').addEventListener('click', function () {
+      var guarda = 0;
+      var c = { wipCurso: cfg.wipCurso, wipRevision: cfg.wipRevision, respetar: cfg.respetar, auto: true };
+      while (guarda < 60 && !simularDia(est, c).completo) guarda++;
+      guardarKb(); dibujarTablero();
+      if (!revisarFin()) mensaje('aviso', 'La simulación se detuvo.', ' Revisa si hay tarjetas bloqueadas o límites que impiden avanzar.');
+    });
+    document.querySelector('[data-kb="reiniciar"]').addEventListener('click', function () {
+      est = estadoInicial(); corridaGuardada = false; guardarKb(); dibujarTablero();
+      mensaje('aviso', 'Día 1.', ' Tablero reiniciado con límites ' + cfg.wipCurso + ' / ' + cfg.wipRevision + (cfg.respetar ? ' (respetados).' : ' (ignorados).'));
+    });
+    document.querySelector('[data-kb="borrar-corridas"]').addEventListener('click', function () { Curso.almacen.borrar('s07-corridas'); dibujarCorridas(); });
+
+    function leerCfg() {
+      cfg.wipCurso = acotar(inWipCurso.value, 1, 10); inWipCurso.value = cfg.wipCurso;
+      cfg.wipRevision = acotar(inWipRev.value, 1, 10); inWipRev.value = cfg.wipRevision;
+      cfg.respetar = inRespetar.checked; cfg.auto = inAuto.checked;
+      guardarKb(); dibujarTablero();
+    }
+    [inWipCurso, inWipRev, inRespetar, inAuto].forEach(function (i) { i.addEventListener('change', leerCfg); });
+
+    dibujarTablero();
+    dibujarCorridas();
+
+    // =====================================================================
+    // 4. Quiz
+    // =====================================================================
+    Curso.quiz(document.querySelector('[data-quiz]'), {
+      semana: SEMANA,
+      preguntas: [
+        { texto: '¿Cuál de estas frases es uno de los cuatro valores del Manifiesto Ágil?',
+          opciones: ['Código limpio por encima de los plazos', '<strong>Software funcionando</strong> sobre documentación extensiva', 'Eliminar los planes y los contratos', 'Herramientas automáticas sobre reuniones'],
+          correcta: 1, explicacion: 'Los cuatro valores son: individuos e interacciones, software funcionando, colaboración con el cliente y respuesta ante el cambio. El manifiesto aclara que también valora lo de la derecha (documentación, planes, contratos).' },
+        { texto: '¿Cuáles son los tres pilares empíricos de Scrum?',
+          opciones: ['Compromiso, foco y coraje', 'Planificación, ejecución y cierre', 'Transparencia, inspección y adaptación', 'Product Owner, Scrum Master y Developers'],
+          correcta: 2, explicacion: 'Compromiso, foco, franqueza, respeto y coraje son los <em>valores</em>; PO, SM y Developers son las <em>responsabilidades</em>. Los pilares son transparencia, inspección y adaptación.' },
+        { texto: 'La columna «En curso» tiene límite WIP 3 y ya tiene 3 tarjetas. Diego termina la suya y queda libre. ¿Qué indica Kanban?',
+          opciones: ['Jalar dos tarjetas nuevas para recuperar tiempo', 'Ayudar a terminar o revisar el trabajo que ya está en curso antes de empezar algo nuevo', 'Subir el límite a 5 para no estar ocioso', 'Esperar a la próxima Sprint Planning'],
+          correcta: 1, explicacion: 'Al terminar, Diego pasa su tarjeta a revisión y deja un espacio libre; pero si el flujo está atascado más adelante, lo mejor es <strong>terminar antes de empezar</strong>: revisar o desbloquear. Así baja el tiempo de ciclo.' },
+        { texto: '¿Qué práctica de XP adoptó el Equipo Puente para las tareas de stock y anulación de ventas?',
+          opciones: ['Programación en pareja', 'Ciclo trimestral', 'Contrato de alcance negociado', 'Despliegue diario'],
+          correcta: 0, explicacion: 'La sección 8 de <code>proceso-scrum.md</code> pide <strong>programación en pareja</strong> para las tareas de riesgo alto (RF-05 stock y RF-06 anulación), además de integración continua en cada pull request.' },
+        { texto: 'En la comparación del caso, XP tiene pesos 3, 3, 2, 2, 2 y puntajes 4, 3, 3, 5, 3. ¿Cuál es su puntaje ponderado?',
+          opciones: ['42', '43', '48', '32'],
+          correcta: 1, explicacion: '3·4 + 3·3 + 2·3 + 2·5 + 2·3 = 12 + 9 + 6 + 10 + 6 = <strong>43</strong>. La primera versión decía 42 y el equipo la corrigió con un commit visible: las cuentas se rehacen.' }
+      ]
+    });
+  })();
+  </script>
+</body>
+</html>

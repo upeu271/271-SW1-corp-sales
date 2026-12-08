@@ -19,4 +19,7 @@ Plantillas listas para copiar al repositorio de tu equipo. Cada una trae instruc
 | [Estructura de desglose del trabajo (EDT)](edt.md) | S4 | `proyecto/04-charter/edt.md` |
 | [Registro de riesgos](registro-riesgos.md) | S4 | `proyecto/04-charter/riesgos.csv` |
 | [Acta de reunión](acta-reunion.md) | S5 | `proyecto/00-equipo/actas/<aaaa-mm-dd>-<tema>.md` |
+| [Proceso de desarrollo](proceso-desarrollo.md) | S7 | `proyecto/05-scrum/proceso-scrum.md` |
+| [Historia de usuario](historia-usuario.md) | S8 | `proyecto/05-scrum/historias-usuario.md` y `.csv` |
+| [Acta de Daily Scrum](acta-daily.md) | S8–S10 | `proyecto/05-scrum/sprint-NN/dailies.md` |
 <!-- lista:plantillas -->

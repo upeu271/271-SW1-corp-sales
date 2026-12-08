@@ -133,6 +133,49 @@ quedan fuera del alcance de este proyecto: si `<el patrocinador>` los necesita, 
 | `<nombre>` | Patrocinador(a) | Pendiente (evaluación de la semana 5) | |
 | `<nombre>` | Coordinador(a) del equipo | `<✔>` | `<dd/mm/aaaa>` |
 
+## 15. Plan de comunicación (se agrega en la semana 5)
+
+| Qué se comunica | A quién | Medio | Frecuencia | Responsable |
+|---|---|---|---|---|
+| `<avance y decisiones pendientes>` | `<patrocinador>` | `<reunión de 20 min>` | `<semanal>` | `<nombre>` |
+| `<tareas y bloqueos>` | `<equipo>` | `<tablero del repositorio>` | `<diaria desde el Sprint 1>` | `<nombre>` |
+
+## 16. Marco de trabajo Scrum previsto (se agrega en la semana 6)
+
+### 16.1 Responsabilidades
+
+| Responsabilidad | Integrante | Qué hará en este proyecto |
+|---|---|---|
+| Product Owner | `<una sola persona>` | `<ordena el Product Backlog, se reúne con el patrocinador>` |
+| Scrum Master | `<una sola persona, distinta del PO>` | `<facilita los eventos, elimina impedimentos>` |
+| Developers | `<resto del equipo>` | `<construyen el Increment>` |
+
+### 16.2 Artefactos y compromisos
+
+| Artefacto | Compromiso | Desde |
+|---|---|---|
+| Product Backlog | Objetivo del Producto: `<…>` | `<semana>` |
+| Sprint Backlog | Objetivo del Sprint (uno por Sprint) | `<semana>` |
+| Increment | Definición de Terminado (preliminar): `<…>` | `<semana>` |
+
+### 16.3 Eventos
+
+| Evento | Cuándo | Duración máxima | Participan |
+|---|---|---|---|
+| Sprint | `<de la Planning a la Retrospective>` | `<1 o 2 semanas>` | Scrum Team |
+| Sprint Planning | `<día>` | `<proporcional a 8 h por mes>` | Scrum Team |
+| Daily Scrum | `<días y hora>` | 15 min | Developers |
+| Sprint Review | `<al cierre del Sprint>` | `<proporcional a 4 h por mes>` | Scrum Team e interesados |
+| Sprint Retrospective | `<después de la Review; cierra el Sprint>` | `<proporcional a 3 h por mes>` | Scrum Team |
+
+### 16.4 Calendario previsto de Sprints
+
+| Sprint | Fechas | Semana del curso | Objetivo tentativo |
+|---|---|:---:|---|
+| Sprint 1 | `<dd/mm – dd/mm>` | `<n>` | `<…>` |
+
+> En el caso guía, la auditoría de la semana 13 (AC-12) corrigió un error frecuente: un Sprint "de lunes a domingo" con la Review el lunes siguiente deja la Review fuera del Sprint. El Sprint termina con su Retrospective.
+
 ## Ejemplo del caso guía
 
 Extracto real del [Charter del Equipo Puente](https://github.com/upeu271/271-SW1-corp-sales/blob/semana-04/proyecto/04-charter/project-charter.md) (rama `semana-04`):

@@ -16,6 +16,9 @@ idea central del pasaje, reflexión breve, una pregunta para dialogar y una apli
 | 3 | 29/03–04/04/2027 | SWEBOK: Construcción, Pruebas y Gestión de la Configuración | [Que tu sí sea sí](curso/meditaciones/semana-03.md) | Mateo 5:37 |
 | 4 | 05/04–11/04/2027 | SWEBOK: Operaciones y Mantenimiento · Project Charter | [Calcular el costo antes de edificar](curso/meditaciones/semana-04.md) | Lucas 14:28-30 |
 | 5 | 12/04–18/04/2027 | Evaluación de la Unidad I | [Preparados para presentar defensa](curso/meditaciones/semana-05.md) | 1 Pedro 3:15 |
+| 6 | 19/04–25/04/2027 | Sustentación del Project Charter: roles, artefactos y eventos Scrum | [En la multitud de consejeros](curso/meditaciones/semana-06.md) | Proverbios 15:22 |
+| 7 | 26/04–02/05/2027 | Fundamentos ágiles: Scrum, Kanban y XP | [Mejores son dos que uno](curso/meditaciones/semana-07.md) | Eclesiastés 4:9-12 |
+| 8 | 03/05–09/05/2027 | Scrum: roles y eventos | [Diversidad de dones, un mismo propósito](curso/meditaciones/semana-08.md) | 1 Corintios 12:4-7 |
 
 > [!TIP]
 > Cada meditación aparece también al inicio de su guía de sesión. El texto se edita en un solo lugar,
