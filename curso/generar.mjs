@@ -13,6 +13,7 @@
 //   node curso/generar.mjs --check   -> falla si algo está desactualizado (lo usa el workflow)
 import { readFileSync, writeFileSync, existsSync, mkdirSync, readdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
+import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 
 const raiz = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -39,6 +40,13 @@ const hayInteractiva = (s) => existe(`docs/interactivo/semana-${nn(s.numero)}/in
 const meditacionRuta = (s) => `docs/curso/meditaciones/semana-${nn(s.numero)}.md`;
 // Una rama se enlaza solo cuando existe (localmente o en origin); así no hay enlaces rotos.
 const ramasExistentes = (() => {
+  // Primero se pregunta a git (funciona también en worktrees y con referencias empaquetadas).
+  try {
+    const salida = execFileSync('git', ['-C', raiz, 'for-each-ref', '--format=%(refname)', 'refs/heads', 'refs/remotes/origin'],
+      { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] });
+    const refs = salida.split('\n').map((l) => l.replace(/^refs\/(heads|remotes\/origin)\//, '')).filter(Boolean);
+    if (refs.length) return new Set(refs);
+  } catch { /* sin git: se leen los archivos de .git */ }
   try {
     const refs = [];
     const recorrer = (dir, prefijo) => {
