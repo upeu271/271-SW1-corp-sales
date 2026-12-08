@@ -1,0 +1,16 @@
+%% Modelo de dominio del Sistema de Ventas (semana 14): conceptos del negocio, sin detalles de implementación
+classDiagram
+    direction LR
+    class Categoria { nombre }
+    class Producto { nombre; precio; stock; stockMinimo }
+    class Venta { fecha; total; estado }
+    class LineaDeVenta { cantidad; precioUnitario; subtotal }
+    class Cliente { documento; nombre }
+    class Usuario { nombreUsuario }
+    class Rol { nombre }
+    Categoria "1" -- "0..*" Producto : agrupa
+    Venta "1" *-- "1..*" LineaDeVenta : contiene
+    LineaDeVenta "0..*" --> "1" Producto : se refiere a
+    Venta "0..*" --> "0..1" Cliente : opcional (SC-001)
+    Usuario "1" -- "0..*" Venta : registra
+    Usuario "0..*" -- "1" Rol : tiene

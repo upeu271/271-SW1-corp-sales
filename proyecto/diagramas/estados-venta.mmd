@@ -1,0 +1,12 @@
+%% Diagrama de estados de una venta (RF-04, RF-06)
+stateDiagram-v2
+    [*] --> EnEdicion: el vendedor inicia una venta
+    EnEdicion --> EnEdicion: agrega o quita productos
+    EnEdicion --> [*]: cancela sin guardar
+    EnEdicion --> Registrada: confirma (stock suficiente)
+    Registrada --> Anulada: supervisora o gerente anula con motivo
+    Anulada --> [*]
+    Registrada --> [*]: cierre de caja
+    note right of Anulada
+        Devuelve el stock y no cuenta en los reportes (RF-06, RF-07)
+    end note

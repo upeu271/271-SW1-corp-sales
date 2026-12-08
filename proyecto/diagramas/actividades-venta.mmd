@@ -1,0 +1,16 @@
+%% Diagrama de actividades del proceso de venta en caja (flujo de negocio)
+flowchart TD
+    A([Cliente llega a caja]) --> B[Vendedor busca el producto por nombre]
+    B --> C{¿Lo encuentra?}
+    C -- No --> B
+    C -- Sí --> D[Ingresa la cantidad]
+    D --> E{¿Hay más productos?}
+    E -- Sí --> B
+    E -- No --> F{¿El cliente pide registrar su documento?}
+    F -- Sí --> G[Busca o registra al cliente]
+    F -- No --> H[Confirma la venta]
+    G --> H
+    H --> I{¿Stock suficiente?}
+    I -- No --> J[Muestra el producto sin stock y ajusta la cantidad] --> E
+    I -- Sí --> K[Venta registrada y stock descontado]
+    K --> L([Cobra al cliente])
