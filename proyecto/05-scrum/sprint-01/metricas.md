@@ -39,7 +39,7 @@ La primera línea es el ritmo **ideal** (17 h repartidas en 7 días) y la segund
 ## 3. Lectura del gráfico
 
 - **Martes y miércoles:** la línea real va por debajo de la ideal: el equipo empezó rápido con tareas conocidas de LP2.
-- **Jueves y viernes:** la pendiente se aplana (Diego enfermo) y la línea real cruza por encima de la ideal.
+- **Jueves y viernes:** la pendiente se aplana (Diego enfermo): el jueves la línea real casi toca la ideal (9.5 frente a 9.7) y el viernes la cruza (7.5 frente a 7.3).
 - **Fin de semana:** el sábado se terminan T11, T12 (en pareja) y T06; el domingo, la prueba de usabilidad (T13) y la verificación de HU-04 (T14).
 - **Cierre:** quedan 1.5 h; la línea no llega a cero y esas horas corresponden a una historia no terminada.
 

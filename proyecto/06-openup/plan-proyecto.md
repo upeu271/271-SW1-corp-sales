@@ -5,7 +5,7 @@
 | Proyecto | Sistema de Ventas del Minimarket El Puente |
 | Project Manager (rol OpenUP) | Bruno |
 | Fecha | 07/06/2027 (semana 13) |
-| Versión | 1.0 · Base: [Project Charter v1.2](../04-charter/project-charter.md) y [proceso OpenUP](proceso-openup.md) |
+| Versión | 1.1 (cierre del proyecto, 28/06/2027) · Base: [Project Charter v1.3](../04-charter/project-charter.md) y [proceso OpenUP](proceso-openup.md) |
 
 ## 1. Fases, iteraciones e hitos
 
@@ -15,20 +15,23 @@
 | Elaboración | E1 | 26/04/2027 | 09/05/2027 | Definir el proceso, las historias y validar la arquitectura con la venta y el stock | *Lifecycle Architecture* (09/05) | ✅ |
 | Construcción | C1 | 10/05/2027 | 23/05/2027 | Venta, catálogo, stock y acceso (Sprints 1–2) | — | ✅ |
 | Construcción | C2 | 24/05/2027 | 06/06/2027 | Roles, anulación, reportes, clientes y alerta (Sprints 3–4) | *Initial Operational Capability* (06/06) | ✅ |
-| Transición | T1 | 07/06/2027 | 27/06/2027 | Documentar la arquitectura, probar, capacitar e instalar | *Product Release* (28/06) | 🔄 |
+| Transición | T1 | 07/06/2027 | 27/06/2027 | Documentar la arquitectura, probar, capacitar e instalar | *Product Release* (28/06) | ✅ |
 
 ## 2. Relación con los hitos del Charter
 
 | Hito del Charter | Iteración | Fecha prevista | Fecha real |
 |---|---|---|---|
 | H1 Charter aprobado | I1 | 14/04 | 14/04 ✅ |
-| H2 Sustentación del Charter | I1 | 19/04 | 19/04 ✅ |
-| H3 Product Backlog estimado | E1 | 09/05 | 10/05 (1 día de retraso, sin impacto) |
-| H4 Avance Scrum evaluado | C1 | 24/05 | 24/05 ✅ |
-| H5 Proceso OpenUP adaptado | C2 | 31/05 | 31/05 ✅ |
-| H6 Arquitectura documentada | T1 | 14/06 | — |
-| H7 Pruebas ejecutadas | T1 | 21/06 | — |
-| H8 Sustentación final | T1 | 28/06 | — |
+| H2 Charter sustentado con el marco Scrum | I1 | 19/04 | 19/04 ✅ |
+| H3 Product Backlog listo | C1 (primer día) | 10/05 | 10/05 ✅ |
+| H4 Sprint 1 cerrado | C1 | 17/05 | 17/05 ✅ |
+| H5 Avance Scrum evaluado | C2 (primer día) | 24/05 | 24/05 ✅ |
+| H6 Arquitectura estabilizada | T1 | 14/06 | 14/06 ✅ |
+| H7 Pruebas ejecutadas | T1 | 21/06 | 21/06 (re-ejecución 24/06) ✅ |
+| H8 Entrega y sustentación | T1 | 28/06 | 28/06 ✅ |
+
+> En la v1.0 (semana 13) esta tabla no coincidía con el Charter §6 (H4 y H5 cambiados y un hito «Proceso OpenUP adaptado» que el Charter no tiene).
+> En el cierre se alineó con el Charter v1.3, que es la línea base de los hitos.
 
 ## 3. Organización
 

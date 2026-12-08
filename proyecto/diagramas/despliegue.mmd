@@ -6,6 +6,9 @@ flowchart TB
     subgraph Caja2["PC de caja 2"]
         N2["Navegador"]
     end
+    subgraph Caja3["PC de caja 3"]
+        N4["Navegador"]
+    end
     subgraph Tableta["Tableta de la supervisora"]
         N3["Navegador"]
     end
@@ -18,6 +21,7 @@ flowchart TB
     N1 -- "Red local (Wi-Fi/cable)" --> F
     N2 --> F
     N3 --> F
+    N4 --> F
     F --> B
     B --> D
     B --> R
