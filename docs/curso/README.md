@@ -1,0 +1,76 @@
+# Ingeniería de Software I · Sistema de Ventas
+
+<!-- Archivo generado por curso/generar.mjs a partir de curso/calendario.json. No lo edites a mano. -->
+
+Curso de 16 semanas en el que aplicas **SWEBOK, Scrum y OpenUP** a un proyecto de software real.
+El caso guía es el **Sistema de Ventas** del curso de Lenguaje de Programación II: aquí no se programa,
+se **gestiona y documenta** el proyecto con artefactos que crecen semana a semana.
+
+| Dato | Valor |
+|---|---|
+| Semestre | 2027-1 (EP Ingeniería de Sistemas, ciclo 6) |
+| Duración de cada sesión | **4 horas académicas** (2 h teoría + 2 h práctica) |
+| Trabajo autónomo por semana | 2 h |
+| Explicaciones interactivas | [Portada interactiva](../interactivo/index.html) |
+| Plantillas de artefactos | [Plantillas](../plantillas/README.md) |
+| Meditaciones | [Las 16 meditaciones del curso](../meditaciones.md) |
+
+> [!NOTE]
+> Las fechas, la duración y la URL de Pages se cambian **solo** en `curso/calendario.json`.
+> Después ejecuta `node curso/generar.mjs` desde la raíz para actualizar este índice, el README, la portada y las guías.
+
+## Cómo se usa
+
+1. Cada semana tiene una **rama** con los artefactos del caso guía tal como quedan al final de esa sesión. Las ramas son acumulativas.
+2. Sigue la **guía** de la semana: primero trabajas sobre el caso guía y después aplicas lo mismo a **tu proyecto**.
+3. Abre la **explicación interactiva** para recorrer la teoría con diagramas, simuladores y un mini-quiz.
+
+```bash
+git fetch origin
+git switch semana-02            # artefactos del caso guía al final de la semana 2
+git diff semana-02 semana-03    # qué artefactos se agregaron o cambiaron en la semana 3
+```
+
+## Calendario
+
+| Sem | Unidad | Fechas | Tema | Rama | Guía | Explicación | Meditación |
+|:---:|:---:|---|---|---|---|---|---|
+| 1 | U1 | 15/03–21/03/2027 | Introducción al curso y SWEBOK | `semana-01` | pendiente | pendiente | — |
+| 2 | U1 | 22/03–28/03/2027 | SWEBOK: Requerimientos, Arquitectura y Diseño | `semana-02` | pendiente | pendiente | — |
+| 3 | U1 | 29/03–04/04/2027 | SWEBOK: Construcción, Pruebas y Gestión de la Configuración | `semana-03` | pendiente | pendiente | — |
+| 4 | U1 | 05/04–11/04/2027 | SWEBOK: Operaciones y Mantenimiento · Project Charter | `semana-04` | pendiente | pendiente | — |
+| 5 | U1 | 12/04–18/04/2027 | **Evaluación de la Unidad I** | `semana-05` | pendiente | pendiente | — |
+| 6 | U1 | 19/04–25/04/2027 | **Sustentación del Project Charter: roles, artefactos y eventos Scrum** | `semana-06` | pendiente | pendiente | — |
+| 7 | U2 | 26/04–02/05/2027 | Fundamentos ágiles: Scrum, Kanban y XP | `semana-07` | pendiente | pendiente | — |
+| 8 | U2 | 03/05–09/05/2027 | Scrum: roles y eventos | `semana-08` | pendiente | pendiente | — |
+| 9 | U2 | 10/05–16/05/2027 | Scrum: artefactos y herramientas | `semana-09` | pendiente | pendiente | — |
+| 10 | U2 | 17/05–23/05/2027 | Scrum: sprints, retrospectiva y métricas | `semana-10` | pendiente | pendiente | — |
+| 11 | U2 | 24/05–30/05/2027 | **Evaluación de la Unidad II** | `semana-11` | pendiente | pendiente | — |
+| 12 | U3 | 31/05–06/06/2027 | Ciclo de vida OpenUP | `semana-12` | pendiente | pendiente | — |
+| 13 | U3 | 07/06–13/06/2027 | OpenUP: fases y disciplinas | `semana-13` | pendiente | pendiente | — |
+| 14 | U3 | 14/06–20/06/2027 | OpenUP: roles y entregables | `semana-14` | pendiente | pendiente | — |
+| 15 | U3 | 21/06–27/06/2027 | OpenUP: tareas e iteraciones | `semana-15` | pendiente | pendiente | — |
+| 16 | U3 | 28/06–04/07/2027 | **Evaluación de la Unidad III y sustentación del proyecto integrador** | `semana-16` | pendiente | pendiente | — |
+
+Unidades: U1 Cuerpo de Conocimiento de Ingeniería de Software · U2 Metodología ágil Scrum · U3 Metodología ágil OpenUP.
+
+## Práctica y trabajo autónomo (sílabo)
+
+| Sem | Contenido | Práctica | Actividad autónoma |
+|:---:|---|---|---|
+| 1 | Introducción al curso y SWEBOK | Lectura del SWEBOK y discusión | Organización del grupo de trabajo |
+| 2 | SWEBOK: Requerimientos, Arquitectura y Diseño | Matriz de requerimientos de un caso de estudio | Determinar el problema a resolver |
+| 3 | SWEBOK: Construcción, Pruebas y Gestión de la Configuración | Control de cambios (caso simulado en clase) | Recolección de la información base (enunciado de trabajo) |
+| 4 | SWEBOK: Operaciones y Mantenimiento · Project Charter | Formulación de un proyecto (Project Charter) | Elaborar el Project Charter del proyecto del semestre |
+| 5 | **Evaluación de la Unidad I** | Examen teórico + exposición del Project Charter | Levantamiento de observaciones |
+| 6 | **Sustentación del Project Charter: roles, artefactos y eventos Scrum** | Exponer y sustentar el Charter considerando roles, artefactos y eventos Scrum | Subsanar observaciones |
+| 7 | Fundamentos ágiles: Scrum, Kanban y XP | Diseño del proceso de desarrollo con Scrum | Desarrollo del proyecto del semestre |
+| 8 | Scrum: roles y eventos | Desarrollo de historias de usuario | Desarrollo del proyecto del semestre |
+| 9 | Scrum: artefactos y herramientas | Product Backlog y Sprint Backlog | Desarrollo del proyecto del semestre |
+| 10 | Scrum: sprints, retrospectiva y métricas | Análisis de indicadores | Desarrollo del proyecto del semestre |
+| 11 | **Evaluación de la Unidad II** | Examen de caso práctico + exposición del avance con artefactos y evidencias Scrum | Levantamiento de observaciones |
+| 12 | Ciclo de vida OpenUP | Diseño del proceso de desarrollo con OpenUP | Desarrollo del proyecto del semestre |
+| 13 | OpenUP: fases y disciplinas | Seguimiento y control con los formatos de gestión | Desarrollo del proyecto del semestre |
+| 14 | OpenUP: roles y entregables | Documento de arquitectura | Desarrollo del proyecto del semestre |
+| 15 | OpenUP: tareas e iteraciones | Ejecución de los casos de prueba | Desarrollo del proyecto del semestre |
+| 16 | **Evaluación de la Unidad III y sustentación del proyecto integrador** | Evaluación práctica de un caso + sustentación con evidencias de Scrum y su adaptación a OpenUP | Preparación de la sustentación y levantamiento de observaciones |

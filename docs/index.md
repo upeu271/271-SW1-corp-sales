@@ -1,0 +1,54 @@
+# Ingeniería de Software I · Sistema de Ventas
+
+**UPeU · EP Ingeniería de Sistemas · Ciclo 6 · Semestre 2027-1** · Docente: Noe Wilber Tipo Mamani
+
+En este curso aplicas **SWEBOK, Scrum y OpenUP** al **Sistema de Ventas** que programaste en Lenguaje de Programación II.
+No vas a escribir código: vas a **gestionar y documentar** un proyecto de software como lo hace un equipo profesional.
+
+![Recorrido del curso: SWEBOK, Project Charter, Scrum, OpenUP y sustentación](assets/recorrido.svg)
+
+[▶ Abrir la simulación interactiva](interactivo/index.html){ .md-button .md-button--primary }
+[📘 Índice del curso](curso/README.md){ .md-button }
+[🧩 Plantillas](plantillas/README.md){ .md-button }
+
+## Qué vas a producir
+
+| Unidad | Producto | Peso |
+|---|---|:---:|
+| 1 · Cuerpo de Conocimiento de Ingeniería de Software | **Project Charter** fundamentado en SWEBOK: matriz de requerimientos, control de cambios, enunciado de trabajo, objetivos, EDT, equipo y riesgos | 20 % + 5 % |
+| 2 · Metodología ágil Scrum | **Avance gestionado con Scrum**: historias de usuario, Product Backlog, Sprint Backlog, métricas y evidencias de los eventos | 20 % + 5 % |
+| 3 · Metodología ágil OpenUP | **Proyecto integrador sustentado**: Scrum adaptado a OpenUP, documento de arquitectura, casos de prueba ejecutados e informe APA 7 | 30 % + 10 % |
+| Competencia general | Investigación e innovación | 10 % |
+
+## Las 16 semanas
+
+<!-- gen:semanas -->
+| Sem | Fechas | Tema | Rama | Guía | Interactiva | Meditación |
+|:---:|---|---|---|---|---|---|
+| 1 | 15/03–21/03/2027 | Introducción al curso y SWEBOK | `semana-01` | pendiente | pendiente | — |
+| 2 | 22/03–28/03/2027 | SWEBOK: Requerimientos, Arquitectura y Diseño | `semana-02` | pendiente | pendiente | — |
+| 3 | 29/03–04/04/2027 | SWEBOK: Construcción, Pruebas y Gestión de la Configuración | `semana-03` | pendiente | pendiente | — |
+| 4 | 05/04–11/04/2027 | SWEBOK: Operaciones y Mantenimiento · Project Charter | `semana-04` | pendiente | pendiente | — |
+| 5 | 12/04–18/04/2027 | **Evaluación de la Unidad I** | `semana-05` | pendiente | pendiente | — |
+| 6 | 19/04–25/04/2027 | **Sustentación del Project Charter: roles, artefactos y eventos Scrum** | `semana-06` | pendiente | pendiente | — |
+| 7 | 26/04–02/05/2027 | Fundamentos ágiles: Scrum, Kanban y XP | `semana-07` | pendiente | pendiente | — |
+| 8 | 03/05–09/05/2027 | Scrum: roles y eventos | `semana-08` | pendiente | pendiente | — |
+| 9 | 10/05–16/05/2027 | Scrum: artefactos y herramientas | `semana-09` | pendiente | pendiente | — |
+| 10 | 17/05–23/05/2027 | Scrum: sprints, retrospectiva y métricas | `semana-10` | pendiente | pendiente | — |
+| 11 | 24/05–30/05/2027 | **Evaluación de la Unidad II** | `semana-11` | pendiente | pendiente | — |
+| 12 | 31/05–06/06/2027 | Ciclo de vida OpenUP | `semana-12` | pendiente | pendiente | — |
+| 13 | 07/06–13/06/2027 | OpenUP: fases y disciplinas | `semana-13` | pendiente | pendiente | — |
+| 14 | 14/06–20/06/2027 | OpenUP: roles y entregables | `semana-14` | pendiente | pendiente | — |
+| 15 | 21/06–27/06/2027 | OpenUP: tareas e iteraciones | `semana-15` | pendiente | pendiente | — |
+| 16 | 28/06–04/07/2027 | **Evaluación de la Unidad III y sustentación del proyecto integrador** | `semana-16` | pendiente | pendiente | — |
+<!-- /gen:semanas -->
+
+## Cómo se usa cada semana
+
+1. **Lee la meditación** y resuelve el reto de arranque con tu equipo.
+2. **Recorre la explicación interactiva**: diagrama paso a paso, simulador y mini-quiz.
+3. **Sigue el taller guiado** sobre el caso guía; compara tu resultado con la rama `semana-NN`.
+4. **Aplica lo mismo a tu proyecto** con la plantilla del artefacto y sube la evidencia al repositorio de tu equipo.
+
+> [!TIP]
+> Las fuentes oficiales que usa el curso (SWEBOK v4.0, Guía de Scrum 2020, OpenUP y APA 7) están en [Fuentes verificadas](curso/fuentes.md).

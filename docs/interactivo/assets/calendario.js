@@ -1,0 +1,236 @@
+// Generado por curso/generar.mjs a partir de curso/calendario.json. No lo edites a mano.
+window.CURSO = {
+  "curso": "Ingeniería de Software I",
+  "sigla": "SW1",
+  "proyecto": "Sistema de Ventas",
+  "semestre": "2027-1",
+  "urlRepo": "https://github.com/upeu271/271-SW1-corp-sales",
+  "urlPages": "https://upeu271.github.io/271-SW1-corp-sales/",
+  "unidades": [
+    {
+      "numero": 1,
+      "nombre": "Cuerpo de Conocimiento de Ingeniería de Software",
+      "producto": "Project Charter fundamentado en las áreas de SWEBOK"
+    },
+    {
+      "numero": 2,
+      "nombre": "Metodología ágil Scrum",
+      "producto": "Avance del proyecto gestionado con Scrum"
+    },
+    {
+      "numero": 3,
+      "nombre": "Metodología ágil OpenUP",
+      "producto": "Proyecto integrador sustentado (Scrum adaptado a OpenUP)"
+    }
+  ],
+  "semanas": [
+    {
+      "numero": 1,
+      "unidad": 1,
+      "fechas": "15/03–21/03/2027",
+      "tema": "Introducción al curso y SWEBOK",
+      "evaluacion": false,
+      "publicada": false,
+      "tieneGuia": false,
+      "rama": "semana-01",
+      "guia": "https://upeu271.github.io/271-SW1-corp-sales/curso/sesiones/semana-01-introduccion-swebok.html",
+      "guiaGitHub": "https://github.com/upeu271/271-SW1-corp-sales/blob/main/docs/curso/sesiones/semana-01-introduccion-swebok.md",
+      "meditacion": "https://upeu271.github.io/271-SW1-corp-sales/curso/meditaciones/semana-01.html"
+    },
+    {
+      "numero": 2,
+      "unidad": 1,
+      "fechas": "22/03–28/03/2027",
+      "tema": "SWEBOK: Requerimientos, Arquitectura y Diseño",
+      "evaluacion": false,
+      "publicada": false,
+      "tieneGuia": false,
+      "rama": "semana-02",
+      "guia": "https://upeu271.github.io/271-SW1-corp-sales/curso/sesiones/semana-02-requerimientos-arquitectura-diseno.html",
+      "guiaGitHub": "https://github.com/upeu271/271-SW1-corp-sales/blob/main/docs/curso/sesiones/semana-02-requerimientos-arquitectura-diseno.md",
+      "meditacion": "https://upeu271.github.io/271-SW1-corp-sales/curso/meditaciones/semana-02.html"
+    },
+    {
+      "numero": 3,
+      "unidad": 1,
+      "fechas": "29/03–04/04/2027",
+      "tema": "SWEBOK: Construcción, Pruebas y Gestión de la Configuración",
+      "evaluacion": false,
+      "publicada": false,
+      "tieneGuia": false,
+      "rama": "semana-03",
+      "guia": "https://upeu271.github.io/271-SW1-corp-sales/curso/sesiones/semana-03-construccion-pruebas-configuracion.html",
+      "guiaGitHub": "https://github.com/upeu271/271-SW1-corp-sales/blob/main/docs/curso/sesiones/semana-03-construccion-pruebas-configuracion.md",
+      "meditacion": "https://upeu271.github.io/271-SW1-corp-sales/curso/meditaciones/semana-03.html"
+    },
+    {
+      "numero": 4,
+      "unidad": 1,
+      "fechas": "05/04–11/04/2027",
+      "tema": "SWEBOK: Operaciones y Mantenimiento · Project Charter",
+      "evaluacion": false,
+      "publicada": false,
+      "tieneGuia": false,
+      "rama": "semana-04",
+      "guia": "https://upeu271.github.io/271-SW1-corp-sales/curso/sesiones/semana-04-operaciones-mantenimiento-charter.html",
+      "guiaGitHub": "https://github.com/upeu271/271-SW1-corp-sales/blob/main/docs/curso/sesiones/semana-04-operaciones-mantenimiento-charter.md",
+      "meditacion": "https://upeu271.github.io/271-SW1-corp-sales/curso/meditaciones/semana-04.html"
+    },
+    {
+      "numero": 5,
+      "unidad": 1,
+      "fechas": "12/04–18/04/2027",
+      "tema": "Evaluación de la Unidad I",
+      "evaluacion": true,
+      "publicada": false,
+      "tieneGuia": false,
+      "rama": "semana-05",
+      "guia": "https://upeu271.github.io/271-SW1-corp-sales/curso/sesiones/semana-05-evaluacion-unidad-1.html",
+      "guiaGitHub": "https://github.com/upeu271/271-SW1-corp-sales/blob/main/docs/curso/sesiones/semana-05-evaluacion-unidad-1.md",
+      "meditacion": "https://upeu271.github.io/271-SW1-corp-sales/curso/meditaciones/semana-05.html"
+    },
+    {
+      "numero": 6,
+      "unidad": 1,
+      "fechas": "19/04–25/04/2027",
+      "tema": "Sustentación del Project Charter: roles, artefactos y eventos Scrum",
+      "evaluacion": true,
+      "publicada": false,
+      "tieneGuia": false,
+      "rama": "semana-06",
+      "guia": "https://upeu271.github.io/271-SW1-corp-sales/curso/sesiones/semana-06-sustentacion-charter-scrum.html",
+      "guiaGitHub": "https://github.com/upeu271/271-SW1-corp-sales/blob/main/docs/curso/sesiones/semana-06-sustentacion-charter-scrum.md",
+      "meditacion": "https://upeu271.github.io/271-SW1-corp-sales/curso/meditaciones/semana-06.html"
+    },
+    {
+      "numero": 7,
+      "unidad": 2,
+      "fechas": "26/04–02/05/2027",
+      "tema": "Fundamentos ágiles: Scrum, Kanban y XP",
+      "evaluacion": false,
+      "publicada": false,
+      "tieneGuia": false,
+      "rama": "semana-07",
+      "guia": "https://upeu271.github.io/271-SW1-corp-sales/curso/sesiones/semana-07-fundamentos-agiles.html",
+      "guiaGitHub": "https://github.com/upeu271/271-SW1-corp-sales/blob/main/docs/curso/sesiones/semana-07-fundamentos-agiles.md",
+      "meditacion": "https://upeu271.github.io/271-SW1-corp-sales/curso/meditaciones/semana-07.html"
+    },
+    {
+      "numero": 8,
+      "unidad": 2,
+      "fechas": "03/05–09/05/2027",
+      "tema": "Scrum: roles y eventos",
+      "evaluacion": false,
+      "publicada": false,
+      "tieneGuia": false,
+      "rama": "semana-08",
+      "guia": "https://upeu271.github.io/271-SW1-corp-sales/curso/sesiones/semana-08-scrum-roles-eventos.html",
+      "guiaGitHub": "https://github.com/upeu271/271-SW1-corp-sales/blob/main/docs/curso/sesiones/semana-08-scrum-roles-eventos.md",
+      "meditacion": "https://upeu271.github.io/271-SW1-corp-sales/curso/meditaciones/semana-08.html"
+    },
+    {
+      "numero": 9,
+      "unidad": 2,
+      "fechas": "10/05–16/05/2027",
+      "tema": "Scrum: artefactos y herramientas",
+      "evaluacion": false,
+      "publicada": false,
+      "tieneGuia": false,
+      "rama": "semana-09",
+      "guia": "https://upeu271.github.io/271-SW1-corp-sales/curso/sesiones/semana-09-scrum-artefactos.html",
+      "guiaGitHub": "https://github.com/upeu271/271-SW1-corp-sales/blob/main/docs/curso/sesiones/semana-09-scrum-artefactos.md",
+      "meditacion": "https://upeu271.github.io/271-SW1-corp-sales/curso/meditaciones/semana-09.html"
+    },
+    {
+      "numero": 10,
+      "unidad": 2,
+      "fechas": "17/05–23/05/2027",
+      "tema": "Scrum: sprints, retrospectiva y métricas",
+      "evaluacion": false,
+      "publicada": false,
+      "tieneGuia": false,
+      "rama": "semana-10",
+      "guia": "https://upeu271.github.io/271-SW1-corp-sales/curso/sesiones/semana-10-sprint-retrospectiva-metricas.html",
+      "guiaGitHub": "https://github.com/upeu271/271-SW1-corp-sales/blob/main/docs/curso/sesiones/semana-10-sprint-retrospectiva-metricas.md",
+      "meditacion": "https://upeu271.github.io/271-SW1-corp-sales/curso/meditaciones/semana-10.html"
+    },
+    {
+      "numero": 11,
+      "unidad": 2,
+      "fechas": "24/05–30/05/2027",
+      "tema": "Evaluación de la Unidad II",
+      "evaluacion": true,
+      "publicada": false,
+      "tieneGuia": false,
+      "rama": "semana-11",
+      "guia": "https://upeu271.github.io/271-SW1-corp-sales/curso/sesiones/semana-11-evaluacion-unidad-2.html",
+      "guiaGitHub": "https://github.com/upeu271/271-SW1-corp-sales/blob/main/docs/curso/sesiones/semana-11-evaluacion-unidad-2.md",
+      "meditacion": "https://upeu271.github.io/271-SW1-corp-sales/curso/meditaciones/semana-11.html"
+    },
+    {
+      "numero": 12,
+      "unidad": 3,
+      "fechas": "31/05–06/06/2027",
+      "tema": "Ciclo de vida OpenUP",
+      "evaluacion": false,
+      "publicada": false,
+      "tieneGuia": false,
+      "rama": "semana-12",
+      "guia": "https://upeu271.github.io/271-SW1-corp-sales/curso/sesiones/semana-12-ciclo-vida-openup.html",
+      "guiaGitHub": "https://github.com/upeu271/271-SW1-corp-sales/blob/main/docs/curso/sesiones/semana-12-ciclo-vida-openup.md",
+      "meditacion": "https://upeu271.github.io/271-SW1-corp-sales/curso/meditaciones/semana-12.html"
+    },
+    {
+      "numero": 13,
+      "unidad": 3,
+      "fechas": "07/06–13/06/2027",
+      "tema": "OpenUP: fases y disciplinas",
+      "evaluacion": false,
+      "publicada": false,
+      "tieneGuia": false,
+      "rama": "semana-13",
+      "guia": "https://upeu271.github.io/271-SW1-corp-sales/curso/sesiones/semana-13-openup-fases-disciplinas.html",
+      "guiaGitHub": "https://github.com/upeu271/271-SW1-corp-sales/blob/main/docs/curso/sesiones/semana-13-openup-fases-disciplinas.md",
+      "meditacion": "https://upeu271.github.io/271-SW1-corp-sales/curso/meditaciones/semana-13.html"
+    },
+    {
+      "numero": 14,
+      "unidad": 3,
+      "fechas": "14/06–20/06/2027",
+      "tema": "OpenUP: roles y entregables",
+      "evaluacion": false,
+      "publicada": false,
+      "tieneGuia": false,
+      "rama": "semana-14",
+      "guia": "https://upeu271.github.io/271-SW1-corp-sales/curso/sesiones/semana-14-openup-roles-entregables.html",
+      "guiaGitHub": "https://github.com/upeu271/271-SW1-corp-sales/blob/main/docs/curso/sesiones/semana-14-openup-roles-entregables.md",
+      "meditacion": "https://upeu271.github.io/271-SW1-corp-sales/curso/meditaciones/semana-14.html"
+    },
+    {
+      "numero": 15,
+      "unidad": 3,
+      "fechas": "21/06–27/06/2027",
+      "tema": "OpenUP: tareas e iteraciones",
+      "evaluacion": false,
+      "publicada": false,
+      "tieneGuia": false,
+      "rama": "semana-15",
+      "guia": "https://upeu271.github.io/271-SW1-corp-sales/curso/sesiones/semana-15-openup-tareas-iteraciones.html",
+      "guiaGitHub": "https://github.com/upeu271/271-SW1-corp-sales/blob/main/docs/curso/sesiones/semana-15-openup-tareas-iteraciones.md",
+      "meditacion": "https://upeu271.github.io/271-SW1-corp-sales/curso/meditaciones/semana-15.html"
+    },
+    {
+      "numero": 16,
+      "unidad": 3,
+      "fechas": "28/06–04/07/2027",
+      "tema": "Evaluación de la Unidad III y sustentación del proyecto integrador",
+      "evaluacion": true,
+      "publicada": false,
+      "tieneGuia": false,
+      "rama": "semana-16",
+      "guia": "https://upeu271.github.io/271-SW1-corp-sales/curso/sesiones/semana-16-evaluacion-unidad-3-sustentacion.html",
+      "guiaGitHub": "https://github.com/upeu271/271-SW1-corp-sales/blob/main/docs/curso/sesiones/semana-16-evaluacion-unidad-3-sustentacion.md",
+      "meditacion": "https://upeu271.github.io/271-SW1-corp-sales/curso/meditaciones/semana-16.html"
+    }
+  ]
+};

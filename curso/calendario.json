@@ -1,0 +1,68 @@
+{
+  "curso": "Ingeniería de Software I",
+  "sigla": "SW1",
+  "proyecto": "Sistema de Ventas",
+  "organizacion": "Minimarket El Puente (organización ficticia)",
+  "universidad": "Universidad Peruana Unión",
+  "facultad": "Facultad de Ingeniería y Arquitectura",
+  "escuela": "EP Ingeniería de Sistemas",
+  "ciclo": 6,
+  "docente": "Noe Wilber Tipo Mamani",
+  "semestre": "2027-1",
+  "repositorio": "upeu271/271-SW1-corp-sales",
+  "urlPages": "https://upeu271.github.io/271-SW1-corp-sales/",
+  "repositorioCursoPrevio": "upeu271/271-LP2-corp-sales",
+  "duracionSesionHoras": 4,
+  "horasTeoria": 2,
+  "horasPractica": 2,
+  "minutosPorHora": 60,
+  "horasAutonomas": 2,
+  "minutosMeditacion": "3–5",
+  "ruta": [
+    { "bloque": "Meditación y reto de arranque", "peso": 15 },
+    { "bloque": "Teoría en corto + explicación interactiva", "peso": 60 },
+    { "bloque": "Taller guiado sobre el caso", "peso": 60 },
+    { "bloque": "Ahora tu proyecto", "peso": 50 },
+    { "bloque": "Dinámica de equipo", "peso": 25 },
+    { "bloque": "Retos por niveles", "peso": 15 },
+    { "bloque": "Autoevaluación y cierre", "peso": 15 }
+  ],
+  "rutaEvaluacion": [
+    { "bloque": "Meditación", "peso": 5 },
+    { "bloque": "Repaso integrador", "peso": 25 },
+    { "bloque": "Verificación del producto", "peso": 20 },
+    { "bloque": "Evaluación escrita o caso práctico", "peso": 70 },
+    { "bloque": "Exposiciones y sustentación", "peso": 100 },
+    { "bloque": "Retroalimentación y cierre", "peso": 20 }
+  ],
+  "evaluacion": [
+    { "unidad": 1, "producto": 20, "sesiones": 5 },
+    { "unidad": 2, "producto": 20, "sesiones": 5 },
+    { "unidad": 3, "producto": 30, "sesiones": 10 },
+    { "competencia": "Investigación e innovación", "peso": 10 }
+  ],
+  "notaMinima": 13,
+  "unidades": [
+    { "numero": 1, "nombre": "Cuerpo de Conocimiento de Ingeniería de Software", "producto": "Project Charter fundamentado en las áreas de SWEBOK" },
+    { "numero": 2, "nombre": "Metodología ágil Scrum", "producto": "Avance del proyecto gestionado con Scrum" },
+    { "numero": 3, "nombre": "Metodología ágil OpenUP", "producto": "Proyecto integrador sustentado (Scrum adaptado a OpenUP)" }
+  ],
+  "semanas": [
+    { "numero": 1, "unidad": 1, "fecha": "2027-03-15", "slug": "introduccion-swebok", "tema": "Introducción al curso y SWEBOK", "practica": "Lectura del SWEBOK y discusión", "autonoma": "Organización del grupo de trabajo", "evaluacion": false },
+    { "numero": 2, "unidad": 1, "fecha": "2027-03-22", "slug": "requerimientos-arquitectura-diseno", "tema": "SWEBOK: Requerimientos, Arquitectura y Diseño", "practica": "Matriz de requerimientos de un caso de estudio", "autonoma": "Determinar el problema a resolver", "evaluacion": false },
+    { "numero": 3, "unidad": 1, "fecha": "2027-03-29", "slug": "construccion-pruebas-configuracion", "tema": "SWEBOK: Construcción, Pruebas y Gestión de la Configuración", "practica": "Control de cambios (caso simulado en clase)", "autonoma": "Recolección de la información base (enunciado de trabajo)", "evaluacion": false },
+    { "numero": 4, "unidad": 1, "fecha": "2027-04-05", "slug": "operaciones-mantenimiento-charter", "tema": "SWEBOK: Operaciones y Mantenimiento · Project Charter", "practica": "Formulación de un proyecto (Project Charter)", "autonoma": "Elaborar el Project Charter del proyecto del semestre", "evaluacion": false },
+    { "numero": 5, "unidad": 1, "fecha": "2027-04-12", "slug": "evaluacion-unidad-1", "tema": "Evaluación de la Unidad I", "practica": "Examen teórico + exposición del Project Charter", "autonoma": "Levantamiento de observaciones", "evaluacion": true },
+    { "numero": 6, "unidad": 1, "fecha": "2027-04-19", "slug": "sustentacion-charter-scrum", "tema": "Sustentación del Project Charter: roles, artefactos y eventos Scrum", "practica": "Exponer y sustentar el Charter considerando roles, artefactos y eventos Scrum", "autonoma": "Subsanar observaciones", "evaluacion": true },
+    { "numero": 7, "unidad": 2, "fecha": "2027-04-26", "slug": "fundamentos-agiles", "tema": "Fundamentos ágiles: Scrum, Kanban y XP", "practica": "Diseño del proceso de desarrollo con Scrum", "autonoma": "Desarrollo del proyecto del semestre", "evaluacion": false },
+    { "numero": 8, "unidad": 2, "fecha": "2027-05-03", "slug": "scrum-roles-eventos", "tema": "Scrum: roles y eventos", "practica": "Desarrollo de historias de usuario", "autonoma": "Desarrollo del proyecto del semestre", "evaluacion": false },
+    { "numero": 9, "unidad": 2, "fecha": "2027-05-10", "slug": "scrum-artefactos", "tema": "Scrum: artefactos y herramientas", "practica": "Product Backlog y Sprint Backlog", "autonoma": "Desarrollo del proyecto del semestre", "evaluacion": false },
+    { "numero": 10, "unidad": 2, "fecha": "2027-05-17", "slug": "sprint-retrospectiva-metricas", "tema": "Scrum: sprints, retrospectiva y métricas", "practica": "Análisis de indicadores", "autonoma": "Desarrollo del proyecto del semestre", "evaluacion": false },
+    { "numero": 11, "unidad": 2, "fecha": "2027-05-24", "slug": "evaluacion-unidad-2", "tema": "Evaluación de la Unidad II", "practica": "Examen de caso práctico + exposición del avance con artefactos y evidencias Scrum", "autonoma": "Levantamiento de observaciones", "evaluacion": true },
+    { "numero": 12, "unidad": 3, "fecha": "2027-05-31", "slug": "ciclo-vida-openup", "tema": "Ciclo de vida OpenUP", "practica": "Diseño del proceso de desarrollo con OpenUP", "autonoma": "Desarrollo del proyecto del semestre", "evaluacion": false },
+    { "numero": 13, "unidad": 3, "fecha": "2027-06-07", "slug": "openup-fases-disciplinas", "tema": "OpenUP: fases y disciplinas", "practica": "Seguimiento y control con los formatos de gestión", "autonoma": "Desarrollo del proyecto del semestre", "evaluacion": false },
+    { "numero": 14, "unidad": 3, "fecha": "2027-06-14", "slug": "openup-roles-entregables", "tema": "OpenUP: roles y entregables", "practica": "Documento de arquitectura", "autonoma": "Desarrollo del proyecto del semestre", "evaluacion": false },
+    { "numero": 15, "unidad": 3, "fecha": "2027-06-21", "slug": "openup-tareas-iteraciones", "tema": "OpenUP: tareas e iteraciones", "practica": "Ejecución de los casos de prueba", "autonoma": "Desarrollo del proyecto del semestre", "evaluacion": false },
+    { "numero": 16, "unidad": 3, "fecha": "2027-06-28", "slug": "evaluacion-unidad-3-sustentacion", "tema": "Evaluación de la Unidad III y sustentación del proyecto integrador", "practica": "Evaluación práctica de un caso + sustentación con evidencias de Scrum y su adaptación a OpenUP", "autonoma": "Preparación de la sustentación y levantamiento de observaciones", "evaluacion": true }
+  ]
+}
