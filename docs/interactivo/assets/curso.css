@@ -206,7 +206,7 @@ pre {
 .puntos button[aria-current="step"] { background: var(--acento); color: var(--acento-texto); border-color: var(--acento); }
 
 /* ---------- Simulador ---------- */
-.campo { display: grid; gap: .3rem; margin-bottom: .9rem; }
+.campo { display: grid; gap: .3rem; margin-bottom: .9rem; grid-template-columns: minmax(0, 1fr); }
 .campo label, .campo legend { font-weight: 600; font-size: .92rem; }
 fieldset.campo { border: 0; padding: 0; margin: 0 0 .9rem; }
 select {
@@ -375,3 +375,9 @@ input[type="range"] { width: 100%; accent-color: var(--acento); }
 
 .oculto { display: none !important; }
 .pequeno { font-size: .85rem; color: var(--texto-suave); }
+
+/* Formularios que nunca desbordan en pantallas angostas */
+select, input, textarea { max-width: 100%; }
+fieldset { min-width: 0; }
+label { overflow-wrap: anywhere; }
+.rejilla-2 > *, .tarjeta { min-width: 0; }
