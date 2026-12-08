@@ -14,10 +14,12 @@ nav:
   - Inicio: index.md
   - Índice del curso: curso/README.md
   - Explicaciones interactivas: interactivo/index.html
-  - Plantillas:
-      - Todas las plantillas: plantillas/README.md
   - Fuentes verificadas: curso/fuentes.md
   # gen:nav
+  - Plantillas:
+      - Todas las plantillas: plantillas/README.md
+      - "Acta de constitución del equipo": plantillas/acta-equipo.md
+      - "Mapa de áreas SWEBOK aplicables": plantillas/mapa-swebok.md
   - "U1. Cuerpo de Conocimiento de Ingeniería de Software":
       - "S1 · Introducción al curso y SWEBOK": curso/sesiones/semana-01-introduccion-swebok.md
   - Meditaciones:

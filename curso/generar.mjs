@@ -251,6 +251,21 @@ if (existe('mkdocs.yml')) {
     lineas.push(`  - "U${u.numero}. ${u.nombre}":`);
     for (const s of items) lineas.push(`      - "S${s.numero} · ${s.tema.replace(/"/g, "'")}": curso/sesiones/${guia(s)}`);
   }
+  // Plantillas: todas las páginas .md de docs/plantillas (y subcarpetas), con el título de su primer encabezado.
+  const plantillas = [];
+  const buscar = (dir) => {
+    if (!existe(dir)) return;
+    for (const f of readdirSync(join(raiz, dir), { withFileTypes: true }).sort((a, b) => a.name.localeCompare(b.name))) {
+      if (f.isDirectory()) buscar(`${dir}/${f.name}`);
+      else if (f.name.endsWith('.md') && !(dir === 'docs/plantillas' && f.name === 'README.md')) {
+        const t = readFileSync(join(raiz, dir, f.name), 'utf8').match(/^#\s+(.+)$/m);
+        plantillas.push({ ruta: `${dir}/${f.name}`.replace(/^docs\//, ''), titulo: (t ? t[1] : f.name).replace(/^Plantilla · /, '') });
+      }
+    }
+  };
+  buscar('docs/plantillas');
+  lineas.unshift(...['  - Plantillas:', '      - Todas las plantillas: plantillas/README.md',
+    ...plantillas.map((x) => `      - "${x.titulo.replace(/"/g, "'")}": ${x.ruta}`)]);
   const meds = cal.semanas.filter((s) => meditacion(s));
   if (meds.length) {
     lineas.push('  - Meditaciones:');
