@@ -12,8 +12,8 @@ WI-10,HU-13 Alerta de stock mínimo,Historia,Product Backlog,Construcción,C2,De
 WI-11,HU-08 Productos más vendidos,Historia,Product Backlog,Construcción,C2,Developers,3 pts,Terminado
 WI-12,HU-11 Registrar al cliente en la venta,Historia,Product Backlog,Construcción,C2,Developers,5 pts,Terminado
 WI-13,HU-12 Ventas por cliente,Historia,Product Backlog,Construcción,C2,Developers,2 pts,Terminado
-WI-14,Documento de arquitectura (Architecture Notebook),Arquitectura,AM-04 y proceso OpenUP,Transición,T1,Carla,8 h,Por hacer
-WI-15,Plan de pruebas y casos de prueba,Pruebas,EDT 1.5.1,Transición,T1,Elena,8 h,Por hacer
+WI-14,Documento de arquitectura (Architecture Notebook),Arquitectura,AM-04 y proceso OpenUP,Transición,T1,Carla,8 h,Terminado
+WI-15,Plan de pruebas y casos de prueba,Pruebas,EDT 1.5.1,Transición,T1,Elena,8 h,En curso
 WI-16,Ejecución de casos de prueba y registro de defectos,Pruebas,EDT 1.5.2,Transición,T1,Elena y Diego,10 h,Por hacer
 WI-17,Corrección de defectos encontrados,Desarrollo,Disciplina Development,Transición,T1,Carla y Diego,6 h,Por hacer
 WI-18,Manual de usuario,Despliegue,EDT 1.6.2,Transición,T1,Elena,6 h,Por hacer
