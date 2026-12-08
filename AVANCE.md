@@ -5,18 +5,18 @@ Estado actualizado al terminar cada sesión de trabajo. Para retomar, empieza po
 | Sem | Rama | Guía | Interactiva | Meditación | Verificada | Publicada |
 |:---:|:---:|:---:|:---:|:---:|:---:|:---:|
 | 1 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
-| 2 | | | | | | |
-| 3 | | | | | | |
-| 4 | | | | | | |
-| 5 | | | | | | |
-| 6 | | | | | | |
-| 7 | | | | | | |
-| 8 | | | | | | |
-| 9 | | | | | | |
-| 10 | | | | | | |
-| 11 | | | | | | |
-| 12 | | | | | | |
-| 13 | | | | | | |
+| 2 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| 3 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| 4 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| 5 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| 6 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| 7 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| 8 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| 9 | ✅ | | | | | rama ✅ |
+| 10 | ✅ | | | | | rama ✅ |
+| 11 | ✅ | | | | | rama ✅ |
+| 12 | ✅ | | | | | rama ✅ |
+| 13 | ✅ | | | | | rama ✅ |
 | 14 | | | | | | |
 | 15 | | | | | | |
 | 16 | | | | | | |
@@ -27,5 +27,5 @@ Estado actualizado al terminar cada sesión de trabajo. Para retomar, empieza po
 - [x] `curso/calendario.json` y `curso/generar.mjs`
 - [x] Assets interactivos y portada `docs/interactivo/index.html`
 - [x] README, `docs/index.md`, `recorrido.svg`, fuentes verificadas
-- [ ] Plantillas de artefactos
-- [ ] Plantilla del informe APA 7 (.docx y .pdf)
+- [ ] Plantillas de artefactos (16 de ~24 publicadas)
+- [ ] Plantilla del informe APA 7: generador y .docx de la plantilla listos (sin publicar); PDF bloqueado por un diálogo de Word; falta el informe del caso

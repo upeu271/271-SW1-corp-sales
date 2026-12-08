@@ -18,6 +18,12 @@ Cada decisión indica **qué** se decidió, **por qué** y **cómo revertirla**.
 | D12 | APA 7: el **número de tabla o figura (negrita) y su título (cursiva) van encima**; la nota, debajo | apastyle.apa.org lo indica así; el encargo decía "título en cursiva debajo", entendido como debajo del número | Mover el título bajo la tabla en `herramientas/informe/generar_informe.py` |
 | D13 | Se agrega un *hook* de MkDocs (`overrides/hooks.py`) que pone `markdown="1"` a `<details>`, y la extensión `github-callouts` para `> [!NOTE]` | Que el mismo `.md` se vea igual en GitHub y en el sitio | Quitar `hooks` y `github-callouts` de `mkdocs.yml` |
 | D14 | Material for MkDocs anuncia fin de soporte el 05/05/2027 (sucesor: Zensical) | Aviso del propio paquete; las versiones quedan fijadas en `requirements.txt` | Evaluar la migración a Zensical antes del semestre 2027-2 |
+| D16 | Las guías y páginas de las semanas 2 a 8 las redactaron agentes en paralelo con un brief común (`brief-comun.md`), y cada entrega se revisó (build estricto, consola, 375 px, tema oscuro) antes de publicarla | Hacer 16 semanas en una noche | — |
+| D17 | Los errores del caso guía que encontraron los agentes **no se reescriben en las ramas anteriores**: se corrigen hacia adelante con una **auditoría de la configuración** en la semana 13 (AC-01 a AC-16), líneas base LB-01.3, LB-02 y LB-02.1, Charter v1.3 e historias v1.2 | Reescribir ramas publicadas exige `--force`; además, una auditoría real es material de clase | Editar `proyecto/06-openup/auditoria-configuracion.md` en `semana-13` |
+| D18 | El Sprint va de la Sprint Planning del lunes a la Sprint Retrospective del lunes siguiente (AC-12) | La Guía de Scrum dice que la Retrospective cierra el Sprint; la Review se hace en clase | — |
+| D19 | El informe APA 7 **no lleva el rótulo «Introducción»**: el título del trabajo se repite al inicio del texto y la introducción empieza debajo (sus apartados son de nivel 2) | Regla de APA 7 para trabajos de estudiantes; el encargo pedía la sección «Introducción» | Poner `inf.titulo("Introducción", 1)` en `generar_informe.py` |
+| D20 | Títulos de nivel 4 y 5 del informe con el **separador de estilo** de Word (marca de párrafo oculta), para que vayan en línea con el texto y sigan siendo estilos de título | APA 7 los pone en línea con el párrafo | — |
+| D21 | Las páginas interactivas no usan `window.confirm`; las de S2 y S4 sí lo usan (aceptable, pero se sustituirá si se revisan) | `confirm` bloquea las pruebas automáticas | — |
 | D15 | Mantenimiento y evolución del software: solo presentación conceptual en S4; sin artefactos, plantillas ni secciones del informe | Alcance del encargo | — |
 
 ## Pendientes (`PENDIENTE:`)
@@ -26,7 +32,15 @@ Cada decisión indica **qué** se decidió, **por qué** y **cómo revertirla**.
 |---|---|
 | `docs/curso/fuentes.md` | Confirmar los cambios de SWEBOK v4.0a (septiembre de 2025) en computer.org (bloquea consultas automáticas) |
 | `docs/curso/fuentes.md` | ISBN o DOI de SWEBOK v4.0 (no encontrado) |
+| `docs/curso/fuentes.md` | Estructura exacta del Charter y del enunciado del trabajo en la Guía PMBOK 8.ª ed. (texto de pago) |
+| Guía S2 | Lista de características de un buen requerimiento según ISO/IEC/IEEE 29148:2018 (norma de pago) |
+| Guía S5 | Ponderación examen/exposición dentro del 20 % de la Unidad I (no figura en el sílabo disponible) |
+| Guía S7 | Contrastar las prácticas primarias de XP (2.ª ed.) y la cita de los valores del Manifiesto con las fuentes |
+| Informe APA 7 | Exportar el PDF: Microsoft Word quedó esperando un diálogo (probablemente de permiso de acceso a archivos) que debe responder el usuario |
 
 ## Incidencias
 
-_Ninguna por ahora._
+| Fecha | Incidencia | Resolución |
+|---|---|---|
+| 2026-12-07 | El CI falló en `f0c8d03`: el generador no veía las ramas porque se ejecutó en un *worktree* | Se usa `git for-each-ref` (commit siguiente); `main` vuelve a pasar |
+| 2026-12-07 | Microsoft Word no responde a AppleScript (un diálogo abierto) | PDF pendiente; se reintentará al final |
