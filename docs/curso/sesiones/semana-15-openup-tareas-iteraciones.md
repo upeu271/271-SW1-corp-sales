@@ -1,9 +1,25 @@
 # Semana 15 · OpenUP: tareas e iteraciones
 
 <!-- gen:encabezado -->
+| Unidad | Semana | Fechas | Rama de inicio | Rama de llegada | Tiempo total |
+|---|:---:|---|---|---|---|
+| 3. Metodología ágil OpenUP | 15 de 16 | 21/06–27/06/2027 | [`semana-14`](https://github.com/upeu271/271-SW1-corp-sales/tree/semana-14) | [`semana-15`](https://github.com/upeu271/271-SW1-corp-sales/tree/semana-15) | 4 h académicas (2 h teoría + 2 h práctica) + 2 h autónomas |
 <!-- /gen:encabezado -->
 
 <!-- gen:meditacion -->
+## 🙏 Meditación (3–5 min) · Prueba a tus siervos diez días
+
+**Lectura:** Daniel 1:8-16
+
+**Idea central del pasaje:** Daniel pide al jefe de los eunucos una prueba de diez días con legumbres y agua, y propone comparar el resultado con el de los demás jóvenes. Al terminar el plazo, la evidencia habla por sí sola.
+
+Daniel no pidió que le creyeran: propuso una prueba con un plazo definido, una condición clara y un criterio de comparación observable. Eso es, casi palabra por palabra, un caso de prueba: precondiciones, pasos, resultado esperado y resultado obtenido. Ejecutar casos de prueba es la forma en que un equipo deja de decir «creo que funciona» y empieza a decir «lo verificamos y esta es la evidencia». También es un acto de humildad: aceptar de antemano que el resultado puede contradecirte. Si una prueba falla, no es una derrota; es información valiosa que llegó a tiempo. La integridad de Daniel no estuvo solo en su decisión, sino en someterla a una prueba honesta y aceptar lo que mostrara. Esa misma honestidad es la que hace confiable a un informe de pruebas.
+
+**Para dialogar:** ¿Qué afirmación sobre tu proyecto has dado por cierta sin someterla a una prueba?
+
+**Aplicación práctica:** Para cada caso de prueba de tu equipo, escribe el resultado esperado **antes** de ejecutarlo, y registra el obtenido tal como salió.
+
+<sub>Esta meditación forma parte de las [16 meditaciones del curso](../../meditaciones.md).</sub>
 <!-- /gen:meditacion -->
 
 ## 🎯 Meta de hoy
@@ -39,6 +55,15 @@ Lee este caso (hipotético) y discútelo en grupos de tres durante **8 minutos**
 ## 🗺️ Ruta de la sesión
 
 <!-- gen:ruta -->
+| Bloque | Duración | Reloj |
+|---|:---:|:---:|
+| Meditación y reto de arranque | 15 min | 0:00 – 0:15 |
+| Teoría en corto + explicación interactiva | 60 min | 0:15 – 1:15 |
+| Taller guiado sobre el caso | 60 min | 1:15 – 2:15 |
+| Ahora tu proyecto | 50 min | 2:15 – 3:05 |
+| Dinámica de equipo | 25 min | 3:05 – 3:30 |
+| Retos por niveles | 15 min | 3:30 – 3:45 |
+| Autoevaluación y cierre | 15 min | 3:45 – 4:00 |
 <!-- /gen:ruta -->
 
 ## 📚 Teoría en corto
@@ -124,6 +149,9 @@ La **prioridad**, en cambio, la decide quien gestiona: cuándo se corrige. Un de
 Fuentes y terminología: [fuentes verificadas del curso](../fuentes.md).
 
 <!-- gen:enlaces -->
+> [!TIP]
+> **Explicación interactiva de la semana 15:** [ábrela en GitHub Pages](https://upeu271.github.io/271-SW1-corp-sales/interactivo/semana-15/)
+> o, si clonaste el repositorio, con doble clic en [`docs/interactivo/semana-15/index.html`](../../interactivo/semana-15/index.html).
 <!-- /gen:enlaces -->
 
 ## 🛠️ Taller guiado: el caso guía

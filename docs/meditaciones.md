@@ -24,6 +24,7 @@ idea central del pasaje, reflexión breve, una pregunta para dialogar y una apli
 | 11 | 24/05–30/05/2027 | Evaluación de la Unidad II | [No nos cansemos de hacer el bien](curso/meditaciones/semana-11.md) | Gálatas 6:9 |
 | 12 | 31/05–06/06/2027 | Ciclo de vida OpenUP | [Todo tiene su tiempo](curso/meditaciones/semana-12.md) | Eclesiastés 3:1-8 |
 | 13 | 07/06–13/06/2027 | OpenUP: fases y disciplinas | [Nehemías recorre los muros](curso/meditaciones/semana-13.md) | Nehemías 2:11-18 |
+| 15 | 21/06–27/06/2027 | OpenUP: tareas e iteraciones | [Prueba a tus siervos diez días](curso/meditaciones/semana-15.md) | Daniel 1:8-16 |
 | 16 | 28/06–04/07/2027 | Evaluación de la Unidad III y sustentación del proyecto integrador | [Un espíritu superior](curso/meditaciones/semana-16.md) | Daniel 6:3-4 |
 
 > [!TIP]
