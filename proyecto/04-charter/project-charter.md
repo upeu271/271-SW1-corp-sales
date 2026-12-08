@@ -1,0 +1,134 @@
+# Project Charter · Sistema de Ventas del Minimarket El Puente
+
+| Campo | Valor |
+|---|---|
+| Proyecto | Sistema de Ventas del Minimarket El Puente |
+| Patrocinadora | Rosa, gerente y propietaria |
+| Equipo | Equipo Puente (Ana, Bruno, Carla, Diego, Elena) |
+| Fecha | 09/04/2027 (semana 4) |
+| Versión | 1.0 |
+| Base | [Enunciado del trabajo](../02-requerimientos/enunciado-trabajo.md) · Línea base LB-01.1 |
+
+## 1. Propósito y justificación
+
+El minimarket registra sus ventas a mano y no conoce su stock real. El proyecto existe para que **cada venta quede registrada con sus productos, el stock se actualice al instante
+y la gerente decida sus compras con datos**, antes de abrir dos cajas más en 2028. Justificación económica: el cierre de caja de 40 minutos diarios equivale a unas
+**20 horas al mes** de trabajo de la supervisora, y las roturas de stock generan ventas perdidas que hoy no se miden.
+
+## 2. Problema
+
+Registrar las ventas a mano y sin control de stock provoca errores de cálculo en caja, cierres que no cuadran, productos agotados sin aviso y compras decididas sin datos
+(detalle en el [problema de negocio](../02-requerimientos/problema.md)).
+
+## 3. Objetivos
+
+**Objetivo general:** implementar un sistema web de ventas que registre las ventas con descuento automático de stock, controle el acceso por roles y entregue reportes de ventas, al 28/06/2027.
+
+| ID | Objetivo específico (SMART) | Indicador y meta | Necesidad | Requerimientos |
+|---|---|---|---|---|
+| OE-1 | Reducir el tiempo de registro de una venta | Venta de 6 productos en **≤ 1 min** (hoy 3 min 40 s) | N-01 | RF-03, RF-04, RNF-03, RNF-04, RNF-06 |
+| OE-2 | Mantener el stock actualizado en tiempo real | **0** ventas registradas con stock insuficiente | N-02 | RF-02, RF-05, RF-06, RNF-05 |
+| OE-3 | Entregar información para decidir compras | Reporte diario y de más vendidos en **≤ 5 s** | N-03 | RF-07, RF-08, RF-11, RF-12 |
+| OE-4 | Controlar las operaciones sensibles por rol | **100 %** de anulaciones con usuario y motivo registrados | N-04 | RF-06, RF-09, RF-10, RNF-01, RNF-02, RNF-07 |
+| OE-5 | Ordenar el catálogo de productos | **350** productos cargados con categoría, precio y stock | N-05 | RF-01, RF-02 |
+
+## 4. Alcance
+
+| Dentro del alcance | Fuera del alcance |
+|---|---|
+| Catálogo de categorías y productos | Facturación electrónica ante la SUNAT |
+| Venta cabecera–detalle con descuento de stock y cliente opcional | Compras a proveedores y cuentas por pagar |
+| Anulación controlada de ventas | Venta en línea |
+| Reportes de ventas por fecha, por producto y por cliente | Mantenimiento y evolución después de la entrega |
+| Inicio de sesión y permisos por rol (ADMIN, SUPERVISOR, VENDEDOR) | Integración con balanzas o lectores de código de barras |
+| Manual de usuario, capacitación e instalación | |
+
+Requerimientos de alto nivel: los **12 RF y 7 RNF** de la línea base LB-01.1 ([matriz](../02-requerimientos/matriz-requerimientos.md)).
+
+## 5. Entregables y EDT
+
+La [EDT](edt.md) descompone el proyecto en 6 entregables principales y 16 paquetes de trabajo: gestión del proyecto, requerimientos, arquitectura y diseño,
+sistema construido (4 módulos), pruebas y entrega.
+
+## 6. Hitos
+
+| Hito | Fecha | Criterio |
+|---|---|---|
+| H1 · Charter aprobado | 12/04/2027 | Firma de la patrocinadora (evaluación de la Unidad 1) |
+| H2 · Charter sustentado con el marco Scrum | 19/04/2027 | Roles, artefactos y eventos definidos |
+| H3 · Product Backlog listo | 10/05/2027 | Historias priorizadas y estimadas |
+| H4 · Sprint 1 cerrado | 17/05/2027 | Incremento revisado en la Sprint Review |
+| H5 · Avance Scrum evaluado | 24/05/2027 | Evaluación de la Unidad 2 |
+| H6 · Arquitectura estabilizada | 14/06/2027 | Documento de arquitectura aprobado |
+| H7 · Pruebas ejecutadas | 21/06/2027 | Todos los casos *Must* aprobados |
+| H8 · Entrega y sustentación | 28/06/2027 | Acta de aceptación e informe final |
+
+## 7. Equipo
+
+| Integrante | Responsabilidad en el proyecto | Dedicación |
+|---|---|:---:|
+| Ana | Enlace con la patrocinadora; requerimientos | 6 h/semana |
+| Bruno | Coordinación, cronograma y seguimiento | 6 h/semana |
+| Carla | Gestión de la configuración y arquitectura | 6 h/semana |
+| Diego | Diseño, diagramas y prototipos | 6 h/semana |
+| Elena | Pruebas, documentación y formato APA | 6 h/semana |
+
+> Los roles de Scrum (Product Owner, Scrum Master y Developers) se definen en la versión 1.2 del Charter (semana 6).
+
+## 8. Interesados
+
+| Interesado | Interés | Estrategia |
+|---|---|---|
+| Rosa, gerente (patrocinadora) | Control del negocio, reportes | Reunión semanal; aprueba cambios y entregables |
+| Supervisora de turno | Cierre de caja y anulaciones | Valida los reportes y la anulación |
+| Vendedores (4) | Rapidez en caja | Pruebas de usabilidad (RNF-04) y capacitación |
+| Docente del curso | Aplicación de SWEBOK, Scrum y OpenUP | Evaluaciones de unidad |
+
+## 9. Estimación y presupuesto referencial
+
+Estimación por **juicio de expertos** del equipo sobre la EDT: 5 integrantes × 6 h/semana × 13 semanas (S4 a S16) = **390 horas-persona**.
+
+| Concepto | Cálculo | Monto (S/) |
+|---|---|---:|
+| Horas del equipo (costo referencial de practicante) | 390 h × S/ 15 | 5 850.00 |
+| Servidor en la nube (4 meses) | 4 × S/ 60 | 240.00 |
+| Capacitación (material impreso) | Global | 50.00 |
+| **Subtotal** | | **6 140.00** |
+| Reserva de contingencia (10 %) | | 614.00 |
+| **Total referencial** | | **6 754.00** |
+
+> Montos ficticios con fines académicos. El equipo no cobra por el proyecto; el presupuesto muestra a la patrocinadora el valor del trabajo.
+
+## 10. Riesgos principales
+
+Del [registro de riesgos](riesgos.csv) (probabilidad × impacto, escala 1 a 5; Alto ≥ 12):
+
+| ID | Riesgo | P | I | Puntaje | Respuesta |
+|---|---|:---:|:---:|:---:|---|
+| R-05 | Conexión a internet inestable en el minimarket | 3 | 5 | **15** | Verificar en S7; plan B en red local |
+| R-01 | Patrocinadora no disponible para validar | 3 | 4 | **12** | Reunión fija los jueves |
+| R-02 | Cambios de alcance frecuentes | 4 | 3 | **12** | Control de cambios |
+| R-07 | Carga académica de fin de ciclo | 4 | 3 | **12** | Adelantar arquitectura y pruebas |
+
+## 11. Supuestos y restricciones
+
+Los del [enunciado del trabajo](../02-requerimientos/enunciado-trabajo.md#5-supuestos-y-restricciones): una computadora por caja con internet, lista de productos antes de la semana 7,
+fin del proyecto el 28/06/2027, 6 h semanales por integrante y sin presupuesto para licencias.
+
+## 12. Después de la entrega
+
+La **operación** diaria del sistema la asume el minimarket con el manual de usuario. El **mantenimiento** y la evolución del sistema
+quedan fuera del alcance de este proyecto: si la patrocinadora los necesita, se formularán como un proyecto nuevo.
+
+## 13. Criterios de éxito
+
+1. Los cinco objetivos específicos alcanzan su meta, medida en la semana 16.
+2. Todos los requerimientos *Must* de la línea base vigente pasan sus casos de prueba.
+3. La patrocinadora firma el acta de aceptación.
+
+## 14. Aprobación
+
+| Nombre | Rol | Firma | Fecha |
+|---|---|:---:|---|
+| Rosa | Patrocinadora | Pendiente (evaluación del 12/04/2027) | |
+| Bruno | Coordinador del equipo | ✔ | 09/04/2027 |
