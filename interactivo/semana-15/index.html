@@ -1,0 +1,857 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Semana 15 · OpenUP: tareas e iteraciones · SW1 Sistema de Ventas</title>
+  <meta name="description" content="Recorre el ciclo de vida de la iteración de Transición del Equipo Puente, reparte sus elementos de trabajo respetando capacidad y dependencias, y ejecuta los 19 casos de prueba reales registrando defectos.">
+  <link rel="stylesheet" href="../assets/curso.css">
+  <style>
+    /* ---- Recorrido ---- */
+    .diagrama .etiqueta-flecha { fill: var(--texto-suave); font-family: var(--fuente); font-size: 11px; }
+    .diagrama .zona { fill: none; stroke: var(--borde); stroke-width: 1.5; stroke-dasharray: 6 5; }
+    .diagrama .zona-texto { fill: var(--texto-suave); font-family: var(--fuente); font-size: 11px; font-weight: 700; }
+    .diagrama .flecha.ida.activa { stroke: var(--acento); }
+    /* ---- Planificador ---- */
+    .planificador { display: grid; gap: .75rem; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    @media (max-width: 900px) { .planificador { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 520px) { .planificador { grid-template-columns: minmax(0, 1fr); } }
+    .planificador .columna { min-width: 0; }
+    .planificador .columna.sobre { border-color: var(--acento); box-shadow: 0 0 0 2px var(--acento-suave); }
+    .planificador .columna .medidor { margin: .2rem 0 .35rem; }
+    .planificador .horas { font-variant-numeric: tabular-nums; font-size: .85rem; color: var(--texto-suave); }
+    .wi { cursor: grab; }
+    .wi.arrastrando { opacity: .5; }
+    .wi .cabeza { display: flex; justify-content: space-between; gap: .4rem; align-items: baseline; }
+    .wi .cabeza strong { font-size: .85rem; }
+    .wi .meta { font-size: .78rem; color: var(--texto-suave); display: block; }
+    .wi.mal { border-color: var(--error); background: var(--error-suave); }
+    .wi select { min-height: 30px; font-size: .8rem; padding: .1rem .3rem; margin-top: .3rem; width: 100%; }
+    .reglas { list-style: none; padding: 0; margin: 0; display: grid; gap: .35rem; }
+    .reglas li { display: flex; gap: .5rem; align-items: flex-start; font-size: .92rem; }
+    .reglas .icono { min-width: 1.4rem; }
+    .fila-botones { display: flex; flex-wrap: wrap; gap: .4rem; align-items: center; margin: .75rem 0; }
+    /* ---- Ejecutor ---- */
+    .ejecutor { display: grid; gap: 1rem; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); }
+    @media (max-width: 820px) { .ejecutor { grid-template-columns: minmax(0, 1fr); } }
+    .lista-casos { display: grid; gap: .3rem; max-height: 560px; overflow-y: auto; padding-right: .2rem; }
+    .lista-casos button {
+      text-align: left; font: inherit; font-size: .85rem; padding: .35rem .55rem; min-height: 40px;
+      border: 1px solid var(--borde); border-radius: 8px; background: var(--superficie); color: var(--texto); cursor: pointer;
+      display: flex; gap: .4rem; align-items: center; justify-content: space-between;
+    }
+    .lista-casos button[aria-current="true"] { border-color: var(--acento); background: var(--acento-suave); }
+    .lista-casos button .t { min-width: 0; overflow-wrap: anywhere; }
+    .lista-casos button.inactivo { opacity: .55; }
+    .ficha { display: grid; gap: .25rem; grid-template-columns: minmax(0, 9rem) minmax(0, 1fr); font-size: .92rem; margin: .5rem 0; }
+    .ficha dt { font-weight: 700; color: var(--texto-suave); }
+    .ficha dd { margin: 0; }
+    @media (max-width: 520px) { .ficha { grid-template-columns: minmax(0, 1fr); } .ficha dd { margin-bottom: .35rem; } }
+    .observado { border: 2px dashed var(--aviso); background: var(--aviso-suave); border-radius: 8px; padding: .6rem .8rem; margin: .5rem 0; }
+    .observado strong { display: block; font-size: .8rem; text-transform: uppercase; letter-spacing: .04em; }
+    .formulario-defecto { border: 1px solid var(--error); border-radius: 8px; padding: .75rem; margin-top: .5rem; }
+    .cobertura { display: flex; flex-wrap: wrap; gap: .3rem; margin: .4rem 0; }
+    .resumen-num { display: grid; gap: .5rem; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); margin: .5rem 0; }
+    .resumen-num div { background: var(--superficie-2); border-radius: 8px; padding: .5rem; text-align: center; }
+    .resumen-num b { display: block; font-size: 1.3rem; font-variant-numeric: tabular-nums; }
+    .resumen-num span { font-size: .8rem; color: var(--texto-suave); }
+    .regresion { display: grid; gap: .3rem; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); margin: .5rem 0; }
+    .regresion label { display: flex; gap: .35rem; align-items: center; font-size: .88rem; border: 1px solid var(--borde); border-radius: 8px; padding: .3rem .5rem; }
+    .regresion input { accent-color: var(--acento); }
+  </style>
+</head>
+<body>
+  <a class="saltar" href="#principal">Saltar al contenido</a>
+
+  <header class="barra">
+    <div class="contenedor">
+      <a class="marca" href="../index.html">SW1 · <span>Sistema de Ventas</span></a>
+      <a class="boton chico" data-enlace="guia" href="#">📘 Guía</a>
+      <button class="boton chico" type="button" data-accion="tema" aria-pressed="false">🌙 Oscuro</button>
+    </div>
+  </header>
+
+  <main id="principal" class="contenedor">
+    <div class="portada">
+      <span class="etiqueta">Unidad 3 · Semana 15 · <span data-dato="fecha"></span></span>
+      <h1>OpenUP: tareas e iteraciones</h1>
+      <p>Recorre la iteración de Transición T1 del Equipo Puente: cómo se planifica, se gestiona en micro-incrementos y se evalúa, y qué hace el Tester en cada tarea de pruebas. Después reparte los elementos de trabajo WI-14 a WI-22 en sus tres semanas y ejecuta los 19 casos de prueba reales: decide si pasan, registra los defectos y comprueba los criterios de salida.</p>
+      <div class="acciones">
+        <a class="boton primario" data-enlace="guia" href="#">Abrir la guía paso a paso</a>
+        <a class="boton" data-enlace="rama" href="#">Ver los artefactos de la rama <code>semana-15</code></a>
+      </div>
+    </div>
+
+    <!-- ===================== 1. Recorrido ===================== -->
+    <section id="recorrido" aria-labelledby="t-recorrido">
+      <h2 id="t-recorrido">1. La iteración T1, de su plan a su evaluación</h2>
+      <p class="bajada">Nueve pasos con los datos reales de la rama <code>semana-15</code>: plan de iteración, plan y casos de prueba, registro de defectos, reporte de ejecución y entrega. Avanza con los botones o con las flechas ← →.</p>
+
+      <div class="tarjeta" data-recorrido tabindex="0" aria-label="Recorrido paso a paso; usa las flechas izquierda y derecha">
+        <div class="diagrama-marco" role="region" aria-label="Diagrama del ciclo de la iteración (desliza horizontalmente en pantallas pequeñas)" tabindex="0">
+          <svg class="diagrama" viewBox="0 0 900 290" role="img" aria-labelledby="svg-titulo svg-desc">
+            <title id="svg-titulo">Ciclo de vida de la iteración T1 y tareas de pruebas y despliegue</title>
+            <desc id="svg-desc">Fila superior, de izquierda a derecha: planificar la iteración, gestionar la iteración, crear casos de prueba, implementar las pruebas y ejecutar las pruebas. Desde ejecutar, una flecha baja a corregir defectos y otra vuelve a ejecutar (re-ejecución). Fila inferior, de derecha a izquierda: criterios de salida, despliegue y evaluar resultados, que devuelve lecciones al siguiente plan. Un recuadro punteado agrupa las tres tareas de la disciplina de pruebas.</desc>
+            <defs>
+              <marker id="punta" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                <path d="M0 0 L10 5 L0 10 z" style="fill:var(--texto-suave)"></path>
+              </marker>
+            </defs>
+            <rect class="zona" x="296" y="30" width="458" height="104" rx="14"></rect>
+            <text class="zona-texto" x="310" y="46">Disciplina Test · rol Tester (Elena)</text>
+            <g data-flechas></g>
+            <g data-nodos></g>
+            <g class="paquete" data-paquete>
+              <circle r="15" data-paquete-circulo></circle>
+              <text y="4" data-paquete-texto>T1</text>
+            </g>
+          </svg>
+        </div>
+
+        <div class="paso-panel" aria-live="polite">
+          <h3><span class="numero" data-paso-numero></span><span data-paso-titulo></span></h3>
+          <div data-paso-cuerpo></div>
+        </div>
+
+        <div class="controles-paso">
+          <button class="boton" type="button" data-paso="anterior">← Anterior</button>
+          <div class="puntos" data-paso-puntos aria-label="Ir a un paso"></div>
+          <button class="boton primario" type="button" data-paso="siguiente">Siguiente →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 2. Planificador ===================== -->
+    <section id="planificador" aria-labelledby="t-plan">
+      <h2 id="t-plan">2. Simulador A · Planificador de la iteración T1</h2>
+      <p class="bajada">Arrastra cada elemento de trabajo (o usa su lista «Mover a») a una semana de la iteración. La capacidad es de <strong>20 h por semana</strong> (5 personas × 4 h; 60 h en total). Respeta las dependencias: el plan de pruebas antes de ejecutar, las pruebas antes de la corrección, la instalación antes de la capacitación y el informe al final. Tu reparto se guarda en este navegador.</p>
+
+      <div class="tarjeta">
+        <div class="planificador" data-tablero></div>
+        <div class="fila-botones">
+          <button class="boton" type="button" data-plan="real">Cargar el plan real del Equipo Puente</button>
+          <button class="boton" type="button" data-plan="vaciar">Devolver todo a «Sin asignar»</button>
+          <button class="boton" type="button" data-plan="pista">Dame una pista</button>
+        </div>
+        <div class="rejilla-2">
+          <div>
+            <h3>Reglas del plan</h3>
+            <ul class="reglas" data-reglas aria-live="polite"></ul>
+          </div>
+          <div>
+            <h3>Lectura del Project Manager</h3>
+            <div data-plan-veredicto aria-live="polite"></div>
+            <p class="pequeno">Datos: <code>plan-iteracion-t1.md</code> y <code>lista-elementos-trabajo.csv</code> (rama <code>semana-15</code>). El límite semanal de 20 h es la capacidad total del plan (60 h) repartida en sus 3 semanas.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 3. Ejecutor ===================== -->
+    <section id="ejecutor" aria-labelledby="t-ejec">
+      <h2 id="t-ejec">3. Simulador B · Ejecutor de los 19 casos de prueba</h2>
+      <p class="bajada">Eres Elena el 21/06/2027. Para cada caso lee el <strong>resultado esperado</strong> y lo <strong>observado</strong>, y decide si pasó o falló. Si falla, registra el defecto con una descripción y una severidad del plan. Al terminar, corrige (WI-17) y re-ejecuta. Los casos y el resultado de cada ejecución son los reales; el texto de «Lo observado» es una recreación del curso a partir de esos resultados.</p>
+
+      <div class="tarjeta">
+        <div class="estado aviso" data-fase aria-live="polite"></div>
+        <div class="ejecutor">
+          <div>
+            <h3>Casos</h3>
+            <div class="lista-casos" data-lista-casos role="group" aria-label="Casos de prueba"></div>
+          </div>
+          <div data-panel-caso aria-live="polite"></div>
+        </div>
+        <hr style="border:0;border-top:1px solid var(--borde);margin:1.25rem 0">
+        <div data-resumen aria-live="polite"></div>
+        <div class="fila-botones" data-acciones-ejec></div>
+      </div>
+    </section>
+
+    <!-- ===================== 4. Quiz ===================== -->
+    <section id="quiz" aria-labelledby="t-quiz">
+      <h2 id="t-quiz">4. Mini-quiz</h2>
+      <p class="bajada">La retroalimentación es inmediata. Tu mejor puntaje se guarda en este navegador y aparece en la portada del curso.</p>
+      <div class="tarjeta" data-quiz>
+        <div data-quiz-preguntas></div>
+        <p class="puntaje" data-quiz-puntaje aria-live="polite"></p>
+        <button class="boton" type="button" data-quiz-reiniciar>Reintentar</button>
+      </div>
+    </section>
+
+    <nav class="nav-semanas" data-nav-semanas aria-label="Otras semanas"></nav>
+  </main>
+
+  <footer>
+    <div class="contenedor">
+      Ingeniería de Software I · UPeU · Fuentes: OpenUP 1.5.1.5 (Eclipse Process Framework): tareas <em>Plan Iteration</em>, <em>Manage Iteration</em>, <em>Assess Results</em>, <em>Create Test Cases</em>, <em>Implement Tests</em> y <em>Run Tests</em>, y concepto de micro-incremento; International Organization for Standardization (2022). <em>ISO/IEC/IEEE 29119-1:2022 Software testing — Part 1: General concepts</em>. Datos del caso: rama <code>semana-15</code> (plan de iteración T1, lista de elementos de trabajo, plan, casos, registro de defectos y reporte de ejecución). Las observaciones del ejecutor son una recreación didáctica.
+    </div>
+  </footer>
+
+  <script src="../assets/calendario.js"></script>
+  <script src="../assets/curso.js"></script>
+  <script>
+  (function () {
+    'use strict';
+    var SEMANA = 15;
+    var el = Curso.el;
+    var esc = Curso.escapar;
+    Curso.navegacion(SEMANA);
+
+    var svgNS = 'http://www.w3.org/2000/svg';
+    function s(tag, at, texto) {
+      var n = document.createElementNS(svgNS, tag);
+      Object.keys(at || {}).forEach(function (k) { n.setAttribute(k, at[k]); });
+      if (texto !== undefined) n.textContent = texto;
+      return n;
+    }
+
+    // =====================================================================
+    // 1. Recorrido
+    // =====================================================================
+    var NODOS = [
+      { id: 'plan', x: 85, y: 85, t: 'Plan Iteration', s: 'plan T1 · 07/06' },
+      { id: 'gest', x: 225, y: 85, t: 'Manage Iteration', s: 'micro-incrementos' },
+      { id: 'crear', x: 370, y: 85, t: 'Create Test Cases', s: 'CP-01 a CP-19' },
+      { id: 'impl', x: 525, y: 85, t: 'Implement Tests', s: 'datos y ambiente' },
+      { id: 'ejec', x: 680, y: 85, t: 'Run Tests', s: '21/06 y 24/06' },
+      { id: 'corr', x: 830, y: 85, t: 'Corregir', s: 'WI-17 · DF-01, DF-02' },
+      { id: 'sal', x: 830, y: 220, t: 'Criterios de salida', s: 'reporte de ejecución' },
+      { id: 'desp', x: 600, y: 220, t: 'Despliegue', s: 'manuales · instalación' },
+      { id: 'eval', x: 300, y: 220, t: 'Assess Results', s: 'cierre de T1' }
+    ];
+    var gN = document.querySelector('[data-nodos]'), gF = document.querySelector('[data-flechas]');
+    var W = 62, H = 27;
+    function flecha(d, clave, etiqueta, ex, ey) {
+      gF.appendChild(s('path', { class: 'flecha ida', 'data-f': clave, d: d, 'marker-end': 'url(#punta)' }));
+      if (etiqueta) gF.appendChild(s('text', { class: 'etiqueta-flecha', x: ex, y: ey, 'text-anchor': 'middle' }, etiqueta));
+    }
+    flecha('M' + (85 + W) + ' 85 H' + (225 - W - 2), 'gest');
+    flecha('M205 ' + (85 - H) + ' C 205 12, 245 12, 245 ' + (85 - H - 2), 'gest', 'horas a días', 225, 18);
+    flecha('M' + (225 + W) + ' 85 H' + (370 - W - 2), 'crear');
+    flecha('M' + (370 + W) + ' 85 H' + (525 - W - 2), 'impl');
+    flecha('M' + (525 + W) + ' 85 H' + (680 - W - 2), 'ejec');
+    flecha('M' + (680 + W) + ' 78 H' + (830 - W - 2), 'corr', 'defectos', 755, 70);
+    flecha('M' + (830 - W) + ' 100 C 780 125, 760 125, ' + (680 + W - 10) + ' ' + (85 + H), 'ejec2', 're-ejecutar', 760, 140);
+    flecha('M830 ' + (85 + H) + ' V' + (220 - H - 2), 'sal');
+    flecha('M' + (830 - W) + ' 220 H' + (600 + W + 2), 'desp');
+    flecha('M' + (600 - W) + ' 220 H' + (300 + W + 2), 'eval');
+    flecha('M' + (300 - W) + ' 220 C 120 220, 85 200, 85 ' + (85 + H + 2), 'lecc', 'lecciones al siguiente plan', 150, 262);
+
+    var nodosSvg = {};
+    NODOS.forEach(function (n) {
+      var g = s('g', { class: 'nodo', 'data-n': n.id });
+      g.appendChild(s('rect', { x: n.x - W, y: n.y - H, width: W * 2, height: H * 2, rx: 8 }));
+      g.appendChild(s('text', { x: n.x, y: n.y - 2 }, n.t));
+      g.appendChild(s('text', { x: n.x, y: n.y + 14, class: 'sub' }, n.s));
+      gN.appendChild(g); nodosSvg[n.id] = g;
+    });
+
+    var PASOS = [
+      { titulo: 'Plan Iteration: el plan de T1', nodo: 'plan', f: [], txt: 'T1',
+        html: '<p>El 07/06/2027, Bruno (<strong>Project Manager</strong>) escribió el plan de la iteración de Transición T1: del 07/06 al 27/06, <strong>capacidad de 60 h</strong> (3 semanas × 5 personas × 4 h) y <strong>58 h</strong> comprometidas en WI-14 a WI-22.</p><p>Cuatro criterios de evaluación: 100 % de los requerimientos <em>Must</em> con al menos un caso, 0 defectos críticos abiertos, 3 de 3 vendedores capacitados y acta firmada antes del 28/06.</p><p class="pequeno">Tarea de OpenUP: <em>Plan Iteration</em>. Producto: <em>Iteration Plan</em>.</p>' },
+      { titulo: 'Manage Iteration: micro-incrementos', nodo: 'gest', f: ['gest'], txt: 'WI',
+        html: '<p>Dentro de la iteración, el trabajo avanza en <strong>micro-incrementos</strong>: resultados de unas horas a unos pocos días de una o pocas personas, seguidos como elementos de trabajo. En T1 van de 1 h (WI-22) a 12 h (WI-21).</p><p>El Project Manager actualiza la lista de elementos de trabajo: en la semana 15, WI-15 a WI-20 pasan a <span class="chip ok">Terminado</span>, WI-21 a <span class="chip aviso">En curso</span> y WI-22 sigue <span class="chip">Por hacer</span>.</p><p class="pequeno">Tarea: <em>Manage Iteration</em>. Producto: <em>Work Items List</em>.</p>' },
+      { titulo: 'Create Test Cases: 19 casos trazados', nodo: 'crear', f: ['gest', 'crear'], txt: 'CP',
+        html: '<p>Del 14 al 18/06, Elena (<strong>Tester</strong>) y Diego diseñaron <strong>19 casos</strong>, uno o más por requerimiento, a partir de cada <strong>criterio de aceptación</strong>. Ejemplo: CP-05 nace de RF-05 («con stock 2 y una venta de 3 unidades, la venta se rechaza y el stock sigue en 2»).</p><p>La matriz pasa a la <strong>v1.4</strong> (línea base LB-01.4) con la columna <em>Caso de prueba</em>. Al diseñar CP-15 se corrigió el criterio de RF-11, que mencionaba un comprobante diferido por la SC-003.</p><p class="pequeno">Producto: <em>Test Case</em>. Archivos: <code>plan-pruebas.md</code>, <code>casos-prueba.csv</code>.</p>' },
+      { titulo: 'Implement Tests: pasos, datos y ambiente', nodo: 'impl', f: ['gest', 'crear', 'impl'], txt: 'TS',
+        html: '<p>Cada fila del CSV tiene <strong>precondición, pasos y datos</strong>: es el guion que otra persona puede repetir. El ambiente es un mini PC con la misma configuración del servidor del minimarket (DA-05), <strong>40 productos y 3 usuarios</strong>, uno por rol, y <strong>sin datos reales de clientes</strong>.</p><p>Trucos para que la prueba sea económica: en CP-10 la expiración de la sesión se configura en 1 minuto solo para la prueba; en CP-04 cinco navegadores simulan las cinco cajas.</p><p class="pequeno">Producto: <em>Test Script</em>.</p>' },
+      { titulo: 'Run Tests: 17 de 19 el 21/06', nodo: 'ejec', f: ['gest', 'crear', 'impl', 'ejec'], txt: '17/19',
+        html: '<p>Primera ejecución completa el 21/06: <strong>17 pasan, 2 fallan</strong> (CP-08 y CP-12) y se registran <strong>3 defectos</strong>:</p><ul><li><span class="chip error">Alta</span> DF-02 (CP-08): el reporte por rango omite las ventas del último día.</li><li><span class="chip aviso">Media</span> DF-01 (CP-12): en la tableta, la tabla del reporte obliga a desplazarse horizontalmente.</li><li><span class="chip">Baja</span> DF-03 (exploratoria): la lista de alertas no se actualiza hasta recargar.</li></ul><p>Con DF-02 abierto, el criterio de salida <strong>no</strong> se cumple.</p><p class="pequeno">Producto: <em>Test Log</em> (columna de ejecución + <code>registro-defectos.csv</code>).</p>' },
+      { titulo: 'Corregir y re-ejecutar (regresión)', nodo: 'corr', f: ['gest', 'crear', 'impl', 'ejec', 'corr', 'ejec2'], txt: 'WI-17',
+        html: '<p>El 22 y 23/06, Carla y Diego corrigen (WI-17): DF-02 tomaba la fecha final a las 00:00 en lugar de todo el día; DF-01 tenía una tabla de ancho fijo. DF-03 no se corrige: Rosa lo <strong>acepta</strong> el 24/06 y se documenta en el manual.</p><p>El 24/06 se re-ejecutan los dos casos fallidos y, como la corrección de DF-02 tocó el módulo de ventas, también CP-04 y CP-05: es la <strong>prueba de regresión</strong>. Resultado acumulado: <strong>19 de 19</strong>.</p>' },
+      { titulo: 'Criterios de salida: ¿terminamos de probar?', nodo: 'sal', f: ['gest', 'crear', 'impl', 'ejec', 'corr', 'ejec2', 'sal'], txt: '12/12',
+        html: '<p>El reporte de ejecución del 24/06 verifica cada criterio del plan de pruebas:</p><ul><li>✅ 100 % de los requerimientos <em>Must</em> con un caso que pasa: <strong>12 de 12</strong> (8 RF y 4 RNF).</li><li>✅ 0 defectos críticos o altos abiertos: DF-02 cerrado el 23/06.</li><li>✅ DF-03 (Baja) abierto, pero aceptado por Rosa.</li></ul><p>Conclusión: el sistema puede pasar a la instalación y la capacitación.</p>' },
+      { titulo: 'Despliegue: instalar, capacitar, documentar', nodo: 'desp', f: ['gest', 'crear', 'impl', 'ejec', 'corr', 'ejec2', 'sal', 'desp'], txt: 'DEP',
+        html: '<p>El 25/06, Carla instala (WI-20): 4 de 4 contenedores activos, acceso desde las 2 PC de caja y la tableta, restauración del respaldo en 8 min y una venta sin internet (riesgo R-05). <strong>Después</strong>, Ana capacita (WI-19): 15 min por persona y una tarea práctica cronometrada.</p><p>Elena entrega el <strong>manual de usuario</strong> por rol y tarea (WI-18), con la nota de DF-03; Carla, el <strong>manual técnico</strong>: requisitos, instalación, respaldo y ambientes.</p>' },
+      { titulo: 'Assess Results: cerrar la iteración', nodo: 'eval', f: ['gest', 'crear', 'impl', 'ejec', 'corr', 'ejec2', 'sal', 'desp', 'eval', 'lecc'], txt: 'PR',
+        html: '<p>Al cierre de T1, el Project Manager compara los <strong>criterios del plan de iteración</strong> con los resultados y decide si se alcanza el hito <em>Product Release</em>. Quedan WI-21 (informe final y acta de aceptación, <span class="chip aviso">En curso</span>) y WI-22 (horas por persona).</p><p>Pregunta para esa evaluación: el criterio dice «3 de 3 vendedores capacitados». ¿Cuántos vendedores aparecen en el registro de capacitación?</p><p class="pequeno">La evaluación de T1 y la sustentación son el tema de la próxima semana.</p>' }
+    ];
+
+    var paquete = document.querySelector('[data-paquete]');
+    var circulo = document.querySelector('[data-paquete-circulo]');
+    var textoP = document.querySelector('[data-paquete-texto]');
+    circulo.style.fill = 'var(--acento)';
+    textoP.style.fill = 'var(--acento-texto)';
+    var POS = {};
+    NODOS.forEach(function (n) { POS[n.id] = n; });
+    Curso.recorrido(document.querySelector('[data-recorrido]'), {
+      semana: SEMANA,
+      pasos: PASOS,
+      alMostrar: function (i, paso) {
+        var visitados = {};
+        PASOS.slice(0, i + 1).forEach(function (p) { visitados[p.nodo] = true; });
+        Object.keys(nodosSvg).forEach(function (k) {
+          nodosSvg[k].classList.toggle('activo', k === paso.nodo);
+          nodosSvg[k].classList.toggle('visitado', !!visitados[k] && k !== paso.nodo);
+        });
+        gF.querySelectorAll('[data-f]').forEach(function (f) { f.classList.toggle('activa', paso.f.indexOf(f.getAttribute('data-f')) >= 0); });
+        var n = POS[paso.nodo];
+        paquete.setAttribute('transform', 'translate(' + (n.x + W - 8) + ',' + (n.y - H - 2) + ')');
+        paquete.style.transform = 'translate(' + (n.x + W - 8) + 'px,' + (n.y - H - 2) + 'px)';
+        textoP.textContent = paso.txt;
+      }
+    });
+
+    // =====================================================================
+    // 2. Planificador de la iteración T1
+    // =====================================================================
+    var CAP = 20;
+    var SEMANAS = [
+      { id: 'S14', t: 'S14 · 14–20/06' },
+      { id: 'S15', t: 'S15 · 21–27/06' },
+      { id: 'S16', t: 'S16 · 28/06' }
+    ];
+    var ORDEN = { S14: 1, S15: 2, S16: 3 };
+    var WIS = [
+      { id: 'WI-14', t: 'Documento de arquitectura', r: 'Carla', h: 8, tipo: 'Arquitectura' },
+      { id: 'WI-15', t: 'Plan de pruebas y casos de prueba', r: 'Elena', h: 8, tipo: 'Pruebas' },
+      { id: 'WI-16', t: 'Ejecución de casos y registro de defectos', r: 'Elena y Diego', h: 10, tipo: 'Pruebas' },
+      { id: 'WI-17', t: 'Corrección de defectos encontrados', r: 'Carla y Diego', h: 6, tipo: 'Desarrollo' },
+      { id: 'WI-18', t: 'Manual de usuario', r: 'Elena', h: 6, tipo: 'Despliegue' },
+      { id: 'WI-19', t: 'Capacitación de vendedores (15 min c/u)', r: 'Ana', h: 3, tipo: 'Despliegue' },
+      { id: 'WI-20', t: 'Instalación en el minimarket', r: 'Carla', h: 4, tipo: 'Despliegue' },
+      { id: 'WI-21', t: 'Informe final APA 7 y acta de aceptación', r: 'Bruno y Elena', h: 12, tipo: 'Gestión' },
+      { id: 'WI-22', t: 'Distribución de horas por persona (OB-07)', r: 'Bruno', h: 1, tipo: 'Gestión' }
+    ];
+    var REAL = { 'WI-14': 'S14', 'WI-15': 'S14', 'WI-16': 'S15', 'WI-17': 'S15', 'WI-18': 'S15', 'WI-19': 'S15', 'WI-20': 'S15', 'WI-21': 'S16', 'WI-22': 'S16' };
+    var DEPS = [
+      { antes: 'WI-15', despues: 'WI-16', txt: 'WI-15 (plan y casos) antes o en la misma semana que WI-16 (ejecución)' },
+      { antes: 'WI-16', despues: 'WI-17', txt: 'WI-16 (pruebas) antes o en la misma semana que WI-17 (corrección)' },
+      { antes: 'WI-20', despues: 'WI-19', txt: 'WI-20 (instalación) antes o en la misma semana que WI-19 (capacitación)' }
+    ];
+    var asign = Curso.almacen.leer('s15-plan', null);
+    if (!asign || typeof asign !== 'object') asign = {};
+    WIS.forEach(function (w) { if (!ORDEN[asign[w.id]]) asign[w.id] = null; });
+    function guardarPlan() { Curso.almacen.guardar('s15-plan', asign); }
+
+    var tablero = document.querySelector('[data-tablero]');
+    var arrastrado = null;
+    function horas(sem) { return WIS.reduce(function (a, w) { return a + (asign[w.id] === sem ? w.h : 0); }, 0); }
+
+    function evaluarPlan() {
+      var reglas = [], malos = {};
+      var sinAsignar = WIS.filter(function (w) { return !asign[w.id]; });
+      reglas.push({ ok: sinAsignar.length === 0, pend: false, txt: sinAsignar.length ? 'Faltan ' + sinAsignar.length + ' elementos por asignar (' + sinAsignar.map(function (w) { return w.id; }).join(', ') + ')' : 'Los 9 elementos están asignados (58 h de 60 h)' });
+      SEMANAS.forEach(function (sm) {
+        var hh = horas(sm.id);
+        reglas.push({ ok: hh <= CAP, txt: sm.id + ': ' + hh + ' h de ' + CAP + ' h' + (hh > CAP ? ' · sobrecarga de ' + (hh - CAP) + ' h' : '') });
+        if (hh > CAP) WIS.forEach(function (w) { if (asign[w.id] === sm.id) malos[w.id] = true; });
+      });
+      DEPS.forEach(function (d) {
+        var a = asign[d.antes], b = asign[d.despues];
+        if (!a || !b) { reglas.push({ pend: true, txt: d.txt }); return; }
+        var ok = ORDEN[a] <= ORDEN[b];
+        if (!ok) { malos[d.antes] = true; malos[d.despues] = true; }
+        reglas.push({ ok: ok, txt: d.txt + (ok ? '' : ' · ahora ' + d.despues + ' va en ' + b + ' y ' + d.antes + ' en ' + a) });
+      });
+      var w21 = asign['WI-21'];
+      if (!w21) reglas.push({ pend: true, txt: 'WI-21 (informe y acta) al final, en S16' });
+      else {
+        var ok21 = w21 === 'S16';
+        if (!ok21) malos['WI-21'] = true;
+        reglas.push({ ok: ok21, txt: 'WI-21 (informe y acta) al final, en S16' + (ok21 ? '' : ' · ahora está en ' + w21) });
+      }
+      return { reglas: reglas, malos: malos, completo: sinAsignar.length === 0 };
+    }
+
+    function moverA(id, sem) {
+      asign[id] = sem || null;
+      guardarPlan();
+      dibujarPlan(id);
+    }
+
+    function tarjetaWI(w, malo) {
+      var sel = el('select', { 'aria-label': 'Mover ' + w.id + ' a' });
+      [{ v: '', t: 'Sin asignar' }].concat(SEMANAS.map(function (x) { return { v: x.id, t: x.id }; })).forEach(function (o) {
+        var op = el('option', { value: o.v, texto: 'Mover a: ' + o.t });
+        if ((asign[w.id] || '') === o.v) op.selected = true;
+        sel.appendChild(op);
+      });
+      sel.addEventListener('change', function () { moverA(w.id, sel.value); });
+      var t = el('div', { class: 'tarjetita wi' + (malo ? ' mal' : ''), draggable: 'true', 'data-id': w.id }, [
+        el('div', { class: 'cabeza' }, [el('strong', { texto: w.id }), el('span', { class: 'chip', texto: w.h + ' h' })]),
+        el('span', { texto: w.t }),
+        el('span', { class: 'meta', texto: w.r + ' · ' + w.tipo }),
+        sel
+      ]);
+      t.addEventListener('dragstart', function (e) {
+        arrastrado = w.id; t.classList.add('arrastrando');
+        try { e.dataTransfer.setData('text/plain', w.id); e.dataTransfer.effectAllowed = 'move'; } catch (x) { /* nada */ }
+      });
+      t.addEventListener('dragend', function () { t.classList.remove('arrastrando'); arrastrado = null; });
+      return t;
+    }
+
+    function columna(id, titulo, cap) {
+      var hh = id ? horas(id) : 0;
+      var col = el('div', { class: 'columna' + (id && hh > cap ? ' excedida' : ''), 'data-sem': id || '' });
+      var h3 = el('h3', {}, [el('span', { texto: titulo })]);
+      if (id) h3.appendChild(el('span', { class: 'chip' + (hh > cap ? ' error' : hh === cap ? ' aviso' : ' ok'), texto: hh + '/' + cap + ' h' }));
+      col.appendChild(h3);
+      if (id) {
+        var med = el('div', { class: 'medidor' + (hh > cap ? ' excede' : ''), role: 'meter', 'aria-valuemin': '0', 'aria-valuemax': String(cap), 'aria-valuenow': String(hh), 'aria-label': 'Carga de ' + id });
+        med.appendChild(el('span', { style: 'width:' + Math.min(100, Math.round(hh / cap * 100)) + '%' }));
+        col.appendChild(med);
+      } else {
+        col.appendChild(el('p', { class: 'horas', texto: 'Arrastra desde aquí' }));
+      }
+      col.addEventListener('dragover', function (e) { e.preventDefault(); col.classList.add('sobre'); });
+      col.addEventListener('dragleave', function () { col.classList.remove('sobre'); });
+      col.addEventListener('drop', function (e) {
+        e.preventDefault(); col.classList.remove('sobre');
+        var wid = arrastrado;
+        try { wid = e.dataTransfer.getData('text/plain') || wid; } catch (x) { /* nada */ }
+        if (wid) moverA(wid, id);
+      });
+      return col;
+    }
+
+    var ulReglas = document.querySelector('[data-reglas]');
+    var veredicto = document.querySelector('[data-plan-veredicto]');
+    function dibujarPlan(foco) {
+      var ev = evaluarPlan();
+      tablero.innerHTML = '';
+      var cols = [columna(null, 'Sin asignar', 0)].concat(SEMANAS.map(function (sm) { return columna(sm.id, sm.t, CAP); }));
+      WIS.forEach(function (w) {
+        var idx = asign[w.id] ? SEMANAS.map(function (x) { return x.id; }).indexOf(asign[w.id]) + 1 : 0;
+        cols[idx].appendChild(tarjetaWI(w, !!ev.malos[w.id]));
+      });
+      cols.forEach(function (c) { tablero.appendChild(c); });
+      if (foco) {
+        var f = tablero.querySelector('[data-id="' + foco + '"] select');
+        if (f) f.focus();
+      }
+      ulReglas.innerHTML = '';
+      ev.reglas.forEach(function (r) {
+        ulReglas.appendChild(el('li', {}, [el('span', { class: 'icono', 'aria-hidden': 'true', texto: r.pend ? '⏳' : r.ok ? '✅' : '❌' }), el('span', { texto: (r.pend ? 'Pendiente: ' : r.ok ? '' : 'No cumple: ') + r.txt })]));
+      });
+      var todoOk = ev.completo && ev.reglas.every(function (r) { return r.ok; });
+      var esReal = WIS.every(function (w) { return asign[w.id] === REAL[w.id]; });
+      var html;
+      if (esReal) {
+        html = '<div class="estado aviso"><span class="icono">⚠️</span><div><strong>Este es el plan real del Equipo Puente.</strong>Cumple todas las dependencias y el total (58 h de 60 h) cabe en la iteración, pero S15 carga <strong>29 h</strong>: 9 h por encima de lo que el equipo puede dar en una semana. El plan solo controlaba la capacidad <em>total</em>. ¿Puedes repartirlo mejor sin romper una dependencia?</div></div>';
+      } else if (todoOk) {
+        html = '<div class="estado ok"><span class="icono">✅</span><div><strong>Plan viable.</strong>Ninguna semana supera 20 h y se respetan las dependencias. Ahora piensa como Project Manager: ¿qué riesgo introduce tu reparto? (Por ejemplo, si adelantas la instalación a S14, se instala un sistema que todavía no pasó las pruebas; si dejas el manual para S16, la capacitación de S15 se hace sin manual).</div></div>';
+      } else if (!ev.completo) {
+        html = '<div class="estado aviso"><span class="icono">🧩</span><div><strong>Sigue repartiendo.</strong>Asigna los ' + WIS.length + ' elementos. Total de la iteración: 58 h de 60 h, así que la holgura es de solo 2 h.</div></div>';
+      } else {
+        html = '<div class="estado error"><span class="icono">❌</span><div><strong>El plan no es viable todavía.</strong>Revisa las reglas marcadas con ❌; las tarjetas en rojo son las que participan en el problema.</div></div>';
+      }
+      veredicto.innerHTML = html;
+    }
+
+    document.querySelector('[data-plan="real"]').addEventListener('click', function () {
+      Object.keys(REAL).forEach(function (k) { asign[k] = REAL[k]; }); guardarPlan(); dibujarPlan();
+    });
+    var vaciarArmado = false;
+    var bVaciar = document.querySelector('[data-plan="vaciar"]');
+    bVaciar.addEventListener('click', function () {
+      if (!vaciarArmado) {
+        vaciarArmado = true; bVaciar.textContent = 'Pulsa otra vez para confirmar';
+        setTimeout(function () { vaciarArmado = false; bVaciar.textContent = 'Devolver todo a «Sin asignar»'; }, 4000);
+        return;
+      }
+      vaciarArmado = false; bVaciar.textContent = 'Devolver todo a «Sin asignar»';
+      WIS.forEach(function (w) { asign[w.id] = null; }); guardarPlan(); dibujarPlan();
+    });
+    var nPista = 0;
+    var PISTAS = [
+      'S16 tiene 13 h comprometidas (WI-21 y WI-22): le quedan 7 h libres. ¿Qué elemento de S15 podría ir ahí sin romper ninguna dependencia?',
+      'S14 tiene 16 h (WI-14 y WI-15): le quedan 4 h. ¿Hay algún elemento de 4 h o menos que no dependa de las pruebas?',
+      'Un reparto viable: S14 = WI-14, WI-15, WI-20 (20 h) · S15 = WI-16, WI-17, WI-19 (19 h) · S16 = WI-18, WI-21, WI-22 (19 h). No es el único, y tiene costos: ¿cuáles?'
+    ];
+    document.querySelector('[data-plan="pista"]').addEventListener('click', function () {
+      veredicto.innerHTML = '<div class="estado aviso"><span class="icono">💡</span><div><strong>Pista ' + (nPista + 1) + ' de ' + PISTAS.length + '</strong>' + esc(PISTAS[nPista]) + '</div></div>';
+      nPista = (nPista + 1) % PISTAS.length;
+    });
+    dibujarPlan();
+
+    // =====================================================================
+    // 3. Ejecutor de casos de prueba
+    // =====================================================================
+    // Casos reales (casos-prueba.csv, rama semana-15). obs1/obs2: recreación didáctica de lo observado.
+    var CASOS = [
+      { id: 'CP-01', t: 'No eliminar categoría con productos', req: 'RF-01', nivel: 'Sistema', pre: 'Categoría "Lácteos" con 3 productos', pasos: '1) Ir a Categorías 2) Eliminar "Lácteos"', datos: 'Lácteos', esp: 'El sistema impide eliminar y explica que tiene productos', real: 'Pasó',
+        obs1: 'Aparece el mensaje «No se puede eliminar: la categoría tiene productos». "Lácteos" sigue en la lista con sus 3 productos.' },
+      { id: 'CP-02', t: 'Rechazar precio negativo', req: 'RF-02', nivel: 'Sistema', pre: 'Sesión de ADMIN', pasos: '1) Nuevo producto 2) Precio -5 3) Guardar', datos: 'Arroz 1 kg; precio -5', esp: 'Mensaje "El precio debe ser mayor que 0" y no se guarda', real: 'Pasó',
+        obs1: 'Aparece «El precio debe ser mayor que 0». "Arroz 1 kg" no figura en el catálogo.' },
+      { id: 'CP-03', t: 'Buscar por nombre', req: 'RF-03', nivel: 'Sistema', pre: 'Catálogo de prueba cargado', pasos: '1) Nueva venta 2) Escribir "lec"', datos: 'lec', esp: 'Aparecen "Leche entera 1 L" y "Leche evaporada 400 g"', real: 'Pasó',
+        obs1: 'Al escribir «lec», la lista muestra "Leche entera 1 L" y "Leche evaporada 400 g".' },
+      { id: 'CP-04', t: 'Total de la venta y tiempo de respuesta', req: 'RF-04; RNF-03', nivel: 'Sistema', pre: '5 usuarios en 5 navegadores', pasos: '1) Cada uno registra 10 ventas de 2 productos 2) Medir el tiempo de confirmación', datos: '2 × Leche entera 1 L + 1 × Pan de molde', esp: 'Total S/ 17.10 y 95 % de confirmaciones en 2 s o menos', real: 'Pasó',
+        obs1: 'El total mostrado es S/ 17.10. De las 50 confirmaciones, 48 tardaron 2 s o menos (96 %); 2 tardaron más de 2 s.',
+        obs2: 'El total sigue en S/ 17.10 y los tiempos vuelven a cumplir el criterio (el reporte real registra «Pasó» en la regresión).' },
+      { id: 'CP-05', t: 'Rechazar venta sin stock suficiente', req: 'RF-05', nivel: 'Sistema', pre: 'Yogur 1 L con stock 2', pasos: '1) Vender 3 unidades', datos: '3 unidades', esp: 'Venta rechazada y stock sigue en 2', real: 'Pasó',
+        obs1: 'El sistema indica que "Yogur 1 L" no tiene stock suficiente y no confirma la venta. El stock sigue en 2.',
+        obs2: 'Igual que en la primera ejecución: venta rechazada y stock en 2.' },
+      { id: 'CP-06', t: 'Venta atómica ante un fallo', req: 'RNF-05', nivel: 'Integración', pre: 'Base de pruebas con falla simulada en el descuento', pasos: '1) Registrar una venta 2) Forzar la falla', datos: 'Falla simulada', esp: 'La venta no queda registrada y el stock no cambia', real: 'Pasó',
+        obs1: 'Al forzar la falla aparece un error. La venta no figura en el historial y el stock de los productos no cambió.' },
+      { id: 'CP-07', t: 'Anular venta por rol', req: 'RF-06', nivel: 'Sistema', pre: 'Venta registrada; usuarios SUPERVISOR y VENDEDOR', pasos: '1) Como VENDEDOR buscar la opción Anular 2) Como SUPERVISOR anular con motivo', datos: 'Motivo: cliente desistió', esp: 'El vendedor no ve la opción; la supervisora anula y el stock se devuelve', real: 'Pasó',
+        obs1: 'El VENDEDOR no ve «Anular». La SUPERVISORA anula con el motivo «cliente desistió» y el stock de los productos vuelve a su valor anterior.' },
+      { id: 'CP-08', t: 'Ventas por rango excluyen anuladas', req: 'RF-07', nivel: 'Sistema', pre: '3 ventas el 21/06 (una anulada) y 2 el 22/06', pasos: '1) Reporte del 21/06 al 22/06', datos: '21/06–22/06', esp: 'Total de 4 ventas sin la anulada', real: 'Falló', df: 'DF-02', sev: 'Alta',
+        obs1: 'El reporte del 21/06 al 22/06 muestra 2 ventas: las del 21/06, sin la anulada. Las 2 ventas del 22/06 no aparecen.',
+        obs2: 'El reporte del 21/06 al 22/06 muestra 4 ventas, sin la anulada.' },
+      { id: 'CP-09', t: 'Contraseñas no legibles', req: 'RNF-01', nivel: 'Sistema', pre: '3 usuarios creados', pasos: '1) Revisar la tabla USUARIO en la base de pruebas', datos: '—', esp: 'Ninguna contraseña aparece en texto plano', real: 'Pasó',
+        obs1: 'En la tabla USUARIO, la columna de contraseña de los 3 usuarios contiene cadenas ilegibles (hash).' },
+      { id: 'CP-10', t: 'Sesión expira a los 30 min', req: 'RNF-02', nivel: 'Sistema', pre: 'Sesión iniciada; expiración configurada en 1 min solo para la prueba', pasos: '1) Esperar el tiempo 2) Hacer una acción', datos: '—', esp: 'El sistema pide iniciar sesión otra vez', real: 'Pasó',
+        obs1: 'Pasado el minuto, al pulsar «Nueva venta» el sistema muestra la pantalla de ingreso.' },
+      { id: 'CP-11', t: 'Credenciales incorrectas y cierre de sesión', req: 'RF-09', nivel: 'Sistema', pre: 'Usuario "vendedor1" activo', pasos: '1) Ingresar con contraseña incorrecta 2) Ingresar bien y cerrar sesión', datos: '—', esp: 'Mensaje genérico; tras cerrar sesión vuelve al ingreso', real: 'Pasó',
+        obs1: 'Con la contraseña incorrecta aparece «Usuario o contraseña incorrectos». Al cerrar sesión, vuelve a la pantalla de ingreso.' },
+      { id: 'CP-12', t: 'Uso en los tres dispositivos', req: 'RNF-06', nivel: 'Sistema', pre: 'PC de caja y tableta', pasos: '1) Abrir venta y reportes en cada dispositivo', datos: '—', esp: 'Sin desplazamiento horizontal', real: 'Falló', df: 'DF-01', sev: 'Media',
+        obs1: 'En la PC de caja, venta y reportes se ven completos. En la tableta, la venta se ve bien, pero la tabla del reporte de ventas obliga a desplazarse horizontalmente.',
+        obs2: 'En la tableta, las columnas de la tabla del reporte se apilan; no hay desplazamiento horizontal en ningún dispositivo.' },
+      { id: 'CP-13', t: 'Datos de clientes protegidos', req: 'RNF-07', nivel: 'Sistema', pre: 'Sin sesión iniciada', pasos: '1) Llamar a la consulta de clientes sin token', datos: '—', esp: 'Respuesta 401 sin datos', real: 'Pasó',
+        obs1: 'La consulta responde 401 y la respuesta no contiene datos de clientes.' },
+      { id: 'CP-14', t: 'Vendedor sin opciones restringidas', req: 'RF-10', nivel: 'Sistema', pre: 'Sesión de VENDEDOR', pasos: '1) Revisar el menú y la ficha de producto', datos: '—', esp: 'No ve Anular ventas ni Editar precio', real: 'Pasó',
+        obs1: 'El menú del VENDEDOR no tiene «Anular ventas» y en la ficha de producto no aparece «Editar precio».' },
+      { id: 'CP-15', t: 'Venta con y sin cliente', req: 'RF-11', nivel: 'Aceptación', pre: 'Cliente con RUC registrado', pasos: '1) Venta sin cliente 2) Venta eligiendo al cliente', datos: 'RUC de prueba 20000000001', esp: 'La primera se registra sin pedir datos; la segunda muestra nombre y RUC', real: 'Pasó',
+        obs1: 'La venta sin cliente se registra sin pedir datos. La venta con el RUC 20000000001 muestra el nombre y el RUC del cliente.' },
+      { id: 'CP-16', t: 'Productos más vendidos', req: 'RF-08', nivel: 'Sistema', pre: 'Ventas de prueba de la semana', pasos: '1) Abrir el reporte', datos: '—', esp: 'Lista ordenada de mayor a menor cantidad', real: 'Pasó',
+        obs1: 'El reporte lista los productos de mayor a menor cantidad vendida.' },
+      { id: 'CP-17', t: 'Ventas por cliente', req: 'RF-12', nivel: 'Sistema', pre: 'Cliente con 3 ventas (una anulada)', pasos: '1) Consultar sus ventas del mes', datos: '—', esp: 'Total sin la venta anulada', real: 'Pasó',
+        obs1: 'La consulta muestra las 3 ventas, con la anulada marcada; el total del mes suma solo las 2 no anuladas.' },
+      { id: 'CP-18', t: 'Alerta de stock mínimo', req: 'RF-13', nivel: 'Sistema', pre: 'Aceite vegetal 1 L: mínimo 5, stock 6', pasos: '1) Vender 1 unidad 2) Abrir alertas', datos: '1 unidad', esp: 'El producto aparece en la lista de alertas', real: 'Pasó',
+        obs1: 'Tras vender 1 unidad (stock 5), al abrir «Alertas de stock mínimo» aparece "Aceite vegetal 1 L".' },
+      { id: 'CP-19', t: 'Usabilidad con un vendedor nuevo', req: 'RNF-04', nivel: 'Aceptación', pre: 'Vendedor que no usó el sistema', pasos: '1) Registrar una venta de 3 productos sin ayuda', datos: '—', esp: '2 minutos o menos', real: 'Pasó',
+        obs1: 'El vendedor nuevo registra la venta de 3 productos sin ayuda en 1 min 35 s.' }
+    ];
+    var EXPLORATORIO = {
+      obs: 'Mientras ejecutabas los casos, dejaste abierta la pantalla «Alertas de stock mínimo». Después de varias ventas, la lista no mostraba los productos que ya habían llegado a su mínimo; aparecieron recién al recargar la página.',
+      real: 'DF-03 · Baja · «La lista de alertas de stock mínimo no se actualiza hasta recargar la página». Rosa lo aceptó el 24/06 y se documentó en el manual de usuario.'
+    };
+    var DEF_REAL = {
+      'CP-08': { id: 'DF-02', sev: 'Alta', d: 'El reporte por rango omite las ventas del último día después de las 00:00', causa: 'El filtro comparaba la fecha final a las 00:00 en lugar de incluir todo el día' },
+      'CP-12': { id: 'DF-01', sev: 'Media', d: 'En la tableta la tabla del reporte de ventas obliga a desplazarse horizontalmente', causa: 'La tabla tenía ancho fijo' }
+    };
+    var MUST = [
+      { r: 'RF-01', c: 'CP-01' }, { r: 'RF-02', c: 'CP-02' }, { r: 'RF-03', c: 'CP-03' }, { r: 'RF-04', c: 'CP-04' },
+      { r: 'RF-05', c: 'CP-05' }, { r: 'RF-07', c: 'CP-08' }, { r: 'RF-09', c: 'CP-11' }, { r: 'RF-10', c: 'CP-14' },
+      { r: 'RNF-01', c: 'CP-09' }, { r: 'RNF-03', c: 'CP-04' }, { r: 'RNF-05', c: 'CP-06' }, { r: 'RNF-07', c: 'CP-13' }
+    ];
+    var REGRESION_REAL = ['CP-04', 'CP-05', 'CP-08', 'CP-12'];
+    var SEVS = ['Crítica', 'Alta', 'Media', 'Baja'];
+    var POR_ID = {};
+    CASOS.forEach(function (c) { POR_ID[c.id] = c; });
+
+    function estadoInicial() {
+      return { fase: 1, r1: {}, r2: {}, defectos: [], exp: null, corregido: false, rerun: [], sel: 'CP-01' };
+    }
+    var E = Curso.almacen.leer('s15-ejecutor', null);
+    if (!E || typeof E !== 'object' || !E.r1) E = estadoInicial();
+    function guardarE() { Curso.almacen.guardar('s15-ejecutor', E); }
+
+    var lista = document.querySelector('[data-lista-casos]');
+    var panel = document.querySelector('[data-panel-caso]');
+    var resumen = document.querySelector('[data-resumen]');
+    var acciones = document.querySelector('[data-acciones-ejec]');
+    var faseBox = document.querySelector('[data-fase]');
+
+    function defectoDe(cid) { return E.defectos.filter(function (d) { return d.caso === cid; })[0]; }
+    // ¿El sistema ya tiene corregido el defecto real de este caso? Solo si se registró y se corrigió.
+    function arreglado(cid) { var d = defectoDe(cid); return !!(DEF_REAL[cid] && d && d.estado === 'Cerrado'); }
+    function observado(c) {
+      if (E.fase === 2 && E.rerun.indexOf(c.id) >= 0) {
+        if (c.real === 'Falló') return arreglado(c.id) ? c.obs2 : c.obs1 + (defectoDe(c.id) ? ' (El defecto quedó sin corregir).' : ' (Sin un defecto registrado, nadie lo corrigió).');
+        return c.obs2 || c.obs1;
+      }
+      return c.obs1;
+    }
+    function resultadoActual(cid) {
+      if (E.r2[cid]) return E.r2[cid];
+      return E.r1[cid] || null;
+    }
+    function enEjecucion(cid) { return E.fase === 1 || (E.fase === 2 && E.rerun.indexOf(cid) >= 0); }
+    function veredictoFase(cid) { return E.fase === 2 ? E.r2[cid] : E.r1[cid]; }
+
+    function chipRes(r) {
+      if (!r) return el('span', { class: 'chip', texto: 'Por ejecutar' });
+      return el('span', { class: 'chip ' + (r === 'Pasó' ? 'ok' : 'error'), texto: r });
+    }
+
+    function dibujarLista() {
+      lista.innerHTML = '';
+      CASOS.forEach(function (c) {
+        var activo = enEjecucion(c.id);
+        var r = activo ? veredictoFase(c.id) : resultadoActual(c.id);
+        var b = el('button', { type: 'button', class: activo ? '' : 'inactivo', 'aria-current': E.sel === c.id ? 'true' : 'false' }, [
+          el('span', { class: 't', texto: c.id + ' · ' + c.t }), chipRes(r)
+        ]);
+        b.addEventListener('click', function () { E.sel = c.id; guardarE(); dibujarTodo(); panel.focus(); });
+        lista.appendChild(b);
+      });
+      var be = el('button', { type: 'button', 'aria-current': E.sel === 'EXP' ? 'true' : 'false', class: E.fase === 1 ? '' : 'inactivo' }, [
+        el('span', { class: 't', texto: '🔎 Hallazgo exploratorio' }),
+        el('span', { class: 'chip' + (E.exp ? ' acento' : ''), texto: E.exp ? 'Revisado' : 'Por revisar' })
+      ]);
+      be.addEventListener('click', function () { E.sel = 'EXP'; guardarE(); dibujarTodo(); });
+      lista.appendChild(be);
+    }
+
+    function retroCaso(c, mio) {
+      var d = defectoDe(c.id);
+      if (E.fase === 2) {
+        if (mio === 'Pasó' && c.real === 'Falló' && !arreglado(c.id)) return '<div class="estado error"><span class="icono">❌</span><div><strong>Revisa lo observado.</strong>' + (defectoDe(c.id) ? 'El defecto quedó abierto (¿le diste severidad Baja?), así que no se corrigió' : 'El defecto no se registró en la primera ejecución, así que no se corrigió') + ': el caso sigue fallando.</div></div>';
+        if (mio === 'Pasó') return '<div class="estado ok"><span class="icono">✅</span><div><strong>Coincide con el Equipo Puente.</strong>El 24/06 este caso pasó.</div></div>';
+        return '<div class="estado aviso"><span class="icono">⚠️</span><div><strong>Sigue fallando.</strong>' + (c.real === 'Falló' && !arreglado(c.id) ? 'Correcto: el defecto no se corrigió, así que el caso sigue fallando.' : 'En el caso real, este caso pasó el 24/06. Compara de nuevo lo observado con el resultado esperado.') + '</div></div>';
+      }
+      if (mio === c.real && mio === 'Pasó') return '<div class="estado ok"><span class="icono">✅</span><div><strong>Coincide con el Equipo Puente.</strong>El 21/06 este caso pasó' + (c.id === 'CP-04' ? ': 96 % cumple el criterio de 95 %.' : c.id === 'CP-19' ? ': 1 min 35 s está dentro de los 2 minutos.' : '.') + '</div></div>';
+      if (mio === 'Pasó' && c.real === 'Falló') return '<div class="estado error"><span class="icono">❌</span><div><strong>El Equipo Puente lo marcó como fallido.</strong>Compara palabra por palabra lo observado con el resultado esperado. Un caso pasa solo si se cumple <em>todo</em> el resultado esperado.</div></div>';
+      if (mio === 'Falló' && c.real === 'Pasó') return '<div class="estado error"><span class="icono">❌</span><div><strong>En el caso real, este caso pasó.</strong>Lo observado cumple el resultado esperado' + (c.id === 'CP-04' ? ' (96 % ≥ 95 %: el criterio no pide el 100 %)' : '') + '. Registrar un defecto falso consume horas de corrección (WI-17) que la iteración no tiene.</div></div>';
+      var real = DEF_REAL[c.id];
+      var okSev = d && d.sev === real.sev;
+      return '<div class="estado ' + (okSev ? 'ok' : 'aviso') + '"><span class="icono">' + (okSev ? '✅' : '⚠️') + '</span><div><strong>Coincide: el caso falló. Defecto real ' + real.id + ' · severidad ' + real.sev + '.</strong>' +
+        (okSev ? 'Tu severidad coincide. ' : 'Tú elegiste <strong>' + esc(d ? d.sev : '—') + '</strong>. Revisa la escala del plan: ' + (real.sev === 'Alta' ? 'RF-07 es <em>Must</em> y no se cumple → Alta.' : 'RNF-06 se cumple en la PC pero falla en un dispositivo → Media.') + ' ') +
+        'Descripción real: «' + esc(real.d) + '». Causa: ' + esc(real.causa) + '.</div></div>';
+    }
+
+    function dibujarPanel() {
+      panel.innerHTML = '';
+      if (E.sel === 'EXP') { dibujarExploratorio(); return; }
+      var c = POR_ID[E.sel];
+      var activo = enEjecucion(c.id);
+      panel.appendChild(el('h3', { texto: c.id + ' · ' + c.t }));
+      panel.appendChild(el('p', { class: 'pequeno' }, [el('span', { class: 'chip acento', texto: c.req }), el('span', { texto: ' ' }), el('span', { class: 'chip', texto: c.nivel })]));
+      var dl = el('dl', { class: 'ficha' });
+      [['Precondición', c.pre], ['Pasos', c.pasos], ['Datos', c.datos], ['Resultado esperado', c.esp]].forEach(function (p) {
+        dl.appendChild(el('dt', { texto: p[0] })); dl.appendChild(el('dd', { texto: p[1] }));
+      });
+      panel.appendChild(dl);
+      if (!activo) {
+        panel.appendChild(el('div', { class: 'estado' }, [el('span', { class: 'icono', texto: 'ℹ️' }), el('div', { html: '<strong>No se re-ejecuta en la ejecución 2.</strong>Su resultado vigente es el de la ejecución 1: ' + esc(E.r1[c.id] || 'sin ejecutar') + '.' })]));
+        return;
+      }
+      panel.appendChild(el('div', { class: 'observado' }, [el('strong', { texto: E.fase === 2 ? 'Lo observado (ejecución 2, 24/06)' : 'Lo observado (ejecución 1, 21/06)' }), el('span', { texto: observado(c) })]));
+      var mio = veredictoFase(c.id);
+      var fila = el('div', { class: 'fila-botones' });
+      var bP = el('button', { type: 'button', class: 'boton' + (mio === 'Pasó' ? ' primario' : ''), 'aria-pressed': mio === 'Pasó' ? 'true' : 'false', texto: '✅ Pasó' });
+      var bF = el('button', { type: 'button', class: 'boton' + (mio === 'Falló' ? ' primario' : ''), 'aria-pressed': mio === 'Falló' ? 'true' : 'false', texto: '❌ Falló' });
+      fila.appendChild(bP); fila.appendChild(bF);
+      panel.appendChild(fila);
+      var zona = el('div', { 'aria-live': 'polite' });
+      panel.appendChild(zona);
+
+      bP.addEventListener('click', function () {
+        if (E.fase === 1) {
+          E.r1[c.id] = 'Pasó';
+          E.defectos = E.defectos.filter(function (d) { return d.caso !== c.id; });
+        } else E.r2[c.id] = 'Pasó';
+        guardarE(); dibujarTodo();
+      });
+      bF.addEventListener('click', function () {
+        if (E.fase === 2) { E.r2[c.id] = 'Falló'; guardarE(); dibujarTodo(); return; }
+        formularioDefecto(zona, c.id, function () { E.r1[c.id] = 'Falló'; });
+      });
+      if (mio) zona.innerHTML = retroCaso(c, mio);
+      if (mio === 'Falló' && E.fase === 1) {
+        var d = defectoDe(c.id);
+        if (d) zona.appendChild(el('p', { class: 'pequeno', html: 'Tu defecto <strong>' + esc(d.id) + '</strong> (' + esc(d.sev) + '): «' + esc(d.desc) + '»' }));
+      }
+    }
+
+    function formularioDefecto(zona, caso, alGuardar) {
+      zona.innerHTML = '';
+      var existente = defectoDe(caso);
+      var idf = 'f-desc-' + caso;
+      var ta = el('textarea', { id: idf, placeholder: 'Qué se observó, dónde y con qué datos (no «no funciona»)' });
+      if (existente) ta.value = existente.desc;
+      var ids = 'f-sev-' + caso;
+      var sel = el('select', { id: ids });
+      sel.appendChild(el('option', { value: '', texto: 'Elige la severidad…' }));
+      SEVS.forEach(function (x) { var o = el('option', { value: x, texto: x }); if (existente && existente.sev === x) o.selected = true; sel.appendChild(o); });
+      var msg = el('p', { class: 'pequeno', 'aria-live': 'assertive' });
+      var guardar = el('button', { type: 'button', class: 'boton primario', texto: 'Registrar defecto' });
+      var f = el('div', { class: 'formulario-defecto' }, [
+        el('p', { html: '<strong>Registra el defecto</strong> (obligatorio para marcar el caso como fallido). Escala del plan: Crítica = impide vender o corrompe datos · Alta = un <em>Must</em> no se cumple · Media = se cumple con dificultad o falla en un dispositivo · Baja = detalle.' }),
+        el('div', { class: 'campo' }, [el('label', { for: idf, texto: 'Descripción' }), ta]),
+        el('div', { class: 'campo' }, [el('label', { for: ids, texto: 'Severidad' }), sel]),
+        guardar, msg
+      ]);
+      zona.appendChild(f);
+      ta.focus();
+      guardar.addEventListener('click', function () {
+        var desc = ta.value.trim();
+        if (desc.length < 15) { msg.textContent = 'Describe lo observado con al menos 15 caracteres: qué viste, en qué pantalla y con qué datos.'; ta.focus(); return; }
+        if (!sel.value) { msg.textContent = 'Elige una severidad de la escala del plan.'; sel.focus(); return; }
+        if (existente) { existente.desc = desc; existente.sev = sel.value; }
+        else E.defectos.push({ id: 'DF-' + String(E.defectos.reduce(function (m, x) { return Math.max(m, parseInt(x.id.slice(3), 10) || 0); }, 0) + 1).padStart(2, '0'), caso: caso, desc: desc, sev: sel.value, estado: 'Abierto' });
+        if (alGuardar) alGuardar();
+        guardarE(); dibujarTodo();
+      });
+    }
+
+    function dibujarExploratorio() {
+      panel.appendChild(el('h3', { texto: '🔎 Hallazgo exploratorio' }));
+      panel.appendChild(el('p', { class: 'pequeno', texto: 'No todo defecto sale de un caso de prueba. ¿Lo registras?' }));
+      panel.appendChild(el('div', { class: 'observado' }, [el('strong', { texto: 'Lo observado' }), el('span', { texto: EXPLORATORIO.obs })]));
+      if (E.fase !== 1) {
+        panel.appendChild(el('p', { texto: E.exp === 'defecto' ? 'Lo registraste como defecto.' : 'Decidiste no registrarlo.' }));
+        panel.appendChild(el('p', { class: 'pequeno', texto: 'Caso real: ' + EXPLORATORIO.real }));
+        return;
+      }
+      var fila = el('div', { class: 'fila-botones' });
+      var bSi = el('button', { type: 'button', class: 'boton', texto: 'Registrar como defecto' });
+      var bNo = el('button', { type: 'button', class: 'boton', texto: 'No es un defecto' });
+      fila.appendChild(bSi); fila.appendChild(bNo); panel.appendChild(fila);
+      var zona = el('div', { 'aria-live': 'polite' }); panel.appendChild(zona);
+      bSi.addEventListener('click', function () { formularioDefecto(zona, 'Exploratoria', function () { E.exp = 'defecto'; }); });
+      bNo.addEventListener('click', function () {
+        E.exp = 'no'; E.defectos = E.defectos.filter(function (d) { return d.caso !== 'Exploratoria'; });
+        guardarE(); dibujarTodo();
+      });
+      if (E.exp === 'no') zona.innerHTML = '<div class="estado error"><span class="icono">❌</span><div><strong>El Equipo Puente sí lo registró.</strong>' + esc(EXPLORATORIO.real) + ' Registrar no obliga a corregir: obliga a decidir.</div></div>';
+      if (E.exp === 'defecto') {
+        var d = defectoDe('Exploratoria');
+        zona.innerHTML = '<div class="estado ' + (d && d.sev === 'Baja' ? 'ok' : 'aviso') + '"><span class="icono">' + (d && d.sev === 'Baja' ? '✅' : '⚠️') + '</span><div><strong>Registrado' + (d ? ' como ' + esc(d.id) + ' (' + esc(d.sev) + ')' : '') + '.</strong>Caso real: ' + esc(EXPLORATORIO.real) + (d && d.sev !== 'Baja' ? ' Es un detalle de comodidad: los datos son correctos al recargar.' : '') + '</div></div>';
+      }
+    }
+
+    function calcular() {
+      var ejec1 = CASOS.filter(function (c) { return E.r1[c.id]; }).length;
+      var pas = 0, fal = 0, sin = 0;
+      CASOS.forEach(function (c) { var r = resultadoActual(c.id); if (r === 'Pasó') pas++; else if (r === 'Falló') fal++; else sin++; });
+      var cubiertos = MUST.filter(function (m) { return resultadoActual(m.c) === 'Pasó'; });
+      var graves = E.defectos.filter(function (d) { return (d.sev === 'Crítica' || d.sev === 'Alta') && d.estado === 'Abierto'; });
+      return { ejec1: ejec1, pas: pas, fal: fal, sin: sin, cubiertos: cubiertos, graves: graves };
+    }
+
+    function dibujarResumen() {
+      var k = calcular();
+      var coinc = CASOS.filter(function (c) { return E.r1[c.id] === c.real; }).length;
+      var html = '<h3>Resumen ' + (E.fase === 1 ? 'de la ejecución 1 (21/06)' : 'acumulado tras la ejecución 2 (24/06)') + '</h3>';
+      html += '<div class="resumen-num"><div><b>' + k.pas + '</b><span>pasaron</span></div><div><b>' + k.fal + '</b><span>fallaron</span></div><div><b>' + k.sin + '</b><span>sin ejecutar</span></div><div><b>' + E.defectos.length + '</b><span>defectos registrados</span></div><div><b>' + coinc + '/19</b><span>coinciden con el caso (ejec. 1)</span></div></div>';
+      html += '<p><strong>Cobertura de los requerimientos Must: ' + k.cubiertos.length + ' de 12</strong> con un caso que pasa.</p><div class="cobertura">';
+      MUST.forEach(function (m) {
+        var ok = resultadoActual(m.c) === 'Pasó';
+        html += '<span class="chip ' + (ok ? 'ok' : resultadoActual(m.c) === 'Falló' ? 'error' : '') + '" title="' + m.c + '">' + m.r + ' · ' + m.c + '</span>';
+      });
+      html += '</div>';
+      if (E.defectos.length) {
+        html += '<div class="tabla-marco"><table class="tabla"><thead><tr><th>ID</th><th>Caso</th><th>Descripción</th><th>Severidad</th><th>Estado</th></tr></thead><tbody>';
+        E.defectos.forEach(function (d, i) {
+          var acc = '';
+          if (d.estado === 'Abierto' && d.sev === 'Baja') acc = ' <button type="button" class="boton chico" data-aceptar="' + i + '">Aceptar (Rosa)</button>';
+          html += '<tr><td>' + esc(d.id) + '</td><td>' + esc(d.caso) + '</td><td>' + esc(d.desc) + '</td><td>' + esc(d.sev) + '</td><td>' + esc(d.estado) + acc + '</td></tr>';
+        });
+        html += '</tbody></table></div>';
+      }
+      var c1 = k.cubiertos.length === 12, c2 = k.graves.length === 0;
+      var completo1 = k.ejec1 === 19;
+      html += '<h3 style="margin-top:1rem">Criterios de salida del plan de pruebas</h3><ul class="reglas">';
+      html += '<li><span class="icono">' + (c1 ? '✅' : '❌') + '</span><span>100 % de los requerimientos <em>Must</em> con al menos un caso que pasa (' + k.cubiertos.length + '/12)</span></li>';
+      html += '<li><span class="icono">' + (c2 ? '✅' : '❌') + '</span><span>0 defectos críticos o altos abiertos' + (c2 ? '' : ' (abiertos: ' + k.graves.map(function (d) { return esc(d.id); }).join(', ') + ')') + '</span></li></ul>';
+      var cls, txt;
+      if (!completo1) { cls = 'aviso'; txt = '<strong>Ejecución en curso.</strong>Faltan ' + (19 - k.ejec1) + ' casos por ejecutar.'; }
+      else if (c1 && c2) { cls = 'ok'; txt = '<strong>Se cumplen los criterios de salida.</strong>' + (E.fase === 2 ? 'Como el 24/06 en el caso guía: el sistema puede pasar a la instalación y la capacitación (WI-20, WI-19).' : 'Pero el Equipo Puente encontró defectos el 21/06: ¿revisaste con cuidado CP-08 y CP-12?'); }
+      else { cls = 'error'; txt = '<strong>No se cumplen los criterios de salida.</strong>' + (E.fase === 1 ? 'Es lo que le pasó al Equipo Puente el 21/06. Corrige los defectos (WI-17) y re-ejecuta.' : 'Revisa qué requerimiento Must sigue sin un caso que pase y qué defecto grave sigue abierto.'); }
+      html += '<div class="estado ' + cls + '"><span class="icono">' + (cls === 'ok' ? '✅' : cls === 'error' ? '⛔' : '⏳') + '</span><div>' + txt + '</div></div>';
+      resumen.innerHTML = html;
+      resumen.querySelectorAll('[data-aceptar]').forEach(function (b) {
+        b.addEventListener('click', function () { E.defectos[+b.getAttribute('data-aceptar')].estado = 'Aceptado'; guardarE(); dibujarTodo(); });
+      });
+      return completo1;
+    }
+
+    var reiniciarArmado = false;
+    function dibujarAcciones(completo1) {
+      acciones.innerHTML = '';
+      if (E.fase === 1 && completo1 && !E.corregido) {
+        var bc = el('button', { type: 'button', class: 'boton primario', texto: '🔧 Corregir los defectos abiertos (WI-17)' });
+        bc.addEventListener('click', function () {
+          E.defectos.forEach(function (d) {
+            if (d.estado !== 'Abierto' || d.sev === 'Baja') return;
+            if (DEF_REAL[d.caso]) d.estado = 'Cerrado';
+            else if (d.caso !== 'Exploratoria') d.estado = 'Rechazado (no se reproduce)';
+          });
+          E.corregido = true; guardarE(); dibujarTodo();
+        });
+        acciones.appendChild(bc);
+        acciones.appendChild(el('span', { class: 'pequeno', texto: 'Los defectos de severidad Baja no se corrigen en la Transición: acéptalos con la patrocinadora o déjalos abiertos.' }));
+      }
+      if (E.fase === 1 && E.corregido) {
+        var caja = el('div', { class: 'tarjeta', style: 'width:100%' });
+        caja.appendChild(el('h3', { texto: 'Prepara la ejecución 2 (24/06)' }));
+        caja.appendChild(el('p', { html: 'Marca los casos que vas a re-ejecutar. Los fallidos ya están marcados. La corrección de DF-02 tocó el <strong>módulo de ventas</strong>: ¿qué casos de regresión agregas?' }));
+        var grid = el('div', { class: 'regresion' });
+        CASOS.forEach(function (c) {
+          var idc = 'rr-' + c.id;
+          var cb = el('input', { type: 'checkbox', id: idc, value: c.id });
+          if (E.r1[c.id] === 'Falló') cb.checked = true;
+          grid.appendChild(el('label', { for: idc }, [cb, el('span', { texto: c.id + ' · ' + c.req })]));
+        });
+        caja.appendChild(grid);
+        var msg = el('div', { 'aria-live': 'polite' });
+        var bi = el('button', { type: 'button', class: 'boton primario', texto: '▶️ Iniciar la ejecución 2' });
+        bi.addEventListener('click', function () {
+          var elegidos = Array.prototype.filter.call(grid.querySelectorAll('input'), function (x) { return x.checked; }).map(function (x) { return x.value; });
+          if (!elegidos.length) { msg.innerHTML = '<p class="pequeno">Elige al menos un caso.</p>'; return; }
+          E.rerun = elegidos; E.fase = 2; E.r2 = {}; E.sel = elegidos[0]; guardarE(); dibujarTodo();
+        });
+        caja.appendChild(bi); caja.appendChild(msg);
+        acciones.appendChild(caja);
+      }
+      if (E.fase === 2) {
+        var faltan = E.rerun.filter(function (x) { return !E.r2[x]; });
+        var falt = REGRESION_REAL.filter(function (x) { return E.rerun.indexOf(x) < 0; });
+        var sobr = E.rerun.filter(function (x) { return REGRESION_REAL.indexOf(x) < 0; });
+        var t = 'Re-ejecutas ' + E.rerun.length + ' casos (' + E.rerun.join(', ') + '). El Equipo Puente re-ejecutó CP-08 y CP-12 (fallidos) y CP-04 y CP-05 (regresión de la venta).';
+        if (falt.length) t += ' Te faltó: ' + falt.join(', ') + '.';
+        if (sobr.length) t += ' Agregaste además: ' + sobr.join(', ') + ' (no está mal, pero cuesta horas).';
+        if (faltan.length) t += ' Pendientes: ' + faltan.length + '.';
+        acciones.appendChild(el('p', { class: 'pequeno', texto: t }));
+      }
+      var br = el('button', { type: 'button', class: 'boton', texto: 'Empezar de nuevo' });
+      br.addEventListener('click', function () {
+        if (!reiniciarArmado) {
+          reiniciarArmado = true; br.textContent = 'Pulsa otra vez para borrar tu ejecución';
+          setTimeout(function () { reiniciarArmado = false; br.textContent = 'Empezar de nuevo'; }, 4000);
+          return;
+        }
+        reiniciarArmado = false; E = estadoInicial(); guardarE(); dibujarTodo();
+      });
+      acciones.appendChild(br);
+    }
+
+    function dibujarFase() {
+      var txt;
+      if (E.fase === 1 && !E.corregido) txt = '<span class="icono">▶️</span><div><strong>Ejecución 1 · lunes 21/06/2027.</strong>Ejecuta los 19 casos y revisa el hallazgo exploratorio. Elige un caso en la lista.</div>';
+      else if (E.fase === 1) txt = '<span class="icono">🔧</span><div><strong>Corrección hecha (22–23/06).</strong>Elige qué casos re-ejecutar y empieza la ejecución 2.</div>';
+      else txt = '<span class="icono">🔁</span><div><strong>Ejecución 2 · jueves 24/06/2027.</strong>Re-ejecuta los casos elegidos; los demás conservan el resultado de la ejecución 1.</div>';
+      faseBox.innerHTML = txt;
+    }
+
+    panel.setAttribute('tabindex', '-1');
+    function dibujarTodo() {
+      dibujarFase();
+      dibujarLista();
+      dibujarPanel();
+      var completo1 = dibujarResumen();
+      dibujarAcciones(completo1);
+    }
+    dibujarTodo();
+
+    // =====================================================================
+    // 4. Quiz
+    // =====================================================================
+    Curso.quiz(document.querySelector('[data-quiz]'), {
+      semana: SEMANA,
+      preguntas: [
+        { texto: '¿Qué tarea de OpenUP compara los criterios del plan de iteración con lo que realmente se logró?',
+          opciones: ['<em>Plan Iteration</em>', '<em>Manage Iteration</em>', '<em>Assess Results</em>', '<em>Run Tests</em>'], correcta: 2,
+          explicacion: '<em>Assess Results</em> cierra la iteración: el Project Manager comprueba si se cumplieron los objetivos y criterios, y las lecciones alimentan el siguiente plan.' },
+        { texto: 'El plan de T1 tiene 58 h para 60 h de capacidad, pero S15 tiene 29 h con 20 h por semana. ¿Qué conclusión es correcta?',
+          opciones: ['El plan está bien porque el total cabe', 'La semana S15 está sobrecargada: hay que repartir o asumir el riesgo de forma explícita', 'Hay que pedir más capacidad a la patrocinadora', 'Se deben eliminar elementos de trabajo hasta llegar a 40 h'], correcta: 1,
+          explicacion: 'Controlar solo el total esconde semanas imposibles. Por eso <em>Manage Iteration</em> sigue el trabajo semana a semana y en micro-incrementos.' },
+        { texto: 'CP-04 esperaba «95 % de confirmaciones en 2 s o menos» y se observó 48 de 50 (96 %). ¿Qué registras?',
+          opciones: ['Falló: 2 ventas tardaron más de 2 s', 'Pasó: 96 % cumple el criterio de 95 %', 'No ejecutado: falta repetir la medición', 'Falló con severidad Baja'], correcta: 1,
+          explicacion: 'El resultado esperado pide el percentil 95, no el 100 %. Juzgar contra el criterio escrito, no contra la intuición, evita defectos falsos.' },
+        { texto: 'DF-02 hacía que el reporte por rango (RF-07, <em>Must</em>) omitiera las ventas del último día. Según el plan del caso, ¿qué severidad tiene?',
+          opciones: ['Crítica', 'Alta', 'Media', 'Baja'], correcta: 1,
+          explicacion: 'En la escala del plan, «un requerimiento <em>Must</em> no se cumple» es <strong>Alta</strong>. Crítica sería impedir vender o corromper datos.' },
+        { texto: 'Tras corregir DF-02 en el módulo de ventas, el equipo re-ejecutó CP-08 y también CP-04 y CP-05, que ya pasaban. ¿Cómo se llama eso?',
+          opciones: ['Prueba de aceptación', 'Prueba de integración', 'Prueba de regresión', 'Prueba exploratoria'], correcta: 2,
+          explicacion: 'Repetir casos que ya pasaban en el módulo modificado comprueba que la corrección no rompió nada: es la <strong>prueba de regresión</strong>.' }
+      ]
+    });
+  })();
+  </script>
+</body>
+</html>

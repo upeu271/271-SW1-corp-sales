@@ -1,0 +1,3937 @@
+
+<!doctype html>
+<html lang="es" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="UPeU · EP Ingeniería de Sistemas · SWEBOK, Scrum y OpenUP aplicados a un proyecto de software">
+      
+      
+        <meta name="author" content="Noe Wilber Tipo Mamani">
+      
+      
+        <link rel="canonical" href="https://upeu271.github.io/271-SW1-corp-sales/curso/sesiones/semana-15-openup-tareas-iteraciones.html">
+      
+      
+        <link rel="prev" href="semana-13-openup-fases-disciplinas.html">
+      
+      
+        <link rel="next" href="semana-16-evaluacion-unidad-3-sustentacion.html">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+  
+    <title>Ingeniería de Software I · Sistema de Ventas - S15 · OpenUP: tareas e iteraciones</title>
+  
+
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/extra.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="amber">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#semana-15-openup-tareas-e-iteraciones" class="md-skip">
+          Saltar a contenido
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Cabecera">
+    <a href="../../index.html" title="Ingeniería de Software I · Sistema de Ventas" class="md-header__button md-logo" aria-label="Ingeniería de Software I · Sistema de Ventas" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Ingeniería de Software I · Sistema de Ventas
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              S15 · OpenUP: tareas e iteraciones
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="amber"  aria-label="Cambiar a tema oscuro"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Cambiar a tema oscuro" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="amber"  aria-label="Cambiar a tema claro"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Cambiar a tema claro" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Búsqueda" placeholder="Búsqueda" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Buscar">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Limpiar" aria-label="Limpiar" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Inicializando búsqueda
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/upeu271/271-SW1-corp-sales" title="Ir al repositorio" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    upeu271/271-SW1-corp-sales
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navegación" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../index.html" title="Ingeniería de Software I · Sistema de Ventas" class="md-nav__button md-logo" aria-label="Ingeniería de Software I · Sistema de Ventas" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Ingeniería de Software I · Sistema de Ventas
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/upeu271/271-SW1-corp-sales" title="Ir al repositorio" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    upeu271/271-SW1-corp-sales
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Inicio
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Índice del curso
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../interactivo/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Explicaciones interactivas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../fuentes.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Fuentes verificadas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../plantillas/index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Plantillas
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_5" id="__nav_5_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Plantillas
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../plantillas/acta-daily.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Acta de Daily Scrum
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../plantillas/acta-equipo.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Acta de constitución del equipo
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../plantillas/acta-reunion.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Acta de reunión
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../plantillas/caso-prueba.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Casos de prueba
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../plantillas/edt.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Estructura de desglose del trabajo (EDT)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../plantillas/enunciado-trabajo.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Enunciado del trabajo (Statement of Work)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../plantillas/especificacion-requerimientos.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Especificación de requerimientos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../plantillas/formatos-openup.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Formatos de seguimiento y control de OpenUP
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../plantillas/historia-usuario.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Historias de usuario
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../plantillas/informe/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Informe del proyecto en formato APA 7
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../plantillas/manual-usuario.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Manual de usuario (y entrega)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../plantillas/mapa-swebok.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Mapa de áreas SWEBOK aplicables
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../plantillas/matriz-requerimientos.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Matriz de requerimientos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../plantillas/plan-gcs.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Plan de gestión de la configuración del software
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../plantillas/problema-negocio.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Problema de negocio
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../plantillas/proceso-desarrollo.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Proceso de desarrollo con Scrum
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../plantillas/proceso-openup.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Proceso adaptado al ciclo de vida de OpenUP
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../plantillas/product-backlog.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Product Backlog
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../plantillas/project-charter.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Project Charter
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../plantillas/registro-riesgos.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Registro de riesgos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../plantillas/reporte-ejecucion.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reporte de ejecución de pruebas y registro de defectos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../plantillas/reporte-metricas.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reporte de métricas del Sprint
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../plantillas/solicitud-cambio.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Solicitud de cambio
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../plantillas/sprint-backlog.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sprint Backlog
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../plantillas/sprint-review-retrospectiva.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Acta de Sprint Review y Sprint Retrospective
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    U1. Cuerpo de Conocimiento de Ingeniería de Software
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    U1. Cuerpo de Conocimiento de Ingeniería de Software
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="semana-01-introduccion-swebok.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S1 · Introducción al curso y SWEBOK
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="semana-02-requerimientos-arquitectura-diseno.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S2 · SWEBOK: Requerimientos, Arquitectura y Diseño
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="semana-03-construccion-pruebas-configuracion.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S3 · SWEBOK: Construcción, Pruebas y Gestión de la Configuración
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="semana-04-operaciones-mantenimiento-charter.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S4 · SWEBOK: Operaciones y Mantenimiento · Project Charter
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="semana-05-evaluacion-unidad-1.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S5 · Evaluación de la Unidad I
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="semana-06-sustentacion-charter-scrum.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S6 · Sustentación del Project Charter: roles, artefactos y eventos Scrum
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    U2. Metodología ágil Scrum
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    U2. Metodología ágil Scrum
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="semana-07-fundamentos-agiles.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S7 · Fundamentos ágiles: Scrum, Kanban y XP
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="semana-08-scrum-roles-eventos.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S8 · Scrum: roles y eventos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="semana-09-scrum-artefactos.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S9 · Scrum: artefactos y herramientas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="semana-10-sprint-retrospectiva-metricas.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S10 · Scrum: sprints, retrospectiva y métricas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="semana-11-evaluacion-unidad-2.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S11 · Evaluación de la Unidad II
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_8" id="__nav_8_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    U3. Metodología ágil OpenUP
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_8">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    U3. Metodología ágil OpenUP
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="semana-12-ciclo-vida-openup.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S12 · Ciclo de vida OpenUP
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="semana-13-openup-fases-disciplinas.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S13 · OpenUP: fases y disciplinas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S15 · OpenUP: tareas e iteraciones
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="semana-15-openup-tareas-iteraciones.html" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S15 · OpenUP: tareas e iteraciones
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Tabla de contenidos">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Tabla de contenidos
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#meditacion-35-min-prueba-a-tus-siervos-diez-dias" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🙏 Meditación (3–5 min) · Prueba a tus siervos diez días
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#meta-de-hoy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🎯 Meta de hoy
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#reto-de-arranque" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🔥 Reto de arranque
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ruta-de-la-sesion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🗺️ Ruta de la sesión
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#teoria-en-corto" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        📚 Teoría en corto
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#taller-guiado-el-caso-guia" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🛠️ Taller guiado: el caso guía
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="🛠️ Taller guiado: el caso guía">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#bloque-a-la-iteracion-en-marcha-elementos-de-trabajo-y-capacidad" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bloque A · La iteración en marcha: elementos de trabajo y capacidad
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bloque-b-el-plan-de-pruebas-alcance-niveles-criterios-y-severidad" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bloque B · El plan de pruebas: alcance, niveles, criterios y severidad
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bloque-c-los-casos-de-prueba-y-la-matriz-v14" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bloque C · Los casos de prueba y la matriz v1.4
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bloque-d-la-ejecucion-defectos-re-ejecucion-y-criterios-de-salida" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bloque D · La ejecución: defectos, re-ejecución y criterios de salida
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bloque-e-el-despliegue-manuales-instalacion-y-capacitacion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bloque E · El despliegue: manuales, instalación y capacitación
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ahora-tu-proyecto" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🚀 Ahora tu proyecto
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#dinamica-de-equipo-ejecucion-cruzada-25-min" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🤝 Dinámica de equipo: "Ejecución cruzada" (25 min)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#te-atascaste" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🆘 ¿Te atascaste?
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#retos-por-niveles" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🏆 Retos por niveles
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="🏆 Retos por niveles">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#basico-un-caso-para-cada-criterio" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🥉 Básico · Un caso para cada criterio
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#intermedio-replanificar-la-semana-sobrecargada" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🥈 Intermedio · Replanificar la semana sobrecargada
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#avanzado-auditar-las-pruebas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🥇 Avanzado · Auditar las pruebas
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#autoevaluacion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ✅ Autoevaluación
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#actividad-autonoma-2-h" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🏠 Actividad autónoma (2 h)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cierre" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🏁 Cierre
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="semana-16-evaluacion-unidad-3-sustentacion.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S16 · Evaluación de la Unidad III y sustentación del proyecto integrador
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9" >
+        
+          
+          <label class="md-nav__link" for="__nav_9" id="__nav_9_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Meditaciones
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_9">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Meditaciones
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../meditaciones.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Índice
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../meditaciones/semana-01.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S1 · Una casa edificada con sabiduría
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../meditaciones/semana-02.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S2 · Pronto para oír
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../meditaciones/semana-03.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S3 · Que tu sí sea sí
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../meditaciones/semana-04.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S4 · Calcular el costo antes de edificar
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../meditaciones/semana-05.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S5 · Preparados para presentar defensa
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../meditaciones/semana-06.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S6 · En la multitud de consejeros
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../meditaciones/semana-07.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S7 · Mejores son dos que uno
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../meditaciones/semana-08.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S8 · Diversidad de dones, un mismo propósito
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../meditaciones/semana-09.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S9 · Administradores de talentos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../meditaciones/semana-10.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S10 · Escudriñemos nuestros caminos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../meditaciones/semana-11.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S11 · No nos cansemos de hacer el bien
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../meditaciones/semana-12.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S12 · Todo tiene su tiempo
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../meditaciones/semana-13.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S13 · Nehemías recorre los muros
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../meditaciones/semana-15.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S15 · Prueba a tus siervos diez días
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../meditaciones/semana-16.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S16 · Un espíritu superior
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Tabla de contenidos">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Tabla de contenidos
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#meditacion-35-min-prueba-a-tus-siervos-diez-dias" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🙏 Meditación (3–5 min) · Prueba a tus siervos diez días
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#meta-de-hoy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🎯 Meta de hoy
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#reto-de-arranque" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🔥 Reto de arranque
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ruta-de-la-sesion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🗺️ Ruta de la sesión
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#teoria-en-corto" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        📚 Teoría en corto
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#taller-guiado-el-caso-guia" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🛠️ Taller guiado: el caso guía
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="🛠️ Taller guiado: el caso guía">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#bloque-a-la-iteracion-en-marcha-elementos-de-trabajo-y-capacidad" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bloque A · La iteración en marcha: elementos de trabajo y capacidad
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bloque-b-el-plan-de-pruebas-alcance-niveles-criterios-y-severidad" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bloque B · El plan de pruebas: alcance, niveles, criterios y severidad
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bloque-c-los-casos-de-prueba-y-la-matriz-v14" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bloque C · Los casos de prueba y la matriz v1.4
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bloque-d-la-ejecucion-defectos-re-ejecucion-y-criterios-de-salida" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bloque D · La ejecución: defectos, re-ejecución y criterios de salida
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bloque-e-el-despliegue-manuales-instalacion-y-capacitacion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bloque E · El despliegue: manuales, instalación y capacitación
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ahora-tu-proyecto" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🚀 Ahora tu proyecto
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#dinamica-de-equipo-ejecucion-cruzada-25-min" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🤝 Dinámica de equipo: "Ejecución cruzada" (25 min)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#te-atascaste" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🆘 ¿Te atascaste?
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#retos-por-niveles" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🏆 Retos por niveles
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="🏆 Retos por niveles">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#basico-un-caso-para-cada-criterio" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🥉 Básico · Un caso para cada criterio
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#intermedio-replanificar-la-semana-sobrecargada" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🥈 Intermedio · Replanificar la semana sobrecargada
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#avanzado-auditar-las-pruebas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🥇 Avanzado · Auditar las pruebas
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#autoevaluacion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ✅ Autoevaluación
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#actividad-autonoma-2-h" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🏠 Actividad autónoma (2 h)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cierre" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🏁 Cierre
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+    
+      
+    
+    <a href="https://github.com/upeu271/271-SW1-corp-sales/raw/main/docs/curso/sesiones/semana-15-openup-tareas-iteraciones.md" title="Ver código fuente de esta página" class="md-content__button md-icon">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M17 18c.56 0 1 .44 1 1s-.44 1-1 1-1-.44-1-1 .44-1 1-1m0-3c-2.73 0-5.06 1.66-6 4 .94 2.34 3.27 4 6 4s5.06-1.66 6-4c-.94-2.34-3.27-4-6-4m0 6.5a2.5 2.5 0 0 1-2.5-2.5 2.5 2.5 0 0 1 2.5-2.5 2.5 2.5 0 0 1 2.5 2.5 2.5 2.5 0 0 1-2.5 2.5M9.27 20H6V4h7v5h5v4.07c.7.08 1.36.25 2 .49V8l-6-6H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h4.5a8.2 8.2 0 0 1-1.23-2"/></svg>
+    </a>
+  
+
+
+<h1 id="semana-15-openup-tareas-e-iteraciones">Semana 15 · OpenUP: tareas e iteraciones<a class="headerlink" href="#semana-15-openup-tareas-e-iteraciones" title="Permanent link">&para;</a></h1>
+<!-- gen:encabezado -->
+<table>
+<thead>
+<tr>
+<th>Unidad</th>
+<th style="text-align: center;">Semana</th>
+<th>Fechas</th>
+<th>Rama de inicio</th>
+<th>Rama de llegada</th>
+<th>Tiempo total</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>3. Metodología ágil OpenUP</td>
+<td style="text-align: center;">15 de 16</td>
+<td>21/06–27/06/2027</td>
+<td><a href="https://github.com/upeu271/271-SW1-corp-sales/tree/semana-14"><code>semana-14</code></a></td>
+<td><a href="https://github.com/upeu271/271-SW1-corp-sales/tree/semana-15"><code>semana-15</code></a></td>
+<td>4 h académicas (2 h teoría + 2 h práctica) + 2 h autónomas</td>
+</tr>
+</tbody>
+</table>
+<!-- /gen:encabezado -->
+
+<!-- gen:meditacion -->
+<h2 id="meditacion-35-min-prueba-a-tus-siervos-diez-dias">🙏 Meditación (3–5 min) · Prueba a tus siervos diez días<a class="headerlink" href="#meditacion-35-min-prueba-a-tus-siervos-diez-dias" title="Permanent link">&para;</a></h2>
+<p><strong>Lectura:</strong> Daniel 1:8-16</p>
+<p><strong>Idea central del pasaje:</strong> Daniel pide al jefe de los eunucos una prueba de diez días con legumbres y agua, y propone comparar el resultado con el de los demás jóvenes. Al terminar el plazo, la evidencia habla por sí sola.</p>
+<p>Daniel no pidió que le creyeran: propuso una prueba con un plazo definido, una condición clara y un criterio de comparación observable. Eso es, casi palabra por palabra, un caso de prueba: precondiciones, pasos, resultado esperado y resultado obtenido. Ejecutar casos de prueba es la forma en que un equipo deja de decir «creo que funciona» y empieza a decir «lo verificamos y esta es la evidencia». También es un acto de humildad: aceptar de antemano que el resultado puede contradecirte. Si una prueba falla, no es una derrota; es información valiosa que llegó a tiempo. La integridad de Daniel no estuvo solo en su decisión, sino en someterla a una prueba honesta y aceptar lo que mostrara. Esa misma honestidad es la que hace confiable a un informe de pruebas.</p>
+<p><strong>Para dialogar:</strong> ¿Qué afirmación sobre tu proyecto has dado por cierta sin someterla a una prueba?</p>
+<p><strong>Aplicación práctica:</strong> Para cada caso de prueba de tu equipo, escribe el resultado esperado <strong>antes</strong> de ejecutarlo, y registra el obtenido tal como salió.</p>
+<p><sub>Esta meditación forma parte de las <a href="../../meditaciones.html">16 meditaciones del curso</a>.</sub></p>
+<!-- /gen:meditacion -->
+
+<h2 id="meta-de-hoy">🎯 Meta de hoy<a class="headerlink" href="#meta-de-hoy" title="Permanent link">&para;</a></h2>
+<p>Al terminar la sesión, tu equipo habrá <strong>ejecutado sus casos de prueba</strong> y dejado el producto listo para entregarse. Concretamente, dejarás en tu repositorio:</p>
+<ol>
+<li>En <code>proyecto/08-pruebas/</code>: el <strong>plan de pruebas</strong> (alcance, niveles, ambiente, criterios y severidades), los <strong>casos de prueba</strong> en CSV y en Markdown, el <strong>registro de defectos</strong> y el <strong>reporte de ejecución</strong> con el cumplimiento de los criterios de salida.</li>
+<li>En <code>proyecto/09-entrega/</code>: el <strong>manual de usuario</strong>, el <strong>manual técnico</strong> y el <strong>registro de instalación y capacitación</strong>.</li>
+<li>La <strong>matriz de requerimientos</strong> con una nueva columna, <em>Caso de prueba</em>, registrada como nueva línea base.</li>
+<li>La <strong>lista de elementos de trabajo</strong> con el estado real de cada elemento de la iteración.</li>
+</ol>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>La semana 13 planificaste la iteración de Transición y la semana 14 documentaste la arquitectura. Hoy <strong>ejecutas</strong> esa iteración: es la semana en la que se nota si el plan era realista. OpenUP la mira en tres capas: el <strong>proyecto</strong> (fases e hitos), la <strong>iteración</strong> (semanas) y los <strong>micro-incrementos</strong> (horas a días de trabajo de una o pocas personas).</p>
+</div>
+<h2 id="reto-de-arranque">🔥 Reto de arranque<a class="headerlink" href="#reto-de-arranque" title="Permanent link">&para;</a></h2>
+<p>Lee este caso (hipotético) y discútelo en grupos de tres durante <strong>8 minutos</strong>:</p>
+<blockquote>
+<p>Un equipo entrega su sistema de citas a una clínica el viernes. El lunes anterior, el Tester dice: «Probé todo y funciona». La gerente pregunta:</p>
+<ul>
+<li>«¿Qué es <em>todo</em>?». El Tester no tiene una lista: probó lo que recordaba.</li>
+<li>«¿Funciona en la tableta de recepción?». Nadie la usó para probar.</li>
+<li>«El reporte de citas del mes, ¿cuenta las canceladas?». El Tester probó el reporte con citas de un solo día.</li>
+<li>«¿Quién enseña a las recepcionistas?». «Les dejamos el sistema instalado; es intuitivo».</li>
+</ul>
+</blockquote>
+<ol>
+<li>¿Qué <strong>documento</strong> habría respondido la primera pregunta? ¿Y cuál habría dicho cuándo se puede considerar que «ya se probó suficiente»?</li>
+<li>¿Por qué un reporte probado con datos de <strong>un solo día</strong> puede pasar todas las pruebas y fallar el primer mes?</li>
+<li>¿«Instalado» es lo mismo que «entregado»? ¿Qué falta?</li>
+</ol>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p>Guarda tus respuestas. El Equipo Puente encontró en su ejecución <strong>exactamente</strong> el defecto de la tercera viñeta: un reporte por rango que, probado con ventas de un solo día, nunca había fallado.</p>
+</div>
+<h2 id="ruta-de-la-sesion">🗺️ Ruta de la sesión<a class="headerlink" href="#ruta-de-la-sesion" title="Permanent link">&para;</a></h2>
+<!-- gen:ruta -->
+<table>
+<thead>
+<tr>
+<th>Bloque</th>
+<th style="text-align: center;">Duración</th>
+<th style="text-align: center;">Reloj</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Meditación y reto de arranque</td>
+<td style="text-align: center;">15 min</td>
+<td style="text-align: center;">0:00 – 0:15</td>
+</tr>
+<tr>
+<td>Teoría en corto + explicación interactiva</td>
+<td style="text-align: center;">60 min</td>
+<td style="text-align: center;">0:15 – 1:15</td>
+</tr>
+<tr>
+<td>Taller guiado sobre el caso</td>
+<td style="text-align: center;">60 min</td>
+<td style="text-align: center;">1:15 – 2:15</td>
+</tr>
+<tr>
+<td>Ahora tu proyecto</td>
+<td style="text-align: center;">50 min</td>
+<td style="text-align: center;">2:15 – 3:05</td>
+</tr>
+<tr>
+<td>Dinámica de equipo</td>
+<td style="text-align: center;">25 min</td>
+<td style="text-align: center;">3:05 – 3:30</td>
+</tr>
+<tr>
+<td>Retos por niveles</td>
+<td style="text-align: center;">15 min</td>
+<td style="text-align: center;">3:30 – 3:45</td>
+</tr>
+<tr>
+<td>Autoevaluación y cierre</td>
+<td style="text-align: center;">15 min</td>
+<td style="text-align: center;">3:45 – 4:00</td>
+</tr>
+</tbody>
+</table>
+<!-- /gen:ruta -->
+
+<h2 id="teoria-en-corto">📚 Teoría en corto<a class="headerlink" href="#teoria-en-corto" title="Permanent link">&para;</a></h2>
+<p><strong>Una iteración de OpenUP tiene su propio ciclo de vida: se planifica, se gestiona y se evalúa.</strong> En la biblioteca de OpenUP, el <em>Project Manager</em> realiza tres tareas en cada iteración (ver <a href="../fuentes.html">fuentes verificadas</a>):</p>
+<table>
+<thead>
+<tr>
+<th>Tarea (OpenUP)</th>
+<th>En el curso</th>
+<th>Qué produce o actualiza</th>
+<th>En el caso guía (T1)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><em>Plan Iteration</em></td>
+<td>Planificar la iteración</td>
+<td><em>Iteration Plan</em>: objetivos, criterios de evaluación, elementos de trabajo asignados</td>
+<td><code>plan-iteracion-t1.md</code> (07/06): 4 objetivos, 4 criterios, 58 h de 60 h</td>
+</tr>
+<tr>
+<td><em>Manage Iteration</em></td>
+<td>Gestionar la iteración</td>
+<td>Estado de la <em>Work Items List</em>, riesgos, comunicación con los interesados</td>
+<td><code>lista-elementos-trabajo.csv</code> actualizada cada semana</td>
+</tr>
+<tr>
+<td><em>Assess Results</em></td>
+<td>Evaluar los resultados</td>
+<td>Evaluación de la iteración contra sus criterios</td>
+<td>Se hará al cierre de T1, con el hito <em>Product Release</em></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Dentro de la iteración, el trabajo avanza en micro-incrementos.</strong> Un <strong>micro-incremento</strong> es el resultado de unas horas a unos pocos días de trabajo de una persona o de unas pocas que colaboran: un caso de prueba diseñado, un defecto corregido, un manual revisado. Se sigue con los <strong>elementos de trabajo</strong> (<em>work items</em>) y debe terminar en algo verificable: código probado en un <em>build</em> o un artefacto validado. Es la escala en la que el equipo se da cuenta, a tiempo, de que algo no cabe.</p>
+<pre class="mermaid"><code>flowchart LR
+    P["Plan Iteration&lt;br/&gt;plan de iteración T1&lt;br/&gt;07/06"] --&gt; M["Manage Iteration&lt;br/&gt;lista de elementos de trabajo"]
+    M --&gt; MI(["Micro-incrementos&lt;br/&gt;horas a días&lt;br/&gt;WI-14 … WI-22"])
+    MI --&gt;|"estado y riesgos"| M
+    M --&gt; A["Assess Results&lt;br/&gt;criterios vs. resultados"]
+    A --&gt;|"lecciones"| P2["Siguiente plan&lt;br/&gt;o hito de fase"]</code></pre>
+<p><strong>La disciplina de pruebas tiene tres tareas.</strong> Las realiza el rol <strong>Tester</strong> (en el caso, Elena) con ayuda del <em>Analyst</em> y de los <em>Developers</em>:</p>
+<table>
+<thead>
+<tr>
+<th>Tarea (OpenUP)</th>
+<th>En el curso</th>
+<th>Pregunta que responde</th>
+<th>Producto de trabajo</th>
+<th>En el caso guía</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><em>Create Test Cases</em></td>
+<td>Crear los casos de prueba</td>
+<td>¿Qué condiciones demuestran que un requerimiento se cumple?</td>
+<td><em>Test Case</em></td>
+<td>19 casos (CP-01 a CP-19) trazados a la matriz v1.4</td>
+</tr>
+<tr>
+<td><em>Implement Tests</em></td>
+<td>Implementar las pruebas</td>
+<td>¿Con qué pasos, datos y ambiente se ejecuta cada caso?</td>
+<td><em>Test Script</em></td>
+<td>Precondición, pasos y datos de cada fila de <code>casos-prueba.csv</code>; ambiente con 40 productos y 3 usuarios</td>
+</tr>
+<tr>
+<td><em>Run Tests</em></td>
+<td>Ejecutar las pruebas</td>
+<td>¿Qué pasó realmente?</td>
+<td><em>Test Log</em></td>
+<td>Columnas <em>Ejecución 1</em> y <em>Ejecución 2</em> + <code>registro-defectos.csv</code></td>
+</tr>
+</tbody>
+</table>
+<p>OpenUP recomienda ejecutar las pruebas <strong>con la mayor frecuencia posible</strong>, idealmente con cada <em>build</em> que llega al ambiente de pruebas. Por eso, cuando una corrección toca un módulo, se repiten también los casos que ya pasaban en ese módulo: es la <strong>prueba de regresión</strong>.</p>
+<p><strong>Las pruebas se organizan por niveles.</strong> El vocabulario general de las pruebas está normalizado en la ISO/IEC/IEEE 29119-1:2022 (<em>Software testing — Part 1: General concepts</em>, ver <a href="../fuentes.html">fuentes</a>). Cada nivel prueba un objeto distinto, con un responsable distinto:</p>
+<table>
+<thead>
+<tr>
+<th>Nivel</th>
+<th>Qué prueba</th>
+<th>Quién, en el caso</th>
+<th>Casos del Equipo Puente</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Unidad</strong> (componente)</td>
+<td>Una clase o método aislado</td>
+<td>Developers, durante los Sprints (parte de la Definición de Terminado)</td>
+<td>En el código; fuera del plan</td>
+</tr>
+<tr>
+<td><strong>Integración</strong></td>
+<td>Que las partes funcionen juntas</td>
+<td>Elena y Carla</td>
+<td>CP-06: venta + stock + base de datos son atómicos</td>
+</tr>
+<tr>
+<td><strong>Sistema</strong></td>
+<td>El sistema completo contra cada requerimiento</td>
+<td>Elena y Diego</td>
+<td>16 casos, por ejemplo CP-05 y CP-08</td>
+</tr>
+<tr>
+<td><strong>Aceptación</strong></td>
+<td>Que el usuario real pueda hacer su trabajo</td>
+<td>Rosa y un vendedor</td>
+<td>CP-15 (venta con y sin cliente) y CP-19 (usabilidad)</td>
+</tr>
+</tbody>
+</table>
+<pre class="mermaid"><code>flowchart TB
+    U["Unidad&lt;br/&gt;Developers · en cada Sprint"] --&gt; I["Integración&lt;br/&gt;CP-06"]
+    I --&gt; S["Sistema&lt;br/&gt;CP-01 a CP-18 (excepto CP-06 y CP-15)"]
+    S --&gt; AC["Aceptación&lt;br/&gt;CP-15 y CP-19 · con Rosa y un vendedor"]
+    AC --&gt; PR(["Product Release"])</code></pre>
+<p><strong>Un plan de pruebas define cuándo empezar, cuándo detenerse y cuándo terminar.</strong> Sin criterios, «terminamos de probar» significa «se acabó el tiempo». El plan del caso fija tres:</p>
+<table>
+<thead>
+<tr>
+<th>Criterio</th>
+<th>Pregunta</th>
+<th>Regla del Equipo Puente</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Entrada</strong></td>
+<td>¿Tiene sentido empezar a probar?</td>
+<td>Product Backlog terminado (hito <em>Initial Operational Capability</em>) y ambiente listo</td>
+</tr>
+<tr>
+<td><strong>Suspensión</strong></td>
+<td>¿Cuándo dejamos de probar porque no vale la pena seguir?</td>
+<td>Un defecto crítico que impida registrar ventas</td>
+</tr>
+<tr>
+<td><strong>Salida</strong></td>
+<td>¿Cuándo podemos decir que terminamos?</td>
+<td>100 % de los requerimientos <em>Must</em> con al menos un caso que pasa y 0 defectos críticos o altos abiertos</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Fíjate en que el criterio de salida no dice «todos los casos pasan»: dice qué cobertura y qué defectos son <strong>aceptables</strong>. Un defecto <em>Bajo</em> puede quedar abierto si la patrocinadora lo acepta por escrito. Eso fue lo que pasó con DF-03.</p>
+</div>
+<p><strong>La severidad mide el impacto del defecto, no la urgencia de corregirlo.</strong> La escala la define cada proyecto en su plan; no hay una única escala oficial. La del caso tiene cuatro niveles y cada uno se ancla en algo verificable:</p>
+<table>
+<thead>
+<tr>
+<th>Severidad</th>
+<th>Significado en el plan del caso</th>
+<th>Defecto real</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Crítica</td>
+<td>Impide vender o corrompe datos</td>
+<td>— (ninguno)</td>
+</tr>
+<tr>
+<td>Alta</td>
+<td>Un requerimiento <em>Must</em> no se cumple</td>
+<td>DF-02: el reporte por rango omite las ventas del último día (RF-07, <em>Must</em>)</td>
+</tr>
+<tr>
+<td>Media</td>
+<td>Un requerimiento se cumple con dificultad o falla en un dispositivo</td>
+<td>DF-01: la tabla del reporte obliga a desplazarse en la tableta (RNF-06)</td>
+</tr>
+<tr>
+<td>Baja</td>
+<td>Detalle visual o de comodidad</td>
+<td>DF-03: la lista de alertas no se actualiza hasta recargar</td>
+</tr>
+</tbody>
+</table>
+<p>La <strong>prioridad</strong>, en cambio, la decide quien gestiona: cuándo se corrige. Un defecto de severidad baja puede tener prioridad alta (un error en el nombre del minimarket en la pantalla de ingreso) y viceversa.</p>
+<p><strong>El despliegue convierte un sistema probado en un sistema que la organización usa.</strong> En OpenUP, este trabajo pertenece a la categoría <em>Deployment</em>. En el curso se concreta en tres productos:</p>
+<table>
+<thead>
+<tr>
+<th>Producto</th>
+<th>Para quién</th>
+<th>Qué contiene</th>
+<th>En el caso guía</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Manual de usuario</strong></td>
+<td>Vendedores, supervisora y gerente</td>
+<td>Tareas por rol, paso a paso, y preguntas frecuentes; los defectos aceptados se documentan</td>
+<td><code>manual-usuario.md</code> (WI-18), con la nota de DF-03</td>
+</tr>
+<tr>
+<td><strong>Manual técnico</strong></td>
+<td>Quien instale y opere el sistema</td>
+<td>Requisitos, instalación, respaldo y restauración, ambientes</td>
+<td><code>manual-tecnico.md</code> (WI-20)</td>
+</tr>
+<tr>
+<td><strong>Registro de instalación y capacitación</strong></td>
+<td>La patrocinadora y el equipo</td>
+<td>Qué se verificó al instalar y qué tarea práctica hizo cada persona capacitada</td>
+<td><code>capacitacion.md</code> (WI-19 y WI-20)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Todo esto cierra la trazabilidad de punta a punta.</strong> Con la columna <em>Caso de prueba</em>, la matriz conecta cada <strong>necesidad</strong> con su <strong>requerimiento</strong>, su <strong>historia</strong> y el <strong>caso</strong> que demuestra que se cumple. Si un requerimiento no tiene caso, no se puede afirmar que el sistema lo cumple; si un caso no tiene requerimiento, se está probando algo que nadie pidió.</p>
+<p>Fuentes y terminología: <a href="../fuentes.html">fuentes verificadas del curso</a>.</p>
+<!-- gen:enlaces -->
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p><strong>Explicación interactiva de la semana 15:</strong> <a href="https://upeu271.github.io/271-SW1-corp-sales/interactivo/semana-15/">ábrela en GitHub Pages</a>
+o, si clonaste el repositorio, con doble clic en <a href="../../interactivo/semana-15/index.html"><code>docs/interactivo/semana-15/index.html</code></a>.</p>
+</div>
+<!-- /gen:enlaces -->
+
+<h2 id="taller-guiado-el-caso-guia">🛠️ Taller guiado: el caso guía<a class="headerlink" href="#taller-guiado-el-caso-guia" title="Permanent link">&para;</a></h2>
+<p>El Equipo Puente ejecutó la semana 15 de su iteración T1 en la rama <code>semana-15</code>. Primero mira qué cambió:</p>
+<div class="highlight"><pre><span></span><code>git<span class="w"> </span>switch<span class="w"> </span>semana-15
+git<span class="w"> </span>diff<span class="w"> </span>--stat<span class="w"> </span>semana-14<span class="w"> </span>semana-15<span class="w"> </span>--<span class="w"> </span>proyecto
+git<span class="w"> </span>log<span class="w"> </span>--oneline<span class="w"> </span>semana-14..semana-15
+</code></pre></div>
+<p>Verás tres commits, del más antiguo al más reciente: <em>Planifica las pruebas y traza cada requerimiento a sus casos (LB-01.4)</em>, <em>Ejecuta las pruebas: 17 de 19 pasan y se registran tres defectos</em> y <em>Prepara la entrega: manuales, instalación y capacitación</em>. Cambian 13 archivos; 8 son nuevos, en las carpetas <code>08-pruebas/</code> y <code>09-entrega/</code>.</p>
+<h3 id="bloque-a-la-iteracion-en-marcha-elementos-de-trabajo-y-capacidad">Bloque A · La iteración en marcha: elementos de trabajo y capacidad<a class="headerlink" href="#bloque-a-la-iteracion-en-marcha-elementos-de-trabajo-y-capacidad" title="Permanent link">&para;</a></h3>
+<p>Abre el <a href="https://github.com/upeu271/271-SW1-corp-sales/blob/semana-15/proyecto/06-openup/plan-iteracion-t1.md">plan de iteración T1</a> y la <a href="https://github.com/upeu271/271-SW1-corp-sales/blob/semana-15/proyecto/06-openup/lista-elementos-trabajo.csv">lista de elementos de trabajo</a>.</p>
+<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Compara el estado de los elementos de T1 entre las ramas <code>semana-14</code> y <code>semana-15</code>:</li>
+</ul>
+<div class="highlight"><pre><span></span><code>git<span class="w"> </span>diff<span class="w"> </span>semana-14<span class="w"> </span>semana-15<span class="w"> </span>--<span class="w"> </span>proyecto/06-openup/lista-elementos-trabajo.csv
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Elemento</th>
+<th>Responsable</th>
+<th style="text-align: center;">Estimación</th>
+<th style="text-align: center;">Semana 14</th>
+<th style="text-align: center;">Semana 15</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>WI-15 Plan de pruebas y casos de prueba</td>
+<td>Elena</td>
+<td style="text-align: center;">8 h</td>
+<td style="text-align: center;">En curso</td>
+<td style="text-align: center;">Terminado</td>
+</tr>
+<tr>
+<td>WI-16 Ejecución de casos de prueba y registro de defectos</td>
+<td>Elena y Diego</td>
+<td style="text-align: center;">10 h</td>
+<td style="text-align: center;">Por hacer</td>
+<td style="text-align: center;">Terminado</td>
+</tr>
+<tr>
+<td>WI-17 Corrección de defectos encontrados</td>
+<td>Carla y Diego</td>
+<td style="text-align: center;">6 h</td>
+<td style="text-align: center;">Por hacer</td>
+<td style="text-align: center;">Terminado</td>
+</tr>
+<tr>
+<td>WI-18 Manual de usuario</td>
+<td>Elena</td>
+<td style="text-align: center;">6 h</td>
+<td style="text-align: center;">Por hacer</td>
+<td style="text-align: center;">Terminado</td>
+</tr>
+<tr>
+<td>WI-19 Capacitación de vendedores (15 min c/u)</td>
+<td>Ana</td>
+<td style="text-align: center;">3 h</td>
+<td style="text-align: center;">Por hacer</td>
+<td style="text-align: center;">Terminado</td>
+</tr>
+<tr>
+<td>WI-20 Instalación en el minimarket</td>
+<td>Carla</td>
+<td style="text-align: center;">4 h</td>
+<td style="text-align: center;">Por hacer</td>
+<td style="text-align: center;">Terminado</td>
+</tr>
+<tr>
+<td>WI-21 Informe final APA 7 y acta de aceptación</td>
+<td>Bruno y Elena</td>
+<td style="text-align: center;">12 h</td>
+<td style="text-align: center;">Por hacer</td>
+<td style="text-align: center;">En curso</td>
+</tr>
+<tr>
+<td>WI-22 Distribución de horas por persona (OB-07)</td>
+<td>Bruno</td>
+<td style="text-align: center;">1 h</td>
+<td style="text-align: center;">Por hacer</td>
+<td style="text-align: center;">Por hacer</td>
+</tr>
+</tbody>
+</table>
+<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Fíjate en la columna <code>tipo</code>: <strong>Pruebas</strong>, <strong>Desarrollo</strong>, <strong>Despliegue</strong> y <strong>Gestión</strong>. Cada elemento pertenece a una disciplina de OpenUP, y cada uno es un <strong>micro-incremento</strong> (de 1 h a 12 h) con un responsable.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Suma las horas por semana del plan de iteración. La capacidad total es 3 × 5 × 4 = <strong>60 h</strong>, es decir, <strong>20 h por semana</strong>:</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Semana del plan</th>
+<th>Elementos</th>
+<th style="text-align: center;">Horas</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>S14 (14–20/06)</td>
+<td>WI-14, WI-15</td>
+<td style="text-align: center;">16</td>
+</tr>
+<tr>
+<td>S15 (21–27/06)</td>
+<td>WI-16, WI-17, WI-18, WI-19, WI-20</td>
+<td style="text-align: center;"><strong>29</strong></td>
+</tr>
+<tr>
+<td>S16 (28/06)</td>
+<td>WI-21, WI-22</td>
+<td style="text-align: center;">13</td>
+</tr>
+</tbody>
+</table>
+<p>El total (58 h) cabe en la capacidad de la iteración, pero la semana S15 tiene 9 h más de lo que el equipo puede dar en una semana. El plan solo controla el <strong>total</strong>. Por eso <em>Manage Iteration</em> existe: el Project Manager mira el avance semana a semana y no solo al final.</p>
+<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Ubica también las <strong>dependencias</strong>: no se ejecuta sin casos (WI-15 → WI-16), no se corrige sin ejecutar (WI-16 → WI-17), no se capacita sin instalar (WI-20 → WI-19) y el informe y el acta (WI-21) van al final.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Prueba a repartir los elementos en el <strong>planificador de iteraciones</strong> de la explicación interactiva: ¿existe un reparto que respete las 20 h por semana y todas las dependencias?</li>
+</ul>
+<div class="admonition important">
+<p class="admonition-title">Important</p>
+<p><strong>Punto de control A.</strong> Sabes explicar la diferencia entre las tres capas de OpenUP con un ejemplo del caso: el <strong>proyecto</strong> (fase de Transición, hito <em>Product Release</em>), la <strong>iteración</strong> (T1, 3 semanas, 60 h) y un <strong>micro-incremento</strong> (WI-17, 6 h de Carla y Diego para corregir defectos). Y sabes detectar una semana sobrecargada aunque el total de la iteración quepa.</p>
+</div>
+<h3 id="bloque-b-el-plan-de-pruebas-alcance-niveles-criterios-y-severidad">Bloque B · El plan de pruebas: alcance, niveles, criterios y severidad<a class="headerlink" href="#bloque-b-el-plan-de-pruebas-alcance-niveles-criterios-y-severidad" title="Permanent link">&para;</a></h3>
+<p>Abre el <a href="https://github.com/upeu271/271-SW1-corp-sales/blob/semana-15/proyecto/08-pruebas/plan-pruebas.md">plan de pruebas</a>. Lo firma Elena con su rol de OpenUP: <strong>Tester</strong>.</p>
+<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Lee el <strong>alcance</strong>. Lo excluido también se escribe:</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Incluido</th>
+<th>Excluido</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Los 13 RF y 7 RNF de la línea base LB-01.4</td>
+<td>Funciones diferidas (SC-003: comprobante imprimible)</td>
+</tr>
+<tr>
+<td>Pruebas de sistema, integración y aceptación</td>
+<td>Pruebas unitarias: las hizo cada Developer al construir (Definición de Terminado)</td>
+</tr>
+<tr>
+<td>PC de caja y tableta de la supervisora</td>
+<td>Pruebas de carga más allá de 5 usuarios simultáneos</td>
+</tr>
+</tbody>
+</table>
+<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Ubica la tabla de <strong>niveles y enfoque</strong>: quién prueba cada nivel y qué casos le tocan. Observa que en <strong>aceptación</strong> prueban Rosa y un vendedor, no el equipo.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Lee el <strong>ambiente</strong>: un mini PC con la misma configuración del servidor del minimarket (decisión DA-05 del documento de arquitectura), 40 productos y 3 usuarios, uno por rol. <strong>No se usan datos reales de clientes</strong>: es la respuesta al riesgo R-06 y a RNF-07.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Lee los <strong>criterios</strong> de entrada, suspensión y salida y la tabla de <strong>severidad</strong>. Compáralos con los criterios de evaluación del plan de iteración T1: «100 % de los requerimientos <em>Must</em> con al menos un caso» y «0 defectos críticos abiertos». El plan de pruebas los <strong>concreta</strong>.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Revisa el <strong>cronograma</strong>: diseño del 14 al 18/06, primera ejecución el 21/06, corrección el 22 y 23/06, re-ejecución y regresión el 24/06.</li>
+</ul>
+<div class="admonition important">
+<p class="admonition-title">Important</p>
+<p><strong>Punto de control B.</strong> Puedes decir, sin mirar el plan, qué haría el Equipo Puente si el 21/06 descubre que <strong>ninguna venta se puede registrar</strong> (suspender las pruebas: es un defecto crítico) y qué dos condiciones deben cumplirse para terminar.</p>
+</div>
+<h3 id="bloque-c-los-casos-de-prueba-y-la-matriz-v14">Bloque C · Los casos de prueba y la matriz v1.4<a class="headerlink" href="#bloque-c-los-casos-de-prueba-y-la-matriz-v14" title="Permanent link">&para;</a></h3>
+<p>Abre los <a href="https://github.com/upeu271/271-SW1-corp-sales/blob/semana-15/proyecto/08-pruebas/casos-prueba.md">casos de prueba</a> y su <a href="https://github.com/upeu271/271-SW1-corp-sales/blob/semana-15/proyecto/08-pruebas/casos-prueba.csv">CSV</a>. Esta es la tarea <em>Create Test Cases</em> (más <em>Implement Tests</em>: precondición, pasos y datos).</p>
+<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Lee el caso completo <strong>CP-05</strong> y comprueba que nace del <strong>criterio de aceptación</strong> de RF-05:</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Elemento</th>
+<th>Contenido</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Requerimiento</td>
+<td>RF-05 · criterio: <em>«Con stock 2 y una venta de 3 unidades, la venta se rechaza y el stock sigue en 2»</em></td>
+</tr>
+<tr>
+<td>Historia</td>
+<td>HU-05</td>
+</tr>
+<tr>
+<td>Precondición</td>
+<td>Yogur 1 L con stock 2</td>
+</tr>
+<tr>
+<td>Pasos</td>
+<td>1) Vender 3 unidades</td>
+</tr>
+<tr>
+<td>Datos de entrada</td>
+<td>3 unidades</td>
+</tr>
+<tr>
+<td>Resultado esperado</td>
+<td>Venta rechazada y stock sigue en 2</td>
+</tr>
+</tbody>
+</table>
+<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Ahora mira cómo se prueba un <strong>no funcional</strong>. RNF-03 pide 2 s o menos en el percentil 95 con 5 cajas; el caso <strong>CP-04</strong> lo mide con 5 usuarios que registran 10 ventas cada uno (50 confirmaciones):</li>
+</ul>
+<div class="highlight"><pre><span></span><code>CP-04,Total de la venta y tiempo de respuesta,RF-04; RNF-03,HU-04,Sistema,5 usuarios en 5 navegadores,1) Cada uno registra 10 ventas de 2 productos 2) Medir el tiempo de confirmación,2 × Leche entera 1 L + 1 × Pan de molde,Total S/ 17.10 y 95 % de confirmaciones en 2 s o menos,Pasó (48 de 50 en ≤ 2 s: 96 %),—
+</code></pre></div>
+<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Observa el truco de <strong>CP-10</strong>: para probar que la sesión expira a los 30 minutos, se configuró la expiración en <strong>1 minuto solo para la prueba</strong>. Un buen caso es repetible y también <strong>económico</strong> de ejecutar.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Abre la <a href="https://github.com/upeu271/271-SW1-corp-sales/blob/semana-15/proyecto/02-requerimientos/matriz-requerimientos.md">matriz de requerimientos v1.4</a>. Tiene una columna nueva, <strong>Caso de prueba</strong>:</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Requerimiento (resumen)</th>
+<th style="text-align: center;">Prioridad</th>
+<th style="text-align: center;">HU</th>
+<th style="text-align: center;">Caso de prueba</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>RF-07</td>
+<td>Consultar las ventas de un rango de fechas con su total</td>
+<td style="text-align: center;">Must</td>
+<td style="text-align: center;">HU-07</td>
+<td style="text-align: center;">CP-08</td>
+</tr>
+<tr>
+<td>RNF-03</td>
+<td>Registrar una venta en 2 s o menos (p95) con 5 cajas</td>
+<td style="text-align: center;">Must</td>
+<td style="text-align: center;">HU-04</td>
+<td style="text-align: center;">CP-04</td>
+</tr>
+<tr>
+<td>RNF-06</td>
+<td>Chrome y Edge desde 1366 px y tabletas de 10 pulgadas</td>
+<td style="text-align: center;">Could</td>
+<td style="text-align: center;">—</td>
+<td style="text-align: center;">CP-12</td>
+</tr>
+</tbody>
+</table>
+<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Lee la nota de la línea base <strong>LB-01.4</strong>: agrega la columna y corrige el criterio de <strong>RF-11</strong>, que todavía mencionaba el comprobante diferido por la SC-003 (ahora dice <em>«con cliente, la venta registrada muestra su nombre y documento»</em>). Al diseñar el caso CP-15, Elena no podía probar un comprobante que no existe: <strong>diseñar casos encuentra defectos en los requerimientos</strong> antes de ejecutar nada. Verifica el registro en <a href="https://github.com/upeu271/271-SW1-corp-sales/blob/semana-15/proyecto/03-configuracion/lineas-base.md"><code>lineas-base.md</code></a>.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Cuenta los requerimientos <em>Must</em>: <strong>12</strong> (RF-01, 02, 03, 04, 05, 07, 09, 10 y RNF-01, 03, 05, 07). Cada uno tiene al menos un caso.</li>
+</ul>
+<div class="admonition important">
+<p class="admonition-title">Important</p>
+<p><strong>Punto de control C.</strong> Puedes recorrer la trazabilidad completa de una fila: <strong>N-03</strong> (decidir compras con datos) → <strong>RF-07</strong> → <strong>HU-07</strong> → <strong>CP-08</strong>. Y sabes por qué un cambio en la matriz por diseñar casos (RF-11) va a una nueva línea base y no a una solicitud de cambio: no cambia el alcance.</p>
+</div>
+<h3 id="bloque-d-la-ejecucion-defectos-re-ejecucion-y-criterios-de-salida">Bloque D · La ejecución: defectos, re-ejecución y criterios de salida<a class="headerlink" href="#bloque-d-la-ejecucion-defectos-re-ejecucion-y-criterios-de-salida" title="Permanent link">&para;</a></h3>
+<p>Abre el <a href="https://github.com/upeu271/271-SW1-corp-sales/blob/semana-15/proyecto/08-pruebas/registro-defectos.csv">registro de defectos</a> y el <a href="https://github.com/upeu271/271-SW1-corp-sales/blob/semana-15/proyecto/08-pruebas/reporte-ejecucion.md">reporte de ejecución</a>. Esta es la tarea <em>Run Tests</em>.</p>
+<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Lee el resumen de las dos ejecuciones:</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Indicador</th>
+<th style="text-align: center;">Ejecución 1 (21/06)</th>
+<th style="text-align: center;">Ejecución 2 (24/06)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Casos ejecutados</td>
+<td style="text-align: center;">19</td>
+<td style="text-align: center;">2 (los fallidos) + regresión de la venta (CP-04, CP-05)</td>
+</tr>
+<tr>
+<td>Pasaron</td>
+<td style="text-align: center;">17</td>
+<td style="text-align: center;">19 de 19</td>
+</tr>
+<tr>
+<td>Fallaron</td>
+<td style="text-align: center;">2 (CP-08, CP-12)</td>
+<td style="text-align: center;">0</td>
+</tr>
+<tr>
+<td>Defectos nuevos</td>
+<td style="text-align: center;">3 (DF-01, DF-02, DF-03)</td>
+<td style="text-align: center;">0</td>
+</tr>
+</tbody>
+</table>
+<p>Ojo con la lectura: en la ejecución 2 se ejecutaron <strong>4</strong> casos; el «19 de 19» es el resultado <strong>acumulado</strong> (15 casos que pasaron el 21/06 y no se tocaron + los 4 re-ejecutados).</p>
+<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Lee cada defecto con sus diez columnas. El más importante:</li>
+</ul>
+<div class="highlight"><pre><span></span><code>DF-02,2027-06-21,CP-08,El reporte por rango omite las ventas del último día después de las 00:00,Alta,Carla,El filtro comparaba la fecha final a las 00:00 en lugar de incluir todo el día,La fecha final se toma hasta las 23:59:59,2027-06-23,Cerrado
+</code></pre></div>
+<p>Un defecto bien registrado dice <strong>qué</strong> se observó (no «el reporte falla»), en <strong>qué caso</strong>, con qué <strong>severidad</strong>, quién lo corrige, la <strong>causa</strong> y la <strong>corrección</strong>.</p>
+<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Observa que <strong>DF-03</strong> no viene de un caso: la columna <code>caso</code> dice <em>Exploratoria</em>. Elena lo vio mientras ejecutaba otros casos. Se registró igual, con severidad Baja, y Rosa lo <strong>aceptó</strong> el 24/06: se documenta en el manual de usuario en lugar de corregirse.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Lee la lectura de resultados: DF-02 no lo detectaron las pruebas de los Sprints <strong>porque se probó con ventas de un solo día</strong> (tu reto de arranque), y la regresión de CP-04 y CP-05 se repitió porque la corrección de DF-02 tocó el módulo de ventas.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Verifica el <strong>cumplimiento de los criterios de salida</strong>:</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Criterio</th>
+<th>Resultado</th>
+<th style="text-align: center;">¿Cumple?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>100 % de los requerimientos <em>Must</em> con un caso que pasa</td>
+<td>12 de 12 (8 RF y 4 RNF)</td>
+<td style="text-align: center;">✅</td>
+</tr>
+<tr>
+<td>0 defectos críticos o altos abiertos</td>
+<td>DF-02 (Alta) cerrado el 23/06</td>
+<td style="text-align: center;">✅</td>
+</tr>
+<tr>
+<td>Defectos abiertos</td>
+<td>DF-03 (Baja), aceptado por Rosa el 24/06</td>
+<td style="text-align: center;">✅</td>
+</tr>
+</tbody>
+</table>
+<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Ejecuta tú mismo los 19 casos en el <strong>ejecutor de casos de prueba</strong> de la explicación interactiva: decide si cada caso pasó o falló a partir de lo observado, registra los defectos y compara con DF-01, DF-02 y DF-03.</li>
+</ul>
+<div class="admonition important">
+<p class="admonition-title">Important</p>
+<p><strong>Punto de control D (clave).</strong> Sabes explicar por qué el 21/06 el sistema <strong>no</strong> cumplía los criterios de salida (DF-02, de severidad Alta, estaba abierto y RF-07 no tenía un caso que pasara) y por qué el 24/06 <strong>sí</strong> los cumple aunque DF-03 siga abierto.</p>
+</div>
+<h3 id="bloque-e-el-despliegue-manuales-instalacion-y-capacitacion">Bloque E · El despliegue: manuales, instalación y capacitación<a class="headerlink" href="#bloque-e-el-despliegue-manuales-instalacion-y-capacitacion" title="Permanent link">&para;</a></h3>
+<p>Abre los tres archivos de <a href="https://github.com/upeu271/271-SW1-corp-sales/tree/semana-15/proyecto/09-entrega"><code>09-entrega/</code></a>.</p>
+<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> En el <a href="https://github.com/upeu271/271-SW1-corp-sales/blob/semana-15/proyecto/09-entrega/manual-usuario.md">manual de usuario</a>, fíjate en que está organizado <strong>por rol y por tarea</strong> (vendedor: registrar una venta; supervisora: anular; gerente: reportes), no por pantallas. Cada paso empieza con un verbo y nombra el botón en <strong>negrita</strong>.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Ubica la nota <strong>«Conocido (DF-03)»</strong>: un defecto aceptado no se esconde, se explica al usuario con la forma de evitarlo (recargar con F5).</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Lee las preguntas frecuentes. La primera (<em>«Se fue el internet, ¿puedo vender?»</em>) responde al riesgo <strong>R-05</strong>, y la instalación lo verificó.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> En el <a href="https://github.com/upeu271/271-SW1-corp-sales/blob/semana-15/proyecto/09-entrega/manual-tecnico.md">manual técnico</a>, revisa la instalación en seis pasos: las contraseñas de producción son <strong>nuevas</strong> y el archivo de variables de entorno <strong>no se sube al repositorio</strong>. Revisa también el respaldo diario y la prueba de restauración.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> En el <a href="https://github.com/upeu271/271-SW1-corp-sales/blob/semana-15/proyecto/09-entrega/capacitacion.md">registro de capacitación e instalación</a>, observa que cada persona capacitada hizo una <strong>tarea práctica</strong> medida en tiempo y sin ayuda:</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Participante</th>
+<th>Rol</th>
+<th>Tarea práctica</th>
+<th>Tiempo</th>
+<th style="text-align: center;">¿Sin ayuda?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Vendedor 1</td>
+<td>VENDEDOR</td>
+<td>Registrar una venta de 3 productos</td>
+<td>1 min 40 s</td>
+<td style="text-align: center;">✅</td>
+</tr>
+<tr>
+<td>Vendedor 2</td>
+<td>VENDEDOR</td>
+<td>Registrar una venta con cliente</td>
+<td>2 min 05 s</td>
+<td style="text-align: center;">✅</td>
+</tr>
+<tr>
+<td>Supervisora</td>
+<td>SUPERVISOR</td>
+<td>Anular una venta con motivo y ver el reporte del día</td>
+<td>2 min 30 s</td>
+<td style="text-align: center;">✅</td>
+</tr>
+</tbody>
+</table>
+<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Lee las dos notas finales: los vendedores se registran <strong>sin nombre</strong> (protección de datos de personas) y el tiempo de 2 min 05 s <strong>no</strong> incumple RNF-04, porque ese requerimiento se mide sin cliente (CP-19).</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Compara el registro con el criterio del plan de iteración T1 <em>«Vendedores capacitados: 3 de 3»</em>. ¿Cuántos vendedores aparecen? Anótalo como pregunta para la evaluación de T1.</li>
+</ul>
+<div class="admonition important">
+<p class="admonition-title">Important</p>
+<p><strong>Punto de control E.</strong> Puedes explicar por qué la instalación (WI-20) va <strong>antes</strong> de la capacitación (WI-19), qué verifica una instalación antes de darla por buena (contenedores, acceso desde cada dispositivo, restauración del respaldo y venta sin internet) y qué diferencia hay entre el manual de usuario y el manual técnico.</p>
+</div>
+<h2 id="ahora-tu-proyecto">🚀 Ahora tu proyecto<a class="headerlink" href="#ahora-tu-proyecto" title="Permanent link">&para;</a></h2>
+<p>Repite el taller con el proyecto de tu equipo. Tus insumos son la matriz de requerimientos vigente, las historias de usuario, el plan de iteración de la semana 13 y el documento de arquitectura de la semana 14. Usa las plantillas de <a href="../../plantillas/caso-prueba.html">caso de prueba</a>, <a href="../../plantillas/reporte-ejecucion.html">reporte de ejecución</a> y <a href="../../plantillas/manual-usuario.html">manual de usuario</a>.</p>
+<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <strong>1. Plan de pruebas.</strong> Crea <code>proyecto/08-pruebas/plan-pruebas.md</code> con objetivo, alcance (incluido y excluido), niveles con responsables, ambiente (sin datos reales de personas), criterios de entrada, suspensión y salida, escala de severidad y cronograma.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <strong>2. Casos de prueba.</strong> Crea <code>casos-prueba.csv</code> con <strong>al menos un caso por requerimiento</strong> (todos los <em>Must</em> obligatoriamente). Cada caso nace del criterio de aceptación: precondición, pasos, datos y resultado esperado <strong>observable</strong>.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <strong>3. Matriz con casos.</strong> Agrega la columna <code>caso_prueba</code> a tu matriz (CSV y Markdown). Si al diseñar los casos encuentras un criterio que no se puede probar, corrígelo y registra la nueva versión de la línea base.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <strong>4. Ejecuta.</strong> Ejecuta todos los casos en un ambiente de pruebas y anota el resultado real en la columna <code>ejecucion_1</code>. <strong>Un integrante que no diseñó el caso lo ejecuta</strong> (ver la dinámica).</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <strong>5. Registra los defectos</strong> en <code>registro-defectos.csv</code> con las diez columnas del caso guía y una severidad de tu escala. Incluye los hallazgos exploratorios.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <strong>6. Corrige y re-ejecuta.</strong> Re-ejecuta los casos fallidos y los de regresión del módulo tocado (<code>ejecucion_2</code>).</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <strong>7. Reporte de ejecución.</strong> En <code>reporte-ejecucion.md</code>, resume las ejecuciones, verifica <strong>cada criterio de salida</strong> con evidencia y escribe una conclusión: ¿se puede pasar al despliegue?</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <strong>8. Entrega.</strong> Crea <code>proyecto/09-entrega/</code> con el manual de usuario (por rol y tarea, con los defectos aceptados), el manual técnico y el registro de instalación y capacitación.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <strong>9. Actualiza</strong> el estado de tu <code>lista-elementos-trabajo.csv</code> y el <code>proyecto/README.md</code>.</li>
+</ul>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p>Antes de ejecutar, verifica la <strong>cobertura</strong>: filtra tu matriz por prioridad <em>Must</em> y comprueba que ninguna fila tenga la columna <code>caso_prueba</code> vacía. Es la misma cuenta que hace el ejecutor de la explicación interactiva.</p>
+</div>
+<p><strong>Evidencia que debe quedar en el repositorio de tu equipo:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Archivo</th>
+<th>Contenido mínimo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>proyecto/08-pruebas/plan-pruebas.md</code></td>
+<td>Alcance, niveles, ambiente, criterios de entrada, suspensión y salida, severidades y cronograma</td>
+</tr>
+<tr>
+<td><code>proyecto/08-pruebas/casos-prueba.csv</code> y <code>.md</code></td>
+<td>Un caso o más por requerimiento, con trazabilidad a requerimiento e historia y resultado de cada ejecución</td>
+</tr>
+<tr>
+<td><code>proyecto/08-pruebas/registro-defectos.csv</code></td>
+<td>Cada defecto con caso, descripción observable, severidad, responsable, causa, corrección y estado</td>
+</tr>
+<tr>
+<td><code>proyecto/08-pruebas/reporte-ejecucion.md</code></td>
+<td>Resumen por ejecución, criterios de salida verificados y conclusión</td>
+</tr>
+<tr>
+<td><code>proyecto/02-requerimientos/matriz-requerimientos.*</code></td>
+<td>Columna de caso de prueba y nueva versión de la línea base</td>
+</tr>
+<tr>
+<td><code>proyecto/09-entrega/manual-usuario.md</code></td>
+<td>Tareas por rol, defectos aceptados y preguntas frecuentes</td>
+</tr>
+<tr>
+<td><code>proyecto/09-entrega/manual-tecnico.md</code></td>
+<td>Requisitos, instalación, respaldo y ambientes</td>
+</tr>
+<tr>
+<td><code>proyecto/09-entrega/capacitacion.md</code></td>
+<td>Verificación de la instalación y tarea práctica de cada persona capacitada</td>
+</tr>
+<tr>
+<td><code>proyecto/06-openup/lista-elementos-trabajo.csv</code></td>
+<td>Estado real de los elementos de la iteración</td>
+</tr>
+</tbody>
+</table>
+<h2 id="dinamica-de-equipo-ejecucion-cruzada-25-min">🤝 Dinámica de equipo: "Ejecución cruzada" (25 min)<a class="headerlink" href="#dinamica-de-equipo-ejecucion-cruzada-25-min" title="Permanent link">&para;</a></h2>
+<p><strong>Objetivo:</strong> comprobar que los casos de tu equipo son <strong>repetibles</strong>: que otra persona, con la misma precondición y los mismos datos, obtiene el mismo resultado.</p>
+<table>
+<thead>
+<tr>
+<th>Rol</th>
+<th>Quién</th>
+<th>Qué hace</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Diseñadores</td>
+<td>2 integrantes</td>
+<td>Entregan 4 casos de prueba escritos, <strong>sin explicar nada en voz alta</strong></td>
+</tr>
+<tr>
+<td>Ejecutores</td>
+<td>2 integrantes que no diseñaron esos casos</td>
+<td>Ejecutan los casos tal como están escritos y anotan el resultado real</td>
+</tr>
+<tr>
+<td>Registrador</td>
+<td>1 integrante (el Tester)</td>
+<td>Registra cada defecto y cada «defecto del caso» (pasos ambiguos, datos que faltan)</td>
+</tr>
+</tbody>
+</table>
+<ol>
+<li><strong>(3 min)</strong> Los diseñadores eligen 4 casos de requerimientos <em>Must</em>, incluido al menos uno <strong>no funcional</strong>.</li>
+<li><strong>(12 min)</strong> Los ejecutores los ejecutan en el sistema (o, si aún no está instalado, en un recorrido de las pantallas). Cada vez que dudan qué hacer, levantan la mano y el registrador lo anota sin que el diseñador responda.</li>
+<li><strong>(5 min)</strong> El registrador lee las anotaciones. Para cada una, el equipo decide: ¿es un <strong>defecto del sistema</strong> (va a <code>registro-defectos.csv</code> con severidad) o un <strong>defecto del caso</strong> (se corrige el caso)?</li>
+<li><strong>(5 min)</strong> Clasifican la severidad de cada defecto con la escala del plan y deciden cuáles impiden cumplir los criterios de salida.</li>
+</ol>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p>Si el ejecutor tuvo que preguntar «¿qué producto uso?» o «¿cuánto debía salir?», el caso no tenía <strong>datos</strong> o <strong>resultado esperado</strong> concretos. Un caso que solo su autor puede ejecutar no es un caso de prueba: es un recordatorio.</p>
+</div>
+<h2 id="te-atascaste">🆘 ¿Te atascaste?<a class="headerlink" href="#te-atascaste" title="Permanent link">&para;</a></h2>
+<details>
+<summary><b>No sabemos qué escribir como resultado esperado de un requerimiento no funcional</b></summary>
+<p>Vuelve al criterio de aceptación: debe tener un número o una condición observable. Si RNF dice «rápido», primero corrige el requerimiento (como hizo el Equipo Puente con RNF-03 y RNF-04) y después diseña el caso con una medición: cuántos usuarios, cuántas operaciones y qué porcentaje debe cumplir el tiempo. CP-04 y CP-19 son buenos modelos.</p>
+</details>
+<details>
+<summary><b>Nuestro sistema todavía no está terminado: ¿cómo ejecutamos?</b></summary>
+<p>Ejecuta lo que existe y registra lo demás como <strong>No ejecutado</strong>, con el motivo. No marques como «Pasó» un caso que no ejecutaste. El reporte debe decir la verdad: si los requerimientos <em>Must</em> no tienen un caso que pase, <strong>no</strong> cumples el criterio de salida y la conclusión lo dice. Es mejor un reporte honesto que un 100 % inventado.</p>
+</details>
+<details>
+<summary><b>¿Cuál es la diferencia entre un caso que falla y un defecto?</b></summary>
+<p>El <strong>caso</strong> es la condición que se prueba; el <strong>defecto</strong> es la diferencia entre lo esperado y lo observado en el producto. Un caso que falla genera uno o más defectos (CP-08 → DF-02). Además, puede haber defectos sin caso, encontrados al explorar (DF-03). Y a veces el caso falla porque <strong>el caso</strong> está mal (datos que no existen, resultado esperado equivocado): eso se corrige en el caso, no en el registro de defectos.</p>
+</details>
+<details>
+<summary><b>No estamos de acuerdo con la severidad de un defecto</b></summary>
+<p>Usa la escala de <strong>tu plan</strong>, no la opinión de quien lo encontró. Pregunta: ¿impide vender o corrompe datos? (Crítica) ¿Hace que un <em>Must</em> no se cumpla? (Alta) ¿Se cumple con dificultad o en un dispositivo falla? (Media) ¿Es un detalle? (Baja). Si la escala no te alcanza para decidir, la escala es ambigua: mejórala en el plan.</p>
+</details>
+<details>
+<summary><b>La organización no puede recibirnos para capacitar ni instalar</b></summary>
+<p>Haz la instalación en un ambiente equivalente (otra PC con la misma configuración) y la capacitación con personas que no conozcan el sistema (compañeros de otro equipo), anotando claramente que <strong>no</strong> son los usuarios reales. Registra el riesgo y coordina con la organización una fecha antes de la sustentación. No inventes participantes.</p>
+</details>
+<details>
+<summary><b>¿Podemos poner los nombres de los vendedores en el registro de capacitación?</b></summary>
+<p>Mejor no. El Equipo Puente los registra como «Vendedor 1» y «Vendedor 2» porque el informe y el repositorio son públicos. Si necesitas evidencia, guarda la lista firmada fuera del repositorio y menciona en el registro que existe.</p>
+</details>
+<h2 id="retos-por-niveles">🏆 Retos por niveles<a class="headerlink" href="#retos-por-niveles" title="Permanent link">&para;</a></h2>
+<h3 id="basico-un-caso-para-cada-criterio">🥉 Básico · Un caso para cada criterio<a class="headerlink" href="#basico-un-caso-para-cada-criterio" title="Permanent link">&para;</a></h3>
+<p>Escribe un caso de prueba completo (precondición, pasos, datos, resultado esperado) para <strong>RF-06</strong> que pruebe lo que CP-07 <strong>no</strong> prueba: que, después de anular, la venta queda en estado ANULADA y el stock repuesto es exactamente el que se había descontado. Usa datos concretos del catálogo de prueba.</p>
+<details>
+<summary>Pista</summary>
+<p>Parte del criterio de aceptación de RF-06 y del requerimiento completo («reponiendo el stock y guardando quién la anuló»). Precondición con números: un producto con stock 10, una venta de 3 unidades. ¿Qué tres cosas verificas al final?</p>
+</details>
+<h3 id="intermedio-replanificar-la-semana-sobrecargada">🥈 Intermedio · Replanificar la semana sobrecargada<a class="headerlink" href="#intermedio-replanificar-la-semana-sobrecargada" title="Permanent link">&para;</a></h3>
+<p>El plan de iteración T1 deja <strong>29 h</strong> en la semana S15 con una capacidad de 20 h por semana. Propón un reparto de WI-14 a WI-22 en S14, S15 y S16 que respete la capacidad semanal y estas dependencias: WI-15 antes que WI-16, WI-16 antes que WI-17, WI-20 antes que WI-19 y WI-21 al final. Justifica qué riesgo introduce tu reparto y compruébalo en el planificador de la explicación interactiva.</p>
+<details>
+<summary>Pista</summary>
+<p>S16 solo tiene 13 h comprometidas: tienes 7 h libres ahí. ¿Qué elemento de S15 tiene menos dependencias hacia atrás y puede ir al final sin romper un criterio de evaluación? ¿Y qué elemento podría adelantarse a S14 sin depender de las pruebas?</p>
+</details>
+<h3 id="avanzado-auditar-las-pruebas">🥇 Avanzado · Auditar las pruebas<a class="headerlink" href="#avanzado-auditar-las-pruebas" title="Permanent link">&para;</a></h3>
+<p>Revisa con lupa los ocho archivos nuevos de la rama <code>semana-15</code> y compáralos con el plan de iteración T1, la matriz v1.4 y el calendario de semanas. Busca al menos <strong>tres</strong> inconsistencias (conteos, fechas, semanas, criterios cumplidos o no) y escribe cada una como un hallazgo de auditoría (ID, hallazgo, desde, corrección, ¿cambia el alcance?).</p>
+<details>
+<summary>Pista</summary>
+<p>Compara: el criterio «Vendedores capacitados: 3 de 3» con las filas del registro de capacitación; la fecha y la semana que dice la cabecera de la matriz v1.4 con las fechas de la semana 14; la lista de casos que el plan asigna al nivel de sistema con la que asigna al nivel de integración; y los «tres dispositivos» de CP-12 con su precondición.</p>
+</details>
+<h2 id="autoevaluacion">✅ Autoevaluación<a class="headerlink" href="#autoevaluacion" title="Permanent link">&para;</a></h2>
+<details>
+<summary><b>1. ¿Cuáles son las tres tareas del ciclo de vida de una iteración en OpenUP y quién las realiza?</b></summary>
+<p><em>Plan Iteration</em> (planificar: objetivos, criterios y elementos de trabajo), <em>Manage Iteration</em> (gestionar: seguir los elementos de trabajo, los riesgos y comunicar el estado) y <em>Assess Results</em> (evaluar los resultados contra los criterios del plan). Las realiza el <strong>Project Manager</strong> con el equipo; en el caso, Bruno.</p>
+</details>
+<details>
+<summary><b>2. ¿Qué es un micro-incremento y por qué importa en una iteración de tres semanas?</b></summary>
+<p>Es el resultado de unas horas a unos pocos días de trabajo de una o pocas personas, que termina en algo verificable (código probado o un artefacto validado) y se sigue como un elemento de trabajo. Importa porque permite ver los problemas <strong>dentro</strong> de la iteración: si WI-16 no termina el 21/06, WI-17 y la re-ejecución del 24/06 se mueven, y el Project Manager lo sabe a tiempo.</p>
+</details>
+<details>
+<summary><b>3. ¿En qué nivel de prueba está CP-06 y por qué no es una prueba de sistema?</b></summary>
+<p>En <strong>integración</strong>. CP-06 no verifica un requerimiento visto por el usuario, sino que la venta, el descuento de stock y la base de datos funcionen juntos de forma <strong>atómica</strong> (RNF-05), forzando una falla en una de las partes. La prueba de sistema mira el sistema completo contra un requerimiento; la de integración, la colaboración entre las partes.</p>
+</details>
+<details>
+<summary><b>4. El 21/06 pasaron 17 de 19 casos (89 %). ¿Se cumplían los criterios de salida?</b></summary>
+<p>No. El criterio no es un porcentaje de casos: pide 100 % de los <em>Must</em> con un caso que pasa y 0 defectos críticos o altos abiertos. CP-08 (RF-07, <em>Must</em>) había fallado y DF-02 (Alta) estaba abierto. El 24/06, tras corregir y re-ejecutar, sí se cumplen, aunque DF-03 (Baja) siga abierto con la aceptación de Rosa.</p>
+</details>
+<details>
+<summary><b>5. ¿Por qué se re-ejecutaron CP-04 y CP-05 si habían pasado?</b></summary>
+<p>Porque la corrección de DF-02 tocó el módulo de ventas, y un cambio puede romper lo que ya funcionaba. Repetir los casos que pasaban en el módulo modificado es la <strong>prueba de regresión</strong>. OpenUP recomienda ejecutar las pruebas con la mayor frecuencia posible, idealmente con cada <em>build</em>.</p>
+</details>
+<h2 id="actividad-autonoma-2-h">🏠 Actividad autónoma (2 h)<a class="headerlink" href="#actividad-autonoma-2-h" title="Permanent link">&para;</a></h2>
+<p><strong>Desarrollo del proyecto del semestre: ejecución de los casos de prueba y preparación de la entrega.</strong></p>
+<p>Entrega en el repositorio de tu equipo:</p>
+<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <code>proyecto/08-pruebas/plan-pruebas.md</code> con criterios de entrada, suspensión y salida y escala de severidad.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <code>proyecto/08-pruebas/casos-prueba.csv</code> y <code>.md</code> con al menos un caso por requerimiento, <strong>ejecutados</strong> (resultado real en cada fila).</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <code>proyecto/08-pruebas/registro-defectos.csv</code> con los defectos de la ejecución y de la «Ejecución cruzada».</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <code>proyecto/08-pruebas/reporte-ejecucion.md</code> con la verificación de cada criterio de salida y su conclusión.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> La matriz de requerimientos con la columna de caso de prueba y su nueva línea base en <code>lineas-base.md</code>.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <code>proyecto/09-entrega/</code> con el manual de usuario, el manual técnico y el registro de instalación y capacitación (o el plan con fecha, si la organización aún no los recibe).</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> La <code>lista-elementos-trabajo.csv</code> actualizada y un <strong>pull request</strong> revisado por otro integrante, con el resumen del reporte de ejecución en la descripción.</li>
+</ul>
+<h2 id="cierre">🏁 Cierre<a class="headerlink" href="#cierre" title="Permanent link">&para;</a></h2>
+<p><strong>Ya sé hacer…</strong></p>
+<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Explicar el ciclo de vida de una iteración de OpenUP: planificar, gestionar y evaluar.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Reconocer un micro-incremento y seguirlo como un elemento de trabajo.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Detectar una semana sobrecargada y respetar las dependencias al repartir el trabajo de una iteración.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Crear, implementar y ejecutar casos de prueba trazados a los requerimientos.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Distinguir los niveles de prueba: unidad, integración, sistema y aceptación.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Escribir criterios de entrada, suspensión y salida, y verificarlos con evidencia.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Registrar defectos con una severidad justificada y distinguirla de la prioridad.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Preparar el despliegue: manual de usuario, manual técnico, instalación y capacitación.</li>
+</ul>
+<p><strong>Guarda tu avance:</strong></p>
+<div class="highlight"><pre><span></span><code>git<span class="w"> </span>switch<span class="w"> </span>-c<span class="w"> </span>semana-15-pruebas
+git<span class="w"> </span>add<span class="w"> </span>proyecto/08-pruebas/<span class="w"> </span>proyecto/09-entrega/<span class="w"> </span>proyecto/02-requerimientos/<span class="w"> </span>proyecto/03-configuracion/lineas-base.md<span class="w"> </span>proyecto/06-openup/lista-elementos-trabajo.csv<span class="w"> </span>proyecto/README.md
+git<span class="w"> </span>commit<span class="w"> </span>-m<span class="w"> </span><span class="s2">"Ejecuta los casos de prueba, registra los defectos y prepara la entrega"</span>
+git<span class="w"> </span>push<span class="w"> </span>-u<span class="w"> </span>origin<span class="w"> </span>semana-15-pruebas<span class="w">   </span><span class="c1"># luego abre el pull request en GitHub</span>
+</code></pre></div>
+<p>Compara con el caso guía: <code>git diff origin/semana-14 origin/semana-15 -- proyecto/</code> desde el repositorio del curso.</p>
+<p><strong>La próxima semana:</strong> es la <strong>evaluación de la Unidad 3</strong>. Cerrarás la iteración de Transición evaluándola contra sus criterios (<em>Assess Results</em>), buscarás el hito <em>Product Release</em> con la aceptación de la patrocinadora y sustentarás el proyecto integrador con las evidencias de Scrum y de su adaptación a OpenUP. Lleva tu reporte de ejecución: es la prueba de que el producto está listo.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Volver al principio
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.instant", "navigation.tracking", "navigation.top", "navigation.sections", "navigation.indexes", "search.highlight", "content.code.copy", "content.action.view"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copiado al portapapeles", "clipboard.copy": "Copiar al portapapeles", "search.result.more.one": "1 m\u00e1s en esta p\u00e1gina", "search.result.more.other": "# m\u00e1s en esta p\u00e1gina", "search.result.none": "No se encontraron documentos", "search.result.one": "1 documento encontrado", "search.result.other": "# documentos encontrados", "search.result.placeholder": "Teclee para comenzar b\u00fasqueda", "search.result.term.missing": "Falta", "select.version": "Seleccionar versi\u00f3n"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>
