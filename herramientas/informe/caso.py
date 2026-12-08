@@ -169,7 +169,7 @@ def informe_caso():
     inf.titulo("Cronograma e Hitos", 2)
     inf.parrafo("La Tabla 5 compara la fecha prevista y la real de cada hito.")
     plan = leer("proyecto/06-openup/plan-proyecto.md")
-    hitos = [l.split("|")[1:-1] for l in plan.splitlines() if l.startswith("| H")]
+    hitos = [l.split("|")[1:-1] for l in plan.splitlines() if l.startswith("| H") and l[3].isdigit()]
     inf.tabla("Hitos del Proyecto: Fecha Prevista y Real", ["Hito", "Iteración", "Prevista", "Real"],
               [[h[0].strip(), h[1].strip(), h[2].strip(), h[3].strip().replace(" ✅", "")] for h in hitos])
     inf.titulo("Estimación y Costos", 2)

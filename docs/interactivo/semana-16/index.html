@@ -1,0 +1,912 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Semana 16 · Evaluación de la Unidad III y sustentación del proyecto integrador · SW1 Sistema de Ventas</title>
+  <meta name="description" content="Recorre el curso completo, sigue el hilo de trazabilidad de cada necesidad del Minimarket El Puente hasta sus casos de prueba, defectos y objetivos medidos, y ensaya la sustentación final de 15 minutos con preguntas del jurado.">
+  <link rel="stylesheet" href="../assets/curso.css">
+  <style>
+    /* ---- Recorrido ---- */
+    .diagrama .rotulo { fill: var(--texto-suave); font-family: var(--fuente); font-size: 12px; }
+    .diagrama .rotulo.fuerte { font-weight: 700; fill: var(--texto); }
+    .diagrama marker path { fill: var(--texto-suave); }
+    .diagrama .banda { fill: none; stroke: var(--borde); stroke-width: 1; stroke-dasharray: 5 5; }
+    .hilo-paso { border-left: 4px solid var(--acento); background: var(--acento-suave); border-radius: 6px; padding: .4rem .7rem; margin-top: .6rem; font-size: .92rem; }
+    /* ---- Simulador: hilo de trazabilidad ---- */
+    .selector-necesidad { display: flex; flex-wrap: wrap; gap: .4rem; margin: .25rem 0 .75rem; }
+    .selector-necesidad .boton[aria-pressed="true"] { background: var(--acento); border-color: var(--acento); color: var(--acento-texto); }
+    .modos { display: flex; flex-wrap: wrap; gap: .4rem; margin-bottom: .75rem; }
+    .modos .boton[aria-pressed="true"] { border-color: var(--acento); background: var(--acento-suave); font-weight: 700; }
+    .cadena { list-style: none; padding: 0; margin: .5rem 0 1rem; display: grid; gap: .5rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 140px), 1fr)); }
+    .cadena li { min-width: 0; border: 1px solid var(--borde); border-radius: 10px; padding: .5rem .6rem; background: var(--superficie-2); position: relative; }
+    .cadena li h4 { margin: 0 0 .3rem; font-size: .78rem; text-transform: uppercase; letter-spacing: .04em; color: var(--texto-suave); }
+    .cadena li .ids { display: flex; flex-wrap: wrap; gap: .25rem; }
+    .cadena li.oculto-reto { border-style: dashed; border-color: var(--aviso); background: var(--aviso-suave); }
+    .cadena li.con-defecto { border-color: var(--error); }
+    .necesidad-texto { font-weight: 700; font-size: 1.05rem; margin: 0 0 .25rem; }
+    table.hilo td, table.hilo th { vertical-align: top; }
+    table.hilo .detalle { display: block; font-size: .8rem; color: var(--texto-suave); line-height: 1.3; margin-top: .15rem; }
+    table.hilo tr.fila-reto { outline: 2px solid var(--aviso); outline-offset: -2px; }
+    .celda-reto { background: var(--aviso-suave); }
+    .celda-reto select { max-width: 100%; }
+    .celda-reto .pista { display: block; font-size: .8rem; margin: .2rem 0; }
+    .objetivo-caja { border: 1px solid var(--ok); background: var(--ok-suave); border-radius: 10px; padding: .6rem .8rem; margin-top: .75rem; }
+    .objetivo-caja.oculto-reto { border-color: var(--aviso); background: var(--aviso-suave); border-style: dashed; }
+    .barra-acciones { display: flex; flex-wrap: wrap; gap: .4rem; margin: .75rem 0; }
+    /* ---- Ensayo de sustentación ---- */
+    .reloj { font-family: var(--mono); font-size: 2.2rem; font-weight: 700; font-variant-numeric: tabular-nums; letter-spacing: .03em; }
+    .reloj.alerta { color: var(--error); }
+    .bloques-guion { list-style: none; padding: 0; margin: .5rem 0 0; display: grid; gap: .3rem; }
+    .bloques-guion li { border: 1px solid var(--borde); border-radius: 8px; padding: .35rem .6rem; font-size: .88rem; display: flex; gap: .6rem; min-width: 0; }
+    .bloques-guion li .min { font-family: var(--mono); color: var(--texto-suave); min-width: 3.2rem; flex-shrink: 0; }
+    .bloques-guion li.actual { border-color: var(--acento); background: var(--acento-suave); font-weight: 600; }
+    .bloques-guion li.hecho { opacity: .6; }
+    .pregunta-jurado { font-size: 1.1rem; font-weight: 700; margin: .5rem 0; min-height: 2.2em; }
+    .respuesta-modelo { border-left: 4px solid var(--ok); padding: .4rem .8rem; background: var(--ok-suave); border-radius: 6px; margin-top: .5rem; }
+    .autoeval { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: .6rem; }
+  </style>
+</head>
+<body>
+  <a class="saltar" href="#principal">Saltar al contenido</a>
+
+  <header class="barra">
+    <div class="contenedor">
+      <a class="marca" href="../index.html">SW1 · <span>Sistema de Ventas</span></a>
+      <a class="boton chico" data-enlace="guia" href="#">📘 Guía</a>
+      <button class="boton chico" type="button" data-accion="tema" aria-pressed="false">🌙 Oscuro</button>
+    </div>
+  </header>
+
+  <main id="principal" class="contenedor">
+    <div class="portada">
+      <span class="etiqueta">Unidad 3 · Semana 16 · Evaluación · <span data-dato="fecha"></span></span>
+      <h1>Evaluación de la Unidad III y sustentación del proyecto integrador</h1>
+      <p>Recorre el curso completo, de la primera acta del equipo a la firma del acta de aceptación. Luego sigue el hilo de trazabilidad de cada necesidad del minimarket hasta sus casos de prueba, sus defectos y el objetivo del Charter que la mide, y ensaya la sustentación final con el cronómetro del guion real y preguntas del jurado.</p>
+      <div class="acciones">
+        <a class="boton primario" data-enlace="guia" href="#">Abrir la guía de la sustentación</a>
+        <a class="boton" data-enlace="rama" href="#">Ver los artefactos de la rama <code>semana-16</code></a>
+      </div>
+    </div>
+
+    <!-- ===================== 1. Recorrido ===================== -->
+    <section id="recorrido" aria-labelledby="t-recorrido">
+      <h2 id="t-recorrido">1. Repaso: el curso completo en doce pasos</h2>
+      <p class="bajada">Tres unidades, dieciséis semanas, un solo proyecto. Avanza con los botones o con las flechas ← → y mira qué eslabón del hilo N-03 → RF-07 → HU-07 → CP-08 → DF-02 nació en cada etapa.</p>
+
+      <div class="tarjeta" data-recorrido tabindex="0" aria-label="Recorrido paso a paso; usa las flechas izquierda y derecha">
+        <div class="diagrama-marco" role="region" aria-label="Diagrama del curso (desliza horizontalmente en pantallas pequeñas)" tabindex="0">
+          <svg class="diagrama" viewBox="0 0 860 300" role="img" aria-labelledby="svg-titulo svg-desc">
+            <title id="svg-titulo">Recorrido del curso de Ingeniería de Software I</title>
+            <desc id="svg-desc">Tres filas, una por unidad, unidas en zigzag. Unidad I: equipo y SWEBOK, requerimientos, configuración y Project Charter. Unidad II, de derecha a izquierda: proceso e historias, Product Backlog y Sprints 1 y 2. Unidad III: ciclo OpenUP, arquitectura, pruebas y aceptación.</desc>
+            <defs>
+              <marker id="punta" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                <path d="M0 0 L10 5 L0 10 z"></path>
+              </marker>
+            </defs>
+            <text class="rotulo fuerte" x="25" y="22">Unidad I · SWEBOK (S1–S6)</text>
+            <text class="rotulo fuerte" x="25" y="122">Unidad II · Scrum (S7–S11)</text>
+            <text class="rotulo fuerte" x="25" y="222">Unidad III · OpenUP (S12–S16)</text>
+            <g data-flechas></g>
+            <g data-nodos></g>
+            <g class="paquete" data-paquete>
+              <circle r="15" data-paquete-circulo></circle>
+              <text y="4" data-paquete-texto>1</text>
+            </g>
+          </svg>
+        </div>
+
+        <div class="paso-panel" aria-live="polite">
+          <h3><span class="numero" data-paso-numero></span><span data-paso-titulo></span></h3>
+          <div data-paso-cuerpo></div>
+        </div>
+
+        <div class="controles-paso">
+          <button class="boton" type="button" data-paso="anterior">← Anterior</button>
+          <div class="puntos" data-paso-puntos aria-label="Ir a un paso"></div>
+          <button class="boton primario" type="button" data-paso="siguiente">Siguiente →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 2. Simulador · Hilo de trazabilidad ===================== -->
+    <section id="hilo" aria-labelledby="t-hilo">
+      <h2 id="t-hilo">2. Simulador · Hilo de trazabilidad</h2>
+      <p class="bajada">Elige una necesidad del problema de negocio y sigue su hilo real: requerimientos de la matriz v1.4, historias, casos de prueba con sus dos ejecuciones, defectos y el objetivo del Charter medido en el acta de aceptación. En el modo reto se oculta un eslabón y tú lo completas.</p>
+
+      <div class="tarjeta">
+        <div role="group" aria-labelledby="et-necesidad">
+          <p id="et-necesidad" style="margin:0;font-weight:600">Necesidad</p>
+          <div class="selector-necesidad" data-necesidades></div>
+        </div>
+        <div class="modos" role="group" aria-label="Modo del simulador">
+          <button class="boton chico" type="button" data-modo="explorar" aria-pressed="true">🔎 Explorar</button>
+          <button class="boton chico" type="button" data-modo="reto" aria-pressed="false">🧩 Modo reto</button>
+        </div>
+
+        <p class="necesidad-texto" data-necesidad-texto></p>
+        <p class="pequeno" data-necesidad-evidencia></p>
+
+        <ol class="cadena" data-cadena aria-label="Eslabones del hilo"></ol>
+
+        <div class="tabla-marco">
+          <table class="tabla hilo" data-tabla-hilo>
+            <caption class="pequeno" style="text-align:left;caption-side:top;margin-bottom:.4rem">Requerimientos trazados a la necesidad (matriz de requerimientos v1.4, LB-01.4) y su verificación (reporte de ejecución del 24/06/2027)</caption>
+            <thead>
+              <tr>
+                <th scope="col">Requerimiento</th>
+                <th scope="col">Historia</th>
+                <th scope="col">Caso de prueba</th>
+                <th scope="col">Ejecuciones</th>
+                <th scope="col">Defecto</th>
+              </tr>
+            </thead>
+            <tbody data-filas-hilo></tbody>
+          </table>
+        </div>
+
+        <div class="objetivo-caja" data-objetivo></div>
+
+        <div class="barra-acciones" data-acciones-reto hidden>
+          <button class="boton primario" type="button" data-accion="comprobar">Comprobar</button>
+          <button class="boton" type="button" data-accion="otro-reto">Otro reto</button>
+          <button class="boton" type="button" data-accion="reiniciar-reto">Reiniciar mi marcador</button>
+        </div>
+        <div data-retro-hilo aria-live="polite"></div>
+        <p class="pequeno" data-marcador-hilo aria-live="polite"></p>
+        <p class="pequeno">Fuentes: <a href="https://github.com/upeu271/271-SW1-corp-sales/blob/semana-16/proyecto/02-requerimientos/matriz-requerimientos.md">matriz v1.4</a> · <a href="https://github.com/upeu271/271-SW1-corp-sales/blob/semana-16/proyecto/05-scrum/historias-usuario.md">historias de usuario</a> · <a href="https://github.com/upeu271/271-SW1-corp-sales/blob/semana-16/proyecto/08-pruebas/casos-prueba.md">casos de prueba</a> · <a href="https://github.com/upeu271/271-SW1-corp-sales/blob/semana-16/proyecto/08-pruebas/registro-defectos.csv">registro de defectos</a> · <a href="https://github.com/upeu271/271-SW1-corp-sales/blob/semana-16/proyecto/04-charter/project-charter.md#3-objetivos">Charter §3</a> · <a href="https://github.com/upeu271/271-SW1-corp-sales/blob/semana-16/proyecto/10-integrador/acta-aceptacion.md">acta de aceptación</a>.</p>
+      </div>
+    </section>
+
+    <!-- ===================== 3. Ensayo de sustentación ===================== -->
+    <section id="sustentacion" aria-labelledby="t-sustentacion">
+      <h2 id="t-sustentacion">3. Ensayo de sustentación</h2>
+      <p class="bajada">Dos ensayos: los 15 minutos de exposición con los bloques del guion final del Equipo Puente, y la ronda de preguntas del jurado, sorteadas sin repetir y con tiempo por respuesta.</p>
+
+      <div class="rejilla-2">
+        <div class="tarjeta">
+          <h3>Exposición (15 min)</h3>
+          <div class="reloj" data-reloj-expo aria-hidden="true">00:00</div>
+          <div class="medidor" aria-hidden="true"><span data-medidor-expo style="width:0"></span></div>
+          <p class="pequeno" data-estado-expo aria-live="polite">Pulsa «Iniciar» y expón en voz alta. El bloque actual se resalta.</p>
+          <div class="barra-acciones">
+            <button class="boton primario" type="button" data-accion="expo-iniciar">Iniciar</button>
+            <button class="boton" type="button" data-accion="expo-saltar">Siguiente bloque</button>
+            <button class="boton" type="button" data-accion="expo-reiniciar">Reiniciar</button>
+          </div>
+          <ol class="bloques-guion" data-bloques-guion></ol>
+          <p class="pequeno">Bloques del <a href="https://github.com/upeu271/271-SW1-corp-sales/blob/semana-16/proyecto/10-integrador/guion-sustentacion-final.md">guion de la sustentación final</a> del caso guía. Después vienen 10 minutos de preguntas.</p>
+        </div>
+
+        <div class="tarjeta">
+          <h3>Preguntas del jurado</h3>
+          <div class="campo" style="max-width:260px">
+            <label for="tiempo-resp">Tiempo por respuesta</label>
+            <select id="tiempo-resp" data-tiempo-resp>
+              <option value="60" selected>1 minuto (regla del guion)</option>
+              <option value="90">1 min 30 s</option>
+              <option value="120">2 minutos</option>
+            </select>
+          </div>
+          <div class="barra-acciones">
+            <button class="boton primario" type="button" data-accion="sortear">🎲 Sortear pregunta</button>
+            <button class="boton" type="button" data-accion="pausar-resp" disabled>Pausar</button>
+            <button class="boton" type="button" data-accion="ver-modelo" disabled>Ver respuesta modelo</button>
+          </div>
+          <p class="pequeno" data-tema-preg></p>
+          <p class="pregunta-jurado" data-pregunta aria-live="polite">Sortea una pregunta y respóndela en voz alta antes de que se acabe el tiempo.</p>
+          <div class="reloj" data-reloj-resp aria-hidden="true">01:00</div>
+          <div class="medidor" aria-hidden="true"><span data-medidor-resp style="width:100%"></span></div>
+          <p class="pequeno" data-estado-resp aria-live="polite"></p>
+          <div data-modelo></div>
+          <div class="autoeval oculto" data-autoeval role="group" aria-label="¿Cómo respondiste?">
+            <button class="boton chico" type="button" data-nota="ok">✅ Con evidencia</button>
+            <button class="boton chico" type="button" data-nota="medio">🟡 A medias</button>
+            <button class="boton chico" type="button" data-nota="no">❌ No la supe</button>
+          </div>
+          <hr style="border:0;border-top:1px solid var(--borde);margin:1rem 0">
+          <div data-marcador aria-live="polite"></div>
+          <button class="boton chico" type="button" data-accion="reiniciar-preg" style="margin-top:.5rem">Reiniciar mis resultados</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 4. Quiz ===================== -->
+    <section id="quiz" aria-labelledby="t-quiz">
+      <h2 id="t-quiz">4. Mini-quiz</h2>
+      <p class="bajada">La retroalimentación es inmediata. Tu mejor puntaje se guarda en este navegador y aparece en la portada del curso.</p>
+      <div class="tarjeta" data-quiz>
+        <div data-quiz-preguntas></div>
+        <p class="puntaje" data-quiz-puntaje aria-live="polite"></p>
+        <button class="boton" type="button" data-quiz-reiniciar>Reintentar</button>
+      </div>
+    </section>
+
+    <nav class="nav-semanas" data-nav-semanas aria-label="Otras semanas"></nav>
+  </main>
+
+  <footer>
+    <div class="contenedor">
+      Ingeniería de Software I · UPeU · Fuentes: Washizaki, H. (Ed.). (2024). <em>SWEBOK Guide</em> (v4.0), IEEE Computer Society; Schwaber, K., y Sutherland, J. (2020). <em>La Guía de Scrum</em>; OpenUP 1.5.1.5 (Eclipse Process Framework); normas APA 7.ª edición para trabajos de estudiantes. Caso guía: matriz de requerimientos v1.4, casos de prueba, registro de defectos, Project Charter v1.3, acta de aceptación y guion de sustentación final del Equipo Puente (organización y equipo ficticios). Las explicaciones son un resumen propio del curso.
+    </div>
+  </footer>
+
+  <script src="../assets/calendario.js"></script>
+  <script src="../assets/curso.js"></script>
+  <script>
+  (function () {
+    'use strict';
+    var SEMANA = 16;
+    var el = Curso.el;
+    Curso.navegacion(SEMANA);
+
+    function estado(tipo, titulo, texto) {
+      var icono = { ok: '✅', aviso: '💬', error: '⛔' }[tipo];
+      return el('div', { class: 'estado ' + tipo }, [
+        el('span', { class: 'icono', 'aria-hidden': 'true', texto: icono }),
+        el('div', {}, [el('strong', { texto: titulo }), el('span', { html: texto })])
+      ]);
+    }
+    function fmtReloj(seg) {
+      seg = Math.max(0, Math.ceil(seg));
+      return String(Math.floor(seg / 60)).padStart(2, '0') + ':' + String(seg % 60).padStart(2, '0');
+    }
+    function esc(s) {
+      return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; });
+    }
+    function barajar(a) {
+      a = a.slice();
+      for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; }
+      return a;
+    }
+
+    // =====================================================================
+    // 1. Recorrido SVG del curso completo
+    // =====================================================================
+    var svgNS = 'http://www.w3.org/2000/svg';
+    function s(tag, at) { var n = document.createElementNS(svgNS, tag); Object.keys(at || {}).forEach(function (k) { n.setAttribute(k, at[k]); }); return n; }
+    var NODOS = [
+      { id: 'n1', x: 110, y: 60, t: 'Equipo y SWEBOK', s: 'S1 · acta y mapa' },
+      { id: 'n2', x: 320, y: 60, t: 'Requerimientos', s: 'S2 · N-01…N-05 · RF/RNF' },
+      { id: 'n3', x: 530, y: 60, t: 'Configuración', s: 'S3 · LB-01.1 · SC-001' },
+      { id: 'n4', x: 740, y: 60, t: 'Project Charter', s: 'S4–S6 · OE-1…OE-5' },
+      { id: 'n5', x: 740, y: 160, t: 'Proceso e historias', s: 'S7–S8 · HU-01…HU-13' },
+      { id: 'n6', x: 530, y: 160, t: 'Product Backlog', s: 'S9 · 49 pts · SC-002' },
+      { id: 'n7', x: 320, y: 160, t: 'Sprints 1 y 2', s: 'S10–S11 · 13 y 12 pts' },
+      { id: 'n8', x: 110, y: 260, t: 'Ciclo OpenUP', s: 'S12–S13 · I1…T1' },
+      { id: 'n9', x: 320, y: 260, t: 'Arquitectura', s: 'S14 · DA-01…DA-06' },
+      { id: 'n10', x: 530, y: 260, t: 'Pruebas', s: 'S15 · CP-01…CP-19' },
+      { id: 'n11', x: 740, y: 260, t: 'Aceptación', s: 'S16 · Product Release' }
+    ];
+    var FLECHAS = [
+      { f: 'n2', d: 'M195 60 H233' }, { f: 'n3', d: 'M405 60 H443' }, { f: 'n4', d: 'M615 60 H653' },
+      { f: 'n5', d: 'M740 87 V131' },
+      { f: 'n6', d: 'M655 160 H617' }, { f: 'n7', d: 'M445 160 H407' },
+      { f: 'n8', d: 'M235 165 C170 175 110 195 110 231' },
+      { f: 'n9', d: 'M195 260 H233' }, { f: 'n10', d: 'M405 260 H443' }, { f: 'n11', d: 'M615 260 H653' }
+    ];
+    var gN = document.querySelector('[data-nodos]'), gF = document.querySelector('[data-flechas]');
+    var flechasSvg = {};
+    FLECHAS.forEach(function (a) {
+      var p = s('path', { class: 'flecha ida', d: a.d, 'marker-end': 'url(#punta)' });
+      gF.appendChild(p); flechasSvg[a.f] = p;
+    });
+    var nodosSvg = {};
+    NODOS.forEach(function (n) {
+      var g = s('g', { class: 'nodo', 'data-n': n.id });
+      g.appendChild(s('rect', { x: n.x - 85, y: n.y - 27, width: 170, height: 54, rx: 10 }));
+      var t = s('text', { x: n.x, y: n.y - 3 }); t.textContent = n.t; g.appendChild(t);
+      var u = s('text', { x: n.x, y: n.y + 15, class: 'sub' }); u.textContent = n.s; g.appendChild(u);
+      gN.appendChild(g); nodosSvg[n.id] = g;
+    });
+    var ORDEN = NODOS.map(function (n) { return n.id; });
+    var U = 'https://github.com/upeu271/271-SW1-corp-sales/blob/semana-16/proyecto/';
+    function a(ruta, texto) { return '<a href="' + U + ruta + '">' + texto + '</a>'; }
+
+    var PASOS = [
+      { titulo: 'Semana 1 · El equipo y el mapa del SWEBOK', nodo: 'n1', color: 'var(--acento)', txt: 'S1',
+        html: '<p>Todo empezó con un ' + a('00-equipo/acta-equipo.md', 'acta de equipo') + ' (Ana, Bruno, Carla, Diego y Elena, con sus fortalezas) y un ' + a('01-swebok/mapa-swebok.md', 'mapa de las 18 áreas del SWEBOK v4.0') + ' aplicado al Sistema de Ventas que se programó en LP2.</p><p>De esas fortalezas salieron después los roles: Ana conocía el negocio y terminó como Product Owner; Elena, pruebas y formato APA, como Tester.</p>',
+        hilo: 'Todavía no hay hilo: hay un equipo que sabe en qué es bueno cada uno.' },
+      { titulo: 'Semana 2 · Del problema a los requerimientos', nodo: 'n2', color: 'var(--acento)', txt: 'S2',
+        html: '<p>La entrevista con Rosa y la observación en caja produjeron el ' + a('02-requerimientos/problema.md', 'problema de negocio') + ' con cinco necesidades (N-01 a N-05) y la ' + a('02-requerimientos/matriz-requerimientos.md', 'matriz de requerimientos') + ', cada fila trazada a una necesidad y con un criterio de aceptación verificable. Primera línea base: LB-01.</p>',
+        hilo: 'Nacen los dos primeros eslabones: <strong>N-03</strong> «saber cuánto se vende por día» y <strong>RF-07</strong> «consultar las ventas de un rango de fechas con su total», con su criterio: las anuladas no suman.' },
+      { titulo: 'Semana 3 · Líneas base y control de cambios', nodo: 'n3', color: 'var(--acento)', txt: 'S3',
+        html: '<p>El ' + a('03-configuracion/plan-gcs.md', 'plan de gestión de la configuración') + ' fijó la regla: nada cambia en una línea base sin solicitud. La ' + a('03-configuracion/solicitudes/SC-001.md', 'SC-001') + ' (clientes) fue la primera: agregó RF-11, RF-12 y RNF-07 y generó la LB-01.1.</p>',
+        hilo: 'El hilo queda protegido: desde ahora RF-07 solo cambia con una solicitud aprobada y una nueva línea base.' },
+      { titulo: 'Semanas 4 a 6 · El Project Charter', nodo: 'n4', color: 'var(--acento)', txt: 'S6',
+        html: '<p>El ' + a('04-charter/project-charter.md', 'Project Charter') + ' fijó cinco objetivos SMART, cada uno trazado a una necesidad, la EDT, los riesgos, los hitos H1 a H8 y, en la sección 16, el marco Scrum previsto. Rosa lo firmó el 14/04/2027.</p>',
+        hilo: 'Se fija el final del hilo: <strong>OE-3</strong>, cierre de caja con el reporte del día en ≤ 10 min (hoy 40 min), trazado a N-03 y a RF-07, RF-08, RF-11 y RF-12.' },
+      { titulo: 'Semanas 7 y 8 · Proceso Scrum e historias', nodo: 'n5', color: 'var(--ok)', txt: 'S8',
+        html: '<p>El equipo eligió Scrum tras compararlo con Kanban y XP, escribió su ' + a('05-scrum/proceso-scrum.md', 'proceso') + ' con la Definición de Terminado y convirtió los requerimientos en ' + a('05-scrum/historias-usuario.md', 'historias de usuario') + ' con criterios Dado / Cuando / Entonces.</p>',
+        hilo: '<strong>HU-07</strong>: «Como supervisora, quiero consultar las ventas de un rango de fechas con su total, para cerrar caja rápido».' },
+      { titulo: 'Semana 9 · Product Backlog estimado', nodo: 'n6', color: 'var(--ok)', txt: 'S9',
+        html: '<p>Con planning poker, las 13 historias sumaron 49 puntos en un ' + a('05-scrum/product-backlog.md', 'Product Backlog') + ' ordenado por Ana con su Objetivo del Producto. La SC-002 (alerta de stock mínimo) entró al backlog como HU-13, no al Sprint en curso.</p>',
+        hilo: 'HU-07 entra al Product Backlog con <strong>2 puntos</strong>, a la espera de su Sprint.' },
+      { titulo: 'Semanas 10 y 11 · Sprints 1 y 2', nodo: 'n7', color: 'var(--ok)', txt: 'S11',
+        html: '<p>Dos Sprints de una semana con Daily Scrum, Review con Rosa y Retrospective: velocidad 13 y 12. Las acciones AM-01 a AM-03 se verificaron en el Sprint 2 y nació AM-04: registrar las decisiones técnicas. Todo quedó en el ' + a('05-scrum/reporte-avance-u2.md', 'reporte de avance U2') + '.</p>',
+        hilo: 'HU-07 aún no se construye: los Sprints 1 y 2 se dedicaron a la venta, el catálogo, el stock y el acceso.' },
+      { titulo: 'Semanas 12 y 13 · Scrum dentro de OpenUP', nodo: 'n8', color: 'var(--aviso)', txt: 'S13',
+        html: '<p>El ' + a('06-openup/proceso-openup.md', 'proceso OpenUP') + ' ubicó los Sprints en un ciclo de vida de cuatro fases: I1, E1, C1, C2 y T1. El ' + a('06-openup/plan-proyecto.md', 'plan del proyecto') + ' y la ' + a('06-openup/lista-elementos-trabajo.csv', 'lista de elementos de trabajo') + ' dieron el seguimiento; la ' + a('06-openup/auditoria-configuracion.md', 'auditoría') + ' halló 16 errores de redacción y trazabilidad; la SC-003 se difirió.</p>',
+        hilo: 'HU-07 se construye en la iteración <strong>C2</strong> como WI-08 (Sprints 3 y 4). Hito <em>Initial Operational Capability</em>: 06/06.' },
+      { titulo: 'Semana 14 · El documento de arquitectura', nodo: 'n9', color: 'var(--aviso)', txt: 'S14',
+        html: '<p>Carla (Architect) saldó la deuda AM-04: el ' + a('07-arquitectura/documento-arquitectura.md', 'documento de arquitectura') + ' registra DA-01 a DA-06 con alternativas, porqué y consecuencias, ocho vistas con sus diagramas y la táctica de cada atributo de calidad. DA-03: una sola transacción para venta y stock. DA-05: servidor local por el riesgo R-05.</p>',
+        hilo: 'DA-06 (caché solo para reportes, invalidada al registrar o anular una venta) es la decisión que toca el reporte de RF-07.' },
+      { titulo: 'Semana 15 · Casos de prueba ejecutados', nodo: 'n10', color: 'var(--error)', txt: 'S15',
+        html: '<p>Elena (Tester) diseñó 19 casos, uno o más por requerimiento, y los ejecutó dos veces: el 21/06 pasaron 17 y fallaron 2; tras corregir, el 24/06 pasaron los 19. La matriz sumó la columna <em>Caso de prueba</em> (LB-01.4). Ver el ' + a('08-pruebas/reporte-ejecucion.md', 'reporte de ejecución') + '.</p>',
+        hilo: '<strong>CP-08</strong> falló: <strong>DF-02</strong> (Alta), el reporte omitía las ventas del último día después de las 00:00. Carla lo corrigió el 23/06 y CP-08 pasó el 24/06.' },
+      { titulo: 'Semana 16 · Aceptación y sustentación', nodo: 'n11', color: 'var(--error)', txt: 'S16',
+        html: '<p>Rosa firmó el ' + a('10-integrador/acta-aceptacion.md', 'acta de aceptación') + ' el 27/06 con los cinco objetivos medidos en el uso real; la ' + a('06-openup/evaluacion-iteracion-t1.md', 'evaluación de T1') + ' declaró alcanzado el hito <em>Product Release</em> (28/06). El equipo sustenta con el ' + a('10-integrador/guion-sustentacion-final.md', 'guion final') + ' y el informe APA 7.</p>',
+        hilo: 'El hilo se cierra: <strong>OE-3</strong> medido el 26/06, cierre de caja en <strong>9 min</strong> (meta ≤ 10). ✅' },
+      { titulo: 'El hilo completo', nodo: 'todo', color: 'var(--ok)', txt: '✓',
+        html: '<p><strong>N-03 → RF-07 → HU-07 → CP-08 → DF-02 → OE-3.</strong> Seis eslabones nacidos en seis momentos distintos del curso. Si uno se rompe, la sustentación pierde su mejor argumento: que lo construido responde a lo que el negocio necesitaba, y que lo puedes demostrar.</p><p>Lo que pase con el sistema después de la entrega (soporte, mantenimiento, evolución) queda <strong>fuera del alcance</strong> del proyecto (Charter §12). Ahora sigue el hilo de las otras necesidades en el simulador.</p>',
+        hilo: 'Lección 4 del equipo: DF-02 no apareció en los Sprints porque se probó con ventas de un solo día. Los datos de prueba deben cubrir los bordes.' }
+    ];
+    PASOS.forEach(function (p) { p.html += '<div class="hilo-paso"><strong>Hilo N-03:</strong> ' + p.hilo + '</div>'; });
+
+    var paquete = document.querySelector('[data-paquete]');
+    var circulo = document.querySelector('[data-paquete-circulo]');
+    var textoP = document.querySelector('[data-paquete-texto]');
+    textoP.setAttribute('fill', '#ffffff');
+    Curso.recorrido(document.querySelector('[data-recorrido]'), {
+      semana: SEMANA,
+      pasos: PASOS,
+      alMostrar: function (i, paso) {
+        var idx = paso.nodo === 'todo' ? ORDEN.length - 1 : ORDEN.indexOf(paso.nodo);
+        ORDEN.forEach(function (k, j) {
+          nodosSvg[k].classList.toggle('activo', k === paso.nodo || paso.nodo === 'todo');
+          nodosSvg[k].classList.toggle('visitado', j < idx && paso.nodo !== 'todo');
+        });
+        Object.keys(flechasSvg).forEach(function (k) { flechasSvg[k].classList.toggle('activa', ORDEN.indexOf(k) <= idx); });
+        var x = 820, y = 222;
+        var n = NODOS.filter(function (z) { return z.id === paso.nodo; })[0];
+        if (n) { x = n.x + 85; y = n.y - 27; }
+        paquete.setAttribute('transform', 'translate(' + x + ',' + y + ')');
+        circulo.setAttribute('fill', paso.color);
+        circulo.style.fill = paso.color;
+        textoP.textContent = paso.txt;
+      }
+    });
+
+    // =====================================================================
+    // 2. Simulador · Hilo de trazabilidad (datos reales, rama semana-16)
+    // =====================================================================
+    var NECESIDADES = {
+      'N-01': { t: 'Registrar ventas rápido y sin errores de cálculo', ev: 'Venta de 6 productos en 3 min 40 s con doble suma manual', reqs: ['RF-03', 'RF-04', 'RF-11', 'RNF-03', 'RNF-04', 'RNF-06'], oe: 'OE-1' },
+      'N-02': { t: 'Conocer el stock real de cada producto', ev: '«Me entero de que se acabó cuando un cliente lo pide»', reqs: ['RF-02', 'RF-05', 'RF-06', 'RF-13', 'RNF-05'], oe: 'OE-2' },
+      'N-03': { t: 'Saber cuánto se vende por día y qué productos se venden más', ev: 'Pedido explícito de la gerente para decidir compras', reqs: ['RF-07', 'RF-08', 'RF-11', 'RF-12'], oe: 'OE-3' },
+      'N-04': { t: 'Controlar quién hace qué (anulaciones, precios)', ev: 'Anulación tachada sin registro de quién ni por qué', reqs: ['RF-06', 'RF-09', 'RF-10', 'RNF-01', 'RNF-02', 'RNF-07'], oe: 'OE-4' },
+      'N-05': { t: 'Mantener ordenado el catálogo de productos y precios', ev: 'Lista impresa con correcciones a mano', reqs: ['RF-01', 'RF-02'], oe: 'OE-5' }
+    };
+    var REQ = {
+      'RF-01': { t: 'Registrar, editar, listar y eliminar categorías', p: 'Must', crit: 'Al eliminar una categoría con productos, el sistema lo impide y explica el motivo', hu: 'HU-01', cp: 'CP-01' },
+      'RF-02': { t: 'Registrar, editar, listar y eliminar productos con nombre, precio, stock y categoría', p: 'Must', crit: 'No se acepta precio ni stock negativo; todo producto tiene una categoría', hu: 'HU-02', cp: 'CP-02' },
+      'RF-03': { t: 'Buscar productos por nombre o por categoría', p: 'Must', crit: 'Al escribir 3 letras del nombre, aparecen los productos que las contienen', hu: 'HU-03', cp: 'CP-03' },
+      'RF-04': { t: 'Registrar una venta con uno o más productos, calculando subtotales y total', p: 'Must', crit: 'El total es la suma de cantidad × precio de cada línea, sin intervención manual', hu: 'HU-04', cp: 'CP-04' },
+      'RF-05': { t: 'Descontar el stock al vender y rechazar la venta sin stock suficiente', p: 'Must', crit: 'Con stock 2 y una venta de 3 unidades, la venta se rechaza y el stock sigue en 2', hu: 'HU-05', cp: 'CP-05' },
+      'RF-06': { t: 'Anular una venta, reponiendo el stock y guardando quién la anuló', p: 'Should', crit: 'Solo SUPERVISOR o ADMIN pueden anular; la venta queda en estado ANULADA', hu: 'HU-06', cp: 'CP-07' },
+      'RF-07': { t: 'Consultar las ventas de un rango de fechas con su total', p: 'Must', crit: 'Las ventas anuladas no suman al total del rango', hu: 'HU-07', cp: 'CP-08', df: 'DF-02' },
+      'RF-08': { t: 'Mostrar los productos más vendidos en un periodo', p: 'Should', crit: 'Lista ordenada por cantidad vendida, de mayor a menor', hu: 'HU-08', cp: 'CP-16' },
+      'RF-09': { t: 'Iniciar y cerrar sesión con usuario y contraseña', p: 'Must', crit: 'Con credenciales incorrectas no se ingresa y no se indica cuál dato falló', hu: 'HU-09', cp: 'CP-11' },
+      'RF-10': { t: 'Gestionar usuarios y asignarles un rol que restringe sus funciones', p: 'Must', crit: 'Un VENDEDOR no ve las opciones de anular ventas ni de editar precios', hu: 'HU-10', cp: 'CP-14' },
+      'RF-11': { t: 'Registrar clientes y asociarlos opcionalmente a una venta', p: 'Should', crit: 'Una venta sin cliente se registra igual; con cliente, muestra su nombre y documento', hu: 'HU-11', cp: 'CP-15' },
+      'RF-12': { t: 'Consultar las ventas de un cliente en un periodo', p: 'Could', crit: 'El total por cliente excluye las ventas anuladas', hu: 'HU-12', cp: 'CP-17' },
+      'RF-13': { t: 'Configurar un stock mínimo y alertar cuando el stock llegue a ese valor o menos', p: 'Should', crit: 'Con stock mínimo 5 y stock 6, al vender 1 unidad el producto aparece en la lista de alertas', hu: 'HU-13', cp: 'CP-18', df: 'DF-03' },
+      'RNF-01': { t: 'Contraseñas almacenadas con una función de hash', p: 'Must', crit: 'Revisión de la tabla de usuarios: ninguna contraseña legible', hu: 'HU-09', cp: 'CP-09' },
+      'RNF-02': { t: 'La sesión expira tras 30 minutos sin actividad', p: 'Should', crit: 'Tras 30 minutos inactivo, la siguiente acción pide iniciar sesión', hu: 'HU-09', cp: 'CP-10' },
+      'RNF-03': { t: 'Registrar una venta en ≤ 2 s (percentil 95) con 5 cajas simultáneas', p: 'Must', crit: 'Prueba con 5 usuarios simultáneos: 95 % de las ventas en 2 s o menos', hu: 'HU-04', cp: 'CP-04' },
+      'RNF-04': { t: 'Un vendedor nuevo registra una venta de 3 productos en ≤ 2 min tras 15 min de capacitación', p: 'Should', crit: 'Prueba con un vendedor que no usó el sistema: 2 min o menos', hu: 'HU-04', cp: 'CP-19' },
+      'RNF-05': { t: 'Venta y descuento de stock se guardan juntos o no se guarda nada', p: 'Must', crit: 'Si falla el descuento de stock, la venta no queda registrada', hu: 'HU-05', cp: 'CP-06' },
+      'RNF-06': { t: 'Funciona en Chrome y Edge desde 1366 px y en tabletas de 10 pulgadas', p: 'Could', crit: 'Prueba visual en los tres dispositivos sin desplazamiento horizontal', hu: '—', cp: 'CP-12', df: 'DF-01' },
+      'RNF-07': { t: 'Los datos personales del cliente solo los ven usuarios autenticados', p: 'Must', crit: 'Sin sesión iniciada, ninguna consulta devuelve datos de clientes', hu: 'HU-11', cp: 'CP-13' }
+    };
+    var HU = {
+      'HU-01': 'Como gerente, quiero registrar y editar las categorías de productos, para ordenar mi catálogo',
+      'HU-02': 'Como gerente, quiero registrar productos con precio, stock y categoría, para tener el catálogo completo en el sistema',
+      'HU-03': 'Como vendedor, quiero buscar un producto por nombre o categoría, para agregarlo rápido a la venta',
+      'HU-04': 'Como vendedor, quiero registrar una venta con varios productos y ver el total calculado, para cobrar sin errores de cálculo',
+      'HU-05': 'Como gerente, quiero que el stock se descuente al vender y que no se venda lo que no hay, para conocer mi stock real',
+      'HU-06': 'Como supervisora, quiero anular una venta indicando el motivo, para corregir errores sin perder el registro',
+      'HU-07': 'Como supervisora, quiero consultar las ventas de un rango de fechas con su total, para cerrar caja rápido',
+      'HU-08': 'Como gerente, quiero ver los productos más vendidos de un periodo, para decidir mis compras con datos',
+      'HU-09': 'Como vendedor, quiero iniciar sesión con mi usuario y contraseña, para que nadie más registre ventas a mi nombre',
+      'HU-10': 'Como gerente, quiero asignar un rol a cada usuario, para que cada quien haga solo lo que le corresponde',
+      'HU-11': 'Como vendedor, quiero registrar al cliente con su DNI o RUC en la venta, para emitir su comprobante a su nombre',
+      'HU-12': 'Como gerente, quiero ver cuánto me compra cada cliente en un periodo, para ofrecer promociones a los clientes frecuentes',
+      'HU-13': 'Como gerente, quiero recibir una alerta cuando un producto llegue a su stock mínimo, para pedirlo al proveedor a tiempo',
+      '—': 'RNF-06 no tiene historia propia: se verifica en todas las pantallas'
+    };
+    var CP = {
+      'CP-01': { t: 'No eliminar categoría con productos', e1: 'Pasó' },
+      'CP-02': { t: 'Rechazar precio negativo', e1: 'Pasó' },
+      'CP-03': { t: 'Buscar por nombre', e1: 'Pasó' },
+      'CP-04': { t: 'Total de la venta y tiempo de respuesta', e1: 'Pasó (48 de 50 en ≤ 2 s: 96 %)', reg: true },
+      'CP-05': { t: 'Rechazar venta sin stock suficiente', e1: 'Pasó', reg: true },
+      'CP-06': { t: 'Venta atómica ante un fallo', e1: 'Pasó' },
+      'CP-07': { t: 'Anular venta por rol', e1: 'Pasó' },
+      'CP-08': { t: 'Ventas por rango excluyen anuladas', e1: 'Falló (DF-02)', e2: 'Pasó' },
+      'CP-09': { t: 'Contraseñas no legibles', e1: 'Pasó' },
+      'CP-10': { t: 'Sesión expira a los 30 min', e1: 'Pasó' },
+      'CP-11': { t: 'Credenciales incorrectas y cierre de sesión', e1: 'Pasó' },
+      'CP-12': { t: 'Uso en los tres dispositivos', e1: 'Falló (DF-01)', e2: 'Pasó' },
+      'CP-13': { t: 'Datos de clientes protegidos', e1: 'Pasó' },
+      'CP-14': { t: 'Vendedor sin opciones restringidas', e1: 'Pasó' },
+      'CP-15': { t: 'Venta con y sin cliente', e1: 'Pasó' },
+      'CP-16': { t: 'Productos más vendidos', e1: 'Pasó' },
+      'CP-17': { t: 'Ventas por cliente', e1: 'Pasó' },
+      'CP-18': { t: 'Alerta de stock mínimo', e1: 'Pasó' },
+      'CP-19': { t: 'Usabilidad con un vendedor nuevo', e1: 'Pasó (1 min 35 s)' }
+    };
+    var DF = {
+      'DF-01': { t: 'En la tableta, la tabla del reporte de ventas obliga a desplazarse horizontalmente', sev: 'Media', est: 'Cerrado el 23/06 (Diego): tabla adaptable', origen: 'CP-12' },
+      'DF-02': { t: 'El reporte por rango omite las ventas del último día después de las 00:00', sev: 'Alta', est: 'Cerrado el 23/06 (Carla): la fecha final se toma hasta las 23:59:59', origen: 'CP-08' },
+      'DF-03': { t: 'La lista de alertas de stock mínimo no se actualiza hasta recargar la página', sev: 'Baja', est: 'Aceptado por Rosa el 24/06 y documentado en el manual de usuario', origen: 'prueba exploratoria' }
+    };
+    var OE = {
+      'OE-1': { t: 'Reducir el tiempo de registro de una venta', meta: 'Venta de 6 productos en ≤ 1 min (antes 3 min 40 s)', med: '52 s en promedio (5 ventas del Vendedor 1 capacitado)' },
+      'OE-2': { t: 'Mantener el stock actualizado en tiempo real', meta: '0 ventas registradas con stock insuficiente', med: '0 en 2 días de uso (CP-05 lo verificó en pruebas)' },
+      'OE-3': { t: 'Entregar información para decidir compras y cerrar caja', meta: 'Cierre de caja con el reporte del día en ≤ 10 min (antes 40 min)', med: '9 min el 26/06 con el reporte del día' },
+      'OE-4': { t: 'Controlar las operaciones sensibles por rol', meta: '100 % de anulaciones con usuario y motivo registrados', med: '2 de 2 anulaciones' },
+      'OE-5': { t: 'Ordenar el catálogo de productos', meta: '350 productos con categoría, precio y stock', med: '352 productos cargados en la instalación' }
+    };
+
+    var CLAVE_H = 's16-hilo';
+    var regH = Curso.almacen.leer(CLAVE_H, { necesidad: 'N-03', aciertos: 0, intentos: 0, resueltas: [] });
+    if (!NECESIDADES[regH.necesidad]) regH.necesidad = 'N-03';
+    if (!Array.isArray(regH.resueltas)) regH.resueltas = [];
+    var modo = 'explorar';
+    var reto = null; // { tipo, req, respuesta, verificado }
+
+    var cajaNec = document.querySelector('[data-necesidades]');
+    var pNec = document.querySelector('[data-necesidad-texto]');
+    var pEv = document.querySelector('[data-necesidad-evidencia]');
+    var olCadena = document.querySelector('[data-cadena]');
+    var tbody = document.querySelector('[data-filas-hilo]');
+    var cajaOE = document.querySelector('[data-objetivo]');
+    var accReto = document.querySelector('[data-acciones-reto]');
+    var retroH = document.querySelector('[data-retro-hilo]');
+    var marcadorH = document.querySelector('[data-marcador-hilo]');
+    var btnComprobar = document.querySelector('[data-accion="comprobar"]');
+
+    Object.keys(NECESIDADES).forEach(function (id) {
+      var b = el('button', { class: 'boton chico', type: 'button', 'data-nec': id, 'aria-pressed': 'false', texto: id });
+      b.title = NECESIDADES[id].t;
+      b.addEventListener('click', function () {
+        regH.necesidad = id; Curso.almacen.guardar(CLAVE_H, regH);
+        if (modo === 'reto') nuevoReto(); else dibujarHilo();
+      });
+      cajaNec.appendChild(b);
+    });
+
+    function uniq(arr) { var r = []; arr.forEach(function (x) { if (x && r.indexOf(x) < 0) r.push(x); }); return r; }
+    function chip(id, clase) { return '<span class="chip' + (clase ? ' ' + clase : '') + '">' + esc(id) + '</span>'; }
+    function guardarH() { Curso.almacen.guardar(CLAVE_H, regH); }
+
+    function opcionesPara(tipo) {
+      if (tipo === 'req') return Object.keys(REQ);
+      if (tipo === 'hu') return Object.keys(HU).filter(function (k) { return k !== '—'; }).concat(['—']);
+      if (tipo === 'cp') return Object.keys(CP);
+      if (tipo === 'df') return ['Ninguno', 'DF-01', 'DF-02', 'DF-03'];
+      if (tipo === 'oe') return Object.keys(OE);
+      return [];
+    }
+    var NOMBRE_TIPO = { req: 'el requerimiento', hu: 'la historia', cp: 'el caso de prueba', df: 'el defecto', oe: 'el objetivo del Charter' };
+    var ETIQUETA_OPCION = { '—': '— (sin historia propia)', 'Ninguno': 'Ninguno' };
+
+    function selectReto() {
+      var sel = el('select', { 'data-respuesta-reto': '', 'aria-label': 'Completa ' + NOMBRE_TIPO[reto.tipo] });
+      sel.appendChild(el('option', { value: '', texto: 'Elige…' }));
+      opcionesPara(reto.tipo).forEach(function (o) { sel.appendChild(el('option', { value: o, texto: ETIQUETA_OPCION[o] || o })); });
+      if (reto.elegido) sel.value = reto.elegido;
+      sel.addEventListener('change', function () { reto.elegido = sel.value; });
+      return sel;
+    }
+
+    function celdaOculta(td, pista) {
+      td.className = 'celda-reto';
+      td.innerHTML = '<strong>?</strong>' + (pista ? '<span class="pista">' + pista + '</span>' : '');
+      td.appendChild(selectReto());
+    }
+
+    function dibujarHilo() {
+      var nid = regH.necesidad, n = NECESIDADES[nid];
+      Array.prototype.forEach.call(cajaNec.children, function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-nec') === nid)); });
+      pNec.textContent = nid + ' · ' + n.t;
+      pEv.textContent = 'Evidencia en el problema de negocio (semana 2): ' + n.ev + '.';
+
+      var reqs = n.reqs;
+      var hus = uniq(reqs.map(function (r) { return REQ[r].hu; }).filter(function (h) { return h !== '—'; }));
+      var cps = uniq(reqs.map(function (r) { return REQ[r].cp; }));
+      var dfs = uniq(reqs.map(function (r) { return REQ[r].df; }));
+      var oculto = modo === 'reto' && reto ? reto.tipo : null;
+
+      // Cadena resumida
+      var eslabones = [
+        { h: 'Necesidad', ids: [nid] },
+        { h: 'Requerimientos', ids: reqs, tipo: 'req' },
+        { h: 'Historias', ids: hus, tipo: 'hu' },
+        { h: 'Casos de prueba', ids: cps, tipo: 'cp' },
+        { h: 'Defectos', ids: dfs.length ? dfs : ['ninguno'], tipo: 'df', defecto: dfs.length > 0 },
+        { h: 'Objetivo', ids: [n.oe], tipo: 'oe' }
+      ];
+      olCadena.innerHTML = '';
+      eslabones.forEach(function (e, i) {
+        var li = el('li', {});
+        if (e.defecto) li.classList.add('con-defecto');
+        var esOculto = oculto && e.tipo === oculto;
+        if (esOculto) li.classList.add('oculto-reto');
+        li.innerHTML = '<h4>' + (i + 1) + '. ' + e.h + '</h4><div class="ids">' +
+          (esOculto ? '<span class="chip aviso">eslabón oculto</span>' :
+            e.ids.map(function (x) { return chip(x, x === 'ninguno' ? '' : (e.tipo === 'df' ? 'error' : (e.tipo === 'oe' ? 'ok' : (i === 0 ? 'acento' : '')))); }).join(' ')) +
+          '</div>';
+        olCadena.appendChild(li);
+      });
+
+      // Tabla
+      tbody.innerHTML = '';
+      reqs.forEach(function (rid) {
+        var r = REQ[rid], c = CP[r.cp];
+        var tr = el('tr', {});
+        var esFila = reto && modo === 'reto' && reto.req === rid;
+        if (esFila) tr.classList.add('fila-reto');
+        var tdR = el('td', { html: '<strong>' + rid + '</strong> ' + chip(r.p) + '<span class="detalle">' + esc(r.t) + '</span><span class="detalle"><em>Criterio:</em> ' + esc(r.crit) + '</span>' });
+        var tdH = el('td', { html: '<strong>' + esc(r.hu) + '</strong><span class="detalle">' + esc(HU[r.hu]) + '</span>' });
+        var tdC = el('td', { html: '<strong>' + r.cp + '</strong><span class="detalle">' + esc(c.t) + '</span>' });
+        var ej = '1.ª (21/06): ' + esc(c.e1) + (c.e2 ? '<br>2.ª (24/06): ' + esc(c.e2) : '') + (c.reg ? '<br><span class="detalle">Repetido en la regresión del 24/06</span>' : '');
+        var falla = /Falló/.test(c.e1);
+        var tdE = el('td', { html: (falla ? '<span class="chip error">falló</span> → <span class="chip ok">pasó</span>' : '<span class="chip ok">pasó</span>') + '<span class="detalle">' + ej + '</span>' });
+        var tdD = el('td', { html: r.df ? '<strong>' + r.df + '</strong> ' + chip(DF[r.df].sev, DF[r.df].sev === 'Alta' ? 'error' : 'aviso') + '<span class="detalle">' + esc(DF[r.df].t) + '</span><span class="detalle">' + esc(DF[r.df].est) + (DF[r.df].origen === 'prueba exploratoria' ? ' · hallado en una prueba exploratoria' : '') + '</span>' : '<span class="pequeno">—</span>' });
+        if (esFila) {
+          if (reto.tipo === 'req') celdaOculta(tdR, 'Pista: ' + esc(r.crit));
+          if (reto.tipo === 'hu') celdaOculta(tdH, 'Pista: ' + esc(r.t));
+          if (reto.tipo === 'cp') celdaOculta(tdC, 'Pista: ' + esc(r.crit));
+          if (reto.tipo === 'df') { celdaOculta(tdD, 'Pista: ' + esc(c.t)); tdE.innerHTML = '<span class="pequeno">(oculto en este reto)</span>'; }
+          if (reto.tipo === 'cp') tdE.innerHTML = '<span class="pequeno">(oculto en este reto)</span>';
+        }
+        [tdR, tdH, tdC, tdE, tdD].forEach(function (td) { tr.appendChild(td); });
+        tbody.appendChild(tr);
+      });
+
+      // Objetivo
+      var o = OE[n.oe];
+      cajaOE.className = 'objetivo-caja';
+      cajaOE.innerHTML = '';
+      if (oculto === 'oe') {
+        cajaOE.classList.add('oculto-reto');
+        cajaOE.innerHTML = '<strong>Objetivo del Charter: ?</strong><span class="pista pequeno" style="display:block;margin:.2rem 0">Pista: meta «' + esc(o.meta) + '»</span>';
+        cajaOE.appendChild(selectReto());
+      } else {
+        cajaOE.innerHTML = '<strong>' + n.oe + ' · ' + esc(o.t) + '</strong> (Charter v1.3, §3)<br><span class="pequeno">Meta: ' + esc(o.meta) + '</span><br>Medición del acta de aceptación (26–27/06/2027): <strong>' + esc(o.med) + '</strong> ✅';
+      }
+      dibujarMarcadorH();
+    }
+
+    function dibujarMarcadorH() {
+      marcadorH.textContent = 'Retos: ' + regH.aciertos + ' aciertos de ' + regH.intentos + ' intentos · necesidades con al menos un reto resuelto: ' + (regH.resueltas.length ? regH.resueltas.join(', ') : 'ninguna') + '.';
+    }
+
+    function nuevoReto() {
+      var n = NECESIDADES[regH.necesidad];
+      var tipos = barajar(['req', 'hu', 'cp', 'df', 'oe']);
+      var tipo = tipos[0];
+      var req = barajar(n.reqs)[0];
+      if (tipo === 'df') {
+        // Prefiere una fila con defecto si la necesidad tiene alguna
+        var conDf = n.reqs.filter(function (r) { return REQ[r].df; });
+        if (conDf.length && Math.random() < 0.6) req = barajar(conDf)[0];
+      }
+      var r = REQ[req];
+      var respuesta = { req: req, hu: r.hu, cp: r.cp, df: r.df || 'Ninguno', oe: n.oe }[tipo];
+      reto = { tipo: tipo, req: tipo === 'oe' ? null : req, respuesta: respuesta, verificado: false, elegido: '' };
+      retroH.innerHTML = '';
+      retroH.appendChild(estado('aviso', 'Reto: completa ' + NOMBRE_TIPO[tipo] + (tipo === 'oe' ? '' : ' de la fila resaltada') + '.', 'Usa las pistas y los demás eslabones de la cadena. Luego pulsa «Comprobar».'));
+      btnComprobar.disabled = false;
+      dibujarHilo();
+      var sel = document.querySelector('[data-respuesta-reto]');
+      if (sel) sel.focus();
+    }
+
+    function explicar() {
+      var n = NECESIDADES[regH.necesidad];
+      if (reto.tipo === 'oe') return 'En el Charter (§3), ' + n.oe + ' es el objetivo trazado a ' + regH.necesidad + '. Meta: ' + esc(OE[n.oe].meta) + '; medición del acta: ' + esc(OE[n.oe].med) + '.';
+      var r = REQ[reto.req], c = CP[r.cp];
+      var t = '<strong>' + reto.req + ' → ' + r.hu + ' → ' + r.cp + '</strong>' + (r.df ? ' → <strong>' + r.df + '</strong>' : '') + '. ';
+      if (reto.tipo === 'req') t += 'El criterio «' + esc(r.crit) + '» es el de ' + reto.req + ' en la matriz v1.4.';
+      if (reto.tipo === 'hu') t += r.hu === '—' ? 'RNF-06 es un requerimiento transversal: no tiene historia propia y se verifica directamente con CP-12.' : esc(HU[r.hu]) + '.';
+      if (reto.tipo === 'cp') t += r.cp + ' «' + esc(c.t) + '» verifica el criterio de ' + reto.req + '.';
+      if (reto.tipo === 'df') t += r.df ? r.df + ' (' + DF[r.df].sev + '): ' + esc(DF[r.df].t) + '. ' + esc(DF[r.df].est) + '.' : 'Su caso pasó en la primera ejecución: no hay defecto registrado para esta fila.';
+      return t;
+    }
+
+    btnComprobar.addEventListener('click', function () {
+      if (!reto) return;
+      var sel = document.querySelector('[data-respuesta-reto]');
+      var v = sel ? sel.value : '';
+      if (!v) { retroH.innerHTML = ''; retroH.appendChild(estado('aviso', 'Elige una opción.', 'Selecciona un valor en la casilla resaltada.')); return; }
+      if (reto.verificado) { retroH.insertBefore(estado('aviso', 'Este reto ya se comprobó.', 'Pulsa «Otro reto» para seguir.'), retroH.firstChild); return; }
+      reto.verificado = true; regH.intentos++;
+      var ok = v === reto.respuesta;
+      if (ok) {
+        regH.aciertos++;
+        if (regH.resueltas.indexOf(regH.necesidad) < 0) { regH.resueltas.push(regH.necesidad); regH.resueltas.sort(); }
+      }
+      guardarH();
+      btnComprobar.disabled = true;
+      retroH.innerHTML = '';
+      retroH.appendChild(ok ? estado('ok', '¡Eslabón correcto!', explicar())
+        : estado('error', 'No es ' + esc(v) + ': la respuesta es ' + esc(reto.respuesta) + '.', explicar()));
+      dibujarMarcadorH();
+    });
+    document.querySelector('[data-accion="otro-reto"]').addEventListener('click', nuevoReto);
+
+    var btnReiniciarH = document.querySelector('[data-accion="reiniciar-reto"]');
+    var confH = false, timerH = null;
+    btnReiniciarH.addEventListener('click', function () {
+      if (!confH) {
+        confH = true; btnReiniciarH.textContent = '¿Seguro? Pulsa otra vez para borrar';
+        timerH = setTimeout(function () { confH = false; btnReiniciarH.textContent = 'Reiniciar mi marcador'; }, 4000);
+        return;
+      }
+      clearTimeout(timerH); confH = false; btnReiniciarH.textContent = 'Reiniciar mi marcador';
+      regH.aciertos = 0; regH.intentos = 0; regH.resueltas = []; guardarH();
+      retroH.innerHTML = ''; retroH.appendChild(estado('aviso', 'Marcador borrado.', 'Empieza de nuevo cuando quieras.'));
+      dibujarMarcadorH();
+    });
+
+    Array.prototype.forEach.call(document.querySelectorAll('[data-modo]'), function (b) {
+      b.addEventListener('click', function () {
+        modo = b.getAttribute('data-modo');
+        Array.prototype.forEach.call(document.querySelectorAll('[data-modo]'), function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+        accReto.hidden = modo !== 'reto';
+        if (modo === 'reto') nuevoReto();
+        else { reto = null; retroH.innerHTML = ''; dibujarHilo(); }
+      });
+    });
+    dibujarHilo();
+
+    // =====================================================================
+    // 3. Ensayo de sustentación
+    // =====================================================================
+    // 3a. Los 15 minutos (bloques de guion-sustentacion-final.md)
+    var BLOQUES = [
+      { ini: 0, fin: 90, q: 'Bruno', t: 'Problema, objetivos y resultado en una frase' },
+      { ini: 90, fin: 210, q: 'Ana', t: 'Requerimientos y trazabilidad: N-03 → RF-07 → HU-07 → CP-08' },
+      { ini: 210, fin: 300, q: 'Carla', t: 'Control de cambios y auditoría (SC-001 a SC-003)' },
+      { ini: 300, fin: 420, q: 'Bruno', t: 'Scrum: Sprints, métricas y mejora continua' },
+      { ini: 420, fin: 510, q: 'Bruno', t: 'OpenUP: fases, hitos e iteraciones' },
+      { ini: 510, fin: 600, q: 'Carla', t: 'Arquitectura: DA-03 y DA-05 y su porqué' },
+      { ini: 600, fin: 690, q: 'Elena', t: 'Pruebas: el defecto que importó (DF-02)' },
+      { ini: 690, fin: 810, q: 'Diego', t: 'Demostración: una venta, una anulación y un reporte' },
+      { ini: 810, fin: 900, q: 'Elena', t: 'Lecciones aprendidas y cierre' }
+    ];
+    var TOTAL_EXPO = 900, AVISO_EXPO = 780;
+    var listaB = document.querySelector('[data-bloques-guion]');
+    var relojExpo = document.querySelector('[data-reloj-expo]');
+    var medExpo = document.querySelector('[data-medidor-expo]');
+    var estExpo = document.querySelector('[data-estado-expo]');
+    var btnExpo = document.querySelector('[data-accion="expo-iniciar"]');
+    BLOQUES.forEach(function (b) {
+      listaB.appendChild(el('li', {}, [el('span', { class: 'min', texto: fmtReloj(b.ini) }), el('span', { texto: b.q + ' · ' + b.t })]));
+    });
+    var expo = { corriendo: false, acumulado: 0, desde: 0, timer: null, bloque: -1, avisos: {} };
+    function segExpo() { return expo.acumulado + (expo.corriendo ? (Date.now() - expo.desde) / 1000 : 0); }
+    function pintarExpo() {
+      var t = Math.min(segExpo(), TOTAL_EXPO);
+      relojExpo.textContent = fmtReloj(t);
+      relojExpo.classList.toggle('alerta', t >= AVISO_EXPO);
+      medExpo.style.width = (t / TOTAL_EXPO * 100) + '%';
+      var idx = -1;
+      BLOQUES.forEach(function (b, i) { if (t >= b.ini && t < b.fin) idx = i; });
+      if (t >= TOTAL_EXPO) idx = BLOQUES.length;
+      Array.prototype.forEach.call(listaB.children, function (li, i) {
+        li.classList.toggle('actual', i === idx);
+        li.classList.toggle('hecho', i < idx);
+        if (i === idx) li.setAttribute('aria-current', 'step'); else li.removeAttribute('aria-current');
+      });
+      if (idx !== expo.bloque) {
+        expo.bloque = idx;
+        if (idx >= 0 && idx < BLOQUES.length && (expo.corriendo || t > 0)) estExpo.textContent = 'Ahora: ' + BLOQUES[idx].q + ' · ' + BLOQUES[idx].t + '.';
+      }
+      if (t >= AVISO_EXPO && t < TOTAL_EXPO && !expo.avisos.uno) { expo.avisos.uno = true; estExpo.textContent = 'Quedan 2 minutos: el jurado avisa. ' + estExpo.textContent; }
+      if (t >= TOTAL_EXPO) {
+        if (!expo.avisos.fin) { expo.avisos.fin = true; estExpo.textContent = 'Tiempo: terminan los 15 minutos. Empiezan los 10 minutos de preguntas del jurado.'; }
+        pararExpo();
+      }
+    }
+    function pararExpo() {
+      if (expo.corriendo) { expo.acumulado = segExpo(); expo.corriendo = false; }
+      clearInterval(expo.timer); expo.timer = null;
+      btnExpo.textContent = segExpo() >= TOTAL_EXPO ? 'Terminado' : 'Reanudar';
+      btnExpo.disabled = segExpo() >= TOTAL_EXPO;
+    }
+    btnExpo.addEventListener('click', function () {
+      if (expo.corriendo) { pararExpo(); estExpo.textContent = 'En pausa.'; return; }
+      expo.corriendo = true; expo.desde = Date.now();
+      btnExpo.textContent = 'Pausar';
+      expo.timer = setInterval(pintarExpo, 250);
+      pintarExpo();
+    });
+    document.querySelector('[data-accion="expo-saltar"]').addEventListener('click', function () {
+      var t = segExpo();
+      var sig = BLOQUES.filter(function (b) { return b.ini > t; })[0];
+      expo.acumulado = sig ? sig.ini : TOTAL_EXPO;
+      if (expo.corriendo) expo.desde = Date.now();
+      pintarExpo();
+    });
+    document.querySelector('[data-accion="expo-reiniciar"]').addEventListener('click', function () {
+      clearInterval(expo.timer);
+      expo = { corriendo: false, acumulado: 0, desde: 0, timer: null, bloque: -1, avisos: {} };
+      btnExpo.textContent = 'Iniciar'; btnExpo.disabled = false;
+      estExpo.textContent = 'Reiniciado. Pulsa «Iniciar» cuando estén listos.';
+      pintarExpo();
+    });
+    pintarExpo();
+
+    // 3b. Preguntas del jurado (sin repetir hasta agotar la lista)
+    var PREGUNTAS = [
+      { id: 'q1', tema: 'Proceso', q: '¿Por qué combinaron Scrum y OpenUP?', quien: 'Bruno',
+        r: 'Scrum organiza cada Sprint; OpenUP dice cuándo estabilizar la arquitectura y cuándo entregar. Los eventos de Scrum se conservaron dentro de las iteraciones C1 y C2, y OpenUP ubicó esas iteraciones en cuatro fases con un hito cada una.' },
+      { id: 'q2', tema: 'Calidad', q: '¿Cómo saben que el sistema cumple?', quien: 'Elena',
+        r: 'Cada requerimiento Must tiene un caso de prueba que pasa: 12 de 12, y 19 de 19 casos en total. No quedan defectos críticos ni altos abiertos (DF-02 se cerró el 23/06) y Rosa firmó el acta el 27/06.' },
+      { id: 'q3', tema: 'Cambios', q: '¿Qué cambio de alcance rechazaron y por qué?', quien: 'Carla',
+        r: 'Ninguno se rechazó: SC-001 y SC-002 se aprobaron, y la SC-003 (comprobante imprimible) se difirió porque llegó en plena Transición, cuando el objetivo es estabilizar y entregar. R-08 controló ese riesgo y se cerró sin funcionalidad nueva.' },
+      { id: 'q4', tema: 'Lecciones', q: '¿Qué harían distinto?', quien: 'Ana',
+        r: 'Revisión cruzada antes de cada línea base (lección 1): la auditoría de la semana 13 encontró 16 errores que venían desde la semana 2.' },
+      { id: 'q5', tema: 'Trazabilidad', q: 'Muéstrennos una necesidad que llegue hasta un caso de prueba.', quien: 'Ana',
+        r: 'N-03 → RF-07 (ventas por rango; las anuladas no suman) → HU-07 (la supervisora cierra caja rápido) → CP-08, que falló por DF-02 y pasó tras la corrección → OE-3: cierre de caja en 9 min el 26/06 (meta ≤ 10). Está en la matriz v1.4.' },
+      { id: 'q6', tema: 'Pruebas', q: '¿Por qué DF-02 no apareció en los Sprints?', quien: 'Elena',
+        r: 'Porque en los Sprints se probó con ventas de un solo día. CP-08 usó dos días de datos y encontró que el filtro cortaba el último día a las 00:00. Lección 4: incluir valores límite en los criterios de aceptación.' },
+      { id: 'q7', tema: 'Arquitectura', q: '¿Por qué un servidor local y no la nube?', quien: 'Carla',
+        r: 'DA-05: por el riesgo R-05, conexión a internet inestable. Con el servidor en la nube, una caída impediría vender. Consecuencia aceptada: la tienda cuida el respaldo diario (manual técnico). R-05 se cerró al probar la venta sin internet el 25/06.' },
+      { id: 'q8', tema: 'Arquitectura', q: '¿Qué pasa si falla el descuento de stock a mitad de una venta?', quien: 'Carla',
+        r: 'DA-03: la venta y el descuento de stock van en una sola transacción; si algo falla, se revierte todo y la venta no queda registrada. Cumple RNF-05 y lo verificó CP-06 con una falla simulada.' },
+      { id: 'q9', tema: 'OpenUP', q: '¿Qué hitos de OpenUP alcanzaron?', quien: 'Bruno',
+        r: 'Lifecycle Objectives (25/04), Lifecycle Architecture (09/05), Initial Operational Capability (06/06, Rosa registró 10 de 10 ventas sin ayuda) y Product Release (28/06). Están en el plan del proyecto v1.1.' },
+      { id: 'q10', tema: 'OpenUP', q: '¿Por qué el documento de arquitectura llegó recién en la semana 14?', quien: 'Carla',
+        r: 'La arquitectura se heredó de LP2 y se validó en la Elaboración con HU-04 y HU-05, pero no se documentó: era una deuda reconocida (AM-04). Por eso WI-14 fue lo primero de la Transición. Lección 3: documentar las decisiones el mismo día.' },
+      { id: 'q11', tema: 'Roles', q: 'Bruno es Scrum Master y Project Manager. ¿No se contradice?', quien: 'Bruno',
+        r: 'Son responsabilidades de marcos distintos: como Scrum Master facilita los eventos y elimina impedimentos; como Project Manager de OpenUP planifica y evalúa las iteraciones. Quien ordena el trabajo de producto es Ana, la Product Owner.' },
+      { id: 'q12', tema: 'Objetivos', q: '¿Cómo midieron los objetivos del Charter?', quien: 'Ana',
+        r: 'Con el sistema en uso real el 26 y 27/06 (acta §2.1): 52 s por venta de 6 productos, 0 ventas sin stock, cierre de caja en 9 min, 2 de 2 anulaciones con usuario y motivo, 352 productos cargados.' },
+      { id: 'q13', tema: 'Esfuerzo', q: '¿Cómo se repartió el trabajo entre ustedes?', quien: 'Bruno',
+        r: 'Horas por persona (levanta OB-07): 388 horas-persona reales frente a 390 estimadas en el Charter; cada integrante entre 18.3 % y 21.1 %. Diego tiene menos por los dos días de enfermedad del Sprint 1.' },
+      { id: 'q14', tema: 'Defectos', q: '¿Entregan el sistema con un defecto abierto?', quien: 'Elena',
+        r: 'Sí, DF-03 (Baja): la lista de alertas de stock mínimo se actualiza al recargar. Rosa lo aceptó el 24/06 y está documentado en el manual de usuario. Los criterios de salida solo exigen 0 defectos críticos o altos.' },
+      { id: 'q15', tema: 'Alcance', q: '¿Quién mantendrá el sistema después de hoy?', quien: 'Bruno',
+        r: 'El mantenimiento y la evolución están fuera del alcance (Charter §12). El minimarket opera el sistema con el manual de usuario; si Rosa necesita cambios, como el comprobante de la SC-003, se formularán como un proyecto nuevo.' }
+    ];
+    var CLAVE_P = 's16-sustentacion';
+    var reg = Curso.almacen.leer(CLAVE_P, { vistas: [], ok: 0, medio: 0, no: 0 });
+    if (!Array.isArray(reg.vistas)) reg.vistas = [];
+    var selT = document.querySelector('[data-tiempo-resp]');
+    var pPreg = document.querySelector('[data-pregunta]');
+    var pTema = document.querySelector('[data-tema-preg]');
+    var relojR = document.querySelector('[data-reloj-resp]');
+    var medR = document.querySelector('[data-medidor-resp]');
+    var estR = document.querySelector('[data-estado-resp]');
+    var cajaModelo = document.querySelector('[data-modelo]');
+    var autoeval = document.querySelector('[data-autoeval]');
+    var btnPausa = document.querySelector('[data-accion="pausar-resp"]');
+    var btnModelo = document.querySelector('[data-accion="ver-modelo"]');
+    var marcador = document.querySelector('[data-marcador]');
+    var resp = { actual: null, total: 60, restante: 60, corriendo: false, desde: 0, timer: null, aviso: false };
+
+    function restanteR() { return resp.corriendo ? resp.restante - (Date.now() - resp.desde) / 1000 : resp.restante; }
+    function pintarR() {
+      var r = Math.max(0, restanteR());
+      relojR.textContent = fmtReloj(r);
+      relojR.classList.toggle('alerta', r <= 10);
+      medR.style.width = (r / resp.total * 100) + '%';
+      if (resp.corriendo && r <= 10 && !resp.aviso) { resp.aviso = true; estR.textContent = 'Quedan 10 segundos: cierra citando la evidencia.'; }
+      if (resp.corriendo && r <= 0) {
+        resp.restante = 0; resp.corriendo = false; clearInterval(resp.timer);
+        estR.textContent = 'Tiempo. Compara tu respuesta con la respuesta modelo.';
+        btnPausa.disabled = true; mostrarModelo();
+      }
+    }
+    function mostrarModelo() {
+      if (!resp.actual) return;
+      cajaModelo.innerHTML = '';
+      cajaModelo.appendChild(el('div', { class: 'respuesta-modelo' }, [
+        el('strong', { texto: 'Respuesta modelo (responde ' + resp.actual.quien + ' en el caso guía): ' }),
+        el('span', { texto: resp.actual.r })
+      ]));
+      autoeval.classList.remove('oculto');
+      btnModelo.disabled = true;
+    }
+    function dibujarMarcador() {
+      var total = reg.ok + reg.medio + reg.no;
+      marcador.innerHTML = '';
+      marcador.appendChild(el('p', { html: '<strong>Tus resultados:</strong> ' + total + (total === 1 ? ' respuesta evaluada' : ' respuestas evaluadas') + ' · preguntas vistas en esta vuelta: ' + reg.vistas.length + ' de ' + PREGUNTAS.length + '.' }));
+      marcador.appendChild(el('p', {}, [
+        el('span', { class: 'chip ok', texto: 'Con evidencia: ' + reg.ok }), document.createTextNode(' '),
+        el('span', { class: 'chip aviso', texto: 'A medias: ' + reg.medio }), document.createTextNode(' '),
+        el('span', { class: 'chip error', texto: 'No la supe: ' + reg.no })
+      ]));
+      if (total >= 5) {
+        var pct = Math.round(reg.ok / total * 100);
+        marcador.appendChild(estado(pct >= 70 ? 'ok' : 'aviso', pct + ' % con evidencia.', pct >= 70 ? 'Estás listo para el jurado.' : 'Repasa las respuestas que fallaste y vuelve a sortear.'));
+      }
+    }
+    document.querySelector('[data-accion="sortear"]').addEventListener('click', function () {
+      var pendientes = PREGUNTAS.filter(function (p) { return reg.vistas.indexOf(p.id) < 0; });
+      var aviso = '';
+      if (!pendientes.length) { reg.vistas = []; pendientes = PREGUNTAS.slice(); aviso = 'Ya viste las ' + PREGUNTAS.length + ' preguntas: empieza una nueva vuelta. '; }
+      var p = pendientes[Math.floor(Math.random() * pendientes.length)];
+      reg.vistas.push(p.id); Curso.almacen.guardar(CLAVE_P, reg);
+      clearInterval(resp.timer);
+      resp = { actual: p, total: Number(selT.value), restante: Number(selT.value), corriendo: true, desde: Date.now(), timer: null, aviso: false };
+      pTema.textContent = 'Tema: ' + p.tema + ' · pregunta ' + reg.vistas.length + ' de ' + PREGUNTAS.length;
+      pPreg.textContent = p.q;
+      cajaModelo.innerHTML = '';
+      autoeval.classList.add('oculto');
+      btnPausa.disabled = false; btnPausa.textContent = 'Pausar';
+      btnModelo.disabled = false;
+      estR.textContent = aviso + 'El tiempo corre.';
+      resp.timer = setInterval(pintarR, 250);
+      pintarR(); dibujarMarcador();
+    });
+    btnPausa.addEventListener('click', function () {
+      if (resp.corriendo) {
+        resp.restante = restanteR(); resp.corriendo = false; clearInterval(resp.timer);
+        btnPausa.textContent = 'Reanudar'; estR.textContent = 'En pausa.';
+      } else if (resp.actual && resp.restante > 0) {
+        resp.corriendo = true; resp.desde = Date.now(); resp.timer = setInterval(pintarR, 250);
+        btnPausa.textContent = 'Pausar'; estR.textContent = 'El tiempo corre.';
+      }
+    });
+    btnModelo.addEventListener('click', function () {
+      if (resp.corriendo) { resp.restante = restanteR(); resp.corriendo = false; clearInterval(resp.timer); btnPausa.disabled = true; estR.textContent = 'Reloj detenido.'; }
+      pintarR(); mostrarModelo();
+    });
+    Array.prototype.forEach.call(autoeval.querySelectorAll('[data-nota]'), function (b) {
+      b.addEventListener('click', function () {
+        reg[b.getAttribute('data-nota')]++; Curso.almacen.guardar(CLAVE_P, reg);
+        autoeval.classList.add('oculto');
+        estR.textContent = 'Anotado. Sortea la siguiente pregunta.';
+        dibujarMarcador();
+      });
+    });
+    var btnReiniciarP = document.querySelector('[data-accion="reiniciar-preg"]');
+    var confirmarP = false, timerConf = null;
+    btnReiniciarP.addEventListener('click', function () {
+      if (!confirmarP) {
+        confirmarP = true; btnReiniciarP.textContent = '¿Seguro? Pulsa otra vez para borrar';
+        timerConf = setTimeout(function () { confirmarP = false; btnReiniciarP.textContent = 'Reiniciar mis resultados'; }, 4000);
+        return;
+      }
+      clearTimeout(timerConf); confirmarP = false; btnReiniciarP.textContent = 'Reiniciar mis resultados';
+      reg = { vistas: [], ok: 0, medio: 0, no: 0 }; Curso.almacen.borrar(CLAVE_P);
+      estR.textContent = 'Resultados borrados.';
+      dibujarMarcador();
+    });
+    selT.addEventListener('change', function () { if (!resp.actual) { resp.total = resp.restante = Number(selT.value); pintarR(); } });
+    pintarR();
+    dibujarMarcador();
+
+    // =====================================================================
+    // 4. Quiz
+    // =====================================================================
+    Curso.quiz(document.querySelector('[data-quiz]'), {
+      semana: SEMANA,
+      preguntas: [
+        { texto: '¿Con qué hito de OpenUP termina la fase de Transición?',
+          opciones: ['Lifecycle Objectives', 'Lifecycle Architecture', 'Initial Operational Capability', 'Product Release'],
+          correcta: 3, explicacion: 'Inicio → <em>Lifecycle Objectives</em>; Elaboración → <em>Lifecycle Architecture</em>; Construcción → <em>Initial Operational Capability</em>; Transición → <strong><em>Product Release</em></strong> (28/06/2027 en el caso guía).' },
+        { texto: 'En el hilo de N-03, ¿qué caso de prueba falló en la primera ejecución y por qué defecto?',
+          opciones: ['CP-04, por DF-01', 'CP-08, por DF-02', 'CP-12, por DF-03', 'CP-18, por DF-02'],
+          correcta: 1, explicacion: 'CP-08 (ventas por rango excluyen anuladas) falló por <strong>DF-02</strong>: el reporte omitía las ventas del último día después de las 00:00. Se corrigió el 23/06 y pasó el 24/06.' },
+        { texto: 'La SC-003 (comprobante imprimible) llegó a días del hito <em>Initial Operational Capability</em>. ¿Qué decidió el comité?',
+          opciones: ['La aprobó y entró al Sprint en curso', 'La rechazó para siempre', 'La difirió: en Transición se estabiliza y se entrega, no se agrega funcionalidad', 'La convirtió en un defecto'],
+          correcta: 2, explicacion: 'Diferida el 07/06/2027. La línea base no cambió y se creó el riesgo R-08 (cambios en Transición), que se cerró sin funcionalidad nueva.' },
+        { texto: '¿Por qué la decisión DA-05 eligió un servidor local en el minimarket?',
+          opciones: ['Porque es más barato que cualquier otra opción', 'Por el riesgo R-05: con internet inestable, un servidor en la nube impediría vender', 'Porque Angular no funciona en la nube', 'Porque lo pidió la Guía de Scrum'],
+          correcta: 1, explicacion: 'La decisión se justifica con un riesgo del proyecto. Su consecuencia aceptada es que la tienda debe cuidar el respaldo diario (manual técnico).' },
+        { texto: 'En un informe APA 7 de estudiante, ¿dónde va el título de una tabla?',
+          opciones: ['Debajo de la tabla, en negrita', 'Encima: el número en negrita y el título en cursiva en la línea siguiente', 'En el encabezado corto de la página', 'Solo en el índice'],
+          correcta: 1, explicacion: 'En tablas y figuras, el número (negrita) y el título (cursiva) van <strong>encima</strong>; la nota va debajo. Los trabajos de estudiantes no llevan encabezado corto.' }
+      ]
+    });
+  })();
+  </script>
+</body>
+</html>
