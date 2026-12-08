@@ -1,0 +1,3429 @@
+
+<!doctype html>
+<html lang="es" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="UPeU · EP Ingeniería de Sistemas · SWEBOK, Scrum y OpenUP aplicados a un proyecto de software">
+      
+      
+        <meta name="author" content="Noe Wilber Tipo Mamani">
+      
+      
+        <link rel="canonical" href="https://upeu271.github.io/271-SW1-corp-sales/curso/sesiones/semana-09-scrum-artefactos.html">
+      
+      
+        <link rel="prev" href="semana-08-scrum-roles-eventos.html">
+      
+      
+        <link rel="next" href="semana-12-ciclo-vida-openup.html">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+  
+    <title>Ingeniería de Software I · Sistema de Ventas - S9 · Scrum: artefactos y herramientas</title>
+  
+
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/extra.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="amber">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#semana-9-scrum-artefactos-y-herramientas" class="md-skip">
+          Saltar a contenido
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Cabecera">
+    <a href="../../index.html" title="Ingeniería de Software I · Sistema de Ventas" class="md-header__button md-logo" aria-label="Ingeniería de Software I · Sistema de Ventas" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Ingeniería de Software I · Sistema de Ventas
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              S9 · Scrum: artefactos y herramientas
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="amber"  aria-label="Cambiar a tema oscuro"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Cambiar a tema oscuro" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="amber"  aria-label="Cambiar a tema claro"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Cambiar a tema claro" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Búsqueda" placeholder="Búsqueda" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Buscar">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Limpiar" aria-label="Limpiar" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Inicializando búsqueda
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/upeu271/271-SW1-corp-sales" title="Ir al repositorio" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    upeu271/271-SW1-corp-sales
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navegación" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../index.html" title="Ingeniería de Software I · Sistema de Ventas" class="md-nav__button md-logo" aria-label="Ingeniería de Software I · Sistema de Ventas" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Ingeniería de Software I · Sistema de Ventas
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/upeu271/271-SW1-corp-sales" title="Ir al repositorio" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    upeu271/271-SW1-corp-sales
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Inicio
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Índice del curso
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../interactivo/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Explicaciones interactivas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../fuentes.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Fuentes verificadas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../plantillas/index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Plantillas
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_5" id="__nav_5_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Plantillas
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../plantillas/acta-daily.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Acta de Daily Scrum
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../plantillas/acta-equipo.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Acta de constitución del equipo
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../plantillas/acta-reunion.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Acta de reunión
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../plantillas/edt.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Estructura de desglose del trabajo (EDT)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../plantillas/enunciado-trabajo.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Enunciado del trabajo (Statement of Work)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../plantillas/especificacion-requerimientos.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Especificación de requerimientos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../plantillas/formatos-openup.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Formatos de seguimiento y control de OpenUP
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../plantillas/historia-usuario.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Historias de usuario
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../plantillas/informe/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Informe del proyecto en formato APA 7
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../plantillas/mapa-swebok.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Mapa de áreas SWEBOK aplicables
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../plantillas/matriz-requerimientos.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Matriz de requerimientos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../plantillas/plan-gcs.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Plan de gestión de la configuración del software
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../plantillas/problema-negocio.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Problema de negocio
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../plantillas/proceso-desarrollo.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Proceso de desarrollo con Scrum
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../plantillas/proceso-openup.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Proceso adaptado al ciclo de vida de OpenUP
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../plantillas/product-backlog.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Product Backlog
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../plantillas/project-charter.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Project Charter
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../plantillas/registro-riesgos.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Registro de riesgos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../plantillas/solicitud-cambio.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Solicitud de cambio
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../plantillas/sprint-backlog.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sprint Backlog
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    U1. Cuerpo de Conocimiento de Ingeniería de Software
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    U1. Cuerpo de Conocimiento de Ingeniería de Software
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="semana-01-introduccion-swebok.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S1 · Introducción al curso y SWEBOK
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="semana-02-requerimientos-arquitectura-diseno.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S2 · SWEBOK: Requerimientos, Arquitectura y Diseño
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="semana-03-construccion-pruebas-configuracion.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S3 · SWEBOK: Construcción, Pruebas y Gestión de la Configuración
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="semana-04-operaciones-mantenimiento-charter.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S4 · SWEBOK: Operaciones y Mantenimiento · Project Charter
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="semana-05-evaluacion-unidad-1.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S5 · Evaluación de la Unidad I
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="semana-06-sustentacion-charter-scrum.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S6 · Sustentación del Project Charter: roles, artefactos y eventos Scrum
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    U2. Metodología ágil Scrum
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    U2. Metodología ágil Scrum
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="semana-07-fundamentos-agiles.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S7 · Fundamentos ágiles: Scrum, Kanban y XP
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="semana-08-scrum-roles-eventos.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S8 · Scrum: roles y eventos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S9 · Scrum: artefactos y herramientas
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="semana-09-scrum-artefactos.html" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S9 · Scrum: artefactos y herramientas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Tabla de contenidos">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Tabla de contenidos
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#meditacion-35-min-administradores-de-talentos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🙏 Meditación (3–5 min) · Administradores de talentos
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#meta-de-hoy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🎯 Meta de hoy
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#reto-de-arranque" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🔥 Reto de arranque
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ruta-de-la-sesion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🗺️ Ruta de la sesión
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#teoria-en-corto" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        📚 Teoría en corto
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#taller-guiado-el-caso-guia" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🛠️ Taller guiado: el caso guía
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="🛠️ Taller guiado: el caso guía">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#bloque-a-un-cambio-llega-antes-del-sprint-la-sc-002" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bloque A · Un cambio llega antes del Sprint: la SC-002
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bloque-b-estimar-con-planning-poker" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bloque B · Estimar con planning poker
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bloque-c-el-product-backlog-ordenado" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bloque C · El Product Backlog ordenado
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bloque-d-la-sprint-planning-del-sprint-1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bloque D · La Sprint Planning del Sprint 1
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bloque-e-el-tablero-el-increment-y-las-herramientas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bloque E · El tablero, el Increment y las herramientas
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ahora-tu-proyecto" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🚀 Ahora tu proyecto
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#dinamica-de-equipo-planning-poker-en-vivo-25-min" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🤝 Dinámica de equipo: "Planning poker en vivo" (25 min)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#te-atascaste" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🆘 ¿Te atascaste?
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#retos-por-niveles" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🏆 Retos por niveles
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="🏆 Retos por niveles">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#basico-defiende-el-orden-de-ana" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🥉 Básico · Defiende el orden de Ana
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#intermedio-la-capacidad-por-persona" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🥈 Intermedio · La capacidad por persona
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#avanzado-del-markdown-a-github-projects" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🥇 Avanzado · Del Markdown a GitHub Projects
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#autoevaluacion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ✅ Autoevaluación
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#actividad-autonoma-2-h" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🏠 Actividad autónoma (2 h)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cierre" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🏁 Cierre
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" >
+        
+          
+          <label class="md-nav__link" for="__nav_8" id="__nav_8_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    U3. Metodología ágil OpenUP
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    U3. Metodología ágil OpenUP
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="semana-12-ciclo-vida-openup.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S12 · Ciclo de vida OpenUP
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="semana-13-openup-fases-disciplinas.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S13 · OpenUP: fases y disciplinas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9" >
+        
+          
+          <label class="md-nav__link" for="__nav_9" id="__nav_9_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Meditaciones
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_9">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Meditaciones
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../meditaciones.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Índice
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../meditaciones/semana-01.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S1 · Una casa edificada con sabiduría
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../meditaciones/semana-02.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S2 · Pronto para oír
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../meditaciones/semana-03.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S3 · Que tu sí sea sí
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../meditaciones/semana-04.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S4 · Calcular el costo antes de edificar
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../meditaciones/semana-05.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S5 · Preparados para presentar defensa
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../meditaciones/semana-06.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S6 · En la multitud de consejeros
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../meditaciones/semana-07.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S7 · Mejores son dos que uno
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../meditaciones/semana-08.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S8 · Diversidad de dones, un mismo propósito
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../meditaciones/semana-09.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S9 · Administradores de talentos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../meditaciones/semana-12.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S12 · Todo tiene su tiempo
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../meditaciones/semana-13.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S13 · Nehemías recorre los muros
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Tabla de contenidos">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Tabla de contenidos
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#meditacion-35-min-administradores-de-talentos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🙏 Meditación (3–5 min) · Administradores de talentos
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#meta-de-hoy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🎯 Meta de hoy
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#reto-de-arranque" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🔥 Reto de arranque
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ruta-de-la-sesion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🗺️ Ruta de la sesión
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#teoria-en-corto" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        📚 Teoría en corto
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#taller-guiado-el-caso-guia" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🛠️ Taller guiado: el caso guía
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="🛠️ Taller guiado: el caso guía">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#bloque-a-un-cambio-llega-antes-del-sprint-la-sc-002" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bloque A · Un cambio llega antes del Sprint: la SC-002
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bloque-b-estimar-con-planning-poker" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bloque B · Estimar con planning poker
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bloque-c-el-product-backlog-ordenado" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bloque C · El Product Backlog ordenado
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bloque-d-la-sprint-planning-del-sprint-1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bloque D · La Sprint Planning del Sprint 1
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bloque-e-el-tablero-el-increment-y-las-herramientas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bloque E · El tablero, el Increment y las herramientas
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ahora-tu-proyecto" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🚀 Ahora tu proyecto
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#dinamica-de-equipo-planning-poker-en-vivo-25-min" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🤝 Dinámica de equipo: "Planning poker en vivo" (25 min)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#te-atascaste" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🆘 ¿Te atascaste?
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#retos-por-niveles" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🏆 Retos por niveles
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="🏆 Retos por niveles">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#basico-defiende-el-orden-de-ana" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🥉 Básico · Defiende el orden de Ana
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#intermedio-la-capacidad-por-persona" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🥈 Intermedio · La capacidad por persona
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#avanzado-del-markdown-a-github-projects" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🥇 Avanzado · Del Markdown a GitHub Projects
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#autoevaluacion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ✅ Autoevaluación
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#actividad-autonoma-2-h" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🏠 Actividad autónoma (2 h)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cierre" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🏁 Cierre
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+    
+      
+    
+    <a href="https://github.com/upeu271/271-SW1-corp-sales/raw/main/docs/curso/sesiones/semana-09-scrum-artefactos.md" title="Ver código fuente de esta página" class="md-content__button md-icon">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M17 18c.56 0 1 .44 1 1s-.44 1-1 1-1-.44-1-1 .44-1 1-1m0-3c-2.73 0-5.06 1.66-6 4 .94 2.34 3.27 4 6 4s5.06-1.66 6-4c-.94-2.34-3.27-4-6-4m0 6.5a2.5 2.5 0 0 1-2.5-2.5 2.5 2.5 0 0 1 2.5-2.5 2.5 2.5 0 0 1 2.5 2.5 2.5 2.5 0 0 1-2.5 2.5M9.27 20H6V4h7v5h5v4.07c.7.08 1.36.25 2 .49V8l-6-6H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h4.5a8.2 8.2 0 0 1-1.23-2"/></svg>
+    </a>
+  
+
+
+<h1 id="semana-9-scrum-artefactos-y-herramientas">Semana 9 · Scrum: artefactos y herramientas<a class="headerlink" href="#semana-9-scrum-artefactos-y-herramientas" title="Permanent link">&para;</a></h1>
+<!-- gen:encabezado -->
+<table>
+<thead>
+<tr>
+<th>Unidad</th>
+<th style="text-align: center;">Semana</th>
+<th>Fechas</th>
+<th>Rama de inicio</th>
+<th>Rama de llegada</th>
+<th>Tiempo total</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2. Metodología ágil Scrum</td>
+<td style="text-align: center;">9 de 16</td>
+<td>10/05–16/05/2027</td>
+<td><a href="https://github.com/upeu271/271-SW1-corp-sales/tree/semana-08"><code>semana-08</code></a></td>
+<td><a href="https://github.com/upeu271/271-SW1-corp-sales/tree/semana-09"><code>semana-09</code></a></td>
+<td>4 h académicas (2 h teoría + 2 h práctica) + 2 h autónomas</td>
+</tr>
+</tbody>
+</table>
+<!-- /gen:encabezado -->
+
+<!-- gen:meditacion -->
+<h2 id="meditacion-35-min-administradores-de-talentos">🙏 Meditación (3–5 min) · Administradores de talentos<a class="headerlink" href="#meditacion-35-min-administradores-de-talentos" title="Permanent link">&para;</a></h2>
+<p><strong>Lectura:</strong> Mateo 25:14-21</p>
+<p><strong>Idea central del pasaje:</strong> En la parábola de los talentos, un señor confía sus bienes a sus siervos y, al volver, les pide cuentas. Los que hicieron producir lo recibido escuchan «bien, buen siervo y fiel»; la fidelidad se mide por lo que se hace con lo que se confió.</p>
+<p>El Product Owner es, en el fondo, un mayordomo. No es dueño del dinero ni del tiempo del equipo: se los confían la patrocinadora y los usuarios, y su tarea es ordenar el Product Backlog para que cada Sprint produzca el mayor valor posible. Priorizar es una decisión moral además de técnica: elegir qué se hace primero significa también decidir qué espera. Un backlog desordenado entierra el talento, como el siervo que lo escondió por miedo. Un backlog bien ordenado, estimado con honestidad y revisado con frecuencia hace rendir lo recibido. Y el equipo también administra: su capacidad, sus horas y su compromiso con el Objetivo del Sprint. Al final de cada Sprint hay una «rendición de cuentas» —la Sprint Review— que no busca culpables, sino mostrar con transparencia qué produjo lo que se nos confió.</p>
+<p><strong>Para dialogar:</strong> Si tu tiempo de esta semana fuera un «talento» confiado, ¿qué parte estás enterrando y qué parte estás haciendo producir?</p>
+<p><strong>Aplicación práctica:</strong> Al priorizar tu Product Backlog, escribe junto a cada uno de los cinco primeros elementos por qué aporta valor a una persona concreta.</p>
+<p><sub>Esta meditación forma parte de las <a href="../../meditaciones.html">16 meditaciones del curso</a>.</sub></p>
+<!-- /gen:meditacion -->
+
+<h2 id="meta-de-hoy">🎯 Meta de hoy<a class="headerlink" href="#meta-de-hoy" title="Permanent link">&para;</a></h2>
+<p>Al terminar la sesión, tu equipo tendrá en su repositorio los <strong>tres artefactos de Scrum</strong> listos para empezar el Sprint 1:</p>
+<ol>
+<li>El <strong>Product Backlog</strong> (<code>proyecto/05-scrum/product-backlog.md</code> y su <code>.csv</code>): el Objetivo del Producto y todas las historias <strong>estimadas</strong> y <strong>ordenadas</strong> por valor, dependencias y riesgo.</li>
+<li>El <strong>acta del planning poker</strong> (<code>proyecto/05-scrum/estimacion-planning-poker.md</code>): la historia de referencia, las rondas y las discusiones que cambiaron una estimación.</li>
+<li>El <strong>Sprint Backlog del Sprint 1</strong> (<code>proyecto/05-scrum/sprint-01/sprint-backlog.md</code>): el Objetivo del Sprint, las historias elegidas según la <strong>capacidad</strong> del equipo y su desglose en tareas con responsable y horas.</li>
+</ol>
+<p>Además, sabrás qué compromiso acompaña a cada artefacto y cómo llevarlos a una herramienta como <strong>GitHub Issues y GitHub Projects</strong> sin perder el control de versiones.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>La semana pasada escribiste las historias de usuario y su verificación INVEST, <strong>sin estimación ni orden</strong>. Hoy las conviertes en un Product Backlog y haces tu primera <strong>Sprint Planning</strong>. El Sprint 1 empieza hoy; su cierre (Review, Retrospective, burndown y velocidad) es tema de la semana 10.</p>
+</div>
+<h2 id="reto-de-arranque">🔥 Reto de arranque<a class="headerlink" href="#reto-de-arranque" title="Permanent link">&para;</a></h2>
+<p>Lee este caso (<strong>hipotético</strong>, pero frecuente en el primer Sprint de cualquier equipo) y discútelo en grupos de tres durante <strong>8 minutos</strong>:</p>
+<blockquote>
+<p>Un equipo de cinco estudiantes hace su primera Sprint Planning así:</p>
+<ul>
+<li>La Product Owner dice: «Todo es <em>Must</em>, así que todo entra al Sprint 1». Ponen las 13 historias en el Sprint Backlog.</li>
+<li>Nadie estima: «Ya sabemos programar, sale en la semana».</li>
+<li>El Objetivo del Sprint queda como «Avanzar lo más posible».</li>
+<li>Las tareas son «Hacer el backend» y «Hacer el frontend», asignadas a quien «sabe más».</li>
+<li>Al final de la semana tienen 13 historias «al 70 %» y ninguna que se pueda mostrar.</li>
+</ul>
+</blockquote>
+<ol>
+<li>¿Qué <strong>artefacto</strong> falta o está deformado, y qué <strong>compromiso</strong> de Scrum (Objetivo del Producto, Objetivo del Sprint, Definición de Terminado) no se está cumpliendo?</li>
+<li>¿Qué información necesitaban para decidir <strong>cuánto</strong> trabajo cabía en el Sprint?</li>
+<li>Si solo pudieran terminar <strong>cuatro</strong> historias, ¿con qué criterio elegirían cuáles?</li>
+</ol>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p>Guarda tus respuestas: al final de la sesión las vas a comparar con lo que hizo el Equipo Puente. Pista: el Product Backlog se <strong>ordena</strong> (no todo va primero), el tamaño se <strong>estima</strong> antes de comprometerse, el Sprint Backlog parte de la <strong>capacidad</strong> y de un <strong>Objetivo del Sprint</strong> concreto, y «al 70 %» no existe: un elemento cumple la <strong>Definición de Terminado</strong> o vuelve al Product Backlog.</p>
+</div>
+<h2 id="ruta-de-la-sesion">🗺️ Ruta de la sesión<a class="headerlink" href="#ruta-de-la-sesion" title="Permanent link">&para;</a></h2>
+<!-- gen:ruta -->
+<table>
+<thead>
+<tr>
+<th>Bloque</th>
+<th style="text-align: center;">Duración</th>
+<th style="text-align: center;">Reloj</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Meditación y reto de arranque</td>
+<td style="text-align: center;">15 min</td>
+<td style="text-align: center;">0:00 – 0:15</td>
+</tr>
+<tr>
+<td>Teoría en corto + explicación interactiva</td>
+<td style="text-align: center;">60 min</td>
+<td style="text-align: center;">0:15 – 1:15</td>
+</tr>
+<tr>
+<td>Taller guiado sobre el caso</td>
+<td style="text-align: center;">60 min</td>
+<td style="text-align: center;">1:15 – 2:15</td>
+</tr>
+<tr>
+<td>Ahora tu proyecto</td>
+<td style="text-align: center;">50 min</td>
+<td style="text-align: center;">2:15 – 3:05</td>
+</tr>
+<tr>
+<td>Dinámica de equipo</td>
+<td style="text-align: center;">25 min</td>
+<td style="text-align: center;">3:05 – 3:30</td>
+</tr>
+<tr>
+<td>Retos por niveles</td>
+<td style="text-align: center;">15 min</td>
+<td style="text-align: center;">3:30 – 3:45</td>
+</tr>
+<tr>
+<td>Autoevaluación y cierre</td>
+<td style="text-align: center;">15 min</td>
+<td style="text-align: center;">3:45 – 4:00</td>
+</tr>
+</tbody>
+</table>
+<!-- /gen:ruta -->
+
+<h2 id="teoria-en-corto">📚 Teoría en corto<a class="headerlink" href="#teoria-en-corto" title="Permanent link">&para;</a></h2>
+<p><strong>Scrum define tres artefactos, y cada uno tiene un compromiso.</strong> <em>La Guía de Scrum</em> (Schwaber y Sutherland, 2020) dice que los artefactos representan trabajo o valor, y que están diseñados para maximizar la <strong>transparencia</strong>. Cada artefacto lleva un compromiso que le da foco y permite medir el avance:</p>
+<table>
+<thead>
+<tr>
+<th>Artefacto</th>
+<th>Qué es</th>
+<th>Compromiso</th>
+<th>Quién responde</th>
+<th>Dónde vive en el caso</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Product Backlog</strong></td>
+<td>Lista emergente y <strong>ordenada</strong> de lo que se necesita para mejorar el producto; es la única fuente del trabajo del Scrum Team</td>
+<td><strong>Objetivo del Producto</strong>: el objetivo de largo plazo del Scrum Team</td>
+<td>Product Owner (contenido y orden)</td>
+<td><code>proyecto/05-scrum/product-backlog.md</code> y <code>.csv</code></td>
+</tr>
+<tr>
+<td><strong>Sprint Backlog</strong></td>
+<td>El <strong>por qué</strong> (Objetivo del Sprint), el <strong>qué</strong> (elementos seleccionados) y el <strong>cómo</strong> (plan para entregar el Increment)</td>
+<td><strong>Objetivo del Sprint</strong>: el único objetivo del Sprint</td>
+<td>Developers (es su plan)</td>
+<td><code>proyecto/05-scrum/sprint-NN/sprint-backlog.md</code></td>
+</tr>
+<tr>
+<td><strong>Increment</strong></td>
+<td>Un paso concreto hacia el Objetivo del Producto; se suma a los anteriores y debe ser <strong>utilizable</strong></td>
+<td><strong>Definición de Terminado</strong>: el estado que debe cumplir para ser Increment</td>
+<td>Scrum Team</td>
+<td>El sistema en el repositorio de código</td>
+</tr>
+</tbody>
+</table>
+<pre class="mermaid"><code>flowchart LR
+    OP["Objetivo del Producto"] -.-&gt;|"compromiso"| PB[("Product Backlog&lt;br/&gt;ordenado y estimado")]
+    SC["Solicitud de cambio&lt;br/&gt;SC-002"] --&gt;|"nuevo elemento"| PB
+    PB --&gt;|"refinamiento continuo"| PB
+    PB --&gt;|"Sprint Planning&lt;br/&gt;según capacidad"| SB[("Sprint Backlog&lt;br/&gt;historias + tareas")]
+    OS["Objetivo del Sprint"] -.-&gt;|"compromiso"| SB
+    SB --&gt;|"trabajo diario&lt;br/&gt;tablero"| IN[("Increment")]
+    DT["Definición de Terminado"] -.-&gt;|"compromiso"| IN
+    IN --&gt;|"no cumple la DoD"| PB</code></pre>
+<p><strong>El Product Backlog se ordena, no solo se prioriza.</strong> Que una historia sea <em>Must</em> en la matriz es un dato de entrada, no el orden final. Ana, la Product Owner del caso, ordena con tres criterios:</p>
+<table>
+<thead>
+<tr>
+<th>Criterio</th>
+<th>Pregunta</th>
+<th>Ejemplo real del caso</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Valor</strong></td>
+<td>¿Cuánto acerca esta historia al Objetivo del Producto?</td>
+<td>HU-04 <em>Registrar una venta</em> y HU-05 <em>Descontar el stock</em> tienen valor <strong>Muy alto</strong></td>
+</tr>
+<tr>
+<td><strong>Dependencias</strong></td>
+<td>¿Qué tiene que existir antes?</td>
+<td>HU-04 antes que HU-05: «sin ventas no hay stock que descontar»</td>
+</tr>
+<tr>
+<td><strong>Riesgo</strong></td>
+<td>¿Qué conviene aprender o proteger primero?</td>
+<td>HU-09 y HU-10 (acceso por roles) antes que HU-06 (anular ventas), porque protegen la anulación</td>
+</tr>
+</tbody>
+</table>
+<p>Por eso HU-01 <em>Registrar categorías</em>, con valor <strong>Medio</strong>, va en el puesto 1: sin categorías no hay productos, y sin productos no hay venta.</p>
+<p><strong>El refinamiento es continuo.</strong> Según la Guía, refinar es dividir y detallar los elementos del Product Backlog hasta que sean más pequeños y precisos: se les agrega descripción, orden y <strong>tamaño</strong>. No es un evento de Scrum. Un elemento que el Scrum Team puede terminar dentro de un Sprint se considera <strong>listo para ser seleccionado</strong> en una Sprint Planning. El Equipo Puente refina cada jueves, en la reunión con Rosa.</p>
+<p><strong>Estimar es responsabilidad de los Developers, y Scrum no dice cómo.</strong> La Guía pide que los Developers que harán el trabajo sean responsables del <strong>dimensionamiento</strong>; la técnica la elige el equipo. Este curso usa dos prácticas muy difundidas en equipos ágiles que <strong>no forman parte de la Guía de Scrum</strong>:</p>
+<ul>
+<li><strong>Puntos de historia:</strong> un número que expresa el <strong>tamaño relativo</strong> de una historia (esfuerzo, complejidad e incertidumbre) comparado con una <strong>historia de referencia</strong>. No son horas: «8 puntos» significa «bastante más grande que la referencia de 3», no «8 horas».</li>
+<li><strong>Escala de Fibonacci modificada</strong> (1, 2, 3, 5, 8, 13, 20): los saltos crecen con el tamaño, porque cuanto más grande es una historia, menos precisa es su estimación. Una historia de 20 suele ser una señal para <strong>dividirla</strong>.</li>
+<li><strong>Planning poker:</strong> cada Developer elige una carta <strong>en secreto</strong>, todos la revelan a la vez, y si hay diferencias explican <strong>el más alto y el más bajo</strong>. Después se vuelve a votar. El valor está en la conversación: una diferencia grande revela <strong>supuestos distintos</strong>.</li>
+</ul>
+<pre class="mermaid"><code>flowchart LR
+    L["El PO lee la historia&lt;br/&gt;y aclara dudas"] --&gt; V["Cada Developer&lt;br/&gt;elige su carta en secreto"]
+    V --&gt; R["Todos revelan&lt;br/&gt;a la vez"]
+    R --&gt; Q{"¿Coinciden?"}
+    Q --&gt;|"sí"| E["Se registra&lt;br/&gt;la estimación"]
+    Q --&gt;|"no"| D["Explican el más alto&lt;br/&gt;y el más bajo"]
+    D --&gt; V</code></pre>
+<p><strong>El Sprint Backlog es el plan de los Developers.</strong> Se arma en la Sprint Planning y responde las tres preguntas de ese evento: <strong>por qué</strong> es valioso el Sprint (Objetivo del Sprint), <strong>qué</strong> se puede terminar y <strong>cómo</strong> se hará. La Guía dice que el plan se arma a menudo descomponiendo los elementos en trabajos más pequeños, <strong>de un día o menos</strong>. El Sprint Backlog se actualiza durante todo el Sprint y debe tener suficiente detalle para que la Daily Scrum pueda inspeccionar el avance.</p>
+<p><strong>¿Cuánto cabe? La capacidad.</strong> Cuantos más datos tengan los Developers sobre su rendimiento pasado, su <strong>capacidad</strong> y su Definición de Terminado, más confiable será su pronóstico. En el <strong>primer</strong> Sprint no hay rendimiento pasado (velocidad), así que se usa la capacidad en horas:</p>
+<table>
+<thead>
+<tr>
+<th>Dato</th>
+<th>Equipo Puente, Sprint 1</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Developers</td>
+<td>Carla, Diego, Elena</td>
+</tr>
+<tr>
+<td>Horas por Developer y semana</td>
+<td>6 h (Charter, sección 7 · Equipo)</td>
+</tr>
+<tr>
+<td><strong>Capacidad</strong></td>
+<td>3 × 6 h = <strong>18 h</strong></td>
+</tr>
+<tr>
+<td>Tareas planificadas</td>
+<td>14 tareas, <strong>17 h</strong></td>
+</tr>
+<tr>
+<td>Pronóstico</td>
+<td>4 historias, <strong>15 puntos</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Los puntos sirven para ordenar y pronosticar a mediano plazo; las horas de las tareas, para comprobar que el plan de <strong>esta</strong> semana cabe. La semana 10 medirás la <strong>velocidad</strong> real del Sprint 1 (puntos terminados) y la usarás para planificar el Sprint 2.</p>
+<p><strong>El Increment existe solo si cumple la Definición de Terminado.</strong> La Definición de Terminado (DoD) v1.0 del Equipo Puente está en la <a href="https://github.com/upeu271/271-SW1-corp-sales/blob/semana-09/proyecto/05-scrum/proceso-scrum.md#7-definición-de-terminado-v10">sección 7 del proceso Scrum</a>: criterios de aceptación verificados con evidencia, pull request aprobado por otro integrante, matriz y diagramas actualizados, sin defectos críticos ni altos abiertos, y revisión del Product Owner en la Sprint Review. Según la Guía, si un elemento no cumple la DoD <strong>no se puede presentar</strong> en la Sprint Review: vuelve al Product Backlog para considerarlo más adelante. «Casi terminado» es <strong>no terminado</strong>.</p>
+<p><strong>Las herramientas sirven a los artefactos, no al revés.</strong> La Guía no exige ninguna herramienta. En el curso, los artefactos viven en <strong>Markdown y CSV dentro del repositorio</strong>, porque así quedan versionados, se revisan con pull requests y se comparan entre ramas con <code>git diff</code>. Si tu equipo usa además GitHub, esta es una correspondencia razonable:</p>
+<table>
+<thead>
+<tr>
+<th>Necesidad</th>
+<th>En el repositorio (fuente oficial del curso)</th>
+<th>En GitHub (opcional, para trabajar a diario)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Elemento del Product Backlog</td>
+<td>Fila de <code>product-backlog.csv</code></td>
+<td>Una <em>issue</em> por historia (título <code>HU-04 Registrar una venta</code>, criterios en la descripción)</td>
+</tr>
+<tr>
+<td>Puntos, valor, Sprint</td>
+<td>Columnas <code>puntos</code>, <code>valor</code>, <code>sprint</code></td>
+<td>Campos personalizados del proyecto (número, selección, iteración)</td>
+</tr>
+<tr>
+<td>Orden del Product Backlog</td>
+<td>Columna <code>orden</code></td>
+<td>Orden de las filas en la vista de tabla del proyecto</td>
+</tr>
+<tr>
+<td>Tareas del Sprint</td>
+<td>Tabla de tareas de <code>sprint-backlog.md</code></td>
+<td>Lista de tareas dentro de la <em>issue</em> o <em>issues</em> hijas</td>
+</tr>
+<tr>
+<td>Tablero</td>
+<td>Tabla <em>Tablero inicial</em> del Sprint Backlog</td>
+<td>Vista de tablero (<em>board</em>) con las columnas Por hacer · En curso · En revisión · Terminado</td>
+</tr>
+<tr>
+<td>Increment terminado</td>
+<td>Pull request aprobado que cumple la DoD</td>
+<td>El pull request enlazado a la <em>issue</em></td>
+</tr>
+</tbody>
+</table>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>No mantengas dos fuentes de verdad que digan cosas distintas. Si usan GitHub Projects, acuerden cuál manda (en el curso: el CSV) y quién la sincroniza, por ejemplo al cierre de cada Daily. Un tablero bonito que nadie actualiza resta transparencia en lugar de sumarla.</p>
+</div>
+<p>Fuentes y terminología: <a href="../fuentes.html">fuentes verificadas del curso</a>.</p>
+<!-- gen:enlaces -->
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p><strong>Explicación interactiva de la semana 9:</strong> <a href="https://upeu271.github.io/271-SW1-corp-sales/interactivo/semana-09/">ábrela en GitHub Pages</a>
+o, si clonaste el repositorio, con doble clic en <a href="../../interactivo/semana-09/index.html"><code>docs/interactivo/semana-09/index.html</code></a>.</p>
+</div>
+<!-- /gen:enlaces -->
+
+<h2 id="taller-guiado-el-caso-guia">🛠️ Taller guiado: el caso guía<a class="headerlink" href="#taller-guiado-el-caso-guia" title="Permanent link">&para;</a></h2>
+<p>El Equipo Puente formó su Product Backlog y planificó el Sprint 1 en la rama <code>semana-09</code>. Primero mira qué cambió respecto de la semana anterior:</p>
+<div class="highlight"><pre><span></span><code>git<span class="w"> </span>switch<span class="w"> </span>semana-09
+git<span class="w"> </span>diff<span class="w"> </span>--stat<span class="w"> </span>semana-08<span class="w"> </span>semana-09<span class="w"> </span>--<span class="w"> </span>proyecto
+git<span class="w"> </span>log<span class="w"> </span>--oneline<span class="w"> </span>semana-08..semana-09
+</code></pre></div>
+<p>Verás cuatro commits, en este orden: <em>Resuelve la SC-002: alerta de stock mínimo al Product Backlog</em>, <em>Estima las historias con planning poker usando HU-02 como referencia</em>, <em>Ordena el Product Backlog por valor, dependencias y riesgo</em> y <em>Planifica el Sprint 1 con su objetivo, tareas y capacidad</em>. El orden de los commits cuenta la historia: <strong>cambio aprobado → estimación → orden → plan</strong>.</p>
+<h3 id="bloque-a-un-cambio-llega-antes-del-sprint-la-sc-002">Bloque A · Un cambio llega antes del Sprint: la SC-002<a class="headerlink" href="#bloque-a-un-cambio-llega-antes-del-sprint-la-sc-002" title="Permanent link">&para;</a></h3>
+<p>Abre la <a href="https://github.com/upeu271/271-SW1-corp-sales/blob/semana-09/proyecto/03-configuracion/solicitudes/SC-002.md">SC-002</a>. El 06/05/2027, Rosa pidió: <em>«Cuando un producto esté por acabarse, quiero que el sistema me avise, para pedirlo al proveedor a tiempo»</em>.</p>
+<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Lee el <strong>análisis de impacto</strong>: +1 requerimiento (<strong>RF-13</strong>, <em>Should</em>), +1 historia (<strong>HU-13</strong>, 3 puntos), RF-02 gana el campo <em>stock mínimo</em> (opcional, por defecto 5), sin impacto en el Sprint en curso ni en los hitos.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Lee la decisión del comité: <em>«El Product Owner ubica HU-13 en el Product Backlog según su valor; <strong>no</strong> se agrega al Sprint 1 para no cambiar su Objetivo»</em>.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Revisa la <a href="https://github.com/upeu271/271-SW1-corp-sales/blob/semana-09/proyecto/02-requerimientos/matriz-requerimientos.md">matriz v1.2</a> y compárala con la anterior:</li>
+</ul>
+<div class="highlight"><pre><span></span><code>git<span class="w"> </span>diff<span class="w"> </span>semana-08<span class="w"> </span>semana-09<span class="w"> </span>--<span class="w"> </span>proyecto/02-requerimientos/matriz-requerimientos.csv
+</code></pre></div>
+<p>La única fila nueva es:</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Requerimiento</th>
+<th>Módulo</th>
+<th style="text-align: center;">Prioridad</th>
+<th>Fuente</th>
+<th>Necesidad</th>
+<th>HU</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>RF-13</td>
+<td>Configurar un stock mínimo por producto y mostrar una alerta cuando el stock llegue a ese valor o menos</td>
+<td>Catálogo</td>
+<td style="text-align: center;">Should</td>
+<td>SC-002</td>
+<td>N-02</td>
+<td>HU-13</td>
+</tr>
+</tbody>
+</table>
+<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Confirma la nueva línea base en <a href="https://github.com/upeu271/271-SW1-corp-sales/blob/semana-09/proyecto/03-configuracion/lineas-base.md"><code>lineas-base.md</code></a>: <strong>LB-01.2</strong> = matriz 1.2 (13 RF, 7 RNF) e historias de usuario 1.1 (13 HU). La cobertura de la necesidad N-02 sube de 4 a 5 requerimientos.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Lee la HU-13 en <a href="https://github.com/upeu271/271-SW1-corp-sales/blob/semana-09/proyecto/05-scrum/historias-usuario.md"><code>historias-usuario.md</code></a> y su fila INVEST: <strong>◐</strong> en la I, porque <em>depende de HU-05 (descuento de stock)</em>.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <strong>Para pensar.</strong> La SC-002 está fechada el <strong>06/05/2027</strong> y dice que HU-13 fue <em>«estimada en 3 puntos en el planning poker»</em>, pero el acta del planning poker es del <strong>10/05/2027</strong>. ¿Cómo debería registrarse un dato que se conoció <strong>después</strong> de aprobar la solicitud? ¿Se edita la SC o se deja constancia en otro lugar?</li>
+</ul>
+<div class="admonition important">
+<p class="admonition-title">Important</p>
+<p><strong>Punto de control A.</strong> Sabes explicar las dos capas del cambio: en <strong>Scrum</strong>, el Product Backlog absorbe el cambio y el Product Owner decide dónde va; en <strong>este proyecto</strong>, además, todo cambio de <strong>alcance</strong> pasa por una solicitud de cambio para mantener la línea base y la trazabilidad. Una cosa no reemplaza a la otra.</p>
+</div>
+<h3 id="bloque-b-estimar-con-planning-poker">Bloque B · Estimar con planning poker<a class="headerlink" href="#bloque-b-estimar-con-planning-poker" title="Permanent link">&para;</a></h3>
+<p>Abre el <a href="https://github.com/upeu271/271-SW1-corp-sales/blob/semana-09/proyecto/05-scrum/estimacion-planning-poker.md">acta del planning poker</a>. Estiman <strong>Carla, Diego y Elena</strong> (Developers); Ana (PO) aclara dudas y Bruno (SM) facilita. La escala es 1, 2, 3, 5, 8, 13, 20.</p>
+<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Ubica la <strong>historia de referencia</strong>: <em>HU-02 Registrar productos = 3 puntos (todos la conocen del curso de LP2)</em>. Cada estimación responde: «¿esta historia es más grande o más pequeña que HU-02?».</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Lee las cuatro rondas con discusión que cambiaron un voto:</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Historia</th>
+<th>Ronda 1 (Carla · Diego · Elena)</th>
+<th>Qué se discutió</th>
+<th>Ronda 2</th>
+<th style="text-align: center;">Estimación</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>HU-04</td>
+<td>5 · 13 · 8</td>
+<td>Diego (13): cabecera–detalle y prueba de usabilidad con un vendedor; Carla (5): ya existe en LP2</td>
+<td>8 · 8 · 8</td>
+<td style="text-align: center;"><strong>8</strong></td>
+</tr>
+<tr>
+<td>HU-05</td>
+<td>5 · 5 · 3</td>
+<td>Elena (3) no había considerado la operación atómica (RNF-05)</td>
+<td>5 · 5 · 5</td>
+<td style="text-align: center;"><strong>5</strong></td>
+</tr>
+<tr>
+<td>HU-07</td>
+<td>3 · 2 · 3</td>
+<td>Diego (2) no consideró las ventas anuladas en el total</td>
+<td>3 · 3 · 3</td>
+<td style="text-align: center;"><strong>3</strong></td>
+</tr>
+<tr>
+<td>HU-09</td>
+<td>3 · 5 · 5</td>
+<td>Carla (3) no contó la expiración de la sesión (RNF-02)</td>
+<td>5 · 5 · 5</td>
+<td style="text-align: center;"><strong>5</strong></td>
+</tr>
+</tbody>
+</table>
+<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Fíjate en la HU-03: Diego votó 3 porque pensó en búsqueda por <strong>código de barras</strong>, que está <strong>fuera del alcance</strong>. La discusión no solo ajustó el número: <strong>aclaró el alcance</strong>.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Cuenta los consensos inmediatos: HU-01, HU-06, HU-08, HU-11 y HU-12. Ahí no hace falta discutir.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Suma las estimaciones: 2 + 3 + 2 + 8 + 5 + 5 + 3 + 3 + 5 + 3 + 5 + 2 + 3 = <strong>49 puntos</strong> (con HU-02 = 3 y HU-13 = 3).</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Lee las <strong>lecciones</strong> del acta: <em>«Las diferencias grandes (HU-04: 5 frente a 13) revelaron supuestos distintos; la discusión valió más que el número»</em> y <em>«Cuando alguien olvidó un requerimiento no funcional (HU-05, HU-09), la trazabilidad de la matriz lo hizo visible»</em>.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Vota tú mismo en el <strong>simulador de planning poker</strong> de la explicación interactiva: compite con las cartas reales de Carla, Diego y Elena y lee la discusión antes de volver a votar.</li>
+</ul>
+<div class="admonition important">
+<p class="admonition-title">Important</p>
+<p><strong>Punto de control B.</strong> Sabes responder: ¿por qué en la ronda 2 de la HU-04 nadie votó el promedio (5 + 13 + 8) / 3 ≈ 8.7? Porque el planning poker no promedia: busca <strong>acuerdo</strong> después de entender los supuestos, y la escala solo admite sus valores (8 o 13).</p>
+</div>
+<h3 id="bloque-c-el-product-backlog-ordenado">Bloque C · El Product Backlog ordenado<a class="headerlink" href="#bloque-c-el-product-backlog-ordenado" title="Permanent link">&para;</a></h3>
+<p>Abre el <a href="https://github.com/upeu271/271-SW1-corp-sales/blob/semana-09/proyecto/05-scrum/product-backlog.md">Product Backlog</a> y su <a href="https://github.com/upeu271/271-SW1-corp-sales/blob/semana-09/proyecto/05-scrum/product-backlog.csv">CSV</a>.</p>
+<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Lee el encabezado: Product Owner <strong>Ana</strong>, fecha 10/05/2027, versión 1.0, línea base <strong>LB-01.2 (13 historias, 49 puntos)</strong>.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Copia el <strong>Objetivo del Producto</strong>. Es el mismo del Charter (sección 16.2): <em>«Que el Minimarket El Puente registre cada venta con su stock actualizado al instante y decida sus compras con datos, antes de abrir nuevas cajas en 2028»</em>.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Recorre la tabla ordenada:</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th style="text-align: center;">Orden</th>
+<th>Historia</th>
+<th>Título</th>
+<th style="text-align: center;">Puntos</th>
+<th>Valor</th>
+<th>Estado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;">1</td>
+<td>HU-01</td>
+<td>Registrar categorías</td>
+<td style="text-align: center;">2</td>
+<td>Medio</td>
+<td>Sprint 1</td>
+</tr>
+<tr>
+<td style="text-align: center;">2</td>
+<td>HU-02</td>
+<td>Registrar productos</td>
+<td style="text-align: center;">3</td>
+<td>Alto</td>
+<td>Sprint 1</td>
+</tr>
+<tr>
+<td style="text-align: center;">3</td>
+<td>HU-03</td>
+<td>Buscar productos</td>
+<td style="text-align: center;">2</td>
+<td>Alto</td>
+<td>Sprint 1</td>
+</tr>
+<tr>
+<td style="text-align: center;">4</td>
+<td>HU-04</td>
+<td>Registrar una venta</td>
+<td style="text-align: center;">8</td>
+<td>Muy alto</td>
+<td>Sprint 1</td>
+</tr>
+<tr>
+<td style="text-align: center;">5</td>
+<td>HU-05</td>
+<td>Descontar el stock</td>
+<td style="text-align: center;">5</td>
+<td>Muy alto</td>
+<td>Pendiente</td>
+</tr>
+<tr>
+<td style="text-align: center;">6</td>
+<td>HU-09</td>
+<td>Iniciar sesión</td>
+<td style="text-align: center;">5</td>
+<td>Alto</td>
+<td>Pendiente</td>
+</tr>
+<tr>
+<td style="text-align: center;">7</td>
+<td>HU-10</td>
+<td>Asignar roles</td>
+<td style="text-align: center;">3</td>
+<td>Alto</td>
+<td>Pendiente</td>
+</tr>
+<tr>
+<td style="text-align: center;">8</td>
+<td>HU-07</td>
+<td>Ventas por rango de fechas</td>
+<td style="text-align: center;">3</td>
+<td>Alto</td>
+<td>Pendiente</td>
+</tr>
+<tr>
+<td style="text-align: center;">9</td>
+<td>HU-06</td>
+<td>Anular una venta</td>
+<td style="text-align: center;">5</td>
+<td>Medio</td>
+<td>Pendiente</td>
+</tr>
+<tr>
+<td style="text-align: center;">10</td>
+<td>HU-13</td>
+<td>Alerta de stock mínimo</td>
+<td style="text-align: center;">3</td>
+<td>Medio</td>
+<td>Pendiente</td>
+</tr>
+<tr>
+<td style="text-align: center;">11</td>
+<td>HU-08</td>
+<td>Productos más vendidos</td>
+<td style="text-align: center;">3</td>
+<td>Medio</td>
+<td>Pendiente</td>
+</tr>
+<tr>
+<td style="text-align: center;">12</td>
+<td>HU-11</td>
+<td>Registrar al cliente en la venta</td>
+<td style="text-align: center;">5</td>
+<td>Medio</td>
+<td>Pendiente</td>
+</tr>
+<tr>
+<td style="text-align: center;">13</td>
+<td>HU-12</td>
+<td>Ventas por cliente</td>
+<td style="text-align: center;">2</td>
+<td>Bajo</td>
+<td>Pendiente</td>
+</tr>
+</tbody>
+</table>
+<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Lee las <strong>decisiones de orden</strong> y relaciónalas con los tres criterios de la teoría:</li>
+<li><em>HU-04 antes que HU-05: sin ventas no hay stock que descontar</em> → <strong>dependencia</strong>.</li>
+<li><em>HU-09 y HU-10 en los puestos 6 y 7: el acceso por roles protege la anulación (HU-06)</em> → <strong>riesgo</strong>.</li>
+<li><em>HU-13 (SC-002) en el puesto 10: tiene valor, pero depende de HU-05 y no bloquea la venta</em> → <strong>valor y dependencia</strong>.</li>
+<li><em>HU-12 al final: es Could en la matriz</em> → <strong>valor</strong>.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Comprueba un patrón: las ocho historias de requerimientos <strong>Must</strong> (HU-01, 02, 03, 04, 05, 07, 09, 10) ocupan los puestos 1 a 8. Las <em>Should</em> y la <em>Could</em> vienen después.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Compara el <code>.md</code> con el <code>.csv</code>: el CSV tiene las columnas <code>orden,id,titulo,puntos,valor,requerimientos,estado,sprint</code>; las seleccionadas tienen <code>estado = Seleccionada</code> y <code>sprint = Sprint 1</code>.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Lee la sección <strong>Refinamiento</strong>: <em>«se refina cada jueves en la reunión con Rosa: se aclaran criterios, se reestiman historias si cambió algo y se reordena»</em>.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Ordena tú las 13 historias en el <strong>simulador del Product Backlog</strong> de la explicación interactiva: te avisa si rompes una dependencia y te compara con el orden de Ana.</li>
+</ul>
+<div class="admonition important">
+<p class="admonition-title">Important</p>
+<p><strong>Punto de control C.</strong> Sabes justificar por qué HU-01, con valor <strong>Medio</strong>, va antes que HU-05, con valor <strong>Muy alto</strong>. (Porque es una dependencia: sin categorías no hay productos, sin productos no hay venta y sin venta no hay stock que descontar. Ordenar solo por valor produciría un plan imposible.)</p>
+</div>
+<h3 id="bloque-d-la-sprint-planning-del-sprint-1">Bloque D · La Sprint Planning del Sprint 1<a class="headerlink" href="#bloque-d-la-sprint-planning-del-sprint-1" title="Permanent link">&para;</a></h3>
+<p>Abre el <a href="https://github.com/upeu271/271-SW1-corp-sales/blob/semana-09/proyecto/05-scrum/sprint-01/sprint-backlog.md">Sprint Backlog del Sprint 1</a>.</p>
+<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Lee el encabezado: Sprint Planning el 10/05/2027 en la sesión de clase, <strong>1 h 40 min</strong> (dentro del máximo de 2 h); capacidad <strong>3 Developers × 6 h = 18 h</strong>; pronóstico <strong>4 historias · 15 puntos · 17 h de tareas</strong>.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Copia el <strong>Objetivo del Sprint</strong>: <em>«Que un vendedor pueda registrar una venta con productos del catálogo y ver su total calculado»</em>. Compáralo con el objetivo tentativo del Charter (sección 16.4), <em>«Catálogo y venta básica»</em>: el objetivo real es más concreto, porque dice <strong>quién</strong> obtiene <strong>qué</strong>.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Lee <strong>por qué estas historias</strong>: <em>«Es el primer Sprint: no hay velocidad histórica. El equipo eligió las cuatro primeras historias del Product Backlog porque juntas cumplen el objetivo (no hay venta sin productos, ni productos sin categorías) y sus tareas suman 17 h, dentro de la capacidad de 18 h»</em>.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Mira el desglose de la HU-04 (8 puntos):</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Tarea</th>
+<th>Responsable</th>
+<th style="text-align: center;">Horas</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>T10 Diseñar la pantalla de venta</td>
+<td>Diego</td>
+<td style="text-align: center;">1.5</td>
+</tr>
+<tr>
+<td>T11 Calcular subtotales y total en pantalla</td>
+<td>Carla</td>
+<td style="text-align: center;">2</td>
+</tr>
+<tr>
+<td>T12 Registrar la venta cabecera–detalle (en pareja)</td>
+<td>Carla y Elena</td>
+<td style="text-align: center;">2</td>
+</tr>
+<tr>
+<td>T13 Prueba de usabilidad con un vendedor (RNF-04)</td>
+<td>Elena</td>
+<td style="text-align: center;">1</td>
+</tr>
+<tr>
+<td>T14 Verificar los 3 criterios de aceptación</td>
+<td>Elena</td>
+<td style="text-align: center;">1</td>
+</tr>
+</tbody>
+</table>
+<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Encuentra tres buenas prácticas en las tareas: (1) cada historia termina con una tarea de <strong>verificar sus criterios de aceptación</strong> (T03, T06, T09, T14), que alimenta la Definición de Terminado; (2) la tarea de riesgo alto se hace <strong>en pareja</strong> (T12), como dice la sección 8 del proceso Scrum; (3) ninguna tarea dura más de 2 h, es decir, <strong>menos de un día</strong>.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Suma las horas por historia: HU-01 = 3 h, HU-02 = 4 h, HU-03 = 2.5 h, HU-04 = 7.5 h. Total <strong>17 h</strong>.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Lee el <strong>riesgo del Sprint</strong>: T13 depende de que un vendedor del minimarket pueda venir el sábado 15/05; plan B, un compañero de otro equipo que no conozca el sistema.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <strong>Para pensar.</strong> Suma ahora las horas <strong>por persona</strong>, contando la tarea en pareja para las dos. ¿Alguien supera sus 6 h? ¿Cuántas horas-persona consume realmente T12? Lo retomarás en el reto intermedio.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Arma tu propio Sprint Backlog en el <strong>simulador de Sprint Planning</strong>: elige historias en orden, revisa las tareas y observa el medidor de capacidad.</li>
+</ul>
+<div class="admonition important">
+<p class="admonition-title">Important</p>
+<p><strong>Punto de control D.</strong> Puedes explicar por qué el equipo <strong>no</strong> metió HU-05 (5 puntos, valor Muy alto) aunque quedaba 1 h libre: no cabe en la capacidad, y el Objetivo del Sprint ya se cumple sin ella. Un Sprint Backlog no se llena «hasta el tope»: se arma alrededor de <strong>un</strong> objetivo.</p>
+</div>
+<h3 id="bloque-e-el-tablero-el-increment-y-las-herramientas">Bloque E · El tablero, el Increment y las herramientas<a class="headerlink" href="#bloque-e-el-tablero-el-increment-y-las-herramientas" title="Permanent link">&para;</a></h3>
+<p>Vuelve a la sección <em>Tablero inicial</em> del Sprint Backlog y a las secciones 7 a 9 del <a href="https://github.com/upeu271/271-SW1-corp-sales/blob/semana-09/proyecto/05-scrum/proceso-scrum.md">proceso Scrum</a>.</p>
+<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> El tablero empieza con <strong>T01 a T14 en Por hacer</strong> y nada en las demás columnas. La columna <strong>En curso</strong> tiene un límite de <strong>3</strong> tarjetas (una por Developer), una práctica tomada de Kanban.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Relaciona cada columna con un hecho verificable: <em>En revisión</em> = <strong>pull request abierto</strong>; <em>Terminado</em> = <strong>cumple la Definición de Terminado</strong>.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Lee la Definición de Terminado v1.0 y marca qué tarea del Sprint 1 aporta a cada punto. Por ejemplo, T14 aporta a <em>«Todos sus criterios de aceptación se verificaron y la evidencia está en el repositorio»</em>.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Revisa el <a href="https://github.com/upeu271/271-SW1-corp-sales/blob/semana-09/proyecto/README.md"><code>proyecto/README.md</code></a>: tiene una fila nueva de la semana 9 con el Product Backlog, el planning poker y el Sprint Backlog, y la SC-002 en la fila de configuración.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <strong>Herramientas.</strong> Con la tabla de la Teoría, decide cómo se verían HU-01 a HU-04 en GitHub: una <em>issue</em> por historia, los campos <em>Puntos</em> y <em>Sprint</em>, y la vista de tablero con las cuatro columnas del proceso Scrum. Anota cuál sería la fuente oficial y cuál la vista de trabajo diario.</li>
+</ul>
+<div class="admonition important">
+<p class="admonition-title">Important</p>
+<p><strong>Punto de control E (clave).</strong> Puedes nombrar los tres artefactos del Equipo Puente, su <strong>compromiso</strong> y el <strong>archivo</strong> donde vive cada uno: Product Backlog → Objetivo del Producto → <code>product-backlog.md</code>; Sprint Backlog → Objetivo del Sprint → <code>sprint-01/sprint-backlog.md</code>; Increment → Definición de Terminado → el sistema en el repositorio de código, verificado con la DoD del <code>proceso-scrum.md</code>.</p>
+</div>
+<h2 id="ahora-tu-proyecto">🚀 Ahora tu proyecto<a class="headerlink" href="#ahora-tu-proyecto" title="Permanent link">&para;</a></h2>
+<p>Repite el taller con el proyecto de tu equipo. Tus insumos son las historias de usuario de la semana 8, la matriz en línea base, el proceso Scrum de la semana 7 y las horas por integrante de tu Charter.</p>
+<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <strong>1. Cambios pendientes.</strong> Si durante la semana apareció un pedido nuevo de tu organización, regístralo como solicitud de cambio, actualiza la matriz y la línea base, y escribe la historia nueva antes de estimar.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <strong>2. Historia de referencia.</strong> Elijan una historia que <strong>todos</strong> entiendan bien (idealmente algo que ya construyeron en LP2) y asígnenle 2 o 3 puntos.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <strong>3. Planning poker.</strong> Estimen todas las historias con la escala 1, 2, 3, 5, 8, 13, 20. Registren la ronda 1, la discusión y la ronda 2 cuando haya diferencias. Toda historia de 13 o más se discute para dividirla.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <strong>4. Copia la plantilla</strong> de <a href="../../plantillas/product-backlog.html">Product Backlog</a> a <code>proyecto/05-scrum/product-backlog.md</code> y crea <code>product-backlog.csv</code> con las columnas <code>orden,id,titulo,puntos,valor,requerimientos,estado,sprint</code>.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <strong>5. Objetivo del Producto.</strong> Cópialo de tu Charter. Si no es claro o no se puede verificar, corrígelo primero en el Charter.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <strong>6. Ordena</strong> el Product Backlog por valor, dependencias y riesgo, y escribe al menos <strong>tres decisiones de orden</strong> con su justificación.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <strong>7. Capacidad.</strong> Calcula: Developers × horas por semana. Si alguien tiene una semana cargada (exámenes, trabajo), descuéntalo <strong>antes</strong> de seleccionar.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <strong>8. Copia la plantilla</strong> de <a href="../../plantillas/sprint-backlog.html">Sprint Backlog</a> a <code>proyecto/05-scrum/sprint-01/sprint-backlog.md</code>. Escriban el <strong>Objetivo del Sprint</strong>, elijan las historias en orden y descompónganlas en tareas de 2 h o menos, con responsable. Cada historia termina con una tarea de verificación de sus criterios.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <strong>9. Comprueba</strong> que las horas de tareas no superan la capacidad, <strong>ni en total ni por persona</strong>.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <strong>10. Tablero.</strong> Créalo con las columnas y el límite WIP de tu proceso Scrum (en el repositorio, en GitHub Projects o en papel con foto en el repositorio), con todas las tareas en <em>Por hacer</em>.</li>
+</ul>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p>Antes de subir, prueben su plan en la explicación interactiva: el <strong>simulador del Product Backlog</strong> muestra cómo se comprueban las dependencias, y el de <strong>Sprint Planning</strong> muestra el medidor de capacidad y las alertas de un objetivo incoherente. Úsenlos como lista de chequeo para su propio backlog.</p>
+</div>
+<p><strong>Evidencia que debe quedar en el repositorio de tu equipo:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Archivo</th>
+<th>Contenido mínimo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>proyecto/05-scrum/product-backlog.md</code> y <code>.csv</code></td>
+<td>Objetivo del Producto; todas las historias con orden, puntos, valor, requerimientos y estado; tres o más decisiones de orden; cómo se refina</td>
+</tr>
+<tr>
+<td><code>proyecto/05-scrum/estimacion-planning-poker.md</code></td>
+<td>Escala, historia de referencia, ronda 1, discusión y ronda 2 de cada historia; lecciones</td>
+</tr>
+<tr>
+<td><code>proyecto/05-scrum/sprint-01/sprint-backlog.md</code></td>
+<td>Fechas, capacidad, pronóstico, Objetivo del Sprint, justificación, tareas con responsable y horas, tablero inicial, riesgos</td>
+</tr>
+<tr>
+<td><code>proyecto/05-scrum/historias-usuario.md</code> y <code>.csv</code></td>
+<td>Actualizadas si hubo historias nuevas o divididas</td>
+</tr>
+<tr>
+<td><code>proyecto/03-configuracion/</code></td>
+<td>Solicitud de cambio, línea base y registro de cambios, si hubo un cambio de alcance</td>
+</tr>
+<tr>
+<td><code>proyecto/README.md</code></td>
+<td>Fila nueva para los artefactos de la semana 9</td>
+</tr>
+</tbody>
+</table>
+<h2 id="dinamica-de-equipo-planning-poker-en-vivo-25-min">🤝 Dinámica de equipo: "Planning poker en vivo" (25 min)<a class="headerlink" href="#dinamica-de-equipo-planning-poker-en-vivo-25-min" title="Permanent link">&para;</a></h2>
+<p><strong>Objetivo:</strong> que el equipo viva una ronda de estimación con discusión real y salga con, al menos, cinco historias estimadas.</p>
+<table>
+<thead>
+<tr>
+<th>Rol</th>
+<th>Quién</th>
+<th>Qué hace</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Product Owner</td>
+<td>Quien tenga esa responsabilidad</td>
+<td>Lee cada historia y responde dudas de alcance; <strong>no vota</strong></td>
+</tr>
+<tr>
+<td>Scrum Master</td>
+<td>Quien tenga esa responsabilidad</td>
+<td>Facilita: controla el tiempo, pide que se revele a la vez y que hablen primero el más alto y el más bajo; <strong>no vota</strong></td>
+</tr>
+<tr>
+<td>Developers</td>
+<td>El resto</td>
+<td>Votan en secreto, revelan juntos y explican su carta</td>
+</tr>
+<tr>
+<td>Secretario</td>
+<td>Uno de los Developers, rotativo</td>
+<td>Anota la ronda 1, la frase clave de la discusión y la ronda 2</td>
+</tr>
+</tbody>
+</table>
+<ol>
+<li><strong>(3 min)</strong> Preparen las cartas: papel con 1, 2, 3, 5, 8, 13, 20 para cada Developer (o usen el simulador). Acuerden la <strong>historia de referencia</strong> y su valor.</li>
+<li><strong>(15 min)</strong> Para cada historia (3 min máximo): el PO la lee (30 s), los Developers votan en secreto y revelan (30 s); si hay diferencia, explican el más alto y el más bajo (1 min) y se vuelve a votar. Si tras la segunda ronda no hay acuerdo, se toma el valor más alto y se anota la duda.</li>
+<li><strong>(4 min)</strong> El Scrum Master lee las historias de <strong>13 o más</strong>: el equipo propone cómo dividirlas.</li>
+<li><strong>(3 min)</strong> El secretario lee las <strong>lecciones</strong>: ¿qué supuestos distintos salieron a la luz? ¿Qué requerimiento no funcional se había olvidado?</li>
+</ol>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p>Nadie defiende su carta por orgullo. El objetivo no es acertar, sino <strong>descubrir qué sabe el otro</strong>. Si alguien votó muy distinto y tenía razón, lo profesional es reconocerlo en voz alta.</p>
+</div>
+<h2 id="te-atascaste">🆘 ¿Te atascaste?<a class="headerlink" href="#te-atascaste" title="Permanent link">&para;</a></h2>
+<details>
+<summary><b>No entendemos la diferencia entre puntos y horas</b></summary>
+<p>Los <strong>puntos</strong> comparan historias entre sí («HU-04 es más del doble que HU-02») y sirven para ordenar y pronosticar varios Sprints. Las <strong>horas</strong> se usan en las <strong>tareas</strong> del Sprint Backlog para comprobar que el plan de esta semana cabe en la capacidad. No conviertas puntos en horas con una regla fija: en el caso, HU-02 (3 puntos) tiene 4 h de tareas y HU-03 (2 puntos) tiene 2.5 h.</p>
+</details>
+<details>
+<summary><b>La Product Owner quiere meter más historias de las que caben</b></summary>
+<p>El Product Owner decide el <strong>orden</strong>; los Developers deciden <strong>cuánto</strong> pueden terminar. La Guía dice que la selección de cuánto trabajo cabe la hacen los Developers, en diálogo con el Product Owner. Muestren la cuenta de la capacidad (por ejemplo, 18 h frente a 17 h planificadas) y propongan un Objetivo del Sprint que se pueda cumplir.</p>
+</details>
+<details>
+<summary><b>Todas nuestras historias son «Must»: ¿cómo las ordenamos?</b></summary>
+<p>MoSCoW es un dato de entrada, no el orden. Dentro de las <em>Must</em>, ordenen por <strong>dependencias</strong> (¿qué tiene que existir antes?), después por <strong>riesgo</strong> (¿qué conviene aprender o proteger primero?) y por último por <strong>valor</strong>. Escriban cada decisión con su motivo, como lo hizo Ana.</p>
+</details>
+<details>
+<summary><b>Una historia salió de 13 o 20 puntos</b></summary>
+<p>Probablemente no cabe en un Sprint. Divídanla como en la semana 8: por regla de negocio (como HU-04 y HU-05), por flujo (camino feliz primero, errores después) o por tipo de dato. Si la división cambia <strong>qué</strong> pide la línea base, hace falta una solicitud de cambio; si solo cambia <strong>cómo</strong> se organiza el trabajo, basta con actualizar las historias y la matriz.</p>
+</details>
+<details>
+<summary><b>Llegó un pedido nuevo en medio del Sprint</b></summary>
+<p>Va al <strong>Product Backlog</strong>, no al Sprint Backlog. Durante el Sprint no se hacen cambios que pongan en riesgo el Objetivo del Sprint. Si además cambia el alcance aprobado, registren una solicitud de cambio, como la SC-002: la del caso se aprobó y se ordenó en el puesto 10, <strong>fuera</strong> del Sprint 1.</p>
+</details>
+<details>
+<summary><b>¿Usamos GitHub Projects o Markdown?</b></summary>
+<p>Para el curso, la evidencia oficial son los archivos Markdown y CSV del repositorio, porque quedan versionados y se revisan con pull requests. GitHub Projects es una buena <strong>vista de trabajo diario</strong>. Si lo usan, acuerden quién sincroniza el CSV y cuándo (por ejemplo, al cierre de cada Daily).</p>
+</details>
+<h2 id="retos-por-niveles">🏆 Retos por niveles<a class="headerlink" href="#retos-por-niveles" title="Permanent link">&para;</a></h2>
+<h3 id="basico-defiende-el-orden-de-ana">🥉 Básico · Defiende el orden de Ana<a class="headerlink" href="#basico-defiende-el-orden-de-ana" title="Permanent link">&para;</a></h3>
+<p>Rosa le dice a Ana: <em>«Quiero el reporte de productos más vendidos (HU-08) antes que el inicio de sesión (HU-09), porque con él decido mis compras»</em>. Escribe la respuesta de Ana en cinco líneas, usando los tres criterios (valor, dependencias, riesgo), el Objetivo del Producto y el estado de la matriz (<em>Must</em> / <em>Should</em>). Indica también qué <strong>no</strong> debe hacer Ana.</p>
+<details>
+<summary>Pista</summary>
+<p>HU-08 viene de RF-08 (<em>Should</em>) y HU-09 de RF-09 (<em>Must</em>). El Objetivo del Producto incluye «decida sus compras con datos», así que el pedido de Rosa tiene valor: Ana debe escucharla y explicarle la decisión, no ignorarla. Lo que Ana no debe hacer es aceptar el cambio de orden solo porque lo pide la patrocinadora, ni meter HU-08 al Sprint en curso.</p>
+</details>
+<h3 id="intermedio-la-capacidad-por-persona">🥈 Intermedio · La capacidad por persona<a class="headerlink" href="#intermedio-la-capacidad-por-persona" title="Permanent link">&para;</a></h3>
+<p>Con la tabla de tareas del <a href="https://github.com/upeu271/271-SW1-corp-sales/blob/semana-09/proyecto/05-scrum/sprint-01/sprint-backlog.md">Sprint Backlog del Sprint 1</a>, calcula las horas de Carla, Diego y Elena. Cuenta T12 (<em>en pareja</em>) para <strong>las dos</strong> personas. Responde: (a) ¿alguien supera sus 6 h?; (b) ¿cuántas horas-persona suma el plan si la pareja cuenta doble?; (c) propón una redistribución de tareas que respete las 6 h por persona, o explica por qué no existe y qué debería cambiar en el plan.</p>
+<details>
+<summary>Pista</summary>
+<p>Agrupa las tareas por responsable y suma. Si las horas-persona superan las 18 h de capacidad, ninguna redistribución alcanza: habría que quitar trabajo (¿qué tarea?), acortar alguna o aceptar el riesgo de forma explícita en la sección <em>Riesgos del Sprint</em>. Prueba tus cuentas con la tabla de carga por persona del simulador de Sprint Planning.</p>
+</details>
+<h3 id="avanzado-del-markdown-a-github-projects">🥇 Avanzado · Del Markdown a GitHub Projects<a class="headerlink" href="#avanzado-del-markdown-a-github-projects" title="Permanent link">&para;</a></h3>
+<p>Diseña cómo llevaría el Equipo Puente su Sprint 1 a GitHub: (1) el texto de la <em>issue</em> de HU-04 (título, historia, criterios como lista de tareas, requerimientos y enlace a la matriz); (2) los campos personalizados del proyecto (nombre y tipo) para puntos, valor, orden y Sprint; (3) las columnas de la vista de tablero y cómo se hace visible el límite WIP de 3; (4) una regla escrita para que <code>product-backlog.csv</code> y el proyecto no se contradigan. Entrégalo como <code>proyecto/05-scrum/herramientas.md</code> en tu repositorio.</p>
+<details>
+<summary>Pista</summary>
+<p>Parte de la tabla <em>Las herramientas sirven a los artefactos</em> de la Teoría y de las secciones 8 y 9 del proceso Scrum. Para la regla de sincronización, define <strong>quién</strong> (por ejemplo, el Scrum Master o quien mueve la tarjeta), <strong>cuándo</strong> (al cierre de la Daily) y <strong>cuál manda</strong> si hay diferencias (el CSV revisado por pull request).</p>
+</details>
+<h2 id="autoevaluacion">✅ Autoevaluación<a class="headerlink" href="#autoevaluacion" title="Permanent link">&para;</a></h2>
+<details>
+<summary><b>1. ¿Cuál es el compromiso de cada artefacto de Scrum?</b></summary>
+<p>Product Backlog → <strong>Objetivo del Producto</strong>; Sprint Backlog → <strong>Objetivo del Sprint</strong>; Increment → <strong>Definición de Terminado</strong>. Cada compromiso da foco y permite medir el avance del artefacto.</p>
+</details>
+<details>
+<summary><b>2. ¿Quién ordena el Product Backlog y quién estima sus elementos?</b></summary>
+<p>Lo <strong>ordena</strong> el Product Owner (Ana en el caso), después de escuchar a los interesados. Lo <strong>estiman</strong> los Developers que harán el trabajo (Carla, Diego y Elena); el Product Owner aclara dudas pero no vota.</p>
+</details>
+<details>
+<summary><b>3. En el planning poker de la HU-04 la ronda 1 fue 5 · 13 · 8. ¿Qué se hace?</b></summary>
+<p>No se promedia. Explican el voto más alto (Diego, 13: cabecera–detalle y prueba de usabilidad) y el más bajo (Carla, 5: ya existe en LP2), y se vuelve a votar. En el caso, la ronda 2 fue 8 · 8 · 8.</p>
+</details>
+<details>
+<summary><b>4. ¿Cómo decidió el Equipo Puente cuánto trabajo entraba al Sprint 1 si no tenía velocidad histórica?</b></summary>
+<p>Con la <strong>capacidad</strong> en horas: 3 Developers × 6 h = 18 h. Eligieron las cuatro primeras historias del Product Backlog (15 puntos), que juntas cumplen el Objetivo del Sprint, y comprobaron que sus 14 tareas sumaban 17 h, dentro de la capacidad.</p>
+</details>
+<details>
+<summary><b>5. Llega la SC-002 (alerta de stock mínimo) cuatro días antes del Sprint 1. ¿Por qué no entra al Sprint 1?</b></summary>
+<p>Porque el Product Owner la ordena según su <strong>valor</strong> y sus <strong>dependencias</strong>: HU-13 depende de HU-05 (descuento de stock), que no está en el Sprint 1, y no aporta al Objetivo del Sprint. El comité la aprobó para el Product Backlog, no para el Sprint, <em>«para no cambiar su Objetivo»</em>. Quedó en el puesto 10.</p>
+</details>
+<h2 id="actividad-autonoma-2-h">🏠 Actividad autónoma (2 h)<a class="headerlink" href="#actividad-autonoma-2-h" title="Permanent link">&para;</a></h2>
+<p><strong>Desarrollo del proyecto del semestre: Product Backlog y Sprint Backlog.</strong></p>
+<p>Entrega en el repositorio de tu equipo:</p>
+<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <code>proyecto/05-scrum/product-backlog.md</code> y <code>product-backlog.csv</code> con el Objetivo del Producto, todas las historias estimadas y ordenadas, y tres o más decisiones de orden justificadas.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <code>proyecto/05-scrum/estimacion-planning-poker.md</code> con la historia de referencia y las rondas de <strong>todas</strong> las historias.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <code>proyecto/05-scrum/sprint-01/sprint-backlog.md</code> con la capacidad, el Objetivo del Sprint, las historias seleccionadas y sus tareas (responsable y horas), sin superar la capacidad total ni la de cada persona.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> El tablero del Sprint 1 con todas las tareas en <em>Por hacer</em> (en el repositorio, en GitHub Projects o en una foto dentro del repositorio).</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Si hubo un cambio de alcance: la solicitud de cambio, la matriz con su nueva versión y la línea base registrada.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Un <strong>pull request</strong> revisado por otro integrante, con el pronóstico del Sprint 1 (historias, puntos y horas) en la descripción.</li>
+</ul>
+<h2 id="cierre">🏁 Cierre<a class="headerlink" href="#cierre" title="Permanent link">&para;</a></h2>
+<p><strong>Ya sé hacer…</strong></p>
+<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Nombrar los tres artefactos de Scrum con su compromiso y su responsable.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Ordenar un Product Backlog por valor, dependencias y riesgo, y justificar cada decisión.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Estimar historias con puntos relativos y planning poker a partir de una historia de referencia.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Calcular la capacidad de un Sprint y comprobar que el plan cabe, en total y por persona.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Escribir un Objetivo del Sprint concreto y descomponer las historias en tareas de un día o menos.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Llevar un cambio aprobado al Product Backlog sin romper el Sprint en curso.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Relacionar los artefactos del repositorio con una herramienta como GitHub Issues y GitHub Projects.</li>
+</ul>
+<p><strong>Guarda tu avance:</strong></p>
+<div class="highlight"><pre><span></span><code>git<span class="w"> </span>switch<span class="w"> </span>-c<span class="w"> </span>semana-09-backlog
+git<span class="w"> </span>add<span class="w"> </span>proyecto/05-scrum/<span class="w"> </span>proyecto/02-requerimientos/<span class="w"> </span>proyecto/03-configuracion/<span class="w"> </span>proyecto/README.md
+git<span class="w"> </span>commit<span class="w"> </span>-m<span class="w"> </span><span class="s2">"Forma el Product Backlog estimado y planifica el Sprint 1"</span>
+git<span class="w"> </span>push<span class="w"> </span>-u<span class="w"> </span>origin<span class="w"> </span>semana-09-backlog<span class="w">   </span><span class="c1"># luego abre el pull request en GitHub</span>
+</code></pre></div>
+<p>Compara con el caso guía: <code>git diff origin/semana-08 origin/semana-09 -- proyecto/</code> desde el repositorio del curso.</p>
+<p><strong>La próxima semana:</strong> cerrarás el Sprint 1. Registrarás las Daily Scrum, seguirás el avance con un <strong>burndown</strong>, harás la Sprint Review con la patrocinadora y la Retrospective, y medirás la <strong>velocidad</strong> real para planificar el Sprint 2.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Volver al principio
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.instant", "navigation.tracking", "navigation.top", "navigation.sections", "navigation.indexes", "search.highlight", "content.code.copy", "content.action.view"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copiado al portapapeles", "clipboard.copy": "Copiar al portapapeles", "search.result.more.one": "1 m\u00e1s en esta p\u00e1gina", "search.result.more.other": "# m\u00e1s en esta p\u00e1gina", "search.result.none": "No se encontraron documentos", "search.result.one": "1 documento encontrado", "search.result.other": "# documentos encontrados", "search.result.placeholder": "Teclee para comenzar b\u00fasqueda", "search.result.term.missing": "Falta", "select.version": "Seleccionar versi\u00f3n"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

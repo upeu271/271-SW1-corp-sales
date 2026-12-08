@@ -1,0 +1,3584 @@
+
+<!doctype html>
+<html lang="es" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="UPeU · EP Ingeniería de Sistemas · SWEBOK, Scrum y OpenUP aplicados a un proyecto de software">
+      
+      
+        <meta name="author" content="Noe Wilber Tipo Mamani">
+      
+      
+        <link rel="canonical" href="https://upeu271.github.io/271-SW1-corp-sales/curso/sesiones/semana-13-openup-fases-disciplinas.html">
+      
+      
+        <link rel="prev" href="semana-12-ciclo-vida-openup.html">
+      
+      
+        <link rel="next" href="../../meditaciones.html">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+  
+    <title>Ingeniería de Software I · Sistema de Ventas - S13 · OpenUP: fases y disciplinas</title>
+  
+
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/extra.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="amber">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#semana-13-openup-fases-y-disciplinas" class="md-skip">
+          Saltar a contenido
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Cabecera">
+    <a href="../../index.html" title="Ingeniería de Software I · Sistema de Ventas" class="md-header__button md-logo" aria-label="Ingeniería de Software I · Sistema de Ventas" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Ingeniería de Software I · Sistema de Ventas
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              S13 · OpenUP: fases y disciplinas
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="amber"  aria-label="Cambiar a tema oscuro"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Cambiar a tema oscuro" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="amber"  aria-label="Cambiar a tema claro"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Cambiar a tema claro" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Búsqueda" placeholder="Búsqueda" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Buscar">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Limpiar" aria-label="Limpiar" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Inicializando búsqueda
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/upeu271/271-SW1-corp-sales" title="Ir al repositorio" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    upeu271/271-SW1-corp-sales
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navegación" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../index.html" title="Ingeniería de Software I · Sistema de Ventas" class="md-nav__button md-logo" aria-label="Ingeniería de Software I · Sistema de Ventas" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Ingeniería de Software I · Sistema de Ventas
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/upeu271/271-SW1-corp-sales" title="Ir al repositorio" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    upeu271/271-SW1-corp-sales
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Inicio
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Índice del curso
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../interactivo/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Explicaciones interactivas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../fuentes.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Fuentes verificadas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../plantillas/index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Plantillas
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_5" id="__nav_5_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Plantillas
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../plantillas/acta-daily.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Acta de Daily Scrum
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../plantillas/acta-equipo.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Acta de constitución del equipo
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../plantillas/acta-reunion.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Acta de reunión
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../plantillas/edt.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Estructura de desglose del trabajo (EDT)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../plantillas/enunciado-trabajo.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Enunciado del trabajo (Statement of Work)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../plantillas/especificacion-requerimientos.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Especificación de requerimientos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../plantillas/formatos-openup.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Formatos de seguimiento y control de OpenUP
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../plantillas/historia-usuario.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Historias de usuario
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../plantillas/informe/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Informe del proyecto en formato APA 7
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../plantillas/mapa-swebok.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Mapa de áreas SWEBOK aplicables
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../plantillas/matriz-requerimientos.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Matriz de requerimientos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../plantillas/plan-gcs.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Plan de gestión de la configuración del software
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../plantillas/problema-negocio.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Problema de negocio
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../plantillas/proceso-desarrollo.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Proceso de desarrollo con Scrum
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../plantillas/proceso-openup.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Proceso adaptado al ciclo de vida de OpenUP
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../plantillas/product-backlog.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Product Backlog
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../plantillas/project-charter.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Project Charter
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../plantillas/registro-riesgos.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Registro de riesgos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../plantillas/solicitud-cambio.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Solicitud de cambio
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../plantillas/sprint-backlog.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sprint Backlog
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    U1. Cuerpo de Conocimiento de Ingeniería de Software
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    U1. Cuerpo de Conocimiento de Ingeniería de Software
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="semana-01-introduccion-swebok.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S1 · Introducción al curso y SWEBOK
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="semana-02-requerimientos-arquitectura-diseno.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S2 · SWEBOK: Requerimientos, Arquitectura y Diseño
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="semana-03-construccion-pruebas-configuracion.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S3 · SWEBOK: Construcción, Pruebas y Gestión de la Configuración
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="semana-04-operaciones-mantenimiento-charter.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S4 · SWEBOK: Operaciones y Mantenimiento · Project Charter
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="semana-05-evaluacion-unidad-1.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S5 · Evaluación de la Unidad I
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="semana-06-sustentacion-charter-scrum.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S6 · Sustentación del Project Charter: roles, artefactos y eventos Scrum
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    U2. Metodología ágil Scrum
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    U2. Metodología ágil Scrum
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="semana-07-fundamentos-agiles.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S7 · Fundamentos ágiles: Scrum, Kanban y XP
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="semana-08-scrum-roles-eventos.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S8 · Scrum: roles y eventos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="semana-09-scrum-artefactos.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S9 · Scrum: artefactos y herramientas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_8" id="__nav_8_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    U3. Metodología ágil OpenUP
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_8">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    U3. Metodología ágil OpenUP
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="semana-12-ciclo-vida-openup.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S12 · Ciclo de vida OpenUP
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S13 · OpenUP: fases y disciplinas
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="semana-13-openup-fases-disciplinas.html" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S13 · OpenUP: fases y disciplinas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Tabla de contenidos">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Tabla de contenidos
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#meditacion-35-min-nehemias-recorre-los-muros" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🙏 Meditación (3–5 min) · Nehemías recorre los muros
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#meta-de-hoy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🎯 Meta de hoy
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#reto-de-arranque" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🔥 Reto de arranque
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ruta-de-la-sesion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🗺️ Ruta de la sesión
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#teoria-en-corto" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        📚 Teoría en corto
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#taller-guiado-el-caso-guia" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🛠️ Taller guiado: el caso guía
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="🛠️ Taller guiado: el caso guía">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#bloque-a-el-plan-del-proyecto-donde-estamos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bloque A · El plan del proyecto: dónde estamos
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bloque-b-la-evaluacion-de-la-iteracion-c2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bloque B · La evaluación de la iteración C2
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bloque-c-el-plan-de-iteracion-t1-objetivos-criterios-y-capacidad" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bloque C · El plan de iteración T1: objetivos, criterios y capacidad
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bloque-d-la-lista-de-elementos-de-trabajo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bloque D · La lista de elementos de trabajo
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bloque-e-sc-003-el-control-de-cambios-en-la-transicion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bloque E · SC-003: el control de cambios en la Transición
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bloque-f-la-auditoria-de-la-configuracion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bloque F · La auditoría de la configuración
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ahora-tu-proyecto" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🚀 Ahora tu proyecto
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#dinamica-de-equipo-auditores-cruzados-25-min" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🤝 Dinámica de equipo: "Auditores cruzados" (25 min)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#te-atascaste" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🆘 ¿Te atascaste?
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#retos-por-niveles" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🏆 Retos por niveles
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="🏆 Retos por niveles">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#basico-a-que-disciplina-pertenece" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🥉 Básico · ¿A qué disciplina pertenece?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#intermedio-replanificar-t1-con-r-07-activo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🥈 Intermedio · Replanificar T1 con R-07 activo
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#avanzado-auditar-al-auditor" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🥇 Avanzado · Auditar al auditor
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#autoevaluacion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ✅ Autoevaluación
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#actividad-autonoma-2-h" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🏠 Actividad autónoma (2 h)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cierre" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🏁 Cierre
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9" >
+        
+          
+          <label class="md-nav__link" for="__nav_9" id="__nav_9_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Meditaciones
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_9">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Meditaciones
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../meditaciones.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Índice
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../meditaciones/semana-01.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S1 · Una casa edificada con sabiduría
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../meditaciones/semana-02.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S2 · Pronto para oír
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../meditaciones/semana-03.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S3 · Que tu sí sea sí
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../meditaciones/semana-04.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S4 · Calcular el costo antes de edificar
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../meditaciones/semana-05.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S5 · Preparados para presentar defensa
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../meditaciones/semana-06.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S6 · En la multitud de consejeros
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../meditaciones/semana-07.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S7 · Mejores son dos que uno
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../meditaciones/semana-08.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S8 · Diversidad de dones, un mismo propósito
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../meditaciones/semana-09.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S9 · Administradores de talentos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../meditaciones/semana-12.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S12 · Todo tiene su tiempo
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../meditaciones/semana-13.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S13 · Nehemías recorre los muros
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Tabla de contenidos">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Tabla de contenidos
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#meditacion-35-min-nehemias-recorre-los-muros" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🙏 Meditación (3–5 min) · Nehemías recorre los muros
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#meta-de-hoy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🎯 Meta de hoy
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#reto-de-arranque" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🔥 Reto de arranque
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ruta-de-la-sesion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🗺️ Ruta de la sesión
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#teoria-en-corto" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        📚 Teoría en corto
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#taller-guiado-el-caso-guia" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🛠️ Taller guiado: el caso guía
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="🛠️ Taller guiado: el caso guía">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#bloque-a-el-plan-del-proyecto-donde-estamos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bloque A · El plan del proyecto: dónde estamos
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bloque-b-la-evaluacion-de-la-iteracion-c2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bloque B · La evaluación de la iteración C2
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bloque-c-el-plan-de-iteracion-t1-objetivos-criterios-y-capacidad" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bloque C · El plan de iteración T1: objetivos, criterios y capacidad
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bloque-d-la-lista-de-elementos-de-trabajo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bloque D · La lista de elementos de trabajo
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bloque-e-sc-003-el-control-de-cambios-en-la-transicion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bloque E · SC-003: el control de cambios en la Transición
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bloque-f-la-auditoria-de-la-configuracion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bloque F · La auditoría de la configuración
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ahora-tu-proyecto" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🚀 Ahora tu proyecto
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#dinamica-de-equipo-auditores-cruzados-25-min" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🤝 Dinámica de equipo: "Auditores cruzados" (25 min)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#te-atascaste" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🆘 ¿Te atascaste?
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#retos-por-niveles" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🏆 Retos por niveles
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="🏆 Retos por niveles">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#basico-a-que-disciplina-pertenece" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🥉 Básico · ¿A qué disciplina pertenece?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#intermedio-replanificar-t1-con-r-07-activo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🥈 Intermedio · Replanificar T1 con R-07 activo
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#avanzado-auditar-al-auditor" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🥇 Avanzado · Auditar al auditor
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#autoevaluacion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ✅ Autoevaluación
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#actividad-autonoma-2-h" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🏠 Actividad autónoma (2 h)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cierre" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🏁 Cierre
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+    
+      
+    
+    <a href="https://github.com/upeu271/271-SW1-corp-sales/raw/main/docs/curso/sesiones/semana-13-openup-fases-disciplinas.md" title="Ver código fuente de esta página" class="md-content__button md-icon">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M17 18c.56 0 1 .44 1 1s-.44 1-1 1-1-.44-1-1 .44-1 1-1m0-3c-2.73 0-5.06 1.66-6 4 .94 2.34 3.27 4 6 4s5.06-1.66 6-4c-.94-2.34-3.27-4-6-4m0 6.5a2.5 2.5 0 0 1-2.5-2.5 2.5 2.5 0 0 1 2.5-2.5 2.5 2.5 0 0 1 2.5 2.5 2.5 2.5 0 0 1-2.5 2.5M9.27 20H6V4h7v5h5v4.07c.7.08 1.36.25 2 .49V8l-6-6H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h4.5a8.2 8.2 0 0 1-1.23-2"/></svg>
+    </a>
+  
+
+
+<h1 id="semana-13-openup-fases-y-disciplinas">Semana 13 · OpenUP: fases y disciplinas<a class="headerlink" href="#semana-13-openup-fases-y-disciplinas" title="Permanent link">&para;</a></h1>
+<!-- gen:encabezado -->
+<table>
+<thead>
+<tr>
+<th>Unidad</th>
+<th style="text-align: center;">Semana</th>
+<th>Fechas</th>
+<th>Rama de inicio</th>
+<th>Rama de llegada</th>
+<th>Tiempo total</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>3. Metodología ágil OpenUP</td>
+<td style="text-align: center;">13 de 16</td>
+<td>07/06–13/06/2027</td>
+<td><a href="https://github.com/upeu271/271-SW1-corp-sales/tree/semana-12"><code>semana-12</code></a></td>
+<td><a href="https://github.com/upeu271/271-SW1-corp-sales/tree/semana-13"><code>semana-13</code></a></td>
+<td>4 h académicas (2 h teoría + 2 h práctica) + 2 h autónomas</td>
+</tr>
+</tbody>
+</table>
+<!-- /gen:encabezado -->
+
+<!-- gen:meditacion -->
+<h2 id="meditacion-35-min-nehemias-recorre-los-muros">🙏 Meditación (3–5 min) · Nehemías recorre los muros<a class="headerlink" href="#meditacion-35-min-nehemias-recorre-los-muros" title="Permanent link">&para;</a></h2>
+<p><strong>Lectura:</strong> Nehemías 2:11-18</p>
+<p><strong>Idea central del pasaje:</strong> Antes de convocar al pueblo para reconstruir Jerusalén, Nehemías recorre de noche los muros caídos y observa con sus propios ojos el estado real de la ciudad. Con un diagnóstico claro, presenta el plan y el pueblo decide levantarse a edificar.</p>
+<p>El seguimiento y control de un proyecto empieza igual: mirar el estado real antes de hablar. Los formatos de OpenUP —el plan de iteración, la lista de elementos de trabajo, la lista de riesgos y la evaluación de la iteración— son el recorrido nocturno de Nehemías: permiten ver qué muro está en pie, cuál se cayó y cuál está a medio levantar. Un jefe de proyecto que solo pregunta «¿cómo vamos?» y acepta un «bien» no está haciendo seguimiento. Nehemías no se quedó con rumores: midió. Y luego hizo algo igual de importante: compartió el diagnóstico con el pueblo y lo invitó a trabajar. Los formatos de seguimiento no son para vigilar, sino para que todo el equipo vea la misma realidad y decida junto cómo avanzar.</p>
+<p><strong>Para dialogar:</strong> ¿Qué parte de tu proyecto «crees» que está bien, pero todavía no has verificado con datos?</p>
+<p><strong>Aplicación práctica:</strong> Actualiza la lista de elementos de trabajo de tu equipo con el estado real de cada tarea, aunque el resultado no sea el que esperabas.</p>
+<p><sub>Esta meditación forma parte de las <a href="../../meditaciones.html">16 meditaciones del curso</a>.</sub></p>
+<!-- /gen:meditacion -->
+
+<h2 id="meta-de-hoy">🎯 Meta de hoy<a class="headerlink" href="#meta-de-hoy" title="Permanent link">&para;</a></h2>
+<p>Al terminar la sesión, tu equipo sabrá <strong>en qué fase de OpenUP está su proyecto</strong>, qué disciplinas pesan más en esa fase y cómo se <strong>sigue y controla</strong> una iteración con los formatos de gestión. Dejarás en tu repositorio, dentro de <code>proyecto/06-openup/</code>:</p>
+<ol>
+<li>El <strong>plan del proyecto</strong> (<em>Project Plan</em>): fases, iteraciones, hitos y su relación con los hitos del Charter.</li>
+<li>La <strong>evaluación de la iteración</strong> que acaba de cerrar, con sus criterios y resultados.</li>
+<li>El <strong>plan de la iteración</strong> siguiente (<em>Iteration Plan</em>): objetivos, criterios de evaluación, elementos de trabajo con su estimación, capacidad y riesgos.</li>
+<li>La <strong>lista de elementos de trabajo</strong> (<em>Work Items List</em>) en CSV.</li>
+<li>Una <strong>auditoría de la configuración</strong> con sus hallazgos y las líneas base que se registran por ella.</li>
+</ol>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>La semana pasada adaptaste tu proceso al <strong>ciclo de vida</strong> de OpenUP (<code>proceso-openup.md</code>): ubicaste cada iteración en una fase y asignaste los roles. Hoy pasas del mapa al <strong>tablero de control</strong>: con qué documentos se planifica, se sigue y se evalúa cada iteración, y cómo se comprueba que lo que está en el repositorio es lo que dicen las líneas base.</p>
+</div>
+<h2 id="reto-de-arranque">🔥 Reto de arranque<a class="headerlink" href="#reto-de-arranque" title="Permanent link">&para;</a></h2>
+<p>Lee este caso (hipotético, pero muy frecuente al final de un semestre) y discútelo en grupos de tres durante <strong>8 minutos</strong>:</p>
+<blockquote>
+<p>Es lunes 7 de junio. Un equipo acaba de cerrar su último Sprint: todas las historias están terminadas. Faltan tres semanas para la entrega.</p>
+<ul>
+<li>El jueves anterior, la clienta pidió «una cosita más»: imprimir un comprobante para el cliente. «Son cinco puntos, lo sacamos en un Sprint», dice el que más programa.</li>
+<li>Nadie escribió el documento de arquitectura: «el código ya existe, ¿para qué?».</li>
+<li>El plan de pruebas «se hace la última semana».</li>
+<li>Al revisar el repositorio para el informe final, descubren que un caso de uso no tiene requerimiento, que un requerimiento no tiene caso de uso y que el Charter firmado dice cosas que ya no son ciertas.</li>
+</ul>
+</blockquote>
+<ol>
+<li>¿En qué <strong>fase</strong> está este equipo? ¿Qué objetivo tiene esa fase y qué pregunta debe responder su hito?</li>
+<li>¿Qué harías con el pedido del comprobante? ¿Cambiaría tu respuesta si llegara en la tercera semana de la Construcción?</li>
+<li>¿Qué documento les habría avisado antes de que faltaba la arquitectura y las pruebas? ¿Y cuál habría encontrado los errores del repositorio?</li>
+</ol>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p>Guarda tus respuestas: al final de la sesión las vas a contrastar con lo que hizo el Equipo Puente, que vivió <strong>exactamente</strong> esta situación en la rama <code>semana-13</code>.</p>
+</div>
+<h2 id="ruta-de-la-sesion">🗺️ Ruta de la sesión<a class="headerlink" href="#ruta-de-la-sesion" title="Permanent link">&para;</a></h2>
+<!-- gen:ruta -->
+<table>
+<thead>
+<tr>
+<th>Bloque</th>
+<th style="text-align: center;">Duración</th>
+<th style="text-align: center;">Reloj</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Meditación y reto de arranque</td>
+<td style="text-align: center;">15 min</td>
+<td style="text-align: center;">0:00 – 0:15</td>
+</tr>
+<tr>
+<td>Teoría en corto + explicación interactiva</td>
+<td style="text-align: center;">60 min</td>
+<td style="text-align: center;">0:15 – 1:15</td>
+</tr>
+<tr>
+<td>Taller guiado sobre el caso</td>
+<td style="text-align: center;">60 min</td>
+<td style="text-align: center;">1:15 – 2:15</td>
+</tr>
+<tr>
+<td>Ahora tu proyecto</td>
+<td style="text-align: center;">50 min</td>
+<td style="text-align: center;">2:15 – 3:05</td>
+</tr>
+<tr>
+<td>Dinámica de equipo</td>
+<td style="text-align: center;">25 min</td>
+<td style="text-align: center;">3:05 – 3:30</td>
+</tr>
+<tr>
+<td>Retos por niveles</td>
+<td style="text-align: center;">15 min</td>
+<td style="text-align: center;">3:30 – 3:45</td>
+</tr>
+<tr>
+<td>Autoevaluación y cierre</td>
+<td style="text-align: center;">15 min</td>
+<td style="text-align: center;">3:45 – 4:00</td>
+</tr>
+</tbody>
+</table>
+<!-- /gen:ruta -->
+
+<h2 id="teoria-en-corto">📚 Teoría en corto<a class="headerlink" href="#teoria-en-corto" title="Permanent link">&para;</a></h2>
+<p><strong>OpenUP organiza el proyecto en cuatro fases; cada una termina en un hito que responde una pregunta de negocio.</strong> No son etapas en cascada: dentro de cada fase hay una o más <strong>iteraciones</strong>, y en cada iteración se hace un poco de todo (requerimientos, diseño, código, pruebas). Lo que cambia de una fase a otra es el <strong>objetivo</strong> y, por lo tanto, <strong>dónde se pone el esfuerzo</strong>. Los nombres oficiales de los hitos vienen de la biblioteca de OpenUP 1.5.1.5 (ver <a href="../fuentes.html">fuentes verificadas</a>):</p>
+<table>
+<thead>
+<tr>
+<th>Fase (en el curso)</th>
+<th>Fase (OpenUP)</th>
+<th>Objetivo de la fase</th>
+<th>Hito</th>
+<th>Pregunta que responde el hito</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Inicio</strong></td>
+<td><em>Inception</em></td>
+<td>Acordar con los interesados qué se construye, para quién, con qué alcance y con qué riesgos principales</td>
+<td><em>Lifecycle Objectives</em></td>
+<td>¿Estamos de acuerdo en qué construir y por qué?</td>
+</tr>
+<tr>
+<td><strong>Elaboración</strong></td>
+<td><em>Elaboration</em></td>
+<td>Estabilizar una arquitectura que soporte los requerimientos de mayor riesgo, probándola con código</td>
+<td><em>Lifecycle Architecture</em></td>
+<td>¿La arquitectura soporta lo más riesgoso?</td>
+</tr>
+<tr>
+<td><strong>Construcción</strong></td>
+<td><em>Construction</em></td>
+<td>Completar la funcionalidad en incrementos, con la arquitectura ya estable</td>
+<td><em>Initial Operational Capability</em></td>
+<td>¿El producto puede operar con usuarios reales?</td>
+</tr>
+<tr>
+<td><strong>Transición</strong></td>
+<td><em>Transition</em></td>
+<td>Asegurar que el producto está listo para entregarse: pruebas finales, corrección de defectos, capacitación e instalación</td>
+<td><em>Product Release</em></td>
+<td>¿El producto está listo para entregarse?</td>
+</tr>
+</tbody>
+</table>
+<pre class="mermaid"><code>flowchart LR
+    I["Inicio&lt;br/&gt;I1 · 15/03–25/04"] --&gt;|"Lifecycle Objectives"| E["Elaboración&lt;br/&gt;E1 · 26/04–09/05"]
+    E --&gt;|"Lifecycle Architecture"| C["Construcción&lt;br/&gt;C1 y C2 · 10/05–06/06"]
+    C --&gt;|"Initial Operational Capability"| T["Transición&lt;br/&gt;T1 · 07/06–27/06"]
+    T --&gt;|"Product Release"| F(["Entrega 28/06"])
+    PP[("Plan del proyecto")] -.-&gt; I
+    PP -.-&gt; E
+    PP -.-&gt; C
+    PP -.-&gt; T</code></pre>
+<p>Las fechas del diagrama son las del Equipo Puente (<a href="https://github.com/upeu271/271-SW1-corp-sales/blob/semana-13/proyecto/06-openup/plan-proyecto.md">plan del proyecto</a>). Hoy, 07/06/2027, el equipo <strong>cruzó el hito <em>Initial Operational Capability</em></strong> y entra a la Transición.</p>
+<p><strong>Las disciplinas son las categorías de tareas de OpenUP.</strong> La biblioteca agrupa sus tareas en siete categorías. Cada una tiene un rol principal y unos productos de trabajo típicos:</p>
+<table>
+<thead>
+<tr>
+<th>Disciplina (OpenUP)</th>
+<th>En el curso</th>
+<th>Qué incluye</th>
+<th>Rol principal</th>
+<th>Ejemplo en el caso guía</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Requirements</strong></td>
+<td>Requerimientos</td>
+<td>Entender y acordar qué debe hacer el sistema</td>
+<td>Analyst</td>
+<td>Matriz de requerimientos, casos de uso, historias de usuario</td>
+</tr>
+<tr>
+<td><strong>Architecture</strong></td>
+<td>Arquitectura</td>
+<td>Decidir la estructura del sistema y documentarla (<em>Architecture Notebook</em>)</td>
+<td>Architect</td>
+<td>WI-14 Documento de arquitectura</td>
+</tr>
+<tr>
+<td><strong>Development</strong></td>
+<td>Desarrollo</td>
+<td>Diseñar, implementar, hacer pruebas de desarrollador e integrar (<em>Build</em>)</td>
+<td>Developer</td>
+<td>WI-01 a WI-13 (historias) y WI-17 Corrección de defectos</td>
+</tr>
+<tr>
+<td><strong>Test</strong></td>
+<td>Pruebas</td>
+<td>Diseñar y ejecutar pruebas (<em>Test Case</em>, <em>Test Script</em>, <em>Test Log</em>)</td>
+<td>Tester</td>
+<td>WI-15 Plan y casos de prueba, WI-16 Ejecución</td>
+</tr>
+<tr>
+<td><strong>Project Management</strong></td>
+<td>Gestión del proyecto</td>
+<td>Planificar, seguir y evaluar (<em>Project Plan</em>, <em>Iteration Plan</em>, <em>Work Items List</em>, <em>Risk List</em>)</td>
+<td>Project Manager</td>
+<td>WI-21 Informe final y acta, WI-22 Horas por persona</td>
+</tr>
+<tr>
+<td><strong>Deployment</strong></td>
+<td>Despliegue</td>
+<td>Preparar la entrega: instalación, materiales de usuario y capacitación</td>
+<td>(varios roles)</td>
+<td>WI-18 Manual, WI-19 Capacitación, WI-20 Instalación</td>
+</tr>
+<tr>
+<td><strong>Environment</strong></td>
+<td>Entorno</td>
+<td>Adaptar el proceso y las herramientas al equipo</td>
+<td>(cualquier rol)</td>
+<td><code>proceso-openup.md</code>, plan de gestión de la configuración, repositorio</td>
+</tr>
+</tbody>
+</table>
+<p><strong>El esfuerzo de cada disciplina varía por fase.</strong> Todas las disciplinas pueden aparecer en cualquier fase, pero no con la misma intensidad. La tabla siguiente es una <strong>referencia orientativa del curso</strong> (0 = casi nada, 3 = mucho), útil para razonar, <strong>no una tabla oficial de OpenUP</strong>: cada proyecto tiene su propia forma.</p>
+<table>
+<thead>
+<tr>
+<th>Disciplina</th>
+<th style="text-align: center;">Inicio</th>
+<th style="text-align: center;">Elaboración</th>
+<th style="text-align: center;">Construcción</th>
+<th style="text-align: center;">Transición</th>
+<th>Por qué</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Requirements</td>
+<td style="text-align: center;">●●●</td>
+<td style="text-align: center;">●●</td>
+<td style="text-align: center;">●</td>
+<td style="text-align: center;">—</td>
+<td>Se acuerda temprano; después solo se refina</td>
+</tr>
+<tr>
+<td>Architecture</td>
+<td style="text-align: center;">●</td>
+<td style="text-align: center;">●●●</td>
+<td style="text-align: center;">●</td>
+<td style="text-align: center;">—</td>
+<td>La Elaboración existe para estabilizarla</td>
+</tr>
+<tr>
+<td>Development</td>
+<td style="text-align: center;">—</td>
+<td style="text-align: center;">●●</td>
+<td style="text-align: center;">●●●</td>
+<td style="text-align: center;">●</td>
+<td>En Elaboración se programa lo más riesgoso; en Transición, solo correcciones</td>
+</tr>
+<tr>
+<td>Test</td>
+<td style="text-align: center;">—</td>
+<td style="text-align: center;">●●</td>
+<td style="text-align: center;">●●●</td>
+<td style="text-align: center;">●●</td>
+<td>Se prueba en cada iteración; en Transición, las pruebas de sistema y aceptación</td>
+</tr>
+<tr>
+<td>Project Management</td>
+<td style="text-align: center;">●●</td>
+<td style="text-align: center;">●●</td>
+<td style="text-align: center;">●●</td>
+<td style="text-align: center;">●●</td>
+<td>Planificar, seguir y evaluar no se detiene nunca</td>
+</tr>
+<tr>
+<td>Deployment</td>
+<td style="text-align: center;">—</td>
+<td style="text-align: center;">—</td>
+<td style="text-align: center;">●</td>
+<td style="text-align: center;">●●●</td>
+<td>La entrega se prepara al final</td>
+</tr>
+<tr>
+<td>Environment</td>
+<td style="text-align: center;">●●</td>
+<td style="text-align: center;">●</td>
+<td style="text-align: center;">●</td>
+<td style="text-align: center;">●</td>
+<td>El proceso y las herramientas se montan al inicio y se ajustan</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p><strong>Adaptación honesta del Equipo Puente.</strong> En su Transición, <em>Architecture</em> no está en cero: WI-14 (8 h) documenta la arquitectura que nunca se escribió en la Elaboración. Es una <strong>deuda</strong> reconocida (acción AM-04 de la retrospectiva del Sprint 2), no lo que OpenUP recomienda. Leer la diferencia entre la referencia y tu proyecto es justo lo que te enseña el simulador de esta semana.</p>
+</div>
+<p><strong>El seguimiento y control se hace con cuatro productos de trabajo de gestión, más la evaluación de cada iteración:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Producto de trabajo</th>
+<th>Horizonte</th>
+<th>Responde</th>
+<th>En el caso guía</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Project Plan</strong> (plan del proyecto)</td>
+<td>Todo el proyecto</td>
+<td>¿Qué fases e iteraciones hay, con qué fechas e hitos y quién hace qué?</td>
+<td><code>plan-proyecto.md</code></td>
+</tr>
+<tr>
+<td><strong>Iteration Plan</strong> (plan de iteración)</td>
+<td>Una iteración</td>
+<td>¿Qué objetivos tiene esta iteración, cómo sabremos si los cumplimos y qué trabajo entra?</td>
+<td><code>plan-iteracion-t1.md</code></td>
+</tr>
+<tr>
+<td><strong>Work Items List</strong> (lista de elementos de trabajo)</td>
+<td>Todo el proyecto</td>
+<td>¿Qué trabajo queda, de qué tipo, quién lo hace, cuánto cuesta y en qué estado está?</td>
+<td><code>lista-elementos-trabajo.csv</code></td>
+</tr>
+<tr>
+<td><strong>Risk List</strong> (lista de riesgos)</td>
+<td>Todo el proyecto</td>
+<td>¿Qué puede salir mal y qué hacemos al respecto?</td>
+<td><code>04-charter/riesgos.csv</code></td>
+</tr>
+<tr>
+<td><strong>Evaluación de la iteración</strong></td>
+<td>Al cierre de cada iteración</td>
+<td>¿Se cumplieron los criterios del plan? ¿Se alcanzó el hito? ¿Qué aprendimos?</td>
+<td><code>evaluacion-iteracion-c2.md</code></td>
+</tr>
+</tbody>
+</table>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>OpenUP pide <strong>evaluar cada iteración contra los criterios de su plan</strong> antes de planificar la siguiente. El Equipo Puente guarda esa evaluación en un archivo propio (<em>Iteration Assessment</em>) para que se vea separada del plan; es una decisión de formato del equipo.</p>
+</div>
+<pre class="mermaid"><code>flowchart LR
+    PP[("Project Plan&lt;br/&gt;fases e hitos")] --&gt; IP["Iteration Plan&lt;br/&gt;objetivos y criterios"]
+    WIL[("Work Items List")] --&gt; IP
+    RL[("Risk List")] --&gt; IP
+    IP --&gt; S["Seguimiento&lt;br/&gt;Sprints, Daily, tablero"]
+    S --&gt; EV["Evaluación de la iteración&lt;br/&gt;criterios vs. resultados"]
+    EV --&gt;|"actualiza"| PP
+    EV --&gt;|"actualiza"| WIL
+    EV --&gt;|"actualiza"| RL
+    EV --&gt;|"lecciones"| IP2["Siguiente Iteration Plan"]</code></pre>
+<p><strong>El Product Backlog y la Work Items List conviven.</strong> El Product Backlog del caso tiene solo historias de usuario y quedó <strong>completo</strong> (49 de 49 puntos) al cierre de C2. La Work Items List las incluye (WI-01 a WI-13) y agrega el trabajo que <strong>no es una historia</strong>: documentar, probar, capacitar, instalar, informar (WI-14 a WI-22). Por eso, en la Transición, el seguimiento pasa del burndown de puntos al de <strong>horas</strong> contra la <strong>capacidad</strong> de la iteración.</p>
+<p><strong>La auditoría de la configuración comprueba que el repositorio dice la verdad.</strong> En el área <em>Software Configuration Management</em> del SWEBOK, auditar la configuración significa verificar de forma independiente que los elementos de configuración y sus líneas base <strong>son lo que dicen los documentos</strong> y <strong>cumplen lo que se pidió</strong>. Una auditoría produce <strong>hallazgos</strong> con identificador, origen, corrección y una decisión clave: <strong>¿cambia el alcance?</strong> Si no lo cambia, las correcciones se aprueban y se registra una nueva versión de la línea base; si lo cambia, hace falta una solicitud de cambio.</p>
+<table>
+<thead>
+<tr>
+<th>Situación</th>
+<th>Instrumento</th>
+<th>Ejemplo del caso</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Alguien pide algo <strong>nuevo</strong> o distinto</td>
+<td>Solicitud de cambio + comité</td>
+<td>SC-003 · Comprobante imprimible (diferida)</td>
+</tr>
+<tr>
+<td>Lo aprobado está <strong>mal escrito o mal trazado</strong></td>
+<td>Hallazgo de auditoría + nueva versión de la línea base</td>
+<td>AC-01 · RF-10 no cubría CU-08 → LB-01.3</td>
+</tr>
+</tbody>
+</table>
+<p>Fuentes y terminología: <a href="../fuentes.html">fuentes verificadas del curso</a>.</p>
+<!-- gen:enlaces -->
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p><strong>Explicación interactiva de la semana 13:</strong> <a href="https://upeu271.github.io/271-SW1-corp-sales/interactivo/semana-13/">ábrela en GitHub Pages</a>
+o, si clonaste el repositorio, con doble clic en <a href="../../interactivo/semana-13/index.html"><code>docs/interactivo/semana-13/index.html</code></a>.</p>
+</div>
+<!-- /gen:enlaces -->
+
+<h2 id="taller-guiado-el-caso-guia">🛠️ Taller guiado: el caso guía<a class="headerlink" href="#taller-guiado-el-caso-guia" title="Permanent link">&para;</a></h2>
+<p>El Equipo Puente llenó sus formatos de OpenUP en la rama <code>semana-13</code>. Primero mira qué cambió respecto de la semana anterior:</p>
+<div class="highlight"><pre><span></span><code>git<span class="w"> </span>switch<span class="w"> </span>semana-13
+git<span class="w"> </span>diff<span class="w"> </span>--stat<span class="w"> </span>semana-12<span class="w"> </span>semana-13<span class="w"> </span>--<span class="w"> </span>proyecto
+git<span class="w"> </span>log<span class="w"> </span>--oneline<span class="w"> </span>semana-12..semana-13
+</code></pre></div>
+<p>Verás cinco commits, del más antiguo al más reciente: <em>Difiere la SC-003: en la Transición no entra funcionalidad nueva</em>, <em>Audita la configuración y corrige ocho defectos de trazabilidad (LB-01.3)</em>, <em>Cierra el Product Backlog y abre la lista de elementos de trabajo de OpenUP</em>, <em>Llena el plan del proyecto, la evaluación de C2 y el plan de iteración T1</em> y <em>Amplía la auditoría: Charter v1.3, línea base LB-02 e historias v1.2</em>. Cambian 20 archivos; cinco son nuevos en <code>proyecto/06-openup/</code>.</p>
+<h3 id="bloque-a-el-plan-del-proyecto-donde-estamos">Bloque A · El plan del proyecto: dónde estamos<a class="headerlink" href="#bloque-a-el-plan-del-proyecto-donde-estamos" title="Permanent link">&para;</a></h3>
+<p>Abre el <a href="https://github.com/upeu271/271-SW1-corp-sales/blob/semana-13/proyecto/06-openup/plan-proyecto.md">plan del proyecto</a>. Lo elaboró Bruno como <strong>Project Manager</strong> (rol de OpenUP), no como Scrum Master.</p>
+<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Lee la tabla de fases e iteraciones:</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Fase</th>
+<th>Iteración</th>
+<th>Fechas</th>
+<th>Objetivo de la iteración</th>
+<th>Hito</th>
+<th style="text-align: center;">Estado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Inicio</td>
+<td>I1</td>
+<td>15/03 – 25/04/2027</td>
+<td>Acordar visión, alcance, riesgos y Charter</td>
+<td><em>Lifecycle Objectives</em> (25/04)</td>
+<td style="text-align: center;">✅</td>
+</tr>
+<tr>
+<td>Elaboración</td>
+<td>E1</td>
+<td>26/04 – 09/05/2027</td>
+<td>Definir el proceso, las historias y validar la arquitectura con la venta y el stock</td>
+<td><em>Lifecycle Architecture</em> (09/05)</td>
+<td style="text-align: center;">✅</td>
+</tr>
+<tr>
+<td>Construcción</td>
+<td>C1</td>
+<td>10/05 – 23/05/2027</td>
+<td>Venta, catálogo, stock y acceso (Sprints 1–2)</td>
+<td>—</td>
+<td style="text-align: center;">✅</td>
+</tr>
+<tr>
+<td>Construcción</td>
+<td>C2</td>
+<td>24/05 – 06/06/2027</td>
+<td>Roles, anulación, reportes, clientes y alerta (Sprints 3–4)</td>
+<td><em>Initial Operational Capability</em> (06/06)</td>
+<td style="text-align: center;">✅</td>
+</tr>
+<tr>
+<td>Transición</td>
+<td>T1</td>
+<td>07/06 – 27/06/2027</td>
+<td>Documentar la arquitectura, probar, capacitar e instalar</td>
+<td><em>Product Release</em> (28/06)</td>
+<td style="text-align: center;">🔄</td>
+</tr>
+</tbody>
+</table>
+<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Fíjate en que <strong>C1 no tiene hito</strong>: una fase puede tener varias iteraciones, y el hito se evalúa al final de la <strong>última</strong>.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Ubica la sección 3, <em>Organización</em>: cada rol de OpenUP tiene una <strong>responsabilidad principal en T1</strong> (Carla como Architect hace WI-14; Elena como Tester, el plan y la ejecución de pruebas; Rosa como Stakeholder firma el acta).</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Lee la sección 4, <em>Seguimiento</em>: cada iteración tiene su plan y su evaluación; el trabajo pendiente vive en la lista de elementos de trabajo; los riesgos se revisan en cada plan de iteración.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Recorre las fases en la <strong>explicación interactiva</strong> y, en la matriz de fases × disciplinas, marca qué disciplina pesó más en cada iteración del caso.</li>
+</ul>
+<div class="admonition important">
+<p class="admonition-title">Important</p>
+<p><strong>Punto de control A.</strong> Sabes decir en qué fase está el Equipo Puente el 07/06/2027 (<strong>Transición</strong>, iteración T1), qué hito cruzó (<em>Initial Operational Capability</em>) y qué pregunta debe responder el próximo (<em>Product Release</em>: ¿el producto está listo para entregarse?).</p>
+</div>
+<h3 id="bloque-b-la-evaluacion-de-la-iteracion-c2">Bloque B · La evaluación de la iteración C2<a class="headerlink" href="#bloque-b-la-evaluacion-de-la-iteracion-c2" title="Permanent link">&para;</a></h3>
+<p>Abre la <a href="https://github.com/upeu271/271-SW1-corp-sales/blob/semana-13/proyecto/06-openup/evaluacion-iteracion-c2.md">evaluación de C2</a>. La evaluó Bruno con todo el equipo y con Rosa, el mismo 07/06.</p>
+<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Compara cada <strong>objetivo</strong> con su <strong>criterio</strong> y su <strong>resultado</strong>:</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Objetivo de la iteración</th>
+<th>Criterio de evaluación</th>
+<th style="text-align: center;">Resultado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Terminar las historias pendientes del Product Backlog</td>
+<td>24 puntos con la Definición de Terminado</td>
+<td style="text-align: center;">✅ 24/24 (Sprint 3: 11; Sprint 4: 13)</td>
+</tr>
+<tr>
+<td>Proteger las funciones por rol</td>
+<td>HU-10 verificada con los tres roles</td>
+<td style="text-align: center;">✅</td>
+</tr>
+<tr>
+<td>Alcanzar la capacidad operativa inicial</td>
+<td>Rosa registra 10 ventas de prueba sin ayuda</td>
+<td style="text-align: center;">✅ 10 de 10 (07/06)</td>
+</tr>
+</tbody>
+</table>
+<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Observa que el tercer criterio <strong>no lo verifica el equipo</strong>: lo verifica la usuaria. Así se demuestra <em>Initial Operational Capability</em> («el sistema puede usarse con usuarios reales»).</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Rehaz la cuenta de la velocidad: (13 + 12 + 11 + 13) / 4 = 49 / 4 = <strong>12.25 puntos por Sprint</strong>. Coincide con los 49 puntos del Product Backlog.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Lee la sección <em>Cambios y riesgos</em>: SC-003 diferida, nuevo riesgo <strong>R-08</strong>, cierre de <strong>R-01</strong> y <strong>R-04</strong>, y la auditoría de la configuración.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Lee las <strong>lecciones para la Transición</strong>: la arquitectura nunca se documentó (→ WI-14 es lo primero de T1) y la auditoría encontró errores de la semana 2 (→ revisión cruzada antes de cada línea base). Una evaluación sin lecciones que entren al siguiente plan es solo un informe.</li>
+</ul>
+<div class="admonition important">
+<p class="admonition-title">Important</p>
+<p><strong>Punto de control B.</strong> Puedes explicar la diferencia entre una <strong>Sprint Review</strong> (inspecciona un Increment cada semana) y una <strong>evaluación de iteración</strong> (compara los criterios del plan de iteración con los resultados y decide si se cruzó el hito de la fase).</p>
+</div>
+<h3 id="bloque-c-el-plan-de-iteracion-t1-objetivos-criterios-y-capacidad">Bloque C · El plan de iteración T1: objetivos, criterios y capacidad<a class="headerlink" href="#bloque-c-el-plan-de-iteracion-t1-objetivos-criterios-y-capacidad" title="Permanent link">&para;</a></h3>
+<p>Abre el <a href="https://github.com/upeu271/271-SW1-corp-sales/blob/semana-13/proyecto/06-openup/plan-iteracion-t1.md">plan de iteración T1</a>.</p>
+<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Lee los <strong>cuatro objetivos</strong>: documentar la arquitectura (deuda de E1), ejecutar las pruebas de sistema y corregir los defectos críticos, capacitar e instalar, y obtener el acta de aceptación.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Lee los <strong>criterios de evaluación</strong>. Son los que se usarán en la evaluación de T1:</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Criterio</th>
+<th>Meta</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Casos de prueba ejecutados</td>
+<td>100 % de los requerimientos <em>Must</em> con al menos un caso</td>
+</tr>
+<tr>
+<td>Defectos críticos abiertos</td>
+<td>0</td>
+</tr>
+<tr>
+<td>Vendedores capacitados</td>
+<td>3 de 3</td>
+</tr>
+<tr>
+<td>Acta de aceptación</td>
+<td>Firmada antes del 28/06</td>
+</tr>
+</tbody>
+</table>
+<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Comprueba la <strong>capacidad</strong>: 3 semanas × 5 personas × 4 h = <strong>60 h</strong>. Suma las estimaciones de WI-14 a WI-22: 8 + 8 + 10 + 6 + 6 + 3 + 4 + 12 + 1 = <strong>58 h</strong>. La <strong>holgura</strong> es de <strong>2 h</strong>.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Lee los <strong>riesgos que vigila la iteración</strong>: R-07 <em>Carga académica de fin de ciclo</em> (Alto; holgura de 2 h y el informe se escribe en paralelo desde S14), R-08 <em>Cambios durante la Transición</em> (Alto; solo se aprueban correcciones de defectos) y R-06 <em>Datos personales de clientes</em> (Medio; casos de prueba de RNF-07).</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <strong>Para pensar.</strong> Con 2 h de holgura, ¿qué pasa si R-07 se activa y el equipo pierde, por ejemplo, una tarde de trabajo? Pruébalo en el <strong>tablero de seguimiento de T1</strong> de la explicación interactiva.</li>
+</ul>
+<div class="admonition important">
+<p class="admonition-title">Important</p>
+<p><strong>Punto de control C.</strong> Sabes calcular la capacidad de una iteración, compararla con la suma de estimaciones y explicar por qué un plan con holgura de 2 h sobre 60 h (3 %) es <strong>frágil</strong> si un riesgo Alto se activa.</p>
+</div>
+<h3 id="bloque-d-la-lista-de-elementos-de-trabajo">Bloque D · La lista de elementos de trabajo<a class="headerlink" href="#bloque-d-la-lista-de-elementos-de-trabajo" title="Permanent link">&para;</a></h3>
+<p>Abre la <a href="https://github.com/upeu271/271-SW1-corp-sales/blob/semana-13/proyecto/06-openup/lista-elementos-trabajo.csv">lista de elementos de trabajo</a>. Tiene nueve columnas: <code>id, elemento, tipo, origen, fase, iteracion, responsable, estimacion, estado</code>.</p>
+<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <strong>WI-01 a WI-13</strong> son las 13 historias del Product Backlog, en el orden en que se hicieron (C1 y C2), estimadas en <strong>puntos</strong> y en estado <em>Terminado</em>.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <strong>WI-14 a WI-22</strong> son el trabajo de la Transición, estimado en <strong>horas</strong> y en estado <em>Por hacer</em>. Algunas filas:</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>id</th>
+<th>elemento</th>
+<th>tipo</th>
+<th>origen</th>
+<th>responsable</th>
+<th style="text-align: center;">estimacion</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>WI-14</td>
+<td>Documento de arquitectura (Architecture Notebook)</td>
+<td>Arquitectura</td>
+<td>AM-04 y proceso OpenUP</td>
+<td>Carla</td>
+<td style="text-align: center;">8 h</td>
+</tr>
+<tr>
+<td>WI-16</td>
+<td>Ejecución de casos de prueba y registro de defectos</td>
+<td>Pruebas</td>
+<td>EDT 1.5.2</td>
+<td>Elena y Diego</td>
+<td style="text-align: center;">10 h</td>
+</tr>
+<tr>
+<td>WI-19</td>
+<td>Capacitación de vendedores (15 min c/u)</td>
+<td>Despliegue</td>
+<td>EDT 1.6.2</td>
+<td>Ana</td>
+<td style="text-align: center;">3 h</td>
+</tr>
+<tr>
+<td>WI-21</td>
+<td>Informe final APA 7 y acta de aceptación</td>
+<td>Gestión</td>
+<td>EDT 1.6.3</td>
+<td>Bruno y Elena</td>
+<td style="text-align: center;">12 h</td>
+</tr>
+</tbody>
+</table>
+<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Fíjate en la columna <strong>origen</strong>: cada elemento se traza a algo aprobado (una historia, un entregable de la EDT, una acción de retrospectiva). Ningún trabajo aparece «porque sí».</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Relaciona la columna <strong>tipo</strong> con las disciplinas: Arquitectura → <em>Architecture</em>; Pruebas → <em>Test</em>; Desarrollo → <em>Development</em>; Despliegue → <em>Deployment</em>; Gestión → <em>Project Management</em>. Suma las horas de T1 por disciplina: Test 18 h, Deployment 13 h, Project Management 13 h, Architecture 8 h, Development 6 h. ¿Coincide con lo que esperarías en una Transición?</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <strong>Para pensar.</strong> No hay ningún elemento de <em>Requirements</em> ni de <em>Environment</em> en T1. ¿Es correcto? ¿Dónde quedó el trabajo de <em>Environment</em> (proceso, repositorio, herramientas) en las fases anteriores?</li>
+</ul>
+<div class="admonition important">
+<p class="admonition-title">Important</p>
+<p><strong>Punto de control D.</strong> Sabes explicar por qué el Product Backlog quedó «completo» pero el proyecto no está terminado: la Work Items List contiene trabajo que <strong>no</strong> es una historia de usuario y que también hay que planificar, estimar y seguir.</p>
+</div>
+<h3 id="bloque-e-sc-003-el-control-de-cambios-en-la-transicion">Bloque E · SC-003: el control de cambios en la Transición<a class="headerlink" href="#bloque-e-sc-003-el-control-de-cambios-en-la-transicion" title="Permanent link">&para;</a></h3>
+<p>Abre la <a href="https://github.com/upeu271/271-SW1-corp-sales/blob/semana-13/proyecto/03-configuracion/solicitudes/SC-003.md">SC-003</a>, el <a href="https://github.com/upeu271/271-SW1-corp-sales/blob/semana-13/proyecto/03-configuracion/registro-cambios.csv">registro de cambios</a> y el <a href="https://github.com/upeu271/271-SW1-corp-sales/blob/semana-13/proyecto/04-charter/riesgos.csv">registro de riesgos</a>.</p>
+<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Lee la solicitud: Rosa pidió el 03/06 <em>«imprimir un comprobante simple de la venta, con los productos y el total, para entregárselo al cliente»</em>, a <strong>4 días</strong> del hito <em>Initial Operational Capability</em>.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Lee el <strong>análisis de impacto</strong> (Carla y Bruno, 04/06): +1 RF y +1 RNF (impresora térmica de modelo aún no definido), 5 puntos más pruebas con la impresora, y un cronograma en riesgo para el <em>Product Release</em> del 28/06.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Lee la <strong>decisión del comité</strong> (07/06): <em>«Diferida por unanimidad. En la fase de Transición el objetivo es estabilizar y entregar, no agregar funcionalidad»</em>. La línea base <strong>LB-01.2 no cambia</strong> por la SC-003.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Compara con las dos solicitudes anteriores, ambas <strong>aprobadas</strong>: SC-001 (31/03, durante el Inicio) y SC-002 (06/05, durante la Elaboración). La diferencia no es la solicitud: es la <strong>fase</strong>.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Ubica en <code>riesgos.csv</code> el riesgo nuevo:</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>id</th>
+<th>riesgo</th>
+<th style="text-align: center;">prob.</th>
+<th style="text-align: center;">imp.</th>
+<th style="text-align: center;">puntaje</th>
+<th>nivel</th>
+<th>respuesta</th>
+<th>acción</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>R-08</td>
+<td>Si se aceptan cambios de alcance durante la Transición, no se llega a la entrega del 28/06</td>
+<td style="text-align: center;">3</td>
+<td style="text-align: center;">4</td>
+<td style="text-align: center;">12</td>
+<td>Alto</td>
+<td>Evitar</td>
+<td>En Transición el comité solo aprueba correcciones de defectos; las mejoras se difieren (SC-003)</td>
+</tr>
+</tbody>
+</table>
+<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Observa que <strong>R-01</strong> y <strong>R-04</strong> pasaron a <em>Cerrado</em> con su motivo entre paréntesis: un riesgo se cierra con evidencia, no se borra.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Toma la decisión tú mismo en el <strong>simulador del comité</strong> de la explicación interactiva: cambia la fase y mira cómo cambia la recomendación.</li>
+</ul>
+<div class="admonition important">
+<p class="admonition-title">Important</p>
+<p><strong>Punto de control E.</strong> Puedes justificar por qué <em>diferir</em> no es <em>rechazar</em>: la necesidad de Rosa es legítima y queda registrada para una versión posterior, pero <strong>no entra</strong> en esta fase porque pone en riesgo el hito.</p>
+</div>
+<h3 id="bloque-f-la-auditoria-de-la-configuracion">Bloque F · La auditoría de la configuración<a class="headerlink" href="#bloque-f-la-auditoria-de-la-configuracion" title="Permanent link">&para;</a></h3>
+<p>Abre la <a href="https://github.com/upeu271/271-SW1-corp-sales/blob/semana-13/proyecto/06-openup/auditoria-configuracion.md">auditoría de la configuración</a> y las <a href="https://github.com/upeu271/271-SW1-corp-sales/blob/semana-13/proyecto/03-configuracion/lineas-base.md">líneas base</a>. La hizo Carla (gestión de la configuración), con revisión de Elena, el 07/06.</p>
+<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Lee el encabezado: <strong>alcance</strong> (LB-01.2, diagramas, mapa SWEBOK, Charter, historias y proceso Scrum) y <strong>referencia</strong> (plan de gestión de la configuración, sección 8). Una auditoría sin alcance definido no se puede repetir.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Recorre los <strong>ocho hallazgos sobre requerimientos y diagramas</strong> (AC-01 a AC-08). Algunos:</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Hallazgo</th>
+<th style="text-align: center;">Desde</th>
+<th>Corrección</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>AC-01</td>
+<td>CU-08 <em>Gestionar usuarios y roles</em> no tenía un RF: RF-10 solo decía «restringir las funciones según el rol»</td>
+<td style="text-align: center;">S2</td>
+<td>RF-10 pasa a «Gestionar usuarios y asignarles un rol…»</td>
+</tr>
+<tr>
+<td>AC-03</td>
+<td>Todos los roles inician sesión (RF-09), pero CU-01 solo se conectaba al Vendedor</td>
+<td style="text-align: center;">S2</td>
+<td>Se conectan la Supervisora y el Gerente a CU-01</td>
+</tr>
+<tr>
+<td>AC-06</td>
+<td>RF-12 (ventas por cliente, SC-001) no tenía caso de uso</td>
+<td style="text-align: center;">S3</td>
+<td>Se agrega CU-10 <em>Consultar ventas por cliente</em></td>
+</tr>
+</tbody>
+</table>
+<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Recorre los <strong>ocho hallazgos sobre el Charter, las historias y el proceso</strong> (AC-09 a AC-16). El más llamativo es <strong>AC-09</strong>: el Charter aprobado el 14/04 <strong>nunca se registró como línea base</strong>, y la auditoría prevista para la semana 5 no se hizo.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Comprueba la columna <strong>Cambia el alcance</strong>: los dieciséis hallazgos dicen <strong>No</strong>. Por eso no hizo falta una solicitud de cambio, sino nuevas versiones de las líneas base:</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Línea base</th>
+<th>Elementos</th>
+<th>Fecha</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>LB-01.3</strong> Requerimientos</td>
+<td>Matriz de requerimientos 1.3 (13 RF, 7 RNF; redacción de RF-10 y RNF-07 y fuente de RNF-06 corregidas) · casos de uso con actores corregidos y CU-10</td>
+<td>07/06/2027</td>
+</tr>
+<tr>
+<td><strong>LB-02</strong> Gestión del proyecto</td>
+<td>Project Charter v1.1 · enunciado de trabajo (registrada tarde, AC-09)</td>
+<td>14/04/2027</td>
+</tr>
+<tr>
+<td><strong>LB-02.1</strong> Gestión del proyecto</td>
+<td>Project Charter v1.3</td>
+<td>07/06/2027</td>
+</tr>
+</tbody>
+</table>
+<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Abre el <a href="https://github.com/upeu271/271-SW1-corp-sales/blob/semana-13/proyecto/04-charter/project-charter.md">Charter v1.3</a> y busca tres correcciones: porcentajes con un decimal que suman 100.0 % (AC-11), el Sprint que va de la Planning del lunes a la Retrospective del lunes siguiente (AC-12) y la nueva firma de Rosa del 07/06/2027 (AC-13).</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Mira un cambio concreto en Git:</li>
+</ul>
+<div class="highlight"><pre><span></span><code>git<span class="w"> </span>diff<span class="w"> </span>semana-12<span class="w"> </span>semana-13<span class="w"> </span>--<span class="w"> </span>proyecto/02-requerimientos/matriz-requerimientos.csv
+</code></pre></div>
+<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Lee la <strong>lección</strong> del final: <em>«estos errores existían desde la semana 2 y nadie los vio hasta que se auditó»</em>.</li>
+</ul>
+<div class="admonition important">
+<p class="admonition-title">Important</p>
+<p><strong>Punto de control F (clave).</strong> Sabes distinguir los dos caminos para cambiar algo que está en línea base: una <strong>solicitud de cambio</strong> cuando cambia el alcance (SC-003) y un <strong>hallazgo de auditoría</strong> cuando solo se corrige la redacción o la trazabilidad de lo ya aprobado (AC-01 → LB-01.3). En ambos casos queda <strong>registro</strong> y <strong>aprobación</strong>.</p>
+</div>
+<h2 id="ahora-tu-proyecto">🚀 Ahora tu proyecto<a class="headerlink" href="#ahora-tu-proyecto" title="Permanent link">&para;</a></h2>
+<p>Repite el taller con el proyecto de tu equipo. Tus insumos son el <code>proceso-openup.md</code> de la semana 12, el Product Backlog con sus Sprints, el Charter, la EDT y el registro de riesgos. Usa la plantilla de <a href="../../plantillas/formatos-openup.html">formatos de OpenUP</a>.</p>
+<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <strong>1. Ubica tu fase.</strong> Con tu <code>proceso-openup.md</code>, decide en qué fase e iteración está tu proyecto hoy y qué hito acabas de cruzar (o no).</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <strong>2. Plan del proyecto.</strong> Crea <code>proyecto/06-openup/plan-proyecto.md</code> con la tabla de fases, iteraciones, fechas, objetivos, hitos y estado; relaciona cada hito de tu Charter con una iteración (fecha prevista y real) y asigna una responsabilidad principal a cada rol de OpenUP.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <strong>3. Evalúa la iteración que cerró.</strong> En <code>evaluacion-iteracion-&lt;id&gt;.md</code>, compara cada objetivo con su criterio y su resultado; registra las métricas (pronóstico vs. terminado por Sprint, velocidad), los cambios y riesgos de la iteración, y al menos dos <strong>lecciones</strong> con su acción.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <strong>4. Lista de elementos de trabajo.</strong> Crea <code>lista-elementos-trabajo.csv</code> con las columnas del caso guía: tus historias (con su estado real) y el trabajo que <strong>no</strong> es historia (arquitectura, pruebas, manual, capacitación, instalación, informe), cada uno con su <strong>origen</strong> trazable.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <strong>5. Plan de la siguiente iteración.</strong> En <code>plan-iteracion-&lt;id&gt;.md</code>: objetivos, criterios de evaluación <strong>verificables</strong>, elementos de trabajo con responsable y estimación en horas, <strong>capacidad</strong> calculada y holgura, y los riesgos que vigila.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <strong>6. Riesgos.</strong> Actualiza <code>riesgos.csv</code>: cierra con motivo los que ya no aplican y agrega los de tu fase (por ejemplo, el equivalente a R-08 si estás en Transición).</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <strong>7. Audita tu configuración.</strong> Con la sección 8 de tu plan de gestión de la configuración (<a href="../../plantillas/plan-gcs.html">plantilla</a>), revisa matriz, casos de uso, historias, Charter y líneas base. Registra cada hallazgo en <code>auditoria-configuracion.md</code> con ID, desde qué semana existe, corrección y si <strong>cambia el alcance</strong>.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <strong>8. Registra las líneas base</strong> que resulten de la auditoría en <code>lineas-base.md</code> y, si algún hallazgo cambia el alcance, abre una <a href="../../plantillas/solicitud-cambio.html">solicitud de cambio</a>.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <strong>9. Actualiza</strong> <code>proyecto/README.md</code> con una fila para los artefactos de la semana 13.</li>
+</ul>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p>Antes de subir, carga tus elementos de trabajo en el <strong>tablero de seguimiento</strong> de la explicación interactiva (o al menos súmalos a mano): si tu holgura es menor que el 5 % de la capacidad y tienes un riesgo Alto de cronograma, tu plan necesita una decisión <strong>antes</strong> de empezar, no después.</p>
+</div>
+<p><strong>Evidencia que debe quedar en el repositorio de tu equipo:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Archivo</th>
+<th>Contenido mínimo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>proyecto/06-openup/plan-proyecto.md</code></td>
+<td>Fases, iteraciones, fechas, objetivos, hitos y estado; relación con los hitos del Charter; organización por rol</td>
+</tr>
+<tr>
+<td><code>proyecto/06-openup/evaluacion-iteracion-&lt;id&gt;.md</code></td>
+<td>Objetivos, criterios y resultados; métricas; cambios y riesgos; lecciones con acción</td>
+</tr>
+<tr>
+<td><code>proyecto/06-openup/plan-iteracion-&lt;id&gt;.md</code></td>
+<td>Objetivos, criterios verificables, elementos asignados, capacidad, holgura y riesgos</td>
+</tr>
+<tr>
+<td><code>proyecto/06-openup/lista-elementos-trabajo.csv</code></td>
+<td>Una fila por elemento con las nueve columnas; origen trazable en cada fila</td>
+</tr>
+<tr>
+<td><code>proyecto/06-openup/auditoria-configuracion.md</code></td>
+<td>Alcance, referencia, hallazgos con «cambia el alcance» y conclusión</td>
+</tr>
+<tr>
+<td><code>proyecto/03-configuracion/lineas-base.md</code></td>
+<td>Las nuevas versiones de línea base que salen de la auditoría</td>
+</tr>
+<tr>
+<td><code>proyecto/04-charter/riesgos.csv</code></td>
+<td>Riesgos cerrados con motivo y riesgos nuevos de la fase</td>
+</tr>
+</tbody>
+</table>
+<h2 id="dinamica-de-equipo-auditores-cruzados-25-min">🤝 Dinámica de equipo: "Auditores cruzados" (25 min)<a class="headerlink" href="#dinamica-de-equipo-auditores-cruzados-25-min" title="Permanent link">&para;</a></h2>
+<p><strong>Objetivo:</strong> que el repositorio de tu equipo lo audite alguien que no lo escribió, con el mismo método que usó Carla.</p>
+<table>
+<thead>
+<tr>
+<th>Rol</th>
+<th>Quién</th>
+<th>Qué hace</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Auditor líder</td>
+<td>Quien tenga la gestión de la configuración en el <strong>otro</strong> equipo</td>
+<td>Dirige la revisión y redacta los hallazgos</td>
+</tr>
+<tr>
+<td>Auditores</td>
+<td>2 integrantes del otro equipo</td>
+<td>Comparan documentos entre sí: matriz ↔ casos de uso ↔ historias ↔ Charter ↔ líneas base</td>
+</tr>
+<tr>
+<td>Equipo auditado</td>
+<td>Todo tu equipo</td>
+<td>Responde preguntas y muestra dónde está cada cosa en el repositorio, <strong>sin corregir en vivo</strong></td>
+</tr>
+<tr>
+<td>Comité</td>
+<td>Project Manager y Analyst del equipo auditado</td>
+<td>Clasifica cada hallazgo: ¿cambia el alcance?</td>
+</tr>
+</tbody>
+</table>
+<ol>
+<li><strong>(3 min)</strong> El auditor líder lee la sección 8 del plan de gestión de la configuración del equipo auditado y fija el <strong>alcance</strong> (qué archivos y qué línea base).</li>
+<li><strong>(12 min)</strong> Los auditores buscan al menos <strong>cinco hallazgos</strong> con estas preguntas: ¿cada RF tiene caso de uso e historia? ¿Cada actor del diagrama está en algún requerimiento? ¿La versión que dice <code>lineas-base.md</code> es la que tiene el archivo? ¿El Charter firmado sigue siendo cierto? ¿Cada versión nueva de la matriz tiene una SC o un hallazgo que la explique?</li>
+<li><strong>(5 min)</strong> El comité clasifica cada hallazgo: <strong>No cambia el alcance</strong> (se corrige y va a la nueva línea base) o <strong>Sí cambia el alcance</strong> (requiere solicitud de cambio).</li>
+<li><strong>(5 min)</strong> El auditor líder entrega la tabla de hallazgos (ID, hallazgo, desde, corrección, cambia el alcance) y el equipo auditado la copia en su <code>auditoria-configuracion.md</code>.</li>
+</ol>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p>Un hallazgo describe un <strong>hecho verificable</strong> («CU-08 no tiene RF»), no una opinión («la matriz está mal hecha»). Si no puedes señalar el archivo y la línea, no es un hallazgo.</p>
+</div>
+<h2 id="te-atascaste">🆘 ¿Te atascaste?<a class="headerlink" href="#te-atascaste" title="Permanent link">&para;</a></h2>
+<details>
+<summary><b>Nuestro proyecto no encaja en cuatro fases: todo lo hicimos con Sprints</b></summary>
+<p>Es lo normal en el curso: el Equipo Puente también hizo Sprints. Las fases de OpenUP no reemplazan los Sprints; los <strong>agrupan</strong>. Pregúntate en qué momento acordaron el alcance (fin del Inicio), cuándo comprobaron que la arquitectura soportaba lo más riesgoso (fin de la Elaboración) y cuándo un usuario real pudo usar el sistema sin ayuda (fin de la Construcción). Esas fechas son tus hitos.</p>
+</details>
+<details>
+<summary><b>No sabemos cómo calcular la capacidad de la iteración</b></summary>
+<p>Multiplica <strong>semanas × personas × horas por persona por semana</strong> que realmente pueden dedicar al proyecto. El caso usa 3 × 5 × 4 = 60 h. Si un integrante tiene menos disponibilidad, súmalo por separado. Luego compara con la suma de las estimaciones: la diferencia es tu <strong>holgura</strong>. Si es negativa, el plan no cabe y hay que decidir qué sale <strong>antes</strong> de empezar.</p>
+</details>
+<details>
+<summary><b>¿Cuál es la diferencia entre el Product Backlog y la lista de elementos de trabajo?</b></summary>
+<p>El Product Backlog del caso contiene solo historias de usuario, estimadas en puntos. La Work Items List contiene <strong>todo</strong> el trabajo del proyecto: las historias (WI-01 a WI-13) y lo que no es historia, como documentar, probar, capacitar o instalar (WI-14 a WI-22), estimado en horas. No dupliques la información: el Product Backlog sigue siendo la fuente del orden de las historias y la lista las referencia.</p>
+</details>
+<details>
+<summary><b>Nuestros criterios de evaluación son del tipo «avanzar con las pruebas»</b></summary>
+<p>Un criterio debe poder responderse con <strong>sí o no</strong> al cerrar la iteración. Cambia «avanzar con las pruebas» por «100 % de los requerimientos <em>Must</em> con al menos un caso ejecutado», y «capacitar a los usuarios» por «3 de 3 vendedores capacitados». Si no puedes contarlo, no puedes evaluarlo.</p>
+</details>
+<details>
+<summary><b>La auditoría encontró algo que sí cambia el alcance: ¿lo corregimos igual?</b></summary>
+<p>No dentro de la auditoría. Si corregir el hallazgo agrega, quita o cambia lo que el sistema debe hacer, abre una <strong>solicitud de cambio</strong> y deja que el comité decida, como con SC-001, SC-002 y SC-003. La auditoría solo registra el hallazgo y referencia la SC.</p>
+</details>
+<details>
+<summary><b>La clienta insiste en una funcionalidad nueva a dos semanas de la entrega</b></summary>
+<p>Haz lo que hizo el Equipo Puente con la SC-003: registra la solicitud, haz el análisis de impacto (requerimientos, esfuerzo, cronograma, riesgos), llévala al comité y deja la decisión por escrito. En la Transición, la opción más responsable suele ser <strong>diferir</strong>: la necesidad queda registrada para otra versión y el hito no se pone en riesgo.</p>
+</details>
+<h2 id="retos-por-niveles">🏆 Retos por niveles<a class="headerlink" href="#retos-por-niveles" title="Permanent link">&para;</a></h2>
+<h3 id="basico-a-que-disciplina-pertenece">🥉 Básico · ¿A qué disciplina pertenece?<a class="headerlink" href="#basico-a-que-disciplina-pertenece" title="Permanent link">&para;</a></h3>
+<p>Clasifica estos diez trabajos del Equipo Puente en una de las siete disciplinas de OpenUP y en la fase donde ocurrieron (o deberían ocurrir): (a) entrevista 01 con Rosa; (b) plan de gestión de la configuración; (c) HU-05 <em>Descontar el stock</em>; (d) WI-14 Documento de arquitectura; (e) WI-15 Plan y casos de prueba; (f) WI-19 Capacitación de vendedores; (g) registro de riesgos; (h) WI-20 Instalación en el minimarket; (i) evaluación de la iteración C2; (j) <code>proceso-openup.md</code>.</p>
+<details>
+<summary>Pista</summary>
+<p>Usa la tabla de disciplinas de la Teoría y la columna <code>tipo</code> de la lista de elementos de trabajo. El plan de gestión de la configuración y el proceso adaptado son trabajo de <em>Environment</em>; la evaluación de C2 y el registro de riesgos, de <em>Project Management</em>. WI-14 pertenece a <em>Architecture</em> aunque ocurra en la Transición: ¿qué dice eso del proyecto?</p>
+</details>
+<h3 id="intermedio-replanificar-t1-con-r-07-activo">🥈 Intermedio · Replanificar T1 con R-07 activo<a class="headerlink" href="#intermedio-replanificar-t1-con-r-07-activo" title="Permanent link">&para;</a></h3>
+<p>Supón que en la semana 14 se activa R-07 y el equipo pierde 10 horas de capacidad (60 → 50 h). Con los elementos WI-14 a WI-22 y los criterios del plan de iteración T1, propón un <strong>plan de iteración revisado</strong>: qué elementos mantienes, cuáles reduces y cuáles mueves, sin romper ningún criterio de evaluación ni el hito <em>Product Release</em>. Justifica cada decisión.</p>
+<details>
+<summary>Pista</summary>
+<p>Empieza por lo que sostiene los criterios: WI-15 y WI-16 (pruebas), WI-17 (defectos críticos), WI-19 (capacitación) y WI-21 (acta) no se pueden eliminar. Mira dónde hay margen: ¿el manual (WI-18) podría ser una guía rápida? ¿El informe (WI-21) podría empezar en S14, como dice la acción de R-07? Pruébalo en el tablero de seguimiento de la explicación interactiva.</p>
+</details>
+<h3 id="avanzado-auditar-al-auditor">🥇 Avanzado · Auditar al auditor<a class="headerlink" href="#avanzado-auditar-al-auditor" title="Permanent link">&para;</a></h3>
+<p>Revisa con lupa los cinco archivos nuevos de <code>proyecto/06-openup/</code> en la rama <code>semana-13</code> y compáralos entre sí y con el Charter, la EDT y las líneas base. Busca al menos <strong>tres</strong> inconsistencias que la auditoría del 07/06 <strong>no</strong> registró (fechas, versiones, números de hitos, conteos, semanas asignadas). Escribe cada una como un hallazgo con el formato del caso (ID, hallazgo, desde, corrección, cambia el alcance).</p>
+<details>
+<summary>Pista</summary>
+<p>Compara: las fechas de la iteración T1 con las semanas en que el plan de iteración asigna cada elemento; la versión del Charter que cita el plan del proyecto con la que registra LB-02.1; la tabla de hitos del plan del proyecto con la sección 6 del Charter; el número de defectos que la evaluación de C2 atribuye a la auditoría con el número de hallazgos de la auditoría; y las semanas de auditoría que fija el plan de gestión de la configuración con la semana en que se hizo.</p>
+</details>
+<h2 id="autoevaluacion">✅ Autoevaluación<a class="headerlink" href="#autoevaluacion" title="Permanent link">&para;</a></h2>
+<details>
+<summary><b>1. ¿Cuáles son las cuatro fases de OpenUP y qué hito cierra cada una?</b></summary>
+<p><strong>Inicio</strong> → <em>Lifecycle Objectives</em>; <strong>Elaboración</strong> → <em>Lifecycle Architecture</em>; <strong>Construcción</strong> → <em>Initial Operational Capability</em>; <strong>Transición</strong> → <em>Product Release</em>. Cada hito responde una pregunta: ¿acordamos qué construir?, ¿la arquitectura soporta lo más riesgoso?, ¿el producto opera con usuarios reales?, ¿está listo para entregarse?</p>
+</details>
+<details>
+<summary><b>2. ¿Por qué en la Transición pesan más Test y Deployment que Requirements?</b></summary>
+<p>Porque el objetivo de la fase es <strong>estabilizar y entregar</strong>: probar el sistema completo, corregir defectos, capacitar e instalar. Los requerimientos ya se acordaron y están en línea base; agregar o cambiar requerimientos en esta fase pone en riesgo el hito <em>Product Release</em>. En el caso, T1 tiene 18 h de pruebas, 13 h de despliegue y ninguna de requerimientos.</p>
+</details>
+<details>
+<summary><b>3. ¿Qué diferencia hay entre el plan del proyecto y el plan de iteración?</b></summary>
+<p>El <strong>plan del proyecto</strong> cubre todo el ciclo de vida: fases, iteraciones, fechas, hitos y organización. El <strong>plan de iteración</strong> detalla una sola iteración: sus objetivos, los <strong>criterios de evaluación</strong> con los que se juzgará, los elementos de trabajo asignados con su estimación, la capacidad y los riesgos que vigila. El primero dice <em>a dónde vamos</em>; el segundo, <em>qué hacemos en las próximas semanas y cómo sabremos si salió bien</em>.</p>
+</details>
+<details>
+<summary><b>4. ¿Por qué la SC-003 se difirió si la SC-001 y la SC-002 se aprobaron?</b></summary>
+<p>Por la <strong>fase</strong>. SC-001 y SC-002 llegaron en el Inicio y la Elaboración, cuando había tiempo para absorber el cambio. SC-003 llegó al final de la Construcción, con la Transición por delante: 3 semanas para pruebas, capacitación y entrega, y una holgura de 2 h. Aceptarla habría puesto en riesgo el <em>Product Release</em> del 28/06. Por eso se creó R-08 con respuesta <em>Evitar</em>.</p>
+</details>
+<details>
+<summary><b>5. Los dieciséis hallazgos de la auditoría se corrigieron sin solicitud de cambio. ¿Es correcto?</b></summary>
+<p>Sí, porque <strong>ninguno cambia el alcance</strong>: son correcciones de redacción y de trazabilidad de elementos ya aprobados. El comité de control de cambios las aprobó y se registraron nuevas versiones de las líneas base (LB-01.3 y LB-02.1). Si algún hallazgo hubiera agregado o quitado funcionalidad, habría requerido una solicitud de cambio.</p>
+</details>
+<h2 id="actividad-autonoma-2-h">🏠 Actividad autónoma (2 h)<a class="headerlink" href="#actividad-autonoma-2-h" title="Permanent link">&para;</a></h2>
+<p><strong>Desarrollo del proyecto del semestre: seguimiento y control con los formatos de OpenUP.</strong></p>
+<p>Entrega en el repositorio de tu equipo:</p>
+<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <code>proyecto/06-openup/plan-proyecto.md</code> con las fases, iteraciones, hitos y su estado real.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> La <strong>evaluación</strong> de la iteración que cerró, con criterios, resultados, métricas y lecciones.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> El <strong>plan</strong> de la iteración en curso, con capacidad, holgura y criterios verificables.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <code>proyecto/06-openup/lista-elementos-trabajo.csv</code> con las historias y el trabajo que no es historia.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <code>proyecto/06-openup/auditoria-configuracion.md</code> con los hallazgos de «Auditores cruzados» y los propios (al menos cinco en total).</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <code>lineas-base.md</code> y <code>riesgos.csv</code> actualizados según la auditoría y la fase.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Un <strong>pull request</strong> revisado por otro integrante, con la tabla de hallazgos de la auditoría en la descripción.</li>
+</ul>
+<h2 id="cierre">🏁 Cierre<a class="headerlink" href="#cierre" title="Permanent link">&para;</a></h2>
+<p><strong>Ya sé hacer…</strong></p>
+<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Nombrar las cuatro fases de OpenUP con su objetivo y su hito.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Explicar las siete disciplinas y cómo varía su esfuerzo de una fase a otra.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Escribir un plan del proyecto y un plan de iteración con criterios de evaluación verificables.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Calcular la capacidad de una iteración y su holgura.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Mantener una lista de elementos de trabajo que incluye trabajo que no es historia de usuario.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Evaluar una iteración contra su plan y decidir si se cruzó el hito.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Hacer una auditoría de la configuración y distinguir un hallazgo de una solicitud de cambio.</li>
+</ul>
+<p><strong>Guarda tu avance:</strong></p>
+<div class="highlight"><pre><span></span><code>git<span class="w"> </span>switch<span class="w"> </span>-c<span class="w"> </span>semana-13-openup
+git<span class="w"> </span>add<span class="w"> </span>proyecto/06-openup/<span class="w"> </span>proyecto/03-configuracion/<span class="w"> </span>proyecto/04-charter/riesgos.csv<span class="w"> </span>proyecto/README.md
+git<span class="w"> </span>commit<span class="w"> </span>-m<span class="w"> </span><span class="s2">"Agrega el plan del proyecto, la evaluación y el plan de iteración, la lista de elementos de trabajo y la auditoría"</span>
+git<span class="w"> </span>push<span class="w"> </span>-u<span class="w"> </span>origin<span class="w"> </span>semana-13-openup<span class="w">   </span><span class="c1"># luego abre el pull request en GitHub</span>
+</code></pre></div>
+<p>Compara con el caso guía: <code>git diff origin/semana-12 origin/semana-13 -- proyecto/</code> desde el repositorio del curso.</p>
+<p><strong>La próxima semana:</strong> empezarás la Transición del caso guía con su primer elemento de trabajo, <strong>WI-14</strong>: el documento de arquitectura del sistema.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Volver al principio
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.instant", "navigation.tracking", "navigation.top", "navigation.sections", "navigation.indexes", "search.highlight", "content.code.copy", "content.action.view"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copiado al portapapeles", "clipboard.copy": "Copiar al portapapeles", "search.result.more.one": "1 m\u00e1s en esta p\u00e1gina", "search.result.more.other": "# m\u00e1s en esta p\u00e1gina", "search.result.none": "No se encontraron documentos", "search.result.one": "1 documento encontrado", "search.result.other": "# documentos encontrados", "search.result.placeholder": "Teclee para comenzar b\u00fasqueda", "search.result.term.missing": "Falta", "select.version": "Seleccionar versi\u00f3n"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

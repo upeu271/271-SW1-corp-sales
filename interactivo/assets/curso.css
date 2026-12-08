@@ -124,6 +124,8 @@ a:hover { text-decoration-thickness: 2px; }
 .boton:disabled { opacity: .45; cursor: not-allowed; }
 .boton.primario { background: var(--acento); border-color: var(--acento); color: var(--acento-texto); }
 .boton.chico { min-height: 32px; padding: .2rem .6rem; font-size: .9rem; white-space: nowrap; }
+/* En pantallas angostas un botón con texto largo se parte en líneas en vez de desbordar la página. */
+@media (max-width: 480px) { .boton.chico { white-space: normal; max-width: 100%; text-align: left; } }
 
 /* ---------- Encabezado de página ---------- */
 .portada {

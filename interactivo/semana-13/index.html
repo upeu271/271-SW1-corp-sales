@@ -1,0 +1,1017 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Semana 13 · OpenUP: fases y disciplinas · SW1 Sistema de Ventas</title>
+  <meta name="description" content="Recorre las fases de OpenUP del Equipo Puente, arma la matriz de fases y disciplinas, sigue la iteración T1 en un tablero con capacidad y riesgos, y decide la SC-003 como comité.">
+  <link rel="stylesheet" href="../assets/curso.css">
+  <style>
+    /* ---- Recorrido ---- */
+    .diagrama .banda { stroke: var(--borde); stroke-width: 1.5; transition: fill .3s, stroke .3s; }
+    .diagrama .banda.f0 { fill: color-mix(in srgb, var(--acento) 6%, var(--superficie)); }
+    .diagrama .banda.f1 { fill: color-mix(in srgb, var(--acento) 12%, var(--superficie)); }
+    .diagrama .banda.f2 { fill: color-mix(in srgb, var(--acento) 18%, var(--superficie)); }
+    .diagrama .banda.f3 { fill: color-mix(in srgb, var(--ok) 16%, var(--superficie)); }
+    .diagrama .banda.activa { stroke: var(--acento); stroke-width: 3; }
+    .diagrama .rotulo-fase { fill: var(--texto); font-family: var(--fuente); font-size: 13px; font-weight: 700; text-anchor: middle; }
+    .diagrama .hito polygon { fill: var(--superficie); stroke: var(--texto-suave); stroke-width: 2; transition: fill .3s, stroke .3s; }
+    .diagrama .hito text { fill: var(--texto-suave); font-family: var(--fuente); font-size: 10.5px; text-anchor: middle; }
+    .diagrama .hito.activo polygon { fill: var(--aviso); stroke: var(--aviso); }
+    .diagrama .hito.activo text { fill: var(--texto); font-weight: 700; }
+    .diagrama .hito.visitado polygon { stroke: var(--aviso); }
+    .diagrama .hoy { stroke: var(--error); stroke-width: 2; stroke-dasharray: 5 4; }
+    .diagrama .hoy-texto { fill: var(--error); font-family: var(--fuente); font-size: 11px; font-weight: 700; }
+    .diagrama .nodo.artefacto rect { rx: 18; }
+    .diagrama .conector { stroke: var(--borde); stroke-width: 1.5; stroke-dasharray: 3 4; fill: none; }
+    .diagrama .conector.activa { stroke: var(--acento); stroke-dasharray: none; }
+
+    /* ---- Matriz de fases × disciplinas ---- */
+    .mfd-marco { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    .mfd { display: grid; gap: 3px; grid-template-columns: minmax(0, 1.5fr) repeat(4, minmax(0, 1fr)); min-width: 460px; }
+    .mfd .cab { font-weight: 700; font-size: .82rem; background: var(--superficie-2); border-radius: 6px; padding: .35rem; display: flex; align-items: center; justify-content: center; text-align: center; }
+    .mfd .disc { font-size: .82rem; background: var(--superficie-2); border-radius: 6px; padding: .3rem .45rem; display: flex; flex-direction: column; justify-content: center; }
+    .mfd .disc b { font-size: .85rem; }
+    .mfd .disc span { color: var(--texto-suave); font-size: .74rem; }
+    .mfd button.celda-btn {
+      font: inherit; min-height: 48px; border-radius: 6px; border: 2px solid transparent; cursor: pointer;
+      color: var(--texto); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0; padding: .2rem;
+    }
+    .mfd button.celda-btn .v { font-size: 1.05rem; font-weight: 700; line-height: 1.1; }
+    .mfd button.celda-btn .m { font-size: .72rem; line-height: 1.1; min-height: .9rem; }
+    .h0 { background: var(--superficie); border-color: var(--borde) !important; }
+    .h1 { background: color-mix(in srgb, var(--acento) 22%, var(--superficie)); }
+    .h2 { background: color-mix(in srgb, var(--acento) 48%, var(--superficie)); }
+    .h3 { background: color-mix(in srgb, var(--acento) 78%, var(--superficie)); }
+    .mfd button.h3 { color: var(--acento-texto); }
+    .mfd button.coincide { border-color: var(--ok) !important; }
+    .mfd button.cerca { border-color: var(--aviso) !important; border-style: dashed; }
+    .mfd button.lejos { border-color: var(--error) !important; }
+    .leyenda { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; font-size: .82rem; color: var(--texto-suave); margin: .6rem 0; }
+    .leyenda i { display: inline-block; width: 18px; height: 14px; border-radius: 3px; border: 1px solid var(--borde); vertical-align: middle; margin-right: .2rem; }
+    .fila-botones { display: flex; flex-wrap: wrap; gap: .4rem; align-items: center; margin-top: .75rem; }
+    .explicaciones { list-style: none; padding: 0; margin: .5rem 0 0; }
+    .explicaciones li { font-size: .9rem; padding: .35rem 0; border-bottom: 1px solid var(--borde); }
+    .explicaciones li:last-child { border-bottom: 0; }
+
+    /* ---- Tablero T1 ---- */
+    .indicadores { display: grid; gap: .6rem; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); margin-bottom: 1rem; }
+    .indicador { background: var(--superficie-2); border: 1px solid var(--borde); border-radius: 10px; padding: .55rem .7rem; min-width: 0; }
+    .indicador .n { font-size: 1.35rem; font-weight: 700; font-variant-numeric: tabular-nums; display: block; line-height: 1.2; }
+    .indicador .t { font-size: .78rem; color: var(--texto-suave); }
+    .indicador.error { border-color: var(--error); background: var(--error-suave); }
+    .indicador.aviso { border-color: var(--aviso); background: var(--aviso-suave); }
+    .indicador.ok { border-color: var(--ok); background: var(--ok-suave); }
+    .tablero .columna { min-width: 0; }
+    .tarjetita .wi-id { font-family: var(--mono); font-weight: 700; font-size: .8rem; color: var(--acento); }
+    .tarjetita .wi-t { display: block; font-weight: 600; line-height: 1.3; margin: .1rem 0 .2rem; overflow-wrap: anywhere; }
+    .tarjetita .wi-meta { font-size: .76rem; color: var(--texto-suave); display: block; }
+    .tarjetita.extra { border-color: var(--error); border-style: dashed; }
+    .tarjetita .horas { display: flex; align-items: center; gap: .3rem; font-size: .78rem; margin-top: .3rem; flex-wrap: wrap; }
+    .tarjetita .horas input { width: 4.2rem; min-height: 28px; padding: .1rem .3rem; font-size: .85rem; }
+    .riesgos-t1 { display: grid; gap: .6rem; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); margin: 1rem 0; }
+    .riesgos-t1 .tarjeta { padding: .9rem; }
+    .criterios td:last-child { text-align: center; white-space: nowrap; }
+    .semanas-t1 { display: flex; gap: .25rem; margin-left: .25rem; }
+    .semanas-t1 span { width: 22px; height: 10px; border-radius: 3px; background: var(--superficie-2); border: 1px solid var(--borde); }
+    .semanas-t1 span.hecha { background: var(--acento); border-color: var(--acento); }
+
+    /* ---- Comité ---- */
+    .hechos { margin: 0; padding-left: 1.1rem; font-size: .92rem; }
+    .hechos li { margin-bottom: .25rem; }
+    .opciones.bloque label { border-radius: 8px; width: 100%; }
+    .salida-csv { white-space: pre-wrap; word-break: break-word; font-size: .78rem; }
+    .ayuda { font-size: .82rem; color: var(--texto-suave); margin: .3rem 0 0; }
+  </style>
+</head>
+<body>
+  <a class="saltar" href="#principal">Saltar al contenido</a>
+
+  <header class="barra">
+    <div class="contenedor">
+      <a class="marca" href="../index.html">SW1 · <span>Sistema de Ventas</span></a>
+      <a class="boton chico" data-enlace="guia" href="#">📘 Guía</a>
+      <button class="boton chico" type="button" data-accion="tema" aria-pressed="false">🌙 Oscuro</button>
+    </div>
+  </header>
+
+  <main id="principal" class="contenedor">
+    <div class="portada">
+      <span class="etiqueta">Unidad 3 · Semana 13 · <span data-dato="fecha"></span></span>
+      <h1>OpenUP: fases y disciplinas</h1>
+      <p>Recorre las cuatro fases del Equipo Puente con sus iteraciones, hitos y formatos de gestión. Después arma tu propia matriz de esfuerzo por fase y disciplina, sigue la iteración T1 en un tablero con capacidad y riesgos, y decide la SC-003 como si fueras el comité de control de cambios.</p>
+      <div class="acciones">
+        <a class="boton primario" data-enlace="guia" href="#">Abrir la guía paso a paso</a>
+        <a class="boton" data-enlace="rama" href="#">Ver los artefactos de la rama <code>semana-13</code></a>
+      </div>
+    </div>
+
+    <!-- ===================== 1. Recorrido ===================== -->
+    <section id="recorrido" aria-labelledby="t-recorrido">
+      <h2 id="t-recorrido">1. El ciclo de vida del Equipo Puente, paso a paso</h2>
+      <p class="bajada">Nueve pasos con los datos reales de la rama <code>semana-13</code>: plan del proyecto, evaluación de C2, auditoría de la configuración, SC-003 y plan de iteración T1. Avanza con los botones o con las flechas ← →.</p>
+
+      <div class="tarjeta" data-recorrido tabindex="0" aria-label="Recorrido paso a paso; usa las flechas izquierda y derecha">
+        <div class="diagrama-marco" role="region" aria-label="Diagrama del ciclo de vida (desliza horizontalmente en pantallas pequeñas)" tabindex="0">
+          <svg class="diagrama" viewBox="0 0 900 330" role="img" aria-labelledby="svg-titulo svg-desc">
+            <title id="svg-titulo">Fases, iteraciones, hitos y formatos de gestión del Equipo Puente</title>
+            <desc id="svg-desc">Cuatro bandas de izquierda a derecha: Inicio con la iteración I1, Elaboración con E1, Construcción con C1 y C2, y Transición con T1. Entre las bandas, rombos con los hitos Lifecycle Objectives, Lifecycle Architecture, Initial Operational Capability y, al final, Product Release. Una línea punteada roja marca hoy, 7 de junio de 2027, al inicio de la Transición. Abajo, cinco formatos de gestión: plan del proyecto, evaluación de C2, auditoría de la configuración, SC-003 con el riesgo R-08, y plan de iteración T1 con la lista de elementos de trabajo.</desc>
+            <g data-bandas></g>
+            <g data-conectores></g>
+            <g data-nodos></g>
+            <g data-hitos></g>
+            <line class="hoy" x1="692" y1="22" x2="692" y2="300"></line>
+            <text class="hoy-texto" x="698" y="318">hoy · 07/06/2027</text>
+          </svg>
+        </div>
+
+        <div class="paso-panel" aria-live="polite">
+          <h3><span class="numero" data-paso-numero></span><span data-paso-titulo></span></h3>
+          <div data-paso-cuerpo></div>
+        </div>
+
+        <div class="controles-paso">
+          <button class="boton" type="button" data-paso="anterior">← Anterior</button>
+          <div class="puntos" data-paso-puntos aria-label="Ir a un paso"></div>
+          <button class="boton primario" type="button" data-paso="siguiente">Siguiente →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 2. Simulador A: matriz ===================== -->
+    <section id="matriz" aria-labelledby="t-matriz">
+      <h2 id="t-matriz">2. Simulador A · Matriz de fases × disciplinas</h2>
+      <p class="bajada">Asigna un esfuerzo relativo de 0 a 3 a cada disciplina en cada fase: pulsa una celda para subir el nivel (vuelve a 0 después de 3) o usa las flechas ↑ ↓ con la celda enfocada. Luego compárala con una <strong>referencia orientativa del curso</strong>: no es una tabla oficial de OpenUP, sino un punto de partida razonable para discutir. Tu matriz se guarda en este navegador.</p>
+
+      <div class="rejilla-2">
+        <div class="tarjeta">
+          <div class="mfd-marco" role="region" aria-label="Matriz de esfuerzo (desliza horizontalmente si no cabe)" tabindex="0">
+            <div class="mfd" data-mfd role="group" aria-label="Matriz de esfuerzo por fase y disciplina"></div>
+          </div>
+          <div class="leyenda" aria-hidden="true">
+            <span><i class="h0"></i>0 casi nada</span><span><i class="h1"></i>1</span><span><i class="h2"></i>2</span><span><i class="h3"></i>3 mucho</span>
+            <span>· Borde: <b style="color:var(--ok)">verde</b> coincide, <b style="color:var(--aviso)">punteado</b> a 1 nivel, <b style="color:var(--error)">rojo</b> a 2 o más</span>
+          </div>
+          <div class="fila-botones">
+            <button class="boton chico primario" type="button" data-mfd-accion="comparar">Comparar con la referencia</button>
+            <button class="boton chico" type="button" data-mfd-accion="referencia">Ver la referencia</button>
+            <button class="boton chico" type="button" data-mfd-accion="mia">Ver mi matriz</button>
+            <button class="boton chico" type="button" data-mfd-accion="limpiar">Poner todo en 0</button>
+          </div>
+          <p class="ayuda" data-mfd-modo aria-live="polite"></p>
+        </div>
+
+        <div>
+          <div class="tarjeta" aria-live="polite">
+            <h3>Resultado de la comparación</h3>
+            <div data-mfd-resultado><p class="pequeno">Llena la matriz y pulsa «Comparar con la referencia».</p></div>
+            <ul class="explicaciones" data-mfd-explica></ul>
+          </div>
+          <div class="tarjeta" style="margin-top:1rem">
+            <h3>El caso real: horas de T1 por disciplina</h3>
+            <p class="pequeno">Suma de las estimaciones de WI-14 a WI-22 según su columna <code>tipo</code> (lista de elementos de trabajo, rama <code>semana-13</code>).</p>
+            <svg class="grafico" viewBox="0 0 420 230" role="img" aria-labelledby="g-t1-titulo g-t1-desc" data-grafico-t1>
+              <title id="g-t1-titulo">Horas estimadas de la iteración T1 por disciplina</title>
+              <desc id="g-t1-desc">Test 18 h, Deployment 13 h, Project Management 13 h, Architecture 8 h, Development 6 h, Requirements 0 h, Environment 0 h. Total 58 h.</desc>
+            </svg>
+            <p class="ayuda">Architecture tiene 8 h en la Transición por una <strong>deuda</strong>: el documento de arquitectura no se escribió en la Elaboración (acción AM-04). En tu matriz, ¿pusiste la Transición de Architecture en 0?</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 3. Simulador B: tablero T1 ===================== -->
+    <section id="tablero" aria-labelledby="t-tablero">
+      <h2 id="t-tablero">3. Simulador B · Tablero de seguimiento de la iteración T1</h2>
+      <p class="bajada">Los nueve elementos de trabajo reales de la Transición (WI-14 a WI-22), con su responsable y su estimación del plan de iteración T1 (capacidad de <strong>60 h</strong>, estimación total de <strong>58 h</strong>). Mueve las tarjetas con ← →, registra horas trabajadas o reestima las restantes, o deja que el simulador avance una semana. Activa los riesgos R-07 y R-08 y mira cómo cambia la evaluación automática contra los criterios del plan. Las columnas son las del tablero del proceso Scrum del equipo (en curso: máximo 3).</p>
+
+      <div class="tarjeta">
+        <div class="indicadores" data-t1-indicadores aria-live="polite"></div>
+        <div class="medidor" data-t1-medidor role="img" aria-label="Pronóstico de horas frente a la capacidad"><span></span></div>
+        <p class="ayuda" data-t1-medidor-texto></p>
+
+        <div class="fila-botones">
+          <button class="boton chico primario" type="button" data-t1-accion="semana">▶ Avanzar una semana</button>
+          <span class="pequeno">Semana de T1:</span>
+          <span class="semanas-t1" data-t1-semanas aria-hidden="true"><span></span><span></span><span></span><span></span></span>
+          <span class="pequeno" data-t1-semana-texto></span>
+          <button class="boton chico" type="button" data-t1-accion="reiniciar">Reiniciar el tablero</button>
+        </div>
+        <p class="ayuda">Cada semana, primero pasa a <em>Terminado</em> lo que estaba <em>En revisión</em>; después se reparte la capacidad semanal (capacidad ÷ 3) en el orden del plan, respetando las dependencias y el límite de 3 en curso. El cuarto paso es el cierre del 28/06: solo revisiones, sin horas nuevas.</p>
+        <p class="pequeno" data-t1-aviso aria-live="polite"></p>
+
+        <div class="tablero" data-t1-tablero style="margin-top:1rem"></div>
+
+        <div class="riesgos-t1">
+          <div class="tarjeta">
+            <h3>⚠️ R-07 · Carga académica de fin de ciclo</h3>
+            <p class="pequeno">Alto (4 × 3 = 12) · Mitigar · Bruno. Respuesta en T1: holgura de 2 h; el informe se escribe en paralelo desde S14.</p>
+            <label class="interruptor"><input type="checkbox" data-t1-r07> Activar R-07: el equipo pierde 10 h de capacidad</label>
+            <p class="ayuda">Las 10 h son un <strong>supuesto del simulador</strong> (por ejemplo, una tarde de exámenes para cada integrante); el caso no fija esa cifra.</p>
+          </div>
+          <div class="tarjeta">
+            <h3>⚠️ R-08 · Cambios durante la Transición</h3>
+            <p class="pequeno">Alto (3 × 4 = 12) · Evitar · Carla. Respuesta: en Transición el comité solo aprueba correcciones de defectos.</p>
+            <button class="boton chico" type="button" data-t1-accion="r08">Activar R-08: Rosa vuelve a pedir el comprobante</button>
+            <div data-t1-r08 aria-live="polite" style="margin-top:.5rem"></div>
+          </div>
+          <div class="tarjeta">
+            <h3>🐞 Defectos críticos</h3>
+            <label for="t1-defectos" class="pequeno">Defectos críticos que encuentra la ejecución de pruebas (WI-16)</label>
+            <input type="number" id="t1-defectos" min="0" max="20" step="1" data-t1-defectos>
+            <p class="ayuda">Supuesto del simulador (2 por defecto). Quedan abiertos hasta que WI-17 <em>Corrección de defectos</em> esté terminado.</p>
+          </div>
+        </div>
+
+        <div class="tarjeta" aria-live="polite">
+          <h3>📋 Evaluación automática de T1 contra el plan de iteración</h3>
+          <div class="tabla-marco">
+            <table class="tabla criterios">
+              <thead><tr><th scope="col">Criterio del plan</th><th scope="col">Meta</th><th scope="col">Situación actual</th><th scope="col">Resultado</th></tr></thead>
+              <tbody data-t1-criterios></tbody>
+            </table>
+          </div>
+          <div data-t1-hito style="margin-top:.75rem"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 4. Simulador C: comité ===================== -->
+    <section id="comite" aria-labelledby="t-comite">
+      <h2 id="t-comite">4. Simulador C · El comité decide la SC-003</h2>
+      <p class="bajada">Eres parte del comité de control de cambios. La solicitud es la real; tú eliges en qué <strong>fase</strong> llega, qué revisas y qué decides. La retroalimentación sigue el criterio del curso (el costo de un cambio crece con la fase y el hito que pone en riesgo), no una regla escrita de OpenUP.</p>
+
+      <div class="rejilla-2">
+        <div class="tarjeta">
+          <h3>SC-003 · Comprobante imprimible</h3>
+          <ul class="hechos">
+            <li><b>Solicitante:</b> Rosa (patrocinadora), 03/06/2027.</li>
+            <li><b>Pedido:</b> «Quiero imprimir un comprobante simple de la venta, con los productos y el total, para entregárselo al cliente».</li>
+            <li><b>Línea base afectada:</b> LB-01.2 Requerimientos.</li>
+            <li><b>Impacto (Carla y Bruno, 04/06):</b> +1 RF (impresión) y +1 RNF (impresora térmica de modelo aún no definido); 5 puntos más pruebas con la impresora.</li>
+          </ul>
+
+          <fieldset class="campo" style="margin-top:.8rem">
+            <legend>¿En qué fase llega la solicitud?</legend>
+            <div class="opciones" data-sc-fase>
+              <label><input type="radio" name="sc-fase" value="I"> Inicio</label>
+              <label><input type="radio" name="sc-fase" value="E"> Elaboración</label>
+              <label><input type="radio" name="sc-fase" value="C"> Construcción (C1)</label>
+              <label><input type="radio" name="sc-fase" value="T" checked> Fin de C2 → Transición (real)</label>
+            </div>
+          </fieldset>
+
+          <fieldset class="campo">
+            <legend>¿Qué revisa el comité antes de decidir?</legend>
+            <div class="opciones" data-sc-factores>
+              <label><input type="checkbox" value="fase"> Fase y próximo hito</label>
+              <label><input type="checkbox" value="holgura"> Capacidad y holgura de la iteración</label>
+              <label><input type="checkbox" value="impacto"> Análisis de impacto</label>
+              <label><input type="checkbox" value="riesgos"> Registro de riesgos</label>
+              <label><input type="checkbox" value="lb"> Línea base afectada</label>
+              <label><input type="checkbox" value="rosa"> Quién lo pide</label>
+            </div>
+          </fieldset>
+
+          <fieldset class="campo">
+            <legend>Decisión</legend>
+            <div class="opciones bloque" data-sc-decision>
+              <label><input type="radio" name="sc-dec" value="aprobar"> Aprobar e implementar en esta iteración</label>
+              <label><input type="radio" name="sc-dec" value="ajuste"> Aprobar con ajuste (versión mínima: imprimir desde el navegador, sin impresora térmica)</label>
+              <label><input type="radio" name="sc-dec" value="diferir"> Diferir a una versión posterior</label>
+              <label><input type="radio" name="sc-dec" value="rechazar"> Rechazar</label>
+            </div>
+          </fieldset>
+          <button class="boton primario" type="button" data-sc-accion="decidir">Registrar la decisión</button>
+        </div>
+
+        <div class="tarjeta" aria-live="polite">
+          <h3>Resultado</h3>
+          <div data-sc-resultado><p class="pequeno">Elige la fase, marca lo que revisa el comité y registra una decisión.</p></div>
+          <p class="archivo">Fila para registro-cambios.csv</p>
+          <pre class="salida-csv" data-sc-csv tabindex="0" aria-label="Fila CSV generada">—</pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 5. Quiz ===================== -->
+    <section id="quiz" aria-labelledby="t-quiz">
+      <h2 id="t-quiz">5. Mini-quiz</h2>
+      <p class="bajada">La retroalimentación es inmediata. Tu mejor puntaje se guarda en este navegador y aparece en la portada del curso.</p>
+      <div class="tarjeta" data-quiz>
+        <div data-quiz-preguntas></div>
+        <p class="puntaje" data-quiz-puntaje aria-live="polite"></p>
+        <button class="boton" type="button" data-quiz-reiniciar>Reintentar</button>
+      </div>
+    </section>
+
+    <nav class="nav-semanas" data-nav-semanas aria-label="Otras semanas"></nav>
+  </main>
+
+  <footer>
+    <div class="contenedor">
+      Ingeniería de Software I · UPeU · Fuentes: Eclipse Process Framework. <em>OpenUP 1.5.1.5</em> (fases, hitos, categorías de tareas y productos de trabajo); Kroll, P., y MacIsaac, B. (2006). <em>Agility and discipline made easy</em>; Washizaki, H. (Ed.). (2024). <em>SWEBOK Guide</em> v4.0 (gestión de la configuración). Datos del caso: rama <code>semana-13</code> (plan del proyecto, plan de iteración T1, evaluación de C2, lista de elementos de trabajo, auditoría de la configuración, SC-003 y registro de riesgos). La matriz de referencia, las 10 h de R-07, las 12 h de la SC-003 y los defectos críticos son supuestos didácticos del curso.
+    </div>
+  </footer>
+
+  <script src="../assets/calendario.js"></script>
+  <script src="../assets/curso.js"></script>
+  <script>
+  (function () {
+    'use strict';
+    var SEMANA = 13;
+    var el = Curso.el;
+    var esc = Curso.escapar;
+    Curso.navegacion(SEMANA);
+
+    var svgNS = 'http://www.w3.org/2000/svg';
+    function s(tag, at, texto) {
+      var n = document.createElementNS(svgNS, tag);
+      Object.keys(at || {}).forEach(function (k) { n.setAttribute(k, at[k]); });
+      if (texto !== undefined) n.textContent = texto;
+      return n;
+    }
+    function fmt(h) { return (Math.round(h * 10) / 10).toString().replace('.', ','); }
+
+    // =====================================================================
+    // 1. Recorrido
+    // =====================================================================
+    var BANDAS = [
+      { id: 'I', x: 20, w: 200, t: 'Inicio', c: 'f0' },
+      { id: 'E', x: 220, w: 160, t: 'Elaboración', c: 'f1' },
+      { id: 'C', x: 380, w: 300, t: 'Construcción', c: 'f2' },
+      { id: 'T', x: 680, w: 200, t: 'Transición', c: 'f3' }
+    ];
+    var gB = document.querySelector('[data-bandas]');
+    var bandasSvg = {};
+    BANDAS.forEach(function (b) {
+      var r = s('rect', { class: 'banda ' + b.c, x: b.x, y: 22, width: b.w, height: 128, rx: 10 });
+      gB.appendChild(r); bandasSvg[b.id] = r;
+      gB.appendChild(s('text', { class: 'rotulo-fase', x: b.x + b.w / 2, y: 44 }, b.t));
+    });
+
+    var NODOS = [
+      { id: 'I1', x: 120, y: 92, t: 'I1', s: '15/03 – 25/04' },
+      { id: 'E1', x: 300, y: 92, t: 'E1', s: '26/04 – 09/05' },
+      { id: 'C1', x: 455, y: 92, t: 'C1 · Sprints 1–2', s: '10/05 – 23/05' },
+      { id: 'C2', x: 605, y: 92, t: 'C2 · Sprints 3–4', s: '24/05 – 06/06' },
+      { id: 'T1', x: 780, y: 92, t: 'T1', s: '07/06 – 27/06' },
+      { id: 'pp', x: 100, y: 262, t: 'Plan del proyecto', s: 'Project Plan', art: true },
+      { id: 'ev', x: 270, y: 262, t: 'Evaluación de C2', s: 'criterios vs. resultados', art: true },
+      { id: 'au', x: 440, y: 262, t: 'Auditoría de la config.', s: 'AC-01 a AC-16', art: true },
+      { id: 'sc', x: 610, y: 262, t: 'SC-003 diferida', s: 'nuevo riesgo R-08', art: true },
+      { id: 'pt', x: 790, y: 262, t: 'Plan de iteración T1', s: 'WI-14 a WI-22 · 60 h', art: true }
+    ];
+    var HITOS = [
+      { id: 'LO', x: 220, t: 'Lifecycle Objectives', f: '25/04' },
+      { id: 'LA', x: 380, t: 'Lifecycle Architecture', f: '09/05' },
+      { id: 'IOC', x: 680, t: 'Initial Operational Capability', f: '06/06' },
+      { id: 'PR', x: 880, t: 'Product Release', f: '28/06' }
+    ];
+    var gN = document.querySelector('[data-nodos]');
+    var gH = document.querySelector('[data-hitos]');
+    var gC = document.querySelector('[data-conectores]');
+    var W = 68, H = 24;
+    var nodosSvg = {}, hitosSvg = {}, conSvg = {};
+    // Conectores formato -> iteración
+    [['pp', 'I1'], ['ev', 'C2'], ['au', 'C2'], ['sc', 'C2'], ['pt', 'T1']].forEach(function (par) {
+      var a = NODOS.filter(function (n) { return n.id === par[0]; })[0];
+      var b = NODOS.filter(function (n) { return n.id === par[1]; })[0];
+      var p = s('path', { class: 'conector', d: 'M' + a.x + ' ' + (a.y - H) + ' C ' + a.x + ' 200, ' + b.x + ' 180, ' + b.x + ' ' + (b.y + H) });
+      gC.appendChild(p); conSvg[par[0]] = p;
+    });
+    NODOS.forEach(function (n) {
+      var g = s('g', { class: 'nodo' + (n.art ? ' artefacto' : ''), 'data-n': n.id });
+      var w = n.id === 'C1' || n.id === 'C2' ? 66 : (n.art ? 78 : 52);
+      g.appendChild(s('rect', { x: n.x - w, y: n.y - H, width: w * 2, height: H * 2, rx: n.art ? 18 : 8 }));
+      g.appendChild(s('text', { x: n.x, y: n.y - 3 }, n.t));
+      g.appendChild(s('text', { x: n.x, y: n.y + 13, class: 'sub' }, n.s));
+      gN.appendChild(g); nodosSvg[n.id] = g;
+    });
+    HITOS.forEach(function (h, i) {
+      var g = s('g', { class: 'hito', 'data-h': h.id });
+      var y = 150;
+      g.appendChild(s('polygon', { points: h.x + ',' + (y - 11) + ' ' + (h.x + 11) + ',' + y + ' ' + h.x + ',' + (y + 11) + ' ' + (h.x - 11) + ',' + y }));
+      var tx = Math.min(h.x, 830);
+      g.appendChild(s('text', { x: tx, y: y + 26 }, h.t));
+      g.appendChild(s('text', { x: tx, y: y + 39 }, h.f));
+      gH.appendChild(g); hitosSvg[h.id] = g;
+    });
+
+    var PASOS = [
+      { titulo: 'El plan del proyecto: el mapa completo', nodos: ['pp'], hitos: [], bandas: ['I', 'E', 'C', 'T'],
+        html: '<p>Bruno, como <strong>Project Manager</strong> (rol de OpenUP), escribió el <em>Project Plan</em> el 07/06/2027. Ubica las cinco iteraciones del proyecto en las cuatro fases, con sus fechas, objetivos, hitos y estado, y relaciona cada hito con los del Charter (H1 a H8).</p><p>Una fase puede tener varias iteraciones: la Construcción tiene dos (C1 y C2) y cada una agrupa <strong>dos Sprints</strong> de una semana.</p><p class="pequeno">Archivo: <code>proyecto/06-openup/plan-proyecto.md</code></p>' },
+      { titulo: 'Inicio (I1): ¿acordamos qué construir?', nodos: ['I1'], hitos: ['LO'], bandas: ['I'],
+        html: '<p>Del 15/03 al 25/04/2027. Objetivo: <em>«Acordar visión, alcance, riesgos y Charter»</em>. Disciplinas con más peso: <strong>Requirements</strong> (entrevista, matriz, línea base LB-01), <strong>Project Management</strong> (Charter, EDT, riesgos) y <strong>Environment</strong> (repositorio y plan de gestión de la configuración).</p><p>Hito <strong><em>Lifecycle Objectives</em></strong> (25/04): Charter firmado y matriz en línea base. La SC-001 se aprobó en esta fase.</p>' },
+      { titulo: 'Elaboración (E1): ¿la arquitectura aguanta?', nodos: ['E1'], hitos: ['LA'], bandas: ['E'],
+        html: '<p>Del 26/04 al 09/05/2027. Objetivo: <em>«Definir el proceso, las historias y validar la arquitectura con la venta y el stock»</em>. La disciplina estrella debería ser <strong>Architecture</strong>.</p><p>El equipo hizo una <strong>adaptación honesta</strong>: la arquitectura ya existía (se construyó en LP2), así que la <em>validó</em> con las historias de mayor riesgo (HU-04 y HU-05) en lugar de diseñarla. Pero no la documentó: esa deuda reaparece en T1 como WI-14.</p><p>Hito <strong><em>Lifecycle Architecture</em></strong> (09/05). La SC-002 se aprobó en esta fase.</p>' },
+      { titulo: 'Construcción C1: Sprints 1 y 2', nodos: ['C1'], hitos: [], bandas: ['C'],
+        html: '<p>Del 10/05 al 23/05/2027. Venta, catálogo, stock y acceso: HU-01, HU-02, HU-04, HU-03, HU-05 y HU-09 (WI-01 a WI-06), <strong>25 puntos</strong> en dos Sprints (13 + 12).</p><p>Disciplinas con más peso: <strong>Development</strong> y <strong>Test</strong>. C1 <strong>no tiene hito</strong>: el hito de la Construcción se evalúa al final de su última iteración.</p>' },
+      { titulo: 'Construcción C2 y su evaluación', nodos: ['C2', 'ev'], hitos: ['IOC'], bandas: ['C'],
+        html: '<p>Del 24/05 al 06/06/2027 (Sprints 3 y 4): roles, anulación, reportes, clientes y alerta. La <strong>evaluación de C2</strong> compara cada objetivo con su criterio:</p><ul><li>24 puntos con la Definición de Terminado → ✅ 24/24 (11 + 13).</li><li>HU-10 verificada con los tres roles → ✅</li><li>Rosa registra 10 ventas de prueba sin ayuda → ✅ 10 de 10 (07/06).</li></ul><p>Hito <strong><em>Initial Operational Capability</em></strong>: alcanzado. Velocidad promedio: (13 + 12 + 11 + 13) / 4 = <strong>12,25</strong> puntos por Sprint.</p>' },
+      { titulo: 'Auditoría de la configuración', nodos: ['au'], hitos: [], bandas: ['C'],
+        html: '<p>Carla, con revisión de Elena, auditó la LB-01.2, los diagramas, el mapa SWEBOK, el Charter, las historias y el proceso Scrum. Encontró <strong>16 hallazgos</strong> (AC-01 a AC-16), por ejemplo:</p><ul><li><b>AC-01:</b> CU-08 <em>Gestionar usuarios y roles</em> no tenía RF; RF-10 se reescribe.</li><li><b>AC-06:</b> RF-12 no tenía caso de uso; se agrega CU-10.</li><li><b>AC-09:</b> el Charter aprobado nunca se registró como línea base.</li></ul><p>Ninguno <strong>cambia el alcance</strong>, así que no hubo solicitud de cambio: el comité aprobó las correcciones y se registraron <strong>LB-01.3</strong> (matriz 1.3) y <strong>LB-02.1</strong> (Charter v1.3).</p>' },
+      { titulo: 'SC-003 diferida y nuevo riesgo R-08', nodos: ['sc'], hitos: ['IOC'], bandas: ['C', 'T'],
+        html: '<p>El 03/06, a 4 días del hito, Rosa pidió un <strong>comprobante imprimible</strong>. Impacto: +1 RF, +1 RNF, 5 puntos más pruebas con una impresora de modelo indefinido, y riesgo para el <em>Product Release</em>.</p><p>Decisión del comité (07/06): <strong>diferida por unanimidad</strong>. <em>«En la fase de Transición el objetivo es estabilizar y entregar, no agregar funcionalidad.»</em> La LB-01.2 no cambia por esta solicitud.</p><p>Nace <strong>R-08</strong> <em>Cambios durante la Transición</em>: 3 × 4 = 12, Alto, respuesta <strong>Evitar</strong>. R-01 y R-04 se cierran.</p>' },
+      { titulo: 'Plan de iteración T1 y elementos de trabajo', nodos: ['T1', 'pt'], hitos: [], bandas: ['T'],
+        html: '<p>La Transición tiene <strong>cuatro objetivos</strong>: documentar la arquitectura, probar y corregir defectos críticos, capacitar e instalar, y obtener el acta de aceptación.</p><p>Capacidad: 3 semanas × 5 personas × 4 h = <strong>60 h</strong>. Elementos WI-14 a WI-22: <strong>58 h</strong>. Holgura: <strong>2 h</strong>. Vigila R-07 (carga académica), R-08 (cambios) y R-06 (datos personales).</p><p>El Product Backlog quedó completo (49 de 49 puntos), pero el proyecto no: la <em>Work Items List</em> contiene el trabajo que no es una historia.</p>' },
+      { titulo: 'Próximo hito: Product Release (28/06)', nodos: ['T1'], hitos: ['PR'], bandas: ['T'],
+        html: '<p>La evaluación de T1 usará los criterios del plan de iteración:</p><ul><li>100 % de los requerimientos <em>Must</em> con al menos un caso de prueba ejecutado.</li><li>0 defectos críticos abiertos.</li><li>3 de 3 vendedores capacitados.</li><li>Acta de aceptación firmada antes del 28/06.</li></ul><p>Si se cumplen, se cruza <strong><em>Product Release</em></strong>: el producto está listo para entregarse. Pruébalo en el <a href="#tablero">tablero de seguimiento</a>.</p>' }
+    ];
+
+    Curso.recorrido(document.querySelector('[data-recorrido]'), {
+      semana: SEMANA,
+      pasos: PASOS,
+      alMostrar: function (i, paso) {
+        var vistosN = {}, vistosH = {};
+        PASOS.slice(0, i).forEach(function (p) {
+          p.nodos.forEach(function (n) { vistosN[n] = true; });
+          p.hitos.forEach(function (h) { vistosH[h] = true; });
+        });
+        Object.keys(nodosSvg).forEach(function (k) {
+          var act = paso.nodos.indexOf(k) >= 0;
+          nodosSvg[k].classList.toggle('activo', act);
+          nodosSvg[k].classList.toggle('visitado', !act && !!vistosN[k]);
+        });
+        Object.keys(hitosSvg).forEach(function (k) {
+          var act = paso.hitos.indexOf(k) >= 0;
+          hitosSvg[k].classList.toggle('activo', act);
+          hitosSvg[k].classList.toggle('visitado', !act && !!vistosH[k]);
+        });
+        Object.keys(bandasSvg).forEach(function (k) { bandasSvg[k].classList.toggle('activa', paso.bandas.indexOf(k) >= 0 && paso.bandas.length < 4); });
+        Object.keys(conSvg).forEach(function (k) { conSvg[k].classList.toggle('activa', paso.nodos.indexOf(k) >= 0); });
+      }
+    });
+
+    // =====================================================================
+    // 2. Simulador A: matriz de fases × disciplinas
+    // =====================================================================
+    var FASES = ['Inicio', 'Elaboración', 'Construcción', 'Transición'];
+    var DISC = [
+      { id: 'req', n: 'Requirements', es: 'Requerimientos', ref: [3, 2, 1, 0],
+        pq: 'Requirements: se acuerda sobre todo en el Inicio (visión, alcance) y se refina en la Elaboración; en la Construcción solo se aclaran detalles y en la Transición ya no deberían entrar requerimientos nuevos (por eso se difirió la SC-003).' },
+      { id: 'arq', n: 'Architecture', es: 'Arquitectura', ref: [1, 3, 1, 0],
+        pq: 'Architecture: la Elaboración existe para estabilizar la arquitectura y reducir el riesgo técnico. En el Inicio se esboza; en la Construcción solo se ajusta. En el caso hay 8 h en T1 (WI-14) por una deuda de documentación, no por diseño.' },
+      { id: 'dev', n: 'Development', es: 'Desarrollo', ref: [0, 2, 3, 1],
+        pq: 'Development: en la Elaboración se programa lo más riesgoso para probar la arquitectura; la Construcción es donde más se programa; en la Transición solo se corrigen defectos (WI-17, 6 h).' },
+      { id: 'test', n: 'Test', es: 'Pruebas', ref: [0, 2, 3, 2],
+        pq: 'Test: se prueba en cada iteración desde que hay código. En la Transición sigue alta por las pruebas de sistema y de aceptación (WI-15 y WI-16, 18 h en el caso).' },
+      { id: 'pm', n: 'Project Management', es: 'Gestión del proyecto', ref: [2, 2, 2, 2],
+        pq: 'Project Management: planificar, seguir y evaluar ocurre en todas las fases con intensidad parecida: plan del proyecto, plan y evaluación de cada iteración, riesgos.' },
+      { id: 'dep', n: 'Deployment', es: 'Despliegue', ref: [0, 0, 1, 3],
+        pq: 'Deployment: la entrega se prepara hacia el final de la Construcción y se concentra en la Transición: manual, capacitación e instalación (WI-18 a WI-20, 13 h en el caso).' },
+      { id: 'env', n: 'Environment', es: 'Entorno', ref: [2, 1, 1, 1],
+        pq: 'Environment: el proceso y las herramientas se montan al inicio (repositorio, plan de gestión de la configuración, proceso adaptado) y luego solo se ajustan.' }
+    ];
+    var CLAVE_M = 's13-matriz';
+    var mia = Curso.almacen.leer(CLAVE_M, null);
+    if (!mia || typeof mia !== 'object') mia = {};
+    DISC.forEach(function (d) {
+      if (!Array.isArray(mia[d.id]) || mia[d.id].length !== 4) mia[d.id] = [0, 0, 0, 0];
+    });
+    var modoRef = false, comparado = false;
+    var contM = document.querySelector('[data-mfd]');
+    var modoTxt = document.querySelector('[data-mfd-modo]');
+    var botonesM = {};
+
+    contM.appendChild(el('div', { class: 'cab', texto: 'Disciplina' }));
+    FASES.forEach(function (f) { contM.appendChild(el('div', { class: 'cab', texto: f })); });
+    DISC.forEach(function (d) {
+      contM.appendChild(el('div', { class: 'disc', html: '<b>' + d.n + '</b><span>' + d.es + '</span>' }));
+      botonesM[d.id] = [];
+      FASES.forEach(function (f, j) {
+        var b = el('button', { type: 'button', class: 'celda-btn' }, [el('span', { class: 'v' }), el('span', { class: 'm' })]);
+        b.addEventListener('click', function () { cambiar(d.id, j, 1, true); });
+        b.addEventListener('keydown', function (e) {
+          if (e.key === 'ArrowUp') { cambiar(d.id, j, 1, false); e.preventDefault(); }
+          if (e.key === 'ArrowDown') { cambiar(d.id, j, -1, false); e.preventDefault(); }
+        });
+        contM.appendChild(b);
+        botonesM[d.id].push(b);
+      });
+    });
+
+    function cambiar(id, j, delta, ciclico) {
+      if (modoRef) { modoRef = false; }
+      var v = mia[id][j] + delta;
+      if (ciclico) v = v > 3 ? 0 : v;
+      v = Math.max(0, Math.min(3, v));
+      mia[id][j] = v;
+      Curso.almacen.guardar(CLAVE_M, mia);
+      pintarMatriz();
+      if (comparado) comparar();
+    }
+
+    function pintarMatriz() {
+      DISC.forEach(function (d) {
+        botonesM[d.id].forEach(function (b, j) {
+          var v = modoRef ? d.ref[j] : mia[d.id][j];
+          b.className = 'celda-btn h' + v;
+          b.querySelector('.v').textContent = v;
+          var marca = '';
+          if (!modoRef && comparado) {
+            var dif = Math.abs(v - d.ref[j]);
+            var cl = dif === 0 ? 'coincide' : (dif === 1 ? 'cerca' : 'lejos');
+            b.classList.add(cl);
+            marca = dif === 0 ? '✔' : (dif === 1 ? '≈ ref ' + d.ref[j] : '✘ ref ' + d.ref[j]);
+          }
+          b.querySelector('.m').textContent = marca;
+          b.setAttribute('aria-label', d.n + ' en ' + FASES[j] + ': nivel ' + v + (modoRef ? ' (referencia)' : '. Pulsa para subir; flechas arriba y abajo para ajustar') + (marca ? '. ' + marca.replace('✔', 'coincide con la referencia').replace('≈', 'a un nivel de la').replace('✘', 'lejos de la') : ''));
+        });
+      });
+      modoTxt.textContent = modoRef ? 'Mostrando la referencia orientativa del curso. Pulsa «Ver mi matriz» o cualquier celda para volver a tu versión.' : 'Mostrando tu matriz.';
+    }
+
+    function comparar() {
+      comparado = true;
+      var pts = 0, max = 0, lejos = [], filas = [];
+      DISC.forEach(function (d) {
+        var filaLejos = false, filaDif = 0;
+        d.ref.forEach(function (r, j) {
+          var dif = Math.abs(mia[d.id][j] - r);
+          max += 2; pts += dif === 0 ? 2 : (dif === 1 ? 1 : 0);
+          filaDif += dif;
+          if (dif >= 2) filaLejos = true;
+        });
+        if (filaLejos) lejos.push(d);
+        filas.push({ d: d, dif: filaDif });
+      });
+      var vacia = DISC.every(function (d) { return mia[d.id].every(function (v) { return v === 0; }); });
+      var pct = Math.round(pts / max * 100);
+      var res = document.querySelector('[data-mfd-resultado]');
+      var clase = pct >= 75 ? 'ok' : (pct >= 50 ? 'aviso' : 'error');
+      var forma = '';
+      // ¿Tiene forma de "joroba"? Requirements decrece y Deployment crece
+      var rq = mia.req, dp = mia.dep;
+      var reqBaja = rq[0] >= rq[3], depSube = dp[3] >= dp[0];
+      forma = (reqBaja && depSube) ? 'Tu matriz tiene la forma esperada: Requirements pesa más al principio y Deployment al final.' : 'Revisa la forma general: Requirements debería pesar más al principio que al final y Deployment al revés.';
+      res.innerHTML = vacia ? '<div class="estado aviso"><span class="icono">✏️</span><div><strong>La matriz está en 0.</strong>Asigna un nivel a cada celda antes de comparar.</div></div>' :
+        '<div class="estado ' + clase + '"><span class="icono">' + (clase === 'ok' ? '✅' : '📊') + '</span><div><strong>Cercanía con la referencia: ' + pct + ' %</strong>' + esc(forma) + '</div></div>';
+      var ul = document.querySelector('[data-mfd-explica]');
+      ul.innerHTML = '';
+      if (vacia) { pintarMatriz(); return; }
+      if (!lejos.length) ul.appendChild(el('li', { html: '👏 Ninguna celda queda a 2 niveles o más de la referencia. Discute con tu equipo las que quedaron a 1 nivel: ahí suele haber buenas razones propias del proyecto.' }));
+      lejos.forEach(function (d) { ul.appendChild(el('li', { html: '❗ ' + esc(d.pq) })); });
+      ul.appendChild(el('li', { class: 'pequeno', html: 'Recuerda: la referencia es orientativa. Una diferencia justificada por tu proyecto (como la deuda de arquitectura del Equipo Puente) es válida si la explicas en tu plan.' }));
+      pintarMatriz();
+    }
+
+    document.querySelector('[data-mfd-accion="comparar"]').addEventListener('click', function () { modoRef = false; comparar(); });
+    document.querySelector('[data-mfd-accion="referencia"]').addEventListener('click', function () { modoRef = true; pintarMatriz(); });
+    document.querySelector('[data-mfd-accion="mia"]').addEventListener('click', function () { modoRef = false; pintarMatriz(); });
+    var limpiarM = document.querySelector('[data-mfd-accion="limpiar"]');
+    var tLimpiar = null;
+    limpiarM.addEventListener('click', function () {
+      if (!limpiarM.classList.contains('confirmar')) {
+        limpiarM.classList.add('confirmar');
+        limpiarM.textContent = '¿Seguro? Pulsa otra vez';
+        modoTxt.textContent = 'Pulsa otra vez en los próximos 4 segundos para poner toda la matriz en 0.';
+        tLimpiar = setTimeout(function () { limpiarM.classList.remove('confirmar'); limpiarM.textContent = 'Poner todo en 0'; pintarMatriz(); }, 4000);
+        return;
+      }
+      clearTimeout(tLimpiar);
+      limpiarM.classList.remove('confirmar'); limpiarM.textContent = 'Poner todo en 0';
+      DISC.forEach(function (d) { mia[d.id] = [0, 0, 0, 0]; });
+      Curso.almacen.guardar(CLAVE_M, mia);
+      comparado = false; modoRef = false;
+      document.querySelector('[data-mfd-resultado]').innerHTML = '<p class="pequeno">Matriz en 0. Llénala y vuelve a comparar.</p>';
+      document.querySelector('[data-mfd-explica]').innerHTML = '';
+      pintarMatriz();
+    });
+    pintarMatriz();
+
+    // =====================================================================
+    // Datos del tablero (también alimentan el gráfico de T1)
+    // =====================================================================
+    var WI = [
+      { id: 'WI-14', t: 'Documento de arquitectura (Architecture Notebook)', d: 'Architecture', resp: 'Carla', e: 8, sem: 'S14', dep: [] },
+      { id: 'WI-15', t: 'Plan de pruebas y casos de prueba', d: 'Test', resp: 'Elena', e: 8, sem: 'S14', dep: [] },
+      { id: 'WI-16', t: 'Ejecución de casos de prueba y registro de defectos', d: 'Test', resp: 'Elena y Diego', e: 10, sem: 'S15', dep: ['WI-15'] },
+      { id: 'WI-17', t: 'Corrección de defectos encontrados', d: 'Development', resp: 'Carla y Diego', e: 6, sem: 'S15', dep: ['WI-16'] },
+      { id: 'WI-18', t: 'Manual de usuario', d: 'Deployment', resp: 'Elena', e: 6, sem: 'S15', dep: [] },
+      { id: 'WI-19', t: 'Capacitación de vendedores (15 min c/u)', d: 'Deployment', resp: 'Ana', e: 3, sem: 'S15', dep: ['WI-18'] },
+      { id: 'WI-20', t: 'Instalación en el minimarket', d: 'Deployment', resp: 'Carla', e: 4, sem: 'S15', dep: [] },
+      { id: 'WI-21', t: 'Informe final APA 7 y acta de aceptación', d: 'Project Management', resp: 'Bruno y Elena', e: 12, sem: 'S16', dep: [] },
+      { id: 'WI-22', t: 'Distribución de horas por persona (OB-07)', d: 'Project Management', resp: 'Bruno', e: 1, sem: 'S16', dep: [] }
+    ];
+    var EXTRA = { id: 'SC-003', t: 'Comprobante imprimible (cambio aceptado en T1)', d: 'Development', resp: 'Carla y Diego', e: 12, sem: 'S15', dep: [], extra: true };
+
+    // ---------- Gráfico de horas de T1 por disciplina ----------
+    (function () {
+      var g = document.querySelector('[data-grafico-t1]');
+      var orden = ['Test', 'Deployment', 'Project Management', 'Architecture', 'Development', 'Requirements', 'Environment'];
+      var horas = {};
+      orden.forEach(function (o) { horas[o] = 0; });
+      WI.forEach(function (w) { horas[w.d] += w.e; });
+      var x0 = 140, ancho = 240, maxH = 20;
+      [0, 5, 10, 15, 20].forEach(function (v) {
+        var x = x0 + v / maxH * ancho;
+        g.appendChild(s('line', { class: 'rejilla', x1: x, y1: 8, x2: x, y2: 200 }));
+        g.appendChild(s('text', { class: 'tenue', x: x, y: 218, 'text-anchor': 'middle' }, v + ' h'));
+      });
+      orden.forEach(function (o, i) {
+        var y = 12 + i * 27;
+        g.appendChild(s('text', { x: x0 - 8, y: y + 14, 'text-anchor': 'end' }, o));
+        if (horas[o] > 0) g.appendChild(s('rect', { class: 'barra', x: x0, y: y, width: horas[o] / maxH * ancho, height: 18, rx: 3 }));
+        g.appendChild(s('text', { x: x0 + horas[o] / maxH * ancho + 6, y: y + 14, class: horas[o] ? '' : 'tenue' }, horas[o] + ' h'));
+      });
+    })();
+
+    // =====================================================================
+    // 3. Simulador B: tablero T1
+    // =====================================================================
+    var COLS = [
+      { id: 'todo', t: 'Por hacer' },
+      { id: 'curso', t: 'En curso', wip: 3 },
+      { id: 'rev', t: 'En revisión' },
+      { id: 'hecho', t: 'Terminado' }
+    ];
+    var CLAVE_T = 's13-tablero';
+    function estadoInicial() {
+      return {
+        items: WI.map(function (w) { return { id: w.id, col: 'todo', usadas: 0, rest: w.e }; }),
+        r07: false, r08: 'no', defectos: 2, semana: 0
+      };
+    }
+    var st = Curso.almacen.leer(CLAVE_T, null);
+    if (!st || !Array.isArray(st.items) || st.items.length < WI.length) st = estadoInicial();
+    function def(id) { return id === EXTRA.id ? EXTRA : WI.filter(function (w) { return w.id === id; })[0]; }
+    function item(id) { return st.items.filter(function (x) { return x.id === id; })[0]; }
+    function hecho(id) { var x = item(id); return !!x && x.col === 'hecho'; }
+    function guardarT() { Curso.almacen.guardar(CLAVE_T, st); }
+    function capacidad() { return 60 - (st.r07 ? 10 : 0); }
+
+    var tablero = document.querySelector('[data-t1-tablero]');
+    var avisoT = document.querySelector('[data-t1-aviso]');
+    var inDef = document.querySelector('[data-t1-defectos]');
+    var chkR07 = document.querySelector('[data-t1-r07]');
+    inDef.value = st.defectos;
+    chkR07.checked = !!st.r07;
+
+    function depsPendientes(x) {
+      var d = def(x.id);
+      return d.dep.filter(function (id) { var o = item(id); return !o || (o.col !== 'rev' && o.col !== 'hecho'); });
+    }
+
+    function mover(id, dir) {
+      var x = item(id);
+      var idx = COLS.map(function (c) { return c.id; }).indexOf(x.col) + dir;
+      if (idx < 0 || idx >= COLS.length) return;
+      var destino = COLS[idx].id;
+      var msg = '';
+      if (destino === 'curso' && dir > 0) {
+        var pend = depsPendientes(x);
+        if (pend.length) msg = '⚠️ ' + id + ' depende de ' + pend.join(', ') + ', que aún no está en revisión ni terminado. Puedes moverlo, pero anota la dependencia.';
+      }
+      if (destino === 'rev' && x.rest > 0) msg = '⚠️ ' + id + ' pasa a revisión con ' + fmt(x.rest) + ' h restantes: si está listo, pon sus horas restantes en 0.';
+      if (destino === 'hecho') {
+        if (x.rest > 0) { x.usadas += x.rest; msg = 'ℹ️ ' + id + ' terminado: se registran como usadas las ' + fmt(x.rest) + ' h que le quedaban.'; }
+        x.rest = 0;
+      }
+      if (dir < 0 && x.col === 'hecho') { x.rest = 0; msg = 'ℹ️ ' + id + ' vuelve a revisión: algo no cumplía la Definición de Terminado. Ajusta sus horas restantes si hace falta.'; }
+      x.col = destino;
+      avisoT.textContent = msg || (id + ' movido a «' + COLS[idx].t + '».');
+      guardarT(); pintarT();
+    }
+
+    function trabajar(id, h) {
+      var x = item(id);
+      if (x.col === 'hecho') return;
+      var usar = Math.min(h, x.rest);
+      if (usar <= 0) { avisoT.textContent = id + ' no tiene horas restantes: muévelo a revisión o reestima si falta trabajo.'; return; }
+      x.usadas += usar; x.rest = Math.round((x.rest - usar) * 10) / 10;
+      if (x.col === 'todo') x.col = 'curso';
+      avisoT.textContent = '+' + fmt(usar) + ' h en ' + id + '. Restan ' + fmt(x.rest) + ' h.';
+      guardarT(); pintarT();
+    }
+
+    function pintarT() {
+      tablero.innerHTML = '';
+      COLS.forEach(function (c, ci) {
+        var enCol = st.items.filter(function (x) { return x.col === c.id; });
+        var col = el('div', { class: 'columna' + (c.wip && enCol.length > c.wip ? ' excedida' : ''), role: 'region', 'aria-label': c.t + ': ' + enCol.length + ' elementos' });
+        col.appendChild(el('h3', { html: esc(c.t) + ' <span class="chip' + (c.wip && enCol.length > c.wip ? ' error' : '') + '">' + enCol.length + (c.wip ? ' / ' + c.wip : '') + '</span>' }));
+        enCol.forEach(function (x) {
+          var d = def(x.id);
+          var card = el('div', { class: 'tarjetita' + (d.extra ? ' extra' : '') });
+          card.appendChild(el('span', { class: 'wi-id', texto: x.id + ' · ' + d.d }));
+          card.appendChild(el('span', { class: 'wi-t', texto: d.t }));
+          card.appendChild(el('span', { class: 'wi-meta', texto: d.resp + ' · plan: ' + d.e + ' h (' + d.sem + ')' }));
+          var horas = el('div', { class: 'horas' });
+          var idIn = 'rest-' + x.id;
+          horas.appendChild(el('label', { for: idIn, texto: 'Restan' }));
+          var inp = el('input', { type: 'number', id: idIn, min: '0', max: '60', step: '0.5', value: String(x.rest) });
+          if (x.col === 'hecho') inp.disabled = true;
+          inp.addEventListener('change', function () {
+            var v = parseFloat(String(inp.value).replace(',', '.'));
+            if (isNaN(v) || v < 0) v = 0;
+            v = Math.min(60, v);
+            var antes = x.rest; x.rest = v;
+            avisoT.textContent = x.id + ' reestimado: ' + fmt(antes) + ' → ' + fmt(v) + ' h restantes.' + (x.usadas + v > d.e ? ' Ya supera su estimación del plan (' + d.e + ' h).' : '');
+            guardarT(); pintarT();
+          });
+          horas.appendChild(inp);
+          horas.appendChild(el('span', { texto: 'h · usadas ' + fmt(x.usadas) + ' h' }));
+          card.appendChild(horas);
+          var acc = el('div', { class: 'acciones-mini' });
+          var bIzq = el('button', { type: 'button', 'aria-label': 'Mover ' + x.id + ' a la columna anterior', texto: '←' });
+          var bTr = el('button', { type: 'button', 'aria-label': 'Registrar 2 horas trabajadas en ' + x.id, texto: '+2 h' });
+          var bDer = el('button', { type: 'button', 'aria-label': 'Mover ' + x.id + ' a la columna siguiente', texto: '→' });
+          bIzq.disabled = ci === 0; bDer.disabled = ci === COLS.length - 1; bTr.disabled = x.col === 'hecho' || x.col === 'rev';
+          bIzq.addEventListener('click', function () { mover(x.id, -1); });
+          bDer.addEventListener('click', function () { mover(x.id, 1); });
+          bTr.addEventListener('click', function () { trabajar(x.id, 2); });
+          acc.appendChild(bIzq); acc.appendChild(bTr); acc.appendChild(bDer);
+          card.appendChild(acc);
+          col.appendChild(card);
+        });
+        tablero.appendChild(col);
+      });
+      pintarIndicadores();
+      pintarCriterios();
+      pintarR08();
+      pintarSemana();
+    }
+
+    function totales() {
+      var usadas = 0, rest = 0, plan = 0;
+      st.items.forEach(function (x) { usadas += x.usadas; rest += x.rest; plan += def(x.id).e; });
+      return { usadas: usadas, rest: rest, plan: plan, pron: usadas + rest };
+    }
+
+    function pintarIndicadores() {
+      var t = totales(), cap = capacidad();
+      var holg = cap - t.pron;
+      var disp = cap - t.usadas;
+      var hechos = st.items.filter(function (x) { return x.col === 'hecho'; }).length;
+      var cont = document.querySelector('[data-t1-indicadores]');
+      function ind(n, txt, clase) { return '<div class="indicador ' + (clase || '') + '"><span class="n">' + n + '</span><span class="t">' + txt + '</span></div>'; }
+      cont.innerHTML =
+        ind(fmt(cap) + ' h', 'Capacidad de T1' + (st.r07 ? ' (R-07 activo: −10 h)' : ' (3 × 5 × 4)'), st.r07 ? 'aviso' : '') +
+        ind(fmt(t.plan) + ' h', 'Estimación del plan' + (t.plan !== 58 ? ' (58 h + cambio)' : '')) +
+        ind(fmt(t.pron) + ' h', 'Pronóstico (usadas + restantes)', t.pron > cap ? 'error' : '') +
+        ind((holg >= 0 ? '' : '−') + fmt(Math.abs(holg)) + ' h', 'Holgura', holg < 0 ? 'error' : (holg <= 2 ? 'aviso' : 'ok')) +
+        ind(fmt(t.rest) + ' h', 'Horas restantes') +
+        ind(hechos + ' de ' + st.items.length, 'Elementos terminados', hechos === st.items.length ? 'ok' : '');
+      var med = document.querySelector('[data-t1-medidor]');
+      var pct = Math.min(100, cap ? t.pron / cap * 100 : 100);
+      med.querySelector('span').style.width = pct + '%';
+      med.classList.toggle('excede', t.pron > cap);
+      med.setAttribute('aria-label', 'Pronóstico ' + fmt(t.pron) + ' horas de ' + fmt(cap) + ' de capacidad');
+      document.querySelector('[data-t1-medidor-texto]').textContent = t.pron > cap ?
+        'El pronóstico supera la capacidad en ' + fmt(t.pron - cap) + ' h: el plan no cabe. Hay que decidir qué se reduce, se mueve o se difiere, y anotarlo en el plan de iteración.' :
+        'Pronóstico ' + fmt(t.pron) + ' h de ' + fmt(cap) + ' h de capacidad. Horas aún disponibles para trabajar: ' + fmt(disp) + ' h.';
+    }
+
+    function pintarCriterios() {
+      var tb = document.querySelector('[data-t1-criterios]');
+      var w16 = item('WI-16');
+      var pruebasIniciadas = w16 && (w16.usadas > 0 || w16.col !== 'todo');
+      var abiertos = hecho('WI-17') ? 0 : (pruebasIniciadas ? st.defectos : null);
+      var t = totales(), cap = capacidad();
+      var C = [
+        { c: 'Objetivo 1 · Arquitectura documentada', m: 'WI-14 terminado', a: hecho('WI-14') ? 'Documento terminado' : 'WI-14 en «' + colNombre('WI-14') + '»', ok: hecho('WI-14') },
+        { c: 'Casos de prueba ejecutados', m: '100 % de los <em>Must</em> con al menos un caso', a: hecho('WI-15') && hecho('WI-16') ? 'Casos escritos y ejecutados' : (hecho('WI-15') ? 'Casos escritos; ejecución pendiente (WI-16)' : 'Casos sin terminar (WI-15)'), ok: hecho('WI-15') && hecho('WI-16') },
+        { c: 'Defectos críticos abiertos', m: '0', a: abiertos === null ? 'Aún no se ejecutan las pruebas' : abiertos + ' abiertos' + (hecho('WI-17') ? ' (WI-17 terminado)' : ''), ok: abiertos === 0 && hecho('WI-16') },
+        { c: 'Vendedores capacitados', m: '3 de 3', a: (hecho('WI-19') ? 3 : 0) + ' de 3', ok: hecho('WI-19') },
+        { c: 'Acta de aceptación', m: 'Firmada antes del 28/06', a: hecho('WI-21') ? 'Firmada' : 'Pendiente (WI-21)', ok: hecho('WI-21') },
+        { c: 'Esfuerzo dentro de la capacidad', m: 'Pronóstico ≤ capacidad', a: fmt(t.pron) + ' h de ' + fmt(cap) + ' h', ok: t.pron <= cap }
+      ];
+      tb.innerHTML = '';
+      C.forEach(function (x) {
+        tb.appendChild(el('tr', {}, [
+          el('td', { html: x.c }), el('td', { html: x.m }), el('td', { texto: x.a }),
+          el('td', { html: x.ok ? '<span class="chip ok">✅ Cumple</span>' : '<span class="chip error">❌ No cumple</span>' })
+        ]));
+      });
+      var todos = C.every(function (x) { return x.ok; });
+      var falta = C.filter(function (x) { return !x.ok; }).length;
+      var hito = document.querySelector('[data-t1-hito]');
+      var extra = st.r08 === 'aceptada' ? ' Ojo: se aceptó la SC-003 en la Transición, contra la respuesta <em>Evitar</em> de R-08; la LB-01.2 cambió y hay que registrarlo.' : '';
+      hito.innerHTML = todos ?
+        '<div class="estado ok"><span class="icono">🏁</span><div><strong>Hito Product Release: alcanzado.</strong>Todos los criterios del plan de iteración se cumplen. La evaluación de T1 lo registraría con evidencia de cada criterio.' + extra + '</div></div>' :
+        '<div class="estado ' + (st.semana >= 4 ? 'error' : 'aviso') + '"><span class="icono">' + (st.semana >= 4 ? '⛔' : '⏳') + '</span><div><strong>Hito Product Release: ' + (st.semana >= 4 ? 'no alcanzado al cierre' : 'todavía no') + '.</strong>Faltan ' + falta + ' criterio(s). ' + (st.semana >= 4 ? 'La evaluación de T1 debería explicar por qué y qué se hace (por ejemplo, una iteración T2 o un ajuste del alcance acordado con Rosa).' : 'Sigue moviendo el trabajo o avanza una semana.') + extra + '</div></div>';
+    }
+    function colNombre(id) { var x = item(id); return COLS.filter(function (c) { return c.id === x.col; })[0].t; }
+
+    function pintarSemana() {
+      var marcas = document.querySelectorAll('[data-t1-semanas] span');
+      Array.prototype.forEach.call(marcas, function (m, i) { m.classList.toggle('hecha', i < st.semana); });
+      var txt = st.semana === 0 ? '0 de 3 (inicio, 07/06)' : (st.semana <= 3 ? st.semana + ' de 3' : 'cierre (28/06)');
+      document.querySelector('[data-t1-semana-texto]').textContent = txt;
+      var b = document.querySelector('[data-t1-accion="semana"]');
+      b.disabled = st.semana >= 4;
+      b.textContent = st.semana === 3 ? '▶ Cierre: últimas revisiones' : (st.semana >= 4 ? 'Iteración cerrada' : '▶ Avanzar una semana');
+    }
+
+    function avanzarSemana() {
+      if (st.semana >= 4) return;
+      var log = [];
+      // 1. Lo que estaba en revisión pasa a terminado
+      st.items.forEach(function (x) { if (x.col === 'rev') { x.col = 'hecho'; x.rest = 0; log.push(x.id + ' terminado'); } });
+      if (st.semana < 3) {
+        var presupuesto = capacidad() / 3;
+        var progreso = true;
+        while (presupuesto > 0.01 && progreso) {
+          progreso = false;
+          for (var i = 0; i < st.items.length && presupuesto > 0.01; i++) {
+            var x = st.items[i];
+            if (x.col !== 'todo' && x.col !== 'curso') continue;
+            if (depsPendientes(x).length) continue;
+            if (x.col === 'todo') {
+              var enCurso = st.items.filter(function (y) { return y.col === 'curso'; }).length;
+              if (enCurso >= 3) continue;
+              x.col = 'curso';
+            }
+            if (x.rest <= 0) { x.col = 'rev'; progreso = true; continue; }
+            var h = Math.min(x.rest, presupuesto);
+            x.usadas = Math.round((x.usadas + h) * 10) / 10;
+            x.rest = Math.round((x.rest - h) * 10) / 10;
+            presupuesto -= h;
+            progreso = true;
+            if (x.rest <= 0) { x.rest = 0; x.col = 'rev'; }
+          }
+        }
+        log.push('se usaron ' + fmt(capacidad() / 3 - Math.max(0, presupuesto)) + ' h de ' + fmt(capacidad() / 3) + ' h semanales');
+      }
+      st.semana += 1;
+      avisoT.textContent = (st.semana <= 3 ? 'Semana ' + st.semana + ': ' : 'Cierre del 28/06: ') + (log.length ? log.join(' · ') : 'sin cambios') + '.';
+      guardarT(); pintarT();
+    }
+    document.querySelector('[data-t1-accion="semana"]').addEventListener('click', avanzarSemana);
+
+    chkR07.addEventListener('change', function () {
+      st.r07 = chkR07.checked;
+      avisoT.textContent = st.r07 ? 'R-07 activado: la capacidad baja a 50 h (≈ 16,7 h por semana). Con 58 h de plan, la holgura se vuelve negativa.' : 'R-07 desactivado: la capacidad vuelve a 60 h.';
+      guardarT(); pintarT();
+    });
+    inDef.addEventListener('change', function () {
+      var v = parseInt(inDef.value, 10);
+      if (isNaN(v) || v < 0) v = 0;
+      st.defectos = Math.min(20, v); inDef.value = st.defectos;
+      guardarT(); pintarT();
+    });
+
+    var cajaR08 = document.querySelector('[data-t1-r08]');
+    function pintarR08() {
+      var b = document.querySelector('[data-t1-accion="r08"]');
+      b.disabled = st.r08 !== 'no';
+      if (st.r08 === 'no') { cajaR08.innerHTML = ''; return; }
+      if (st.r08 === 'pendiente') {
+        cajaR08.innerHTML = '';
+        cajaR08.appendChild(el('div', { class: 'estado aviso', html: '<span class="icono">📨</span><div><strong>Rosa: «¿Y si metemos el comprobante ahora?»</strong>Supuesto del simulador: 5 puntos ≈ 12 h con las pruebas de la impresora (el caso no lo estimó en horas).</div>' }));
+        var fila = el('div', { class: 'fila-botones' });
+        var bA = el('button', { type: 'button', class: 'boton chico', texto: 'Aceptar en T1 (+12 h)' });
+        var bD = el('button', { type: 'button', class: 'boton chico primario', texto: 'Diferir (respuesta de R-08)' });
+        bA.addEventListener('click', function () {
+          st.r08 = 'aceptada';
+          if (!item(EXTRA.id)) {
+            var pos = st.items.map(function (x) { return x.id; }).indexOf('WI-17') + 1;
+            st.items.splice(pos, 0, { id: EXTRA.id, col: 'todo', usadas: 0, rest: EXTRA.e });
+          }
+          avisoT.textContent = 'Se agregó SC-003 con 12 h al tablero.';
+          guardarT(); pintarT();
+        });
+        bD.addEventListener('click', function () { st.r08 = 'diferida'; avisoT.textContent = 'SC-003 diferida: el tablero no cambia.'; guardarT(); pintarT(); });
+        fila.appendChild(bA); fila.appendChild(bD);
+        cajaR08.appendChild(fila);
+        return;
+      }
+      cajaR08.innerHTML = st.r08 === 'aceptada' ?
+        '<div class="estado error"><span class="icono">⛔</span><div><strong>Cambio aceptado en la Transición.</strong>R-08 tenía respuesta <em>Evitar</em>: aceptar el cambio es justo lo que el riesgo quería impedir. Mira la holgura y la evaluación: el comprobante compite por las mismas horas que las pruebas y la capacitación.</div></div>' :
+        '<div class="estado ok"><span class="icono">✅</span><div><strong>Diferida, como decidió el comité el 07/06.</strong>La necesidad de Rosa queda registrada para una versión posterior y el plan de T1 no cambia.</div></div>';
+    }
+    document.querySelector('[data-t1-accion="r08"]').addEventListener('click', function () {
+      st.r08 = 'pendiente'; guardarT(); pintarT();
+    });
+
+    var bReset = document.querySelector('[data-t1-accion="reiniciar"]');
+    var tReset = null;
+    bReset.addEventListener('click', function () {
+      if (!bReset.classList.contains('confirmar')) {
+        bReset.classList.add('confirmar');
+        bReset.textContent = '¿Seguro? Pulsa otra vez';
+        avisoT.textContent = 'Pulsa «Reiniciar» otra vez en los próximos 4 segundos para volver al plan del 07/06.';
+        tReset = setTimeout(function () { bReset.classList.remove('confirmar'); bReset.textContent = 'Reiniciar el tablero'; }, 4000);
+        return;
+      }
+      clearTimeout(tReset);
+      bReset.classList.remove('confirmar'); bReset.textContent = 'Reiniciar el tablero';
+      st = estadoInicial();
+      inDef.value = st.defectos; chkR07.checked = false;
+      avisoT.textContent = 'Tablero reiniciado: los nueve elementos en «Por hacer», como en el plan del 07/06.';
+      guardarT(); pintarT();
+    });
+
+    pintarT();
+
+    // =====================================================================
+    // 4. Simulador C: el comité decide la SC-003
+    // =====================================================================
+    var FASE_TXT = { I: 'Inicio', E: 'Elaboración', C: 'Construcción (C1)', T: 'fin de C2, con la Transición por delante' };
+    // Evaluación: [nivel, texto]
+    var EVAL = {
+      T: {
+        aprobar: ['error', 'Pone en riesgo el <em>Product Release</em> del 28/06: la holgura de T1 es de 2 h y el cambio trae un RF, un RNF y pruebas con una impresora que ni siquiera está definida. Es exactamente lo que R-08 quiere evitar.'],
+        ajuste: ['aviso', 'Reducir el alcance ayuda, pero sigue siendo funcionalidad nueva en la fase de estabilizar: hay que cambiar la línea base, escribir casos de prueba nuevos y capacitar con otra pantalla. Solo tendría sentido si Rosa acepta sacar otra cosa del plan.'],
+        diferir: ['ok', 'Coincide con la decisión real del comité (07/06/2027, por unanimidad): «En la fase de Transición el objetivo es estabilizar y entregar, no agregar funcionalidad». La necesidad queda registrada para una versión posterior y la LB-01.2 no cambia.'],
+        rechazar: ['aviso', 'Protege el hito, pero cierra una necesidad legítima de la patrocinadora. Diferir logra lo mismo para el cronograma y deja el pedido registrado para una nueva versión.']
+      },
+      C: {
+        aprobar: ['aviso', 'Hay tiempo, pero el Product Backlog de C1 y C2 ya estaba pronosticado con la velocidad del equipo: aprobar sin más empuja otras historias. Hace falta un análisis de impacto y que Ana lo ordene en el Product Backlog.'],
+        ajuste: ['ok', 'Razonable en la Construcción: se aprueba una versión acotada (como hizo el comité con la SC-001, que aprobó con ajuste de prioridades), se actualiza la línea base y Ana la ordena en el Product Backlog.'],
+        diferir: ['aviso', 'Válido si el Product Backlog ya no tiene espacio, pero en la Construcción todavía hay margen para negociar alcance: conviene explicar a Rosa qué se tendría que sacar para incluirlo.'],
+        rechazar: ['error', 'Sin una razón fuerte (costo, riesgo, alineación con el objetivo), rechazar en la Construcción deja de lado a la patrocinadora cuando aún hay margen para negociar.']
+      },
+      E: {
+        aprobar: ['ok', 'En la Elaboración el cambio es barato: se agrega a la línea base y al Product Backlog antes de la Construcción, como la SC-002 (06/05), que se aprobó y fue al Product Backlog sin entrar al Sprint 1. Además, conviene revisar si la impresora afecta la arquitectura.'],
+        ajuste: ['ok', 'También razonable: empezar con imprimir desde el navegador y dejar la impresora térmica para después reduce el riesgo técnico mientras se estabiliza la arquitectura.'],
+        diferir: ['aviso', 'Posible, pero en la Elaboración todavía es el momento más barato para incorporarlo. Diferir aquí solo se justifica si no aporta al objetivo del producto.'],
+        rechazar: ['error', 'Rechazar un pedido razonable de la patrocinadora cuando el costo de incorporarlo es bajo debilita la colaboración (principio de OpenUP: colaborar para alinear intereses).']
+      },
+      I: {
+        aprobar: ['ok', 'En el Inicio es el momento natural: el alcance se está acordando. Se agrega a la matriz antes de su línea base, como la SC-001 (31/03), aprobada durante el Inicio.'],
+        ajuste: ['ok', 'También válido: se negocia con Rosa una prioridad (por ejemplo, <em>Should</em> o <em>Could</em>) y una versión mínima.'],
+        diferir: ['aviso', 'Innecesario: en el Inicio cuesta muy poco evaluarlo e incluirlo con la prioridad que corresponda.'],
+        rechazar: ['error', 'Sin análisis no hay motivo: en el Inicio se está acordando justamente qué construir.']
+      }
+    };
+    var ESTADO_CSV = { aprobar: 'Aprobada', ajuste: 'Aprobada con ajuste', diferir: 'Diferida', rechazar: 'Rechazada' };
+    var CLAVE_C = 's13-comite';
+    var guardadoC = Curso.almacen.leer(CLAVE_C, null);
+    if (guardadoC && guardadoC.fase) {
+      var rf = document.querySelector('input[name="sc-fase"][value="' + guardadoC.fase + '"]'); if (rf) rf.checked = true;
+      var rd = guardadoC.dec ? document.querySelector('input[name="sc-dec"][value="' + guardadoC.dec + '"]') : null; if (rd) rd.checked = true;
+      (guardadoC.factores || []).forEach(function (f) { var c = document.querySelector('[data-sc-factores] input[value="' + f + '"]'); if (c) c.checked = true; });
+    }
+
+    function decidir(silencioso) {
+      var fase = (document.querySelector('input[name="sc-fase"]:checked') || {}).value || 'T';
+      var decEl = document.querySelector('input[name="sc-dec"]:checked');
+      var factores = Array.prototype.map.call(document.querySelectorAll('[data-sc-factores] input:checked'), function (c) { return c.value; });
+      var res = document.querySelector('[data-sc-resultado]');
+      var csv = document.querySelector('[data-sc-csv]');
+      if (!decEl) {
+        if (!silencioso) res.innerHTML = '<div class="estado aviso"><span class="icono">✋</span><div><strong>Falta la decisión.</strong>Elige una de las cuatro opciones.</div></div>';
+        return;
+      }
+      var dec = decEl.value;
+      Curso.almacen.guardar(CLAVE_C, { fase: fase, dec: dec, factores: factores });
+      var ev = EVAL[fase][dec];
+      var icono = ev[0] === 'ok' ? '✅' : (ev[0] === 'aviso' ? '⚠️' : '❌');
+      var faltan = [];
+      if (factores.indexOf('fase') < 0) faltan.push('la <b>fase y el próximo hito</b> (lo que más pesa en esta decisión)');
+      if (factores.indexOf('impacto') < 0) faltan.push('el <b>análisis de impacto</b> (sin él no hay decisión informada)');
+      if (fase === 'T' && factores.indexOf('holgura') < 0) faltan.push('la <b>holgura de T1</b> (2 h)');
+      if (fase === 'T' && factores.indexOf('riesgos') < 0) faltan.push('el <b>registro de riesgos</b> (R-07 y la respuesta a cambios)');
+      var html = '<div class="estado ' + ev[0] + '"><span class="icono">' + icono + '</span><div><strong>' + ESTADO_CSV[dec] + ' en ' + FASE_TXT[fase] + '.</strong>' + ev[1] + '</div></div>';
+      if (factores.indexOf('rosa') >= 0 && factores.length === 1) html += '<div class="estado aviso"><span class="icono">👤</span><div><strong>¿Solo miraste quién lo pide?</strong>Que lo pida la patrocinadora no basta para aprobarlo ni para rechazarlo: el comité decide con el impacto y la fase.</div></div>';
+      if (faltan.length) html += '<p class="pequeno">El comité también debería revisar: ' + faltan.join('; ') + '.</p>';
+      var art = [];
+      art.push('<code>solicitudes/SC-003.md</code>: estado y decisión con fecha');
+      art.push('<code>registro-cambios.csv</code>: fila con la decisión');
+      if (dec === 'aprobar' || dec === 'ajuste') { art.push('matriz de requerimientos: nueva versión y nueva línea base'); art.push('historias de usuario y Product Backlog (o lista de elementos de trabajo)'); if (fase === 'T') art.push('plan de iteración T1: replanificar con la holgura disponible'); }
+      if (fase === 'T') art.push('<code>riesgos.csv</code>: ' + (dec === 'diferir' ? 'R-08 con respuesta <em>Evitar</em> (como en el caso)' : 'revisar R-08 y R-07'));
+      html += '<p style="margin:.6rem 0 .2rem"><strong>Artefactos que se actualizan:</strong></p><ul class="hechos">' + art.map(function (a) { return '<li>' + a + '</li>'; }).join('') + '</ul>';
+      if (fase !== 'T') html += '<p class="ayuda">Escenario hipotético: en el caso real la SC-003 llegó el 03/06, al final de C2.</p>';
+      res.innerHTML = html;
+      var textos = {
+        aprobar: 'Aprobada: RF y RNF nuevos; se implementa en la iteración en curso',
+        ajuste: 'Aprobada con ajuste: imprimir desde el navegador; impresora térmica fuera de alcance',
+        diferir: 'Diferida: la Transición no admite nueva funcionalidad',
+        rechazar: 'Rechazada'
+      };
+      if (fase !== 'T' && dec === 'diferir') textos.diferir = 'Diferida a una versión posterior';
+      var estadoFinal = dec === 'diferir' ? 'Diferida' : (dec === 'rechazar' ? 'Cerrada' : 'Aprobada');
+      csv.textContent = 'SC-003,2027-06-03,Rosa (patrocinadora),Comprobante imprimible,LB-01.2,5,' + textos[dec] + ',2027-06-07,' + estadoFinal + ',' + (dec === 'aprobar' || dec === 'ajuste' ? 'matriz-requerimientos; historias-usuario; plan-iteracion' : '—') + (fase !== 'T' ? '\n(fila ilustrativa: en un escenario hipotético cambiarían también las fechas y la línea base)' : '');
+    }
+    document.querySelector('[data-sc-accion="decidir"]').addEventListener('click', function () { decidir(false); });
+    if (guardadoC && guardadoC.dec) decidir(true);
+
+    // =====================================================================
+    // 5. Quiz
+    // =====================================================================
+    Curso.quiz(document.querySelector('[data-quiz]'), {
+      semana: SEMANA,
+      preguntas: [
+        { texto: 'El 07/06/2027, Rosa registra 10 ventas de prueba sin ayuda y la evaluación de C2 lo marca ✅. ¿Qué hito de OpenUP demuestra eso?',
+          opciones: ['<em>Lifecycle Objectives</em>', '<em>Lifecycle Architecture</em>', '<em>Initial Operational Capability</em>', '<em>Product Release</em>'],
+          correcta: 2, explicacion: 'Es el hito de la Construcción: el producto puede operar con usuarios reales. Lo que falta, prepararlo para la entrega, es trabajo de la Transición y del hito <em>Product Release</em>.' },
+        { texto: 'En la iteración T1 del caso, ¿qué disciplina suma más horas en la lista de elementos de trabajo?',
+          opciones: ['Development (corrección de defectos)', 'Test (plan, casos y ejecución de pruebas)', 'Requirements', 'Architecture'],
+          correcta: 1, explicacion: 'WI-15 (8 h) y WI-16 (10 h) suman 18 h de Test. Le siguen Deployment y Project Management con 13 h cada una. Requirements no tiene horas: en la Transición no deberían entrar requerimientos nuevos.' },
+        { texto: 'El plan de iteración T1 tiene 60 h de capacidad y 58 h estimadas. Si R-07 se activa y el equipo pierde 10 h, ¿qué pasa?',
+          opciones: ['Nada: la holgura de 2 h lo absorbe', 'El plan queda 8 h por encima de la capacidad y hay que decidir qué se reduce, se mueve o se difiere', 'Se alarga la iteración automáticamente', 'Se aprueba la SC-003 para compensar'],
+          correcta: 1, explicacion: 'Capacidad 50 h frente a 58 h estimadas: faltan 8 h. Una iteración tiene fecha fija; lo que se ajusta es el alcance del trabajo, con una decisión registrada en el plan.' },
+        { texto: '¿Por qué el comité difirió la SC-003 si la SC-001 y la SC-002 se habían aprobado?',
+          opciones: ['Porque Rosa ya no es la patrocinadora', 'Porque el comprobante no es útil para el negocio', 'Por la fase: en la Transición el objetivo es estabilizar y entregar, y el cambio ponía en riesgo el <em>Product Release</em>', 'Porque OpenUP prohíbe las solicitudes de cambio'],
+          correcta: 2, explicacion: 'SC-001 llegó en el Inicio y SC-002 en la Elaboración. SC-003 llegó a 4 días del fin de la Construcción, con una holgura de 2 h en T1. Por eso se creó R-08 con respuesta <em>Evitar</em>.' },
+        { texto: 'La auditoría corrigió la redacción de RF-10 (AC-01) sin abrir una solicitud de cambio. ¿Por qué es correcto?',
+          opciones: ['Porque Carla es la responsable de la configuración y puede cambiar lo que quiera', 'Porque el hallazgo no cambia el alcance: el comité aprobó la corrección y se registró una nueva versión de la línea base (LB-01.3)', 'Porque las auditorías no necesitan aprobación', 'No es correcto: toda corrección exige una solicitud de cambio'],
+          correcta: 1, explicacion: 'HU-10 ya pedía asignar roles y CU-08 ya existía: RF-10 estaba mal redactado, no faltaba funcionalidad. Aun así hubo registro (hallazgo AC-01), aprobación del comité y una nueva línea base.' }
+      ]
+    });
+  })();
+  </script>
+</body>
+</html>
