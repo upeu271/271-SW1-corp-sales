@@ -6,13 +6,13 @@ Esta carpeta crece semana a semana: cada rama `semana-NN` la muestra tal como qu
 > El minimarket, la patrocinadora y el equipo son ficticios. El software es el Sistema de Ventas construido en
 > [Lenguaje de Programación II](https://github.com/upeu271/271-LP2-corp-sales).
 
-## Estado en esta rama: semana 14
+## Estado en esta rama: semana 15
 
 | Carpeta | Artefacto | Desde |
 |---|---|:---:|
 | [`00-equipo/`](00-equipo/) | [Acta de constitución del equipo](00-equipo/acta-equipo.md) | S1 |
 | [`01-swebok/`](01-swebok/) | [Mapa de áreas SWEBOK aplicables](01-swebok/mapa-swebok.md) | S1 |
-| [`02-requerimientos/`](02-requerimientos/) | [Entrevista 01](02-requerimientos/entrevista-01.md) · [Problema de negocio](02-requerimientos/problema.md) · [Matriz de requerimientos v1.3](02-requerimientos/matriz-requerimientos.md) ([CSV](02-requerimientos/matriz-requerimientos.csv)) | S2 |
+| [`02-requerimientos/`](02-requerimientos/) | [Entrevista 01](02-requerimientos/entrevista-01.md) · [Problema de negocio](02-requerimientos/problema.md) · [Matriz de requerimientos v1.4](02-requerimientos/matriz-requerimientos.md) ([CSV](02-requerimientos/matriz-requerimientos.csv)) | S2 |
 | | [Enunciado del trabajo](02-requerimientos/enunciado-trabajo.md) | S3 |
 | [`03-configuracion/`](03-configuracion/) | [Plan de gestión de la configuración](03-configuracion/plan-gcs.md) · [Líneas base](03-configuracion/lineas-base.md) · [SC-001](03-configuracion/solicitudes/SC-001.md) · [SC-002](03-configuracion/solicitudes/SC-002.md) · [SC-003](03-configuracion/solicitudes/SC-003.md) · [Registro de cambios](03-configuracion/registro-cambios.csv) | S3 |
 | [`04-charter/`](04-charter/) | [Project Charter v1.3](04-charter/project-charter.md) · [EDT](04-charter/edt.md) · [Registro de riesgos](04-charter/riesgos.csv) | S4 |
@@ -28,9 +28,11 @@ Esta carpeta crece semana a semana: cada rama `semana-NN` la muestra tal como qu
 | | [Plan del proyecto](06-openup/plan-proyecto.md) · [Evaluación de C2](06-openup/evaluacion-iteracion-c2.md) · [Plan de iteración T1](06-openup/plan-iteracion-t1.md) · [Lista de elementos de trabajo](06-openup/lista-elementos-trabajo.csv) · [Auditoría de la configuración](06-openup/auditoria-configuracion.md) | S13 |
 | | [Roles, tareas y productos de trabajo de OpenUP](06-openup/roles-entregables.md) | S14 |
 | [`07-arquitectura/`](07-arquitectura/) | [Documento de arquitectura](07-arquitectura/documento-arquitectura.md) · [Diccionario de datos](07-arquitectura/diccionario-datos.md) | S14 |
+| [`08-pruebas/`](08-pruebas/) | [Plan de pruebas](08-pruebas/plan-pruebas.md) · [Casos de prueba](08-pruebas/casos-prueba.md) ([CSV](08-pruebas/casos-prueba.csv)) · [Reporte de ejecución](08-pruebas/reporte-ejecucion.md) · [Registro de defectos](08-pruebas/registro-defectos.csv) | S15 |
+| [`09-entrega/`](09-entrega/) | [Manual de usuario](09-entrega/manual-usuario.md) · [Manual técnico](09-entrega/manual-tecnico.md) · [Capacitación e instalación](09-entrega/capacitacion.md) | S15 |
 | [`diagramas/`](diagramas/) | [Contexto](diagramas/contexto.mmd) · [Casos de uso](diagramas/casos-uso.mmd) (Mermaid) | S2 |
 | | [Dominio](diagramas/dominio.mmd) · [Clases](diagramas/clases.mmd) · [Secuencia](diagramas/secuencia-venta.mmd) · [Estados](diagramas/estados-venta.mmd) · [Actividades](diagramas/actividades-venta.mmd) · [Componentes](diagramas/componentes.mmd) · [Despliegue](diagramas/despliegue.mmd) · [Entidad-relación](diagramas/er.mmd) · [Navegación](diagramas/navegacion.mmd) | S14 |
 
 ## Qué viene
 
-La semana 15 planifica y ejecuta las pruebas, y prepara la entrega.
+La semana 16 consolida el proyecto integrador, el acta de aceptación y la sustentación final.
