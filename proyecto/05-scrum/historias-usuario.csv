@@ -11,3 +11,4 @@ HU-09,vendedor,iniciar sesión con mi usuario y contraseña,que nadie más regis
 HU-10,gerente,asignar un rol a cada usuario,que cada quien haga solo lo que le corresponde,RF-10,2
 HU-11,vendedor,registrar al cliente con su DNI o RUC en la venta,emitir su comprobante a su nombre,RF-11;RNF-07,3
 HU-12,gerente,ver cuánto me compra cada cliente en un periodo,ofrecer promociones a los clientes frecuentes,RF-12,2
+HU-13,gerente,recibir una alerta cuando un producto llegue a su stock mínimo,pedirlo al proveedor a tiempo,RF-13,2

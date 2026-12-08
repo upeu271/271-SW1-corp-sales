@@ -4,12 +4,12 @@
 |---|---|
 | Proyecto | Sistema de Ventas del Minimarket El Puente |
 | Responsable | Ana (Product Owner), con los Developers |
-| Fecha | 03/05/2027 (semana 8) |
-| Versión | 1.0 |
-| Base | Línea base LB-01.1 (12 RF, 7 RNF) · Resumen en [`historias-usuario.csv`](historias-usuario.csv) |
+| Fecha | 10/05/2027 (semana 9) |
+| Versión | 1.1 — agrega HU-13 por la [SC-002](../03-configuracion/solicitudes/SC-002.md) |
+| Base | Línea base LB-01.2 (13 RF, 7 RNF) · Resumen en [`historias-usuario.csv`](historias-usuario.csv) |
 
 **Formato:** *Como* &lt;rol&gt;, *quiero* &lt;acción&gt;, *para* &lt;beneficio&gt;. Los criterios de aceptación se escriben como escenarios **Dado / Cuando / Entonces**.
-Las historias todavía **no tienen estimación ni orden**: eso se hace en la semana 9, al formar el Product Backlog.
+La estimación y el orden de las historias están en el [Product Backlog](product-backlog.md).
 
 ## Verificación INVEST
 
@@ -23,6 +23,7 @@ Cada historia se revisó con los criterios INVEST (Wake, 2003): **I**ndependient
 | HU-06 | ◐ | ✔ | ✔ | ✔ | ✔ | ✔ | Depende de HU-05 (reponer stock) |
 | HU-09 | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | La historia original "como usuario quiero un sistema seguro" se reescribió: no era estimable ni testable |
 | HU-11 | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | Proviene de la SC-001 |
+| HU-13 | ◐ | ✔ | ✔ | ✔ | ✔ | ✔ | Proviene de la SC-002; depende de HU-05 (descuento de stock) |
 
 ✔ cumple · ◐ cumple con una dependencia aceptada
 
@@ -92,6 +93,14 @@ Requerimientos: RF-11, RNF-07. Origen: SC-001.
 2. **Dado** un cliente con RUC registrado, **cuando** lo elijo en la venta, **entonces** el comprobante muestra su nombre y su RUC.
 3. **Dado** que no inicié sesión, **cuando** consulto clientes, **entonces** no obtengo ningún dato.
 
+### HU-13 · Alerta de stock mínimo
+
+**Como** gerente, **quiero** recibir una alerta cuando un producto llegue a su stock mínimo, **para** pedirlo al proveedor a tiempo.
+Requerimientos: RF-13. Origen: SC-002.
+
+1. **Dado** "Aceite vegetal 1 L" con stock mínimo 5 y stock 6, **cuando** se vende 1 unidad, **entonces** aparece en la lista de alertas de stock.
+2. **Dado** un producto sin stock mínimo configurado, **cuando** se registra, **entonces** su stock mínimo es 5.
+
 ## Reportes
 
 ### HU-07 · Ventas por rango de fechas
@@ -146,6 +155,7 @@ Requerimientos: RF-10.
 | RF-07 · RF-08 | HU-07 · HU-08 |
 | RF-09 · RF-10 | HU-09 · HU-10 |
 | RF-11 · RF-12 | HU-11 · HU-12 |
+| RF-13 | HU-13 |
 | RNF-01 · RNF-02 | HU-09 (criterios) |
 | RNF-03 · RNF-04 | HU-04 (criterio 3) |
 | RNF-05 | HU-05 (criterio 3) |
