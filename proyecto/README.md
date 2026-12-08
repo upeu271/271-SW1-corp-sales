@@ -6,7 +6,7 @@ Esta carpeta crece semana a semana: cada rama `semana-NN` la muestra tal como qu
 > El minimarket, la patrocinadora y el equipo son ficticios. El software es el Sistema de Ventas construido en
 > [Lenguaje de Programación II](https://github.com/upeu271/271-LP2-corp-sales).
 
-## Estado en esta rama: semana 6
+## Estado en esta rama: semana 7
 
 | Carpeta | Artefacto | Desde |
 |---|---|:---:|
@@ -17,9 +17,10 @@ Esta carpeta crece semana a semana: cada rama `semana-NN` la muestra tal como qu
 | [`04-charter/`](04-charter/) | [Project Charter v1.2](04-charter/project-charter.md) · [EDT](04-charter/edt.md) · [Registro de riesgos](04-charter/riesgos.csv) | S4 |
 | | [Observaciones de la evaluación U1](04-charter/observaciones-u1.md) | S5 |
 | | [Guion de sustentación](04-charter/guion-sustentacion-u1.md) | S6 |
+| [`05-scrum/`](05-scrum/) | [Proceso de desarrollo con Scrum](05-scrum/proceso-scrum.md) · [Comparación Scrum, Kanban y XP](05-scrum/comparativa-scrum-kanban-xp.md) | S7 |
 | [`03-configuracion/`](03-configuracion/) | [Plan de gestión de la configuración](03-configuracion/plan-gcs.md) · [Líneas base](03-configuracion/lineas-base.md) · [SC-001](03-configuracion/solicitudes/SC-001.md) · [Registro de cambios](03-configuracion/registro-cambios.csv) | S3 |
 | [`diagramas/`](diagramas/) | [Contexto](diagramas/contexto.mmd) · [Casos de uso](diagramas/casos-uso.mmd) (Mermaid) | S2 |
 
 ## Qué viene
 
-La Unidad 2 empieza en la semana 7: el equipo define su proceso de desarrollo con Scrum y lo compara con Kanban y XP.
+La semana 8 escribe las historias de usuario con sus criterios de aceptación.
