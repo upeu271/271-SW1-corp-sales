@@ -1,0 +1,2 @@
+id,fecha,solicitante,titulo,linea_base,impacto_dias,decision,fecha_decision,estado,artefactos_afectados
+SC-001,2027-03-29,Rosa (patrocinadora),Registrar al cliente en la venta,LB-01,2,Aprobada con ajuste: RF-11 Should; RF-12 Could; nuevo RNF-07,2027-03-31,Implementada,matriz-requerimientos v1.1; casos-uso.mmd
