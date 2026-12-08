@@ -1,0 +1,21 @@
+# Sitio compilado y entornos
+site/
+.venv/
+venv/
+__pycache__/
+*.pyc
+node_modules/
+.env
+*.log
+.DS_Store
+
+# Archivos temporales de Word / LibreOffice
+~$*
+.~lock.*
+
+# IDE
+.idea/
+.vscode/
+
+# Exámenes: no se versionan; libera de forma explícita solo la variante de práctica.
+docs/examenes/*
