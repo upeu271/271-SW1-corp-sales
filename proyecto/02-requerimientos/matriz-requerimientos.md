@@ -4,43 +4,43 @@
 |---|---|
 | Proyecto | Sistema de Ventas del Minimarket El Puente |
 | Fuente de datos | [`matriz-requerimientos.csv`](matriz-requerimientos.csv) (la tabla de abajo es su vista legible) |
-| Fecha | 31/03/2027 (semana 3) |
-| Versión | 1.1 |
+| Fecha | 03/05/2027 (semana 8) |
+| Versión | 1.1 (trazabilidad a historias de usuario agregada en la semana 8) |
 
 **Prioridad (MoSCoW):** Must = imprescindible · Should = importante · Could = deseable · Won't = no en esta versión.
 
-> **Línea base LB-01.1.** Esta versión incorpora la [SC-001](../03-configuracion/solicitudes/SC-001.md) aprobada: **RF-11**, **RF-12** y **RNF-07** (versión 1.1). El resto de requerimientos conserva la versión 1.0 de la LB-01.
+> **Línea base LB-01.1.** Incorpora la [SC-001](../03-configuracion/solicitudes/SC-001.md) aprobada: **RF-11**, **RF-12** y **RNF-07**. En la semana 8 se agregó la columna **HU** (trazabilidad a las [historias de usuario](../05-scrum/historias-usuario.md)); los requerimientos no cambiaron, por eso no hubo solicitud de cambio.
 >
-> **Requerimiento ambiguo reformulado.** La patrocinadora pidió que el sistema sea "rápido y fácil de usar" (entrevista 01, P8). El equipo lo dividió en **RNF-03** (rendimiento) y **RNF-04** (usabilidad).
+> **Requerimiento ambiguo reformulado.** "Rápido y fácil de usar" (entrevista 01, P8) se dividió en **RNF-03** (rendimiento) y **RNF-04** (usabilidad).
 
 ## 1. Requerimientos funcionales
 
-| ID | Requerimiento | Categoría | Prioridad | Fuente | Necesidad | Criterio de aceptación | Estado |
-|---|---|---|---|---|---|---|---|
-| **RF-01** | Registrar, editar, listar y eliminar categorías de productos; no se elimina una categoría con productos | Catálogo | Must | Entrevista 01 (P5) | N-05 | Al eliminar una categoría con productos, el sistema lo impide y explica el motivo | Aprobado |
-| **RF-02** | Registrar, editar, listar y eliminar productos con nombre, precio, stock y categoría | Catálogo | Must | Entrevista 01 (observación) | N-05, N-02 | No se acepta precio ni stock negativo; todo producto tiene una categoría | Aprobado |
-| **RF-03** | Buscar productos por nombre o por categoría | Catálogo | Must | Observación en caja | N-01 | Al escribir 3 letras del nombre, aparecen los productos que las contienen | Aprobado |
-| **RF-04** | Registrar una venta con uno o más productos, calculando subtotales y total | Ventas | Must | Entrevista 01 (P1) | N-01 | El total es la suma de cantidad × precio de cada línea, sin intervención manual | Aprobado |
-| **RF-05** | Descontar el stock al registrar una venta y rechazarla si algún producto no tiene stock suficiente | Ventas | Must | Entrevista 01 (P2) | N-02 | Con stock 2 y una venta de 3 unidades, la venta se rechaza y el stock sigue en 2 | Aprobado |
-| **RF-06** | Anular una venta registrada, reponiendo el stock y guardando quién la anuló | Ventas | Should | Entrevista 01 (P6) | N-02, N-04 | Solo SUPERVISOR o ADMIN pueden anular; la venta queda en estado ANULADA | Aprobado |
-| **RF-07** | Consultar las ventas de un rango de fechas con su total | Reportes | Must | Entrevista 01 (P4) | N-03 | Las ventas anuladas no suman al total del rango | Aprobado |
-| **RF-08** | Mostrar los productos más vendidos en un periodo | Reportes | Should | Entrevista 01 (P4) | N-03 | Lista ordenada por cantidad vendida, de mayor a menor | Aprobado |
-| **RF-09** | Iniciar y cerrar sesión con usuario y contraseña | Seguridad | Must | Entrevista 01 (P5) | N-04 | Con credenciales incorrectas no se ingresa y no se indica cuál dato falló | Aprobado |
-| **RF-10** | Restringir las funciones según el rol del usuario (ADMIN, SUPERVISOR, VENDEDOR) | Seguridad | Must | Entrevista 01 (P6) | N-04 | Un VENDEDOR no ve las opciones de anular ventas ni de editar precios | Aprobado |
-| **RF-11** | Registrar clientes (tipo y número de documento, nombre) y asociarlos opcionalmente a una venta | Ventas | Should | SC-001 | N-01, N-03 | Una venta sin cliente se registra igual; con cliente, el comprobante muestra su nombre y documento | Aprobado |
-| **RF-12** | Consultar las ventas de un cliente en un periodo | Reportes | Could | SC-001 | N-03 | El total por cliente excluye las ventas anuladas | Aprobado |
+| ID | Requerimiento | Categoría | Prioridad | Fuente | Necesidad | Criterio de aceptación | Estado | HU |
+|---|---|---|---|---|---|---|---|---|
+| **RF-01** | Registrar, editar, listar y eliminar categorías de productos; no se elimina una categoría con productos | Catálogo | Must | Entrevista 01 (P5) | N-05 | Al eliminar una categoría con productos, el sistema lo impide y explica el motivo | Aprobado | HU-01 |
+| **RF-02** | Registrar, editar, listar y eliminar productos con nombre, precio, stock y categoría | Catálogo | Must | Entrevista 01 (observación) | N-05, N-02 | No se acepta precio ni stock negativo; todo producto tiene una categoría | Aprobado | HU-02 |
+| **RF-03** | Buscar productos por nombre o por categoría | Catálogo | Must | Observación en caja | N-01 | Al escribir 3 letras del nombre, aparecen los productos que las contienen | Aprobado | HU-03 |
+| **RF-04** | Registrar una venta con uno o más productos, calculando subtotales y total | Ventas | Must | Entrevista 01 (P1) | N-01 | El total es la suma de cantidad × precio de cada línea, sin intervención manual | Aprobado | HU-04 |
+| **RF-05** | Descontar el stock al registrar una venta y rechazarla si algún producto no tiene stock suficiente | Ventas | Must | Entrevista 01 (P2) | N-02 | Con stock 2 y una venta de 3 unidades, la venta se rechaza y el stock sigue en 2 | Aprobado | HU-05 |
+| **RF-06** | Anular una venta registrada, reponiendo el stock y guardando quién la anuló | Ventas | Should | Entrevista 01 (P6) | N-02, N-04 | Solo SUPERVISOR o ADMIN pueden anular; la venta queda en estado ANULADA | Aprobado | HU-06 |
+| **RF-07** | Consultar las ventas de un rango de fechas con su total | Reportes | Must | Entrevista 01 (P4) | N-03 | Las ventas anuladas no suman al total del rango | Aprobado | HU-07 |
+| **RF-08** | Mostrar los productos más vendidos en un periodo | Reportes | Should | Entrevista 01 (P4) | N-03 | Lista ordenada por cantidad vendida, de mayor a menor | Aprobado | HU-08 |
+| **RF-09** | Iniciar y cerrar sesión con usuario y contraseña | Seguridad | Must | Entrevista 01 (P5) | N-04 | Con credenciales incorrectas no se ingresa y no se indica cuál dato falló | Aprobado | HU-09 |
+| **RF-10** | Restringir las funciones según el rol del usuario (ADMIN, SUPERVISOR, VENDEDOR) | Seguridad | Must | Entrevista 01 (P6) | N-04 | Un VENDEDOR no ve las opciones de anular ventas ni de editar precios | Aprobado | HU-10 |
+| **RF-11** | Registrar clientes (tipo y número de documento, nombre) y asociarlos opcionalmente a una venta | Ventas | Should | SC-001 | N-01, N-03 | Una venta sin cliente se registra igual; con cliente, el comprobante muestra su nombre y documento | Aprobado | HU-11 |
+| **RF-12** | Consultar las ventas de un cliente en un periodo | Reportes | Could | SC-001 | N-03 | El total por cliente excluye las ventas anuladas | Aprobado | HU-12 |
 
 ## 2. Requerimientos no funcionales
 
-| ID | Requerimiento | Categoría | Prioridad | Fuente | Necesidad | Criterio de aceptación | Estado |
-|---|---|---|---|---|---|---|---|
-| **RNF-01** | Las contraseñas se almacenan con una función de hash; nunca en texto plano | Seguridad | Must | Equipo (buena práctica) | N-04 | Revisión de la tabla de usuarios: ninguna contraseña legible | Aprobado |
-| **RNF-02** | La sesión expira tras 30 minutos sin actividad | Seguridad | Should | Equipo (buena práctica) | N-04 | Tras 30 minutos inactivo, la siguiente acción pide iniciar sesión | Aprobado |
-| **RNF-03** | Registrar una venta responde en 2 segundos o menos (percentil 95) con 5 cajas simultáneas | Rendimiento | Must | Entrevista 01 (P7 y P8) | N-01 | Prueba con 5 usuarios simultáneos: 95 % de las ventas en 2 s o menos | Aprobado |
-| **RNF-04** | Un vendedor nuevo, tras 15 minutos de capacitación, registra una venta de 3 productos en 2 minutos o menos | Usabilidad | Should | Entrevista 01 (P8) | N-01 | Prueba con un vendedor que no usó el sistema: 2 min o menos | Aprobado |
-| **RNF-05** | La venta y el descuento de stock se guardan juntos o no se guarda nada (operación atómica) | Integridad | Must | Equipo (análisis de RF-05) | N-02 | Si falla el descuento de stock, la venta no queda registrada | Aprobado |
-| **RNF-06** | Funciona en las versiones actuales de Chrome y Edge en pantallas desde 1366 px y en tabletas de 10 pulgadas | Compatibilidad | Could | Entrevista 01 (P7) | N-01 | Prueba visual en los tres dispositivos sin desplazamiento horizontal | Aprobado |
-| **RNF-07** | Los datos personales del cliente (DNI, nombre) solo los ven usuarios autenticados y no aparecen en reportes públicos | Seguridad | Must | SC-001 (análisis de impacto) | N-04 | Sin sesión iniciada, ninguna consulta devuelve datos de clientes | Aprobado |
+| ID | Requerimiento | Categoría | Prioridad | Fuente | Necesidad | Criterio de aceptación | Estado | HU |
+|---|---|---|---|---|---|---|---|---|
+| **RNF-01** | Las contraseñas se almacenan con una función de hash; nunca en texto plano | Seguridad | Must | Equipo (buena práctica) | N-04 | Revisión de la tabla de usuarios: ninguna contraseña legible | Aprobado | HU-09 |
+| **RNF-02** | La sesión expira tras 30 minutos sin actividad | Seguridad | Should | Equipo (buena práctica) | N-04 | Tras 30 minutos inactivo, la siguiente acción pide iniciar sesión | Aprobado | HU-09 |
+| **RNF-03** | Registrar una venta responde en 2 segundos o menos (percentil 95) con 5 cajas simultáneas | Rendimiento | Must | Entrevista 01 (P7 y P8) | N-01 | Prueba con 5 usuarios simultáneos: 95 % de las ventas en 2 s o menos | Aprobado | HU-04 |
+| **RNF-04** | Un vendedor nuevo, tras 15 minutos de capacitación, registra una venta de 3 productos en 2 minutos o menos | Usabilidad | Should | Entrevista 01 (P8) | N-01 | Prueba con un vendedor que no usó el sistema: 2 min o menos | Aprobado | HU-04 |
+| **RNF-05** | La venta y el descuento de stock se guardan juntos o no se guarda nada (operación atómica) | Integridad | Must | Equipo (análisis de RF-05) | N-02 | Si falla el descuento de stock, la venta no queda registrada | Aprobado | HU-05 |
+| **RNF-06** | Funciona en las versiones actuales de Chrome y Edge en pantallas desde 1366 px y en tabletas de 10 pulgadas | Compatibilidad | Could | Entrevista 01 (P7) | N-01 | Prueba visual en los tres dispositivos sin desplazamiento horizontal | Aprobado | — |
+| **RNF-07** | Los datos personales del cliente (DNI, nombre) solo los ven usuarios autenticados y no aparecen en reportes públicos | Seguridad | Must | SC-001 (análisis de impacto) | N-04 | Sin sesión iniciada, ninguna consulta devuelve datos de clientes | Aprobado | HU-11 |
 
 ## 3. Trazabilidad necesidad → requerimiento
 
