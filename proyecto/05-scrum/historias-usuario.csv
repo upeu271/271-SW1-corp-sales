@@ -1,0 +1,13 @@
+id,rol,quiero,para,requerimientos,criterios
+HU-01,gerente,registrar y editar las categorías de productos,ordenar mi catálogo,RF-01,3
+HU-02,gerente,"registrar productos con precio, stock y categoría",tener el catálogo completo en el sistema,RF-02,3
+HU-03,vendedor,buscar un producto por nombre o categoría,agregarlo rápido a la venta,RF-03,2
+HU-04,vendedor,registrar una venta con varios productos y ver el total calculado,cobrar sin errores de cálculo,RF-04;RNF-03;RNF-04,3
+HU-05,gerente,que el stock se descuente al vender y que no se venda lo que no hay,conocer mi stock real,RF-05;RNF-05,3
+HU-06,supervisora,anular una venta indicando el motivo,corregir errores sin perder el registro,RF-06,3
+HU-07,supervisora,consultar las ventas de un rango de fechas con su total,cerrar caja rápido,RF-07,2
+HU-08,gerente,ver los productos más vendidos de un periodo,decidir mis compras con datos,RF-08,2
+HU-09,vendedor,iniciar sesión con mi usuario y contraseña,que nadie más registre ventas a mi nombre,RF-09;RNF-01;RNF-02,3
+HU-10,gerente,asignar un rol a cada usuario,que cada quien haga solo lo que le corresponde,RF-10,2
+HU-11,vendedor,registrar al cliente con su DNI o RUC en la venta,emitir su comprobante a su nombre,RF-11;RNF-07,3
+HU-12,gerente,ver cuánto me compra cada cliente en un periodo,ofrecer promociones a los clientes frecuentes,RF-12,2
