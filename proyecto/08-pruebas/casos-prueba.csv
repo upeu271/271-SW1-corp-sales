@@ -1,0 +1,20 @@
+id,titulo,requerimiento,historia,nivel,precondicion,pasos,datos,resultado_esperado,ejecucion_1,ejecucion_2
+CP-01,No eliminar categoría con productos,RF-01,HU-01,Sistema,Categoría "Lácteos" con 3 productos,1) Ir a Categorías 2) Eliminar "Lácteos",Lácteos,El sistema impide eliminar y explica que tiene productos,Pasó,—
+CP-02,Rechazar precio negativo,RF-02,HU-02,Sistema,Sesión de ADMIN,1) Nuevo producto 2) Precio -5 3) Guardar,"Arroz 1 kg; precio -5",Mensaje "El precio debe ser mayor que 0" y no se guarda,Pasó,—
+CP-03,Buscar por nombre,RF-03,HU-03,Sistema,Catálogo de prueba cargado,1) Nueva venta 2) Escribir "lec",lec,Aparecen "Leche entera 1 L" y "Leche evaporada 400 g",Pasó,—
+CP-04,Total de la venta y tiempo de respuesta,RF-04; RNF-03,HU-04,Sistema,5 usuarios en 5 navegadores,1) Cada uno registra 10 ventas de 2 productos 2) Medir el tiempo de confirmación,2 × Leche entera 1 L + 1 × Pan de molde,Total S/ 17.10 y 95 % de confirmaciones en 2 s o menos,Pasó (48 de 50 en ≤ 2 s: 96 %),—
+CP-05,Rechazar venta sin stock suficiente,RF-05,HU-05,Sistema,"Yogur 1 L con stock 2",1) Vender 3 unidades,3 unidades,Venta rechazada y stock sigue en 2,Pasó,—
+CP-06,Venta atómica ante un fallo,RNF-05,HU-05,Integración,Base de pruebas con falla simulada en el descuento,1) Registrar una venta 2) Forzar la falla,Falla simulada,La venta no queda registrada y el stock no cambia,Pasó,—
+CP-07,Anular venta por rol,RF-06,HU-06,Sistema,Venta registrada; usuarios SUPERVISOR y VENDEDOR,1) Como VENDEDOR buscar la opción Anular 2) Como SUPERVISOR anular con motivo,"Motivo: cliente desistió",El vendedor no ve la opción; la supervisora anula y el stock se devuelve,Pasó,—
+CP-08,Ventas por rango excluyen anuladas,RF-07,HU-07,Sistema,"3 ventas el 21/06 (una anulada) y 2 el 22/06",1) Reporte del 21/06 al 22/06,21/06–22/06,Total de 4 ventas sin la anulada,Falló (DF-02),Pasó
+CP-09,Contraseñas no legibles,RNF-01,HU-09,Sistema,3 usuarios creados,1) Revisar la tabla USUARIO en la base de pruebas,—,Ninguna contraseña aparece en texto plano,Pasó,—
+CP-10,Sesión expira a los 30 min,RNF-02,HU-09,Sistema,Sesión iniciada; expiración configurada en 1 min solo para la prueba,1) Esperar el tiempo 2) Hacer una acción,—,El sistema pide iniciar sesión otra vez,Pasó,—
+CP-11,Credenciales incorrectas y cierre de sesión,RF-09,HU-09,Sistema,Usuario "vendedor1" activo,1) Ingresar con contraseña incorrecta 2) Ingresar bien y cerrar sesión,—,"Mensaje genérico; tras cerrar sesión vuelve al ingreso",Pasó,—
+CP-12,Uso en los tres dispositivos,RNF-06,—,Sistema,PC de caja y tableta,1) Abrir venta y reportes en cada dispositivo,—,Sin desplazamiento horizontal,Falló (DF-01),Pasó
+CP-13,Datos de clientes protegidos,RNF-07,HU-11,Sistema,Sin sesión iniciada,1) Llamar a la consulta de clientes sin token,—,Respuesta 401 sin datos,Pasó,—
+CP-14,Vendedor sin opciones restringidas,RF-10,HU-10,Sistema,Sesión de VENDEDOR,1) Revisar el menú y la ficha de producto,—,No ve Anular ventas ni Editar precio,Pasó,—
+CP-15,Venta con y sin cliente,RF-11,HU-11,Aceptación,Cliente con RUC registrado,1) Venta sin cliente 2) Venta eligiendo al cliente,RUC de prueba 20000000001,La primera se registra sin pedir datos; la segunda muestra nombre y RUC,Pasó,—
+CP-16,Productos más vendidos,RF-08,HU-08,Sistema,Ventas de prueba de la semana,1) Abrir el reporte,—,Lista ordenada de mayor a menor cantidad,Pasó,—
+CP-17,Ventas por cliente,RF-12,HU-12,Sistema,Cliente con 3 ventas (una anulada),1) Consultar sus ventas del mes,—,Total sin la venta anulada,Pasó,—
+CP-18,Alerta de stock mínimo,RF-13,HU-13,Sistema,"Aceite vegetal 1 L: mínimo 5, stock 6",1) Vender 1 unidad 2) Abrir alertas,1 unidad,El producto aparece en la lista de alertas,Pasó,—
+CP-19,Usabilidad con un vendedor nuevo,RNF-04,HU-04,Aceptación,Vendedor que no usó el sistema,1) Registrar una venta de 3 productos sin ayuda,—,2 minutos o menos,Pasó (1 min 35 s),—
