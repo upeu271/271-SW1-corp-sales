@@ -23,7 +23,7 @@
 |---|---|---|---|
 | H1 Charter aprobado | I1 | 14/04 | 14/04 ✅ |
 | H2 Sustentación del Charter | I1 | 19/04 | 19/04 ✅ |
-| H3 Product Backlog estimado | E1 | 09/05 | 10/05 (1 día de retraso, sin impacto) |
+| H3 Product Backlog estimado | E1 | 10/05 | 10/05 |
 | H4 Avance Scrum evaluado | C1 | 24/05 | 24/05 ✅ |
 | H5 Proceso OpenUP adaptado | C2 | 31/05 | 31/05 ✅ |
 | H6 Arquitectura documentada | T1 | 14/06 | 14/06 ✅ |
