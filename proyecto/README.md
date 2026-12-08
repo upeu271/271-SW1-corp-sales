@@ -6,7 +6,7 @@ Esta carpeta crece semana a semana: cada rama `semana-NN` la muestra tal como qu
 > El minimarket, la patrocinadora y el equipo son ficticios. El software es el Sistema de Ventas construido en
 > [Lenguaje de Programación II](https://github.com/upeu271/271-LP2-corp-sales).
 
-## Estado en esta rama: semana 12
+## Estado en esta rama: semana 13
 
 | Carpeta | Artefacto | Desde |
 |---|---|:---:|
@@ -24,9 +24,10 @@ Esta carpeta crece semana a semana: cada rama `semana-NN` la muestra tal como qu
 | [`05-scrum/sprint-02/`](05-scrum/sprint-02/) | [Sprint Backlog](05-scrum/sprint-02/sprint-backlog.md) · [Eventos](05-scrum/sprint-02/eventos.md) · [Métricas](05-scrum/sprint-02/metricas.md) | S11 |
 | | [Reporte de avance Scrum](05-scrum/reporte-avance-u2.md) · [Guion de exposición](05-scrum/guion-exposicion-u2.md) | S11 |
 | [`06-openup/`](06-openup/) | [Proceso adaptado a OpenUP](06-openup/proceso-openup.md) · [Comparación OpenUP–Scrum](06-openup/comparativa-openup-scrum.md) | S12 |
-| [`03-configuracion/`](03-configuracion/) | [Plan de gestión de la configuración](03-configuracion/plan-gcs.md) · [Líneas base](03-configuracion/lineas-base.md) · [SC-001](03-configuracion/solicitudes/SC-001.md) · [SC-002](03-configuracion/solicitudes/SC-002.md) · [Registro de cambios](03-configuracion/registro-cambios.csv) | S3 |
+| | [Plan del proyecto](06-openup/plan-proyecto.md) · [Evaluación de C2](06-openup/evaluacion-iteracion-c2.md) · [Plan de iteración T1](06-openup/plan-iteracion-t1.md) · [Lista de elementos de trabajo](06-openup/lista-elementos-trabajo.csv) · [Auditoría de la configuración](06-openup/auditoria-configuracion.md) | S13 |
+| [`03-configuracion/`](03-configuracion/) | [Plan de gestión de la configuración](03-configuracion/plan-gcs.md) · [Líneas base](03-configuracion/lineas-base.md) · [SC-001](03-configuracion/solicitudes/SC-001.md) · [SC-002](03-configuracion/solicitudes/SC-002.md) · [SC-003](03-configuracion/solicitudes/SC-003.md) · [Registro de cambios](03-configuracion/registro-cambios.csv) | S3 |
 | [`diagramas/`](diagramas/) | [Contexto](diagramas/contexto.mmd) · [Casos de uso](diagramas/casos-uso.mmd) (Mermaid) | S2 |
 
 ## Qué viene
 
-La semana 13 llena los formatos de seguimiento y control de OpenUP.
+La semana 14 documenta la arquitectura del sistema.

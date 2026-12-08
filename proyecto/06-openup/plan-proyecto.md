@@ -1,0 +1,48 @@
+# Plan del proyecto (*Project Plan*)
+
+| Campo | Valor |
+|---|---|
+| Proyecto | Sistema de Ventas del Minimarket El Puente |
+| Project Manager (rol OpenUP) | Bruno |
+| Fecha | 07/06/2027 (semana 13) |
+| Versión | 1.0 · Base: [Project Charter v1.2](../04-charter/project-charter.md) y [proceso OpenUP](proceso-openup.md) |
+
+## 1. Fases, iteraciones e hitos
+
+| Fase | Iteración | Inicio | Fin | Objetivo de la iteración | Hito | Estado |
+|---|---|---|---|---|---|:---:|
+| Inicio | I1 | 15/03/2027 | 25/04/2027 | Acordar visión, alcance, riesgos y Charter | *Lifecycle Objectives* (25/04) | ✅ |
+| Elaboración | E1 | 26/04/2027 | 09/05/2027 | Definir el proceso, las historias y validar la arquitectura con la venta y el stock | *Lifecycle Architecture* (09/05) | ✅ |
+| Construcción | C1 | 10/05/2027 | 23/05/2027 | Venta, catálogo, stock y acceso (Sprints 1–2) | — | ✅ |
+| Construcción | C2 | 24/05/2027 | 06/06/2027 | Roles, anulación, reportes, clientes y alerta (Sprints 3–4) | *Initial Operational Capability* (06/06) | ✅ |
+| Transición | T1 | 07/06/2027 | 27/06/2027 | Documentar la arquitectura, probar, capacitar e instalar | *Product Release* (28/06) | 🔄 |
+
+## 2. Relación con los hitos del Charter
+
+| Hito del Charter | Iteración | Fecha prevista | Fecha real |
+|---|---|---|---|
+| H1 Charter aprobado | I1 | 14/04 | 14/04 ✅ |
+| H2 Sustentación del Charter | I1 | 19/04 | 19/04 ✅ |
+| H3 Product Backlog estimado | E1 | 09/05 | 10/05 (1 día de retraso, sin impacto) |
+| H4 Avance Scrum evaluado | C1 | 24/05 | 24/05 ✅ |
+| H5 Proceso OpenUP adaptado | C2 | 31/05 | 31/05 ✅ |
+| H6 Arquitectura documentada | T1 | 14/06 | — |
+| H7 Pruebas ejecutadas | T1 | 21/06 | — |
+| H8 Sustentación final | T1 | 28/06 | — |
+
+## 3. Organización
+
+| Rol OpenUP | Integrante | Responsabilidad principal en T1 |
+|---|---|---|
+| Project Manager | Bruno | Plan de iteración, seguimiento, informe final |
+| Analyst | Ana | Capacitación y aceptación con la patrocinadora |
+| Architect | Carla | Documento de arquitectura (WI-14) e instalación |
+| Developer | Carla y Diego | Corrección de defectos |
+| Tester | Elena | Plan, casos y ejecución de pruebas |
+| Stakeholder | Rosa | Acta de aceptación |
+
+## 4. Seguimiento
+
+- Cada iteración tiene su **plan** y su **evaluación** al final (formatos de OpenUP).
+- El trabajo pendiente vive en la [lista de elementos de trabajo](lista-elementos-trabajo.csv); el [Product Backlog](../05-scrum/product-backlog.md) quedó completo al cierre de C2.
+- Los riesgos se revisan en cada plan de iteración: ver el [registro de riesgos](../04-charter/riesgos.csv).
