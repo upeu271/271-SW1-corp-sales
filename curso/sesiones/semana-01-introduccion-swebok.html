@@ -1,0 +1,1793 @@
+
+<!doctype html>
+<html lang="es" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="UPeU · EP Ingeniería de Sistemas · SWEBOK, Scrum y OpenUP aplicados a un proyecto de software">
+      
+      
+        <meta name="author" content="Noe Wilber Tipo Mamani">
+      
+      
+        <link rel="canonical" href="https://upeu271.github.io/271-SW1-corp-sales/curso/sesiones/semana-01-introduccion-swebok.html">
+      
+      
+        <link rel="prev" href="../../plantillas/mapa-swebok.html">
+      
+      
+        <link rel="next" href="../../meditaciones.html">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+  
+    <title>Ingeniería de Software I · Sistema de Ventas - S1 · Introducción al curso y SWEBOK</title>
+  
+
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/extra.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="amber">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#semana-1-introduccion-al-curso-y-swebok" class="md-skip">
+          Saltar a contenido
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Cabecera">
+    <a href="../../index.html" title="Ingeniería de Software I · Sistema de Ventas" class="md-header__button md-logo" aria-label="Ingeniería de Software I · Sistema de Ventas" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Ingeniería de Software I · Sistema de Ventas
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              S1 · Introducción al curso y SWEBOK
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="amber"  aria-label="Cambiar a tema oscuro"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Cambiar a tema oscuro" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="amber"  aria-label="Cambiar a tema claro"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Cambiar a tema claro" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Búsqueda" placeholder="Búsqueda" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Buscar">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Limpiar" aria-label="Limpiar" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Inicializando búsqueda
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/upeu271/271-SW1-corp-sales" title="Ir al repositorio" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    upeu271/271-SW1-corp-sales
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navegación" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../index.html" title="Ingeniería de Software I · Sistema de Ventas" class="md-nav__button md-logo" aria-label="Ingeniería de Software I · Sistema de Ventas" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Ingeniería de Software I · Sistema de Ventas
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/upeu271/271-SW1-corp-sales" title="Ir al repositorio" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    upeu271/271-SW1-corp-sales
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Inicio
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Índice del curso
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../interactivo/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Explicaciones interactivas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../fuentes.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Fuentes verificadas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../plantillas/index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Plantillas
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_5" id="__nav_5_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Plantillas
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../plantillas/acta-equipo.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Acta de constitución del equipo
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../plantillas/mapa-swebok.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Mapa de áreas SWEBOK aplicables
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    U1. Cuerpo de Conocimiento de Ingeniería de Software
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    U1. Cuerpo de Conocimiento de Ingeniería de Software
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S1 · Introducción al curso y SWEBOK
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="semana-01-introduccion-swebok.html" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S1 · Introducción al curso y SWEBOK
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Tabla de contenidos">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Tabla de contenidos
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#meditacion-35-min-una-casa-edificada-con-sabiduria" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🙏 Meditación (3–5 min) · Una casa edificada con sabiduría
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#meta-de-hoy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🎯 Meta de hoy
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#reto-de-arranque" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🔥 Reto de arranque
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ruta-de-la-sesion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🗺️ Ruta de la sesión
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#teoria-en-corto" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        📚 Teoría en corto
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#taller-guiado-el-caso-guia" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🛠️ Taller guiado: el caso guía
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="🛠️ Taller guiado: el caso guía">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#bloque-a-conoce-el-curso-y-el-repositorio" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bloque A · Conoce el curso y el repositorio
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bloque-b-el-acta-del-equipo-puente" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bloque B · El acta del Equipo Puente
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bloque-c-el-mapa-swebok-del-caso" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bloque C · El mapa SWEBOK del caso
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ahora-tu-proyecto" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🚀 Ahora tu proyecto
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#dinamica-de-equipo-el-mapa-en-la-pared-25-min" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🤝 Dinámica de equipo: "El mapa en la pared" (25 min)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#te-atascaste" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🆘 ¿Te atascaste?
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#retos-por-niveles" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🏆 Retos por niveles
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="🏆 Retos por niveles">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#basico-las-tres-areas-nuevas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🥉 Básico · Las tres áreas nuevas
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#intermedio-del-area-al-artefacto" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🥈 Intermedio · Del área al artefacto
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#avanzado-swebok-frente-a-un-caso-real" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🥇 Avanzado · SWEBOK frente a un caso real
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#autoevaluacion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ✅ Autoevaluación
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#actividad-autonoma-2-h" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🏠 Actividad autónoma (2 h)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cierre" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🏁 Cierre
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Meditaciones
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Meditaciones
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../meditaciones.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Índice
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../meditaciones/semana-01.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S1 · Una casa edificada con sabiduría
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Tabla de contenidos">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Tabla de contenidos
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#meditacion-35-min-una-casa-edificada-con-sabiduria" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🙏 Meditación (3–5 min) · Una casa edificada con sabiduría
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#meta-de-hoy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🎯 Meta de hoy
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#reto-de-arranque" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🔥 Reto de arranque
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ruta-de-la-sesion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🗺️ Ruta de la sesión
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#teoria-en-corto" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        📚 Teoría en corto
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#taller-guiado-el-caso-guia" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🛠️ Taller guiado: el caso guía
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="🛠️ Taller guiado: el caso guía">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#bloque-a-conoce-el-curso-y-el-repositorio" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bloque A · Conoce el curso y el repositorio
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bloque-b-el-acta-del-equipo-puente" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bloque B · El acta del Equipo Puente
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bloque-c-el-mapa-swebok-del-caso" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bloque C · El mapa SWEBOK del caso
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ahora-tu-proyecto" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🚀 Ahora tu proyecto
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#dinamica-de-equipo-el-mapa-en-la-pared-25-min" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🤝 Dinámica de equipo: "El mapa en la pared" (25 min)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#te-atascaste" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🆘 ¿Te atascaste?
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#retos-por-niveles" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🏆 Retos por niveles
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="🏆 Retos por niveles">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#basico-las-tres-areas-nuevas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🥉 Básico · Las tres áreas nuevas
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#intermedio-del-area-al-artefacto" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🥈 Intermedio · Del área al artefacto
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#avanzado-swebok-frente-a-un-caso-real" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🥇 Avanzado · SWEBOK frente a un caso real
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#autoevaluacion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ✅ Autoevaluación
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#actividad-autonoma-2-h" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🏠 Actividad autónoma (2 h)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cierre" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🏁 Cierre
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+    
+      
+    
+    <a href="https://github.com/upeu271/271-SW1-corp-sales/raw/main/docs/curso/sesiones/semana-01-introduccion-swebok.md" title="Ver código fuente de esta página" class="md-content__button md-icon">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M17 18c.56 0 1 .44 1 1s-.44 1-1 1-1-.44-1-1 .44-1 1-1m0-3c-2.73 0-5.06 1.66-6 4 .94 2.34 3.27 4 6 4s5.06-1.66 6-4c-.94-2.34-3.27-4-6-4m0 6.5a2.5 2.5 0 0 1-2.5-2.5 2.5 2.5 0 0 1 2.5-2.5 2.5 2.5 0 0 1 2.5 2.5 2.5 2.5 0 0 1-2.5 2.5M9.27 20H6V4h7v5h5v4.07c.7.08 1.36.25 2 .49V8l-6-6H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h4.5a8.2 8.2 0 0 1-1.23-2"/></svg>
+    </a>
+  
+
+
+<h1 id="semana-1-introduccion-al-curso-y-swebok">Semana 1 · Introducción al curso y SWEBOK<a class="headerlink" href="#semana-1-introduccion-al-curso-y-swebok" title="Permanent link">&para;</a></h1>
+<!-- gen:encabezado -->
+<table>
+<thead>
+<tr>
+<th>Unidad</th>
+<th style="text-align: center;">Semana</th>
+<th>Fechas</th>
+<th>Rama de inicio</th>
+<th>Rama de llegada</th>
+<th>Tiempo total</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. Cuerpo de Conocimiento de Ingeniería de Software</td>
+<td style="text-align: center;">1 de 16</td>
+<td>15/03–21/03/2027</td>
+<td>ninguna (empiezas desde cero)</td>
+<td><a href="https://github.com/upeu271/271-SW1-corp-sales/tree/semana-01"><code>semana-01</code></a></td>
+<td>4 h académicas (2 h teoría + 2 h práctica) + 2 h autónomas</td>
+</tr>
+</tbody>
+</table>
+<!-- /gen:encabezado -->
+
+<!-- gen:meditacion -->
+<h2 id="meditacion-35-min-una-casa-edificada-con-sabiduria">🙏 Meditación (3–5 min) · Una casa edificada con sabiduría<a class="headerlink" href="#meditacion-35-min-una-casa-edificada-con-sabiduria" title="Permanent link">&para;</a></h2>
+<p><strong>Lectura:</strong> Proverbios 24:3-4</p>
+<p><strong>Idea central del pasaje:</strong> Una casa no se sostiene por casualidad: se levanta con sabiduría, se afirma con entendimiento y sus habitaciones se llenan con conocimiento. El texto pone en orden lo que hace falta para construir algo que dure.</p>
+<p>Hoy abres el SWEBOK, un libro que reúne lo que la profesión ha aprendido —muchas veces a golpes— sobre cómo construir software. No es un recetario: es un mapa de dieciocho áreas que te recuerda que un sistema no es solo código. También son requerimientos bien escuchados, cambios bien controlados, pruebas honestas y un equipo que sabe trabajar junto. El proverbio distingue tres cosas: sabiduría para decidir bien, entendimiento para ver cómo encajan las partes y conocimiento para llenar cada habitación con lo que corresponde. Un equipo que empieza el semestre con esa humildad —«todavía no sé, pero voy a aprender de lo que otros ya descubrieron»— construye sobre suelo firme. La UPeU apuesta por una formación integral: el carácter con el que organizas tu equipo hoy pesa tanto como la técnica que dominarás en diciembre.</p>
+<p><strong>Para dialogar:</strong> ¿Qué «habitación» de tu formación profesional sientes más vacía hoy, y qué harás este semestre para llenarla?</p>
+<p><strong>Aplicación práctica:</strong> Al firmar el acta de tu equipo, escribe junto a tu nombre una fortaleza que pondrás al servicio de los demás y algo que quieres aprender de un compañero.</p>
+<p><sub>Esta meditación forma parte de las <a href="../../meditaciones.html">16 meditaciones del curso</a>.</sub></p>
+<!-- /gen:meditacion -->
+
+<h2 id="meta-de-hoy">🎯 Meta de hoy<a class="headerlink" href="#meta-de-hoy" title="Permanent link">&para;</a></h2>
+<p>Al terminar la sesión, tu equipo tendrá <strong>dos artefactos</strong> en su repositorio:</p>
+<ol>
+<li>El <strong>acta de constitución del equipo</strong>: integrantes, fortalezas, acuerdos de trabajo y herramientas.</li>
+<li>El <strong>mapa de áreas SWEBOK</strong> de tu proyecto: cuáles de las 18 áreas aplican, cómo se van a evidenciar y en qué semana.</li>
+</ol>
+<p>Ambos son la primera piedra del <strong>producto de la Unidad 1</strong>, el Project Charter fundamentado en SWEBOK: el acta define <em>quiénes</em> harán el proyecto y el mapa define <em>con qué conocimiento</em> lo harán.</p>
+<h2 id="reto-de-arranque">🔥 Reto de arranque<a class="headerlink" href="#reto-de-arranque" title="Permanent link">&para;</a></h2>
+<p>Lee este caso (hipotético, pero muy común) y discútelo en grupos de tres durante <strong>5 minutos</strong>:</p>
+<blockquote>
+<p>Una cadena de boticas contrató a dos programadores muy hábiles para hacer su sistema de ventas. En tres meses el sistema estaba "terminado". El día del lanzamiento:</p>
+<ul>
+<li>Los cajeros no podían registrar ventas con receta, porque nadie les preguntó cómo trabajaban.</li>
+<li>Un cambio de precios pedido "por WhatsApp" a mitad del proyecto nunca se implementó, y nadie sabía si se había aprobado.</li>
+<li>Nadie había probado qué pasaba con 20 cajas vendiendo a la vez.</li>
+<li>Cuando uno de los programadores renunció, el otro no entendía la mitad del código.</li>
+</ul>
+</blockquote>
+<ol>
+<li>¿Cuál de estos problemas es de <strong>programación</strong>? ¿Cuáles no lo son?</li>
+<li>Para cada problema, ¿qué debió hacer el equipo <em>antes</em> de escribir código?</li>
+<li>Si tuvieras que darle un nombre a cada problema, ¿cuál sería?</li>
+</ol>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Lo que acabas de nombrar —requerimientos, control de cambios, pruebas, gestión del equipo— son <strong>áreas de conocimiento</strong> del SWEBOK. Hoy vas a ver que la ingeniería de software es mucho más que programar, y que hay un mapa para no olvidar ninguna parte.</p>
+</div>
+<h2 id="ruta-de-la-sesion">🗺️ Ruta de la sesión<a class="headerlink" href="#ruta-de-la-sesion" title="Permanent link">&para;</a></h2>
+<!-- gen:ruta -->
+<table>
+<thead>
+<tr>
+<th>Bloque</th>
+<th style="text-align: center;">Duración</th>
+<th style="text-align: center;">Reloj</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Meditación y reto de arranque</td>
+<td style="text-align: center;">15 min</td>
+<td style="text-align: center;">0:00 – 0:15</td>
+</tr>
+<tr>
+<td>Teoría en corto + explicación interactiva</td>
+<td style="text-align: center;">60 min</td>
+<td style="text-align: center;">0:15 – 1:15</td>
+</tr>
+<tr>
+<td>Taller guiado sobre el caso</td>
+<td style="text-align: center;">60 min</td>
+<td style="text-align: center;">1:15 – 2:15</td>
+</tr>
+<tr>
+<td>Ahora tu proyecto</td>
+<td style="text-align: center;">50 min</td>
+<td style="text-align: center;">2:15 – 3:05</td>
+</tr>
+<tr>
+<td>Dinámica de equipo</td>
+<td style="text-align: center;">25 min</td>
+<td style="text-align: center;">3:05 – 3:30</td>
+</tr>
+<tr>
+<td>Retos por niveles</td>
+<td style="text-align: center;">15 min</td>
+<td style="text-align: center;">3:30 – 3:45</td>
+</tr>
+<tr>
+<td>Autoevaluación y cierre</td>
+<td style="text-align: center;">15 min</td>
+<td style="text-align: center;">3:45 – 4:00</td>
+</tr>
+</tbody>
+</table>
+<!-- /gen:ruta -->
+
+<h2 id="teoria-en-corto">📚 Teoría en corto<a class="headerlink" href="#teoria-en-corto" title="Permanent link">&para;</a></h2>
+<p><strong>La ingeniería de software aplica un enfoque sistemático y disciplinado al desarrollo de software.</strong> No basta con que el programa funcione en la laptop de quien lo escribió: tiene que resolver el problema correcto, poder cambiar sin romperse, probarse y entregarse a tiempo con un equipo que se coordina.</p>
+<p><strong>El SWEBOK es el cuerpo de conocimiento de la profesión.</strong> La <em>Guide to the Software Engineering Body of Knowledge</em> (SWEBOK), versión 4.0, la publica la IEEE Computer Society (2024) y organiza la disciplina en <strong>18 áreas de conocimiento</strong> (<em>Knowledge Areas</em>, KA). No es una metodología ni un estándar que se "cumple": es un mapa de lo que un ingeniero de software debe conocer.</p>
+<p><strong>Las 18 áreas se agrupan en tres bloques</strong> (la agrupación es del curso, para estudiarlas mejor):</p>
+<table>
+<thead>
+<tr>
+<th>Bloque</th>
+<th>Áreas (KA)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Ciclo de desarrollo</strong></td>
+<td>1 Requerimientos · 2 Arquitectura · 3 Diseño · 4 Construcción · 5 Pruebas · 6 Operaciones · 7 Mantenimiento</td>
+</tr>
+<tr>
+<td><strong>Gestión y soporte</strong></td>
+<td>8 Gestión de la configuración · 9 Gestión · 10 Proceso · 11 Modelos y métodos · 12 Calidad · 13 Seguridad · 14 Práctica profesional · 15 Economía</td>
+</tr>
+<tr>
+<td><strong>Fundamentos</strong></td>
+<td>16 Computación · 17 Matemáticas · 18 Ingeniería</td>
+</tr>
+</tbody>
+</table>
+<p><strong>La versión 4.0 agrega tres áreas nuevas</strong> respecto de la v3: <em>Software Architecture</em>, <em>Software Engineering Operations</em> y <em>Software Security</em>. Es una señal de hacia dónde va la profesión: sistemas en la nube, operados de forma continua y expuestos a ataques.</p>
+<p><strong>Este curso cubre el desarrollo del software.</strong> Las áreas de Requerimientos, Arquitectura, Diseño, Pruebas, Gestión de la configuración, Gestión y Proceso generarán artefactos en tu proyecto. Operaciones y Mantenimiento se presentan en la semana 4 solo a nivel conceptual: el mantenimiento y la evolución se estudian en otro curso.</p>
+<p><strong>Cada área se convierte en artefactos concretos.</strong> En el curso, el conocimiento no se queda en teoría: Requerimientos produce una matriz, Gestión de la configuración produce una línea base y solicitudes de cambio, Gestión produce el Project Charter y el backlog. Por eso, antes de empezar, el equipo arma un <strong>mapa SWEBOK</strong>: qué áreas aplican al proyecto y cómo se evidenciará cada una.</p>
+<p><strong>Un equipo de ingeniería empieza por acordar cómo trabajará.</strong> El área de <em>Práctica profesional</em> incluye la dinámica de grupo, la comunicación y la ética. El acta de constitución del equipo deja por escrito quiénes son, en qué son fuertes y cuáles son las reglas de juego, antes de que aparezca el primer conflicto.</p>
+<pre class="mermaid"><code>flowchart LR
+    S["SWEBOK v4.0&lt;br/&gt;18 áreas"] --&gt; D["Ciclo de desarrollo&lt;br/&gt;Requerimientos · Arquitectura · Diseño&lt;br/&gt;Construcción · Pruebas"]
+    S --&gt; G["Gestión y soporte&lt;br/&gt;Configuración · Gestión · Proceso&lt;br/&gt;Calidad · Seguridad · Práctica profesional"]
+    S --&gt; F["Fundamentos&lt;br/&gt;Computación · Matemáticas · Ingeniería"]
+    D --&gt; A1["Matriz de requerimientos (S2)&lt;br/&gt;Arquitectura (S14) · Pruebas (S15)"]
+    G --&gt; A2["Acta de equipo (S1) · Control de cambios (S3)&lt;br/&gt;Project Charter (S4) · Scrum (S7–S11)"]
+    F --&gt; A3["Cursos previos&lt;br/&gt;y métricas (S10)"]</code></pre>
+<!-- gen:enlaces -->
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p><strong>Explicación interactiva de la semana 1:</strong> <a href="https://upeu271.github.io/271-SW1-corp-sales/interactivo/semana-01/">ábrela en GitHub Pages</a>
+o, si clonaste el repositorio, con doble clic en <a href="../../interactivo/semana-01/index.html"><code>docs/interactivo/semana-01/index.html</code></a>.</p>
+</div>
+<!-- /gen:enlaces -->
+
+<h2 id="taller-guiado-el-caso-guia">🛠️ Taller guiado: el caso guía<a class="headerlink" href="#taller-guiado-el-caso-guia" title="Permanent link">&para;</a></h2>
+<p>En todo el curso trabajarás con un <strong>caso guía</strong>: el <strong>Sistema de Ventas del Minimarket El Puente</strong>, gestionado por el <strong>Equipo Puente</strong>. Es el mismo sistema que se programó en Lenguaje de Programación II (catálogo de productos, ventas con descuento de stock, reportes y seguridad por roles). El minimarket y el equipo son ficticios.</p>
+<h3 id="bloque-a-conoce-el-curso-y-el-repositorio">Bloque A · Conoce el curso y el repositorio<a class="headerlink" href="#bloque-a-conoce-el-curso-y-el-repositorio" title="Permanent link">&para;</a></h3>
+<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Clona el repositorio del curso y lista las ramas:</li>
+</ul>
+<div class="highlight"><pre><span></span><code>git<span class="w"> </span>clone<span class="w"> </span>git@github.com:upeu271/271-SW1-corp-sales.git
+<span class="nb">cd</span><span class="w"> </span><span class="m">271</span>-SW1-corp-sales
+git<span class="w"> </span>branch<span class="w"> </span>-r
+</code></pre></div>
+<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Cámbiate a la rama de esta semana y mira qué artefactos tiene el caso guía:</li>
+</ul>
+<div class="highlight"><pre><span></span><code>git<span class="w"> </span>switch<span class="w"> </span>semana-01
+ls<span class="w"> </span>proyecto/<span class="w"> </span>proyecto/00-equipo<span class="w"> </span>proyecto/01-swebok
+</code></pre></div>
+<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Abre el <a href="../index.html">índice del curso</a> y ubica las tres evaluaciones de unidad (semanas 5, 11 y 16) y sus pesos.</li>
+</ul>
+<div class="admonition important">
+<p class="admonition-title">Important</p>
+<p><strong>Punto de control A.</strong> Puedes responder sin mirar: ¿qué se entrega en cada unidad? (U1: Project Charter; U2: avance gestionado con Scrum; U3: proyecto integrador sustentado con OpenUP). En tu terminal, <code>git branch --show-current</code> muestra <code>semana-01</code>.</p>
+</div>
+<h3 id="bloque-b-el-acta-del-equipo-puente">Bloque B · El acta del Equipo Puente<a class="headerlink" href="#bloque-b-el-acta-del-equipo-puente" title="Permanent link">&para;</a></h3>
+<p>Abre <a href="https://github.com/upeu271/271-SW1-corp-sales/blob/semana-01/proyecto/00-equipo/acta-equipo.md"><code>proyecto/00-equipo/acta-equipo.md</code></a> en la rama <code>semana-01</code>. Observa cómo está construida:</p>
+<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <strong>Integrantes y fortalezas.</strong> Cada integrante declara una fortaleza y algo que quiere aprender. Por ejemplo:</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Integrante</th>
+<th>Fortaleza declarada</th>
+<th>Quiere aprender</th>
+<th>Responsabilidad inicial</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Carla</td>
+<td>Backend (Spring Boot, Oracle) en LP2</td>
+<td>Arquitectura</td>
+<td>Responsable de la gestión de la configuración (repositorio)</td>
+</tr>
+<tr>
+<td>Elena</td>
+<td>Pruebas y redacción</td>
+<td>Calidad del software</td>
+<td>Responsable de la documentación y del formato APA</td>
+</tr>
+</tbody>
+</table>
+<p>Fíjate en que todavía <strong>no hay roles de Scrum</strong>: el acta solo asigna responsabilidades de coordinación. Los roles de Product Owner, Scrum Master y Developers se asignan en la semana 6.</p>
+<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <strong>Acuerdos de trabajo.</strong> Son siete, y cada uno es <strong>verificable</strong>. Compara:</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>❌ Acuerdo vago</th>
+<th>✅ Acuerdo del Equipo Puente</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>"Vamos a ser puntuales"</td>
+<td>"Si alguien no puede asistir, avisa con 12 horas de anticipación y revisa el acta"</td>
+</tr>
+<tr>
+<td>"Nos ayudaremos"</td>
+<td>"Ningún artefacto se da por terminado sin la revisión de otro integrante (pull request aprobado)"</td>
+</tr>
+<tr>
+<td>"Resolveremos los conflictos"</td>
+<td>"Si no hay consenso en 10 minutos, decide el coordinador y se anota en el acta"</td>
+</tr>
+</tbody>
+</table>
+<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <strong>Herramientas.</strong> El equipo decidió escribir todo como Markdown en el repositorio y los diagramas como código (Mermaid). Así cada cambio queda versionado.</li>
+</ul>
+<div class="admonition important">
+<p class="admonition-title">Important</p>
+<p><strong>Punto de control B.</strong> Explica con tus palabras por qué "nos ayudaremos" no es un buen acuerdo y reescríbelo para que se pueda verificar al final del semestre.</p>
+</div>
+<h3 id="bloque-c-el-mapa-swebok-del-caso">Bloque C · El mapa SWEBOK del caso<a class="headerlink" href="#bloque-c-el-mapa-swebok-del-caso" title="Permanent link">&para;</a></h3>
+<p>Abre <a href="https://github.com/upeu271/271-SW1-corp-sales/blob/semana-01/proyecto/01-swebok/mapa-swebok.md"><code>proyecto/01-swebok/mapa-swebok.md</code></a>. El Equipo Puente clasificó cada una de las 18 áreas en cuatro niveles:</p>
+<table>
+<thead>
+<tr>
+<th>Nivel</th>
+<th>Significado</th>
+<th style="text-align: center;">Cuántas áreas</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Alta</strong></td>
+<td>Genera un artefacto propio del proyecto</td>
+<td style="text-align: center;">7</td>
+</tr>
+<tr>
+<td><strong>Media</strong></td>
+<td>Se aplica dentro de otro artefacto</td>
+<td style="text-align: center;">6</td>
+</tr>
+<tr>
+<td><strong>Conceptual</strong></td>
+<td>Se estudia, pero no genera artefacto en este curso</td>
+<td style="text-align: center;">2</td>
+</tr>
+<tr>
+<td><strong>Base</strong></td>
+<td>Fundamento de cursos previos</td>
+<td style="text-align: center;">3</td>
+</tr>
+</tbody>
+</table>
+<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Ubica las tres áreas nuevas de la v4.0 (Arquitectura, Operaciones y Seguridad) y anota qué nivel les dio el equipo y por qué.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Revisa cómo se redactó la columna <em>Cómo se evidencia</em>. Por ejemplo:</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th style="text-align: center;">N.º</th>
+<th>Área</th>
+<th style="text-align: center;">Aplicación</th>
+<th>Cómo se evidencia en el Sistema de Ventas</th>
+<th style="text-align: center;">Semana</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;">8</td>
+<td>Software Configuration Management</td>
+<td style="text-align: center;"><strong>Alta</strong></td>
+<td>Plan de gestión de la configuración, línea base y solicitudes de cambio</td>
+<td style="text-align: center;">3</td>
+</tr>
+<tr>
+<td style="text-align: center;">13</td>
+<td>Software Security</td>
+<td style="text-align: center;">Media</td>
+<td>Requerimientos de seguridad (roles, contraseñas, sesión) en la matriz</td>
+<td style="text-align: center;">2</td>
+</tr>
+</tbody>
+</table>
+<p>Cada fila nombra un <strong>artefacto</strong> concreto, no una intención ("aplicaremos seguridad").</p>
+<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Fíjate en las <strong>preguntas abiertas</strong> al final del mapa: el equipo deja escrito lo que todavía no sabe. Eso es honestidad profesional y prepara la semana 2.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Mira cómo se construyó el caso commit por commit:</li>
+</ul>
+<div class="highlight"><pre><span></span><code>git<span class="w"> </span>log<span class="w"> </span>--oneline<span class="w"> </span>semana-01
+</code></pre></div>
+<div class="admonition important">
+<p class="admonition-title">Important</p>
+<p><strong>Punto de control C.</strong> Tu lectura del mapa debe permitirte responder: ¿por qué Mantenimiento es "Conceptual" y no "Alta"? (Porque el curso cubre el desarrollo; el mantenimiento se estudia en otro curso y no genera artefactos aquí.)</p>
+</div>
+<h2 id="ahora-tu-proyecto">🚀 Ahora tu proyecto<a class="headerlink" href="#ahora-tu-proyecto" title="Permanent link">&para;</a></h2>
+<p>Repite el taller con <strong>tu propio proyecto del semestre</strong>. Si tu equipo aún no tiene proyecto, elige una organización real y cercana (un negocio familiar, una oficina de la universidad, una iglesia, una ONG) que necesite un sistema de información.</p>
+<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <strong>1. Crea el repositorio del equipo</strong> en la organización del curso, con el nombre <code>271-SW1-&lt;campus&gt;-&lt;proyecto&gt;</code> (campus: <code>lim</code>, <code>jul</code> o <code>tpp</code>), y agrega a todos los integrantes como colaboradores.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <strong>2. Crea la carpeta <code>proyecto/00-equipo/</code></strong> y copia la <a href="../../plantillas/acta-equipo.html">plantilla del acta de constitución del equipo</a>.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <strong>3. Llena el acta</strong> con tu equipo: integrantes, fortalezas, al menos <strong>cinco acuerdos verificables</strong> y herramientas.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <strong>4. Crea <code>proyecto/01-swebok/</code></strong> y copia la <a href="../../plantillas/mapa-swebok.html">plantilla del mapa SWEBOK</a>.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <strong>5. Clasifica las 18 áreas</strong> para tu proyecto y escribe, para cada área <em>Alta</em> o <em>Media</em>, el artefacto con el que la evidenciarás.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <strong>6. Sube ambos archivos</strong> con un pull request revisado por otro integrante.</li>
+</ul>
+<p><strong>Evidencia que debe quedar en el repositorio de tu equipo:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Archivo</th>
+<th>Contenido mínimo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>proyecto/00-equipo/acta-equipo.md</code></td>
+<td>Integrantes, fortalezas, 5 o más acuerdos verificables, herramientas, conformidad de todos</td>
+</tr>
+<tr>
+<td><code>proyecto/01-swebok/mapa-swebok.md</code></td>
+<td>Las 18 áreas clasificadas, con artefacto y semana para cada área <em>Alta</em> o <em>Media</em></td>
+</tr>
+</tbody>
+</table>
+<h2 id="dinamica-de-equipo-el-mapa-en-la-pared-25-min">🤝 Dinámica de equipo: "El mapa en la pared" (25 min)<a class="headerlink" href="#dinamica-de-equipo-el-mapa-en-la-pared-25-min" title="Permanent link">&para;</a></h2>
+<p><strong>Objetivo:</strong> que todo el equipo entienda las 18 áreas, no solo quien escribe el mapa.</p>
+<table>
+<thead>
+<tr>
+<th>Rol</th>
+<th>Quién</th>
+<th>Qué hace</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Moderador</td>
+<td>1 integrante</td>
+<td>Controla el tiempo y da la palabra</td>
+</tr>
+<tr>
+<td>Defensores</td>
+<td>2 o 3 integrantes</td>
+<td>Cada uno "defiende" un bloque de áreas (desarrollo, gestión, fundamentos)</td>
+</tr>
+<tr>
+<td>Relator</td>
+<td>1 integrante</td>
+<td>Anota en el mapa la decisión final y su justificación</td>
+</tr>
+</tbody>
+</table>
+<ol>
+<li><strong>(5 min)</strong> El moderador reparte las 18 áreas entre los defensores (escritas en papeles o en una pizarra digital).</li>
+<li><strong>(10 min)</strong> Cada defensor presenta sus áreas en 30 segundos cada una: qué estudian y si aplican al proyecto.</li>
+<li><strong>(7 min)</strong> El equipo vota el nivel de cada área en desacuerdo (Alta, Media, Conceptual o Base). Si hay empate, se escribe la duda como pregunta abierta.</li>
+<li><strong>(3 min)</strong> El relator lee el resumen: cuántas áreas hay en cada nivel.</li>
+</ol>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p>Si dos defensores clasifican igual un área por razones distintas, anoten <strong>ambas</strong> razones. La semana 4 (Project Charter) las va a necesitar.</p>
+</div>
+<h2 id="te-atascaste">🆘 ¿Te atascaste?<a class="headerlink" href="#te-atascaste" title="Permanent link">&para;</a></h2>
+<details>
+<summary><b>No sabemos qué proyecto elegir</b></summary>
+<p>Busca una organización que puedas <strong>visitar o entrevistar</strong> esta semana: sin acceso a usuarios reales no podrás levantar requerimientos en la semana 2. Evita proyectos que sean solo un sitio informativo: el sistema debe registrar y procesar datos (ventas, citas, inventario, matrículas, préstamos).</p>
+</details>
+<details>
+<summary><b>Todas las áreas nos parecen "Alta"</b></summary>
+<p>Pregúntate: <em>¿qué archivo concreto voy a entregar para esta área?</em> Si no puedes nombrarlo, no es "Alta". Con cinco integrantes y 16 semanas, entre 6 y 8 áreas con artefacto propio es razonable.</p>
+</details>
+<details>
+<summary><b>¿Podemos poner Mantenimiento como "Alta" si nuestro proyecto es mejorar un sistema existente?</b></summary>
+<p>En este curso, no: el alcance es el <strong>desarrollo</strong>. Si tu organización ya tiene un sistema, plantea el proyecto como el desarrollo de un <strong>nuevo módulo</strong> con sus propios requerimientos.</p>
+</details>
+<details>
+<summary><b><code>git clone</code> falla con <i>Permission denied (publickey)</i></b></summary>
+<p>Tu llave SSH no está registrada en GitHub. Genera una con <code>ssh-keygen -t ed25519 -C "tu-usuario"</code>, agrega la llave pública (<code>~/.ssh/id_ed25519.pub</code>) en <em>GitHub → Settings → SSH and GPG keys</em> y prueba con <code>ssh -T git@github.com</code>. Mientras tanto, puedes clonar por HTTPS.</p>
+</details>
+<details>
+<summary><b>Un integrante no aparece y no podemos firmar el acta</b></summary>
+<p>Firmen quienes estén, anoten en el acta la fecha límite para que el ausente la revise, y avisen al docente. El acta puede tener versión 1.1 cuando se incorpore.</p>
+</details>
+<h2 id="retos-por-niveles">🏆 Retos por niveles<a class="headerlink" href="#retos-por-niveles" title="Permanent link">&para;</a></h2>
+<h3 id="basico-las-tres-areas-nuevas">🥉 Básico · Las tres áreas nuevas<a class="headerlink" href="#basico-las-tres-areas-nuevas" title="Permanent link">&para;</a></h3>
+<p>Escribe un párrafo de cinco líneas que explique por qué crees que SWEBOK v4.0 agregó <em>Software Architecture</em>, <em>Software Engineering Operations</em> y <em>Software Security</em>, y qué tienen que ver con un sistema de ventas web.</p>
+<details>
+<summary>Pista</summary>
+<p>Piensa en dónde corre hoy un sistema de ventas (la nube, un servidor del negocio), quién lo opera todos los días y qué pasa si alguien roba las contraseñas de los vendedores.</p>
+</details>
+<h3 id="intermedio-del-area-al-artefacto">🥈 Intermedio · Del área al artefacto<a class="headerlink" href="#intermedio-del-area-al-artefacto" title="Permanent link">&para;</a></h3>
+<p>Para cada área que tu equipo marcó como <em>Alta</em>, escribe el <strong>nombre del archivo</strong> que la evidenciará y la <strong>sección del informe final</strong> donde aparecerá (revisa la lista de secciones en el <a href="../index.html">índice del curso</a>).</p>
+<details>
+<summary>Pista</summary>
+<p>Por ejemplo: <em>Software Requirements → <code>proyecto/02-requerimientos/matriz-requerimientos.md</code> → sección 6, Requerimientos.</em></p>
+</details>
+<h3 id="avanzado-swebok-frente-a-un-caso-real">🥇 Avanzado · SWEBOK frente a un caso real<a class="headerlink" href="#avanzado-swebok-frente-a-un-caso-real" title="Permanent link">&para;</a></h3>
+<p>Busca un informe público sobre un proyecto de software que fracasó o tuvo problemas graves (una noticia o un informe de una entidad pública). Identifica qué <strong>tres áreas de SWEBOK</strong> se descuidaron y cita la fuente en formato APA 7.</p>
+<details>
+<summary>Pista</summary>
+<p>Usa solo fuentes verificables (con fecha, autor u organización y URL). Explica la relación con cada área con tus propias palabras; no copies el diagnóstico del informe.</p>
+</details>
+<h2 id="autoevaluacion">✅ Autoevaluación<a class="headerlink" href="#autoevaluacion" title="Permanent link">&para;</a></h2>
+<details>
+<summary><b>1. ¿El SWEBOK es una metodología de desarrollo como Scrum?</b></summary>
+<p>No. El SWEBOK es un <strong>cuerpo de conocimiento</strong>: describe qué sabe y hace la profesión, organizado en áreas. Scrum es un <strong>marco de trabajo</strong> que dice cómo organizar el trabajo de un equipo. Los métodos ágiles, como Scrum, se estudian dentro del área de <em>Modelos y métodos</em> del SWEBOK.</p>
+</details>
+<details>
+<summary><b>2. ¿Cuántas áreas de conocimiento tiene SWEBOK v4.0 y cuáles son nuevas?</b></summary>
+<p>Tiene <strong>18</strong>. Las nuevas respecto de la v3 son <strong>Software Architecture</strong>, <strong>Software Engineering Operations</strong> y <strong>Software Security</strong>.</p>
+</details>
+<details>
+<summary><b>3. En el caso de la cadena de boticas, ¿qué área se descuidó cuando nadie supo si el cambio de precios se aprobó?</b></summary>
+<p><strong>Software Configuration Management</strong> (gestión de la configuración): no había línea base ni control de cambios. Lo verás en la semana 3.</p>
+</details>
+<details>
+<summary><b>4. ¿Por qué un acta de equipo pertenece a la ingeniería de software y no es "solo un trámite"?</b></summary>
+<p>Porque el área de <strong>Práctica profesional</strong> incluye la dinámica de grupo y la comunicación. Un equipo sin acuerdos explícitos discute las reglas en medio de una crisis; el acta las fija cuando todos están tranquilos y permite verificarlas después.</p>
+</details>
+<details>
+<summary><b>5. ¿Qué tiene de malo esta fila del mapa: "Software Testing · Alta · Haremos pruebas"?</b></summary>
+<p>No nombra un <strong>artefacto</strong> ni una <strong>semana</strong>. Una versión verificable sería: "Plan de pruebas y casos de prueba ejecutados con resultados · semana 15".</p>
+</details>
+<h2 id="actividad-autonoma-2-h">🏠 Actividad autónoma (2 h)<a class="headerlink" href="#actividad-autonoma-2-h" title="Permanent link">&para;</a></h2>
+<p><strong>Organización del grupo de trabajo.</strong></p>
+<p>Entrega en el repositorio de tu equipo:</p>
+<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <code>proyecto/00-equipo/acta-equipo.md</code> completa, con la conformidad de <strong>todos</strong> los integrantes.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <code>proyecto/01-swebok/mapa-swebok.md</code> con las 18 áreas clasificadas.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Un párrafo en el <code>README.md</code> del repositorio que presente el proyecto en tres líneas: organización, problema que intuyen y personas que usarán el sistema.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Al menos un <strong>pull request</strong> aprobado por otro integrante (será tu primera evidencia de revisión entre pares).</li>
+</ul>
+<h2 id="cierre">🏁 Cierre<a class="headerlink" href="#cierre" title="Permanent link">&para;</a></h2>
+<p><strong>Ya sé hacer…</strong></p>
+<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Explicar qué es el SWEBOK y nombrar sus 18 áreas de conocimiento.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Distinguir un cuerpo de conocimiento de un marco de trabajo.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Clasificar las áreas de SWEBOK según cómo aplican a un proyecto real.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Redactar acuerdos de equipo verificables.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Moverme entre las ramas del caso guía con <code>git switch</code> y <code>git log</code>.</li>
+</ul>
+<p><strong>Guarda tu avance:</strong></p>
+<div class="highlight"><pre><span></span><code>git<span class="w"> </span>switch<span class="w"> </span>-c<span class="w"> </span>semana-01-equipo
+git<span class="w"> </span>add<span class="w"> </span>proyecto/
+git<span class="w"> </span>commit<span class="w"> </span>-m<span class="w"> </span><span class="s2">"Constituye el equipo y mapea las áreas SWEBOK del proyecto"</span>
+git<span class="w"> </span>push<span class="w"> </span>-u<span class="w"> </span>origin<span class="w"> </span>semana-01-equipo<span class="w">   </span><span class="c1"># luego abre el pull request en GitHub</span>
+</code></pre></div>
+<p>Compara con el caso guía: <code>git diff origin/semana-01 -- proyecto/</code> desde el repositorio del curso.</p>
+<p><strong>La próxima semana:</strong> escucharás a la "patrocinadora" del caso y convertirás sus necesidades en una <strong>matriz de requerimientos</strong> funcionales y no funcionales, con trazabilidad. Lleva preparada la entrevista con tu organización.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Volver al principio
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.instant", "navigation.tracking", "navigation.top", "navigation.sections", "navigation.indexes", "search.highlight", "content.code.copy", "content.action.view"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copiado al portapapeles", "clipboard.copy": "Copiar al portapapeles", "search.result.more.one": "1 m\u00e1s en esta p\u00e1gina", "search.result.more.other": "# m\u00e1s en esta p\u00e1gina", "search.result.none": "No se encontraron documentos", "search.result.one": "1 documento encontrado", "search.result.other": "# documentos encontrados", "search.result.placeholder": "Teclee para comenzar b\u00fasqueda", "search.result.term.missing": "Falta", "select.version": "Seleccionar versi\u00f3n"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>
