@@ -4,7 +4,7 @@ Estado actualizado al terminar cada sesión de trabajo. Para retomar, empieza po
 
 | Sem | Rama | Guía | Interactiva | Meditación | Verificada | Publicada |
 |:---:|:---:|:---:|:---:|:---:|:---:|:---:|
-| 1 | | | | | | |
+| 1 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
 | 2 | | | | | | |
 | 3 | | | | | | |
 | 4 | | | | | | |

@@ -25,7 +25,7 @@ No vas a escribir código: vas a **gestionar y documentar** un proyecto de softw
 <!-- gen:semanas -->
 | Sem | Fechas | Tema | Rama | Guía | Interactiva | Meditación |
 |:---:|---|---|---|---|---|---|
-| 1 | 15/03–21/03/2027 | Introducción al curso y SWEBOK | `semana-01` | pendiente | pendiente | — |
+| 1 | 15/03–21/03/2027 | Introducción al curso y SWEBOK | [`semana-01`](https://github.com/upeu271/271-SW1-corp-sales/tree/semana-01) | [Guía](curso/sesiones/semana-01-introduccion-swebok.md) | [▶ Abrir](interactivo/semana-01/index.html) | [Una casa edificada con sabiduría](curso/meditaciones/semana-01.md) |
 | 2 | 22/03–28/03/2027 | SWEBOK: Requerimientos, Arquitectura y Diseño | `semana-02` | pendiente | pendiente | — |
 | 3 | 29/03–04/04/2027 | SWEBOK: Construcción, Pruebas y Gestión de la Configuración | `semana-03` | pendiente | pendiente | — |
 | 4 | 05/04–11/04/2027 | SWEBOK: Operaciones y Mantenimiento · Project Charter | `semana-04` | pendiente | pendiente | — |

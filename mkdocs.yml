@@ -18,6 +18,11 @@ nav:
       - Todas las plantillas: plantillas/README.md
   - Fuentes verificadas: curso/fuentes.md
   # gen:nav
+  - "U1. Cuerpo de Conocimiento de Ingeniería de Software":
+      - "S1 · Introducción al curso y SWEBOK": curso/sesiones/semana-01-introduccion-swebok.md
+  - Meditaciones:
+      - Índice: meditaciones.md
+      - "S1 · Una casa edificada con sabiduría": curso/meditaciones/semana-01.md
   # /gen:nav
 
 theme:

@@ -35,7 +35,7 @@ git diff semana-02 semana-03    # qué artefactos se agregaron o cambiaron en la
 
 | Sem | Unidad | Fechas | Tema | Rama | Guía | Explicación | Meditación |
 |:---:|:---:|---|---|---|---|---|---|
-| 1 | U1 | 15/03–21/03/2027 | Introducción al curso y SWEBOK | `semana-01` | pendiente | pendiente | — |
+| 1 | U1 | 15/03–21/03/2027 | Introducción al curso y SWEBOK | [`semana-01`](https://github.com/upeu271/271-SW1-corp-sales/tree/semana-01) | [Guía](sesiones/semana-01-introduccion-swebok.md) | [Interactiva](../interactivo/semana-01/index.html) | [Una casa edificada con sabiduría](meditaciones/semana-01.md) |
 | 2 | U1 | 22/03–28/03/2027 | SWEBOK: Requerimientos, Arquitectura y Diseño | `semana-02` | pendiente | pendiente | — |
 | 3 | U1 | 29/03–04/04/2027 | SWEBOK: Construcción, Pruebas y Gestión de la Configuración | `semana-03` | pendiente | pendiente | — |
 | 4 | U1 | 05/04–11/04/2027 | SWEBOK: Operaciones y Mantenimiento · Project Charter | `semana-04` | pendiente | pendiente | — |

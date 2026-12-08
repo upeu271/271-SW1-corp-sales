@@ -11,7 +11,7 @@ idea central del pasaje, reflexión breve, una pregunta para dialogar y una apli
 
 | Sem | Fechas | Tema | Meditación | Lectura |
 |:---:|---|---|---|---|
-
+| 1 | 15/03–21/03/2027 | Introducción al curso y SWEBOK | [Una casa edificada con sabiduría](curso/meditaciones/semana-01.md) | Proverbios 24:3-4 |
 
 > [!TIP]
 > Cada meditación aparece también al inicio de su guía de sesión. El texto se edita en un solo lugar,
