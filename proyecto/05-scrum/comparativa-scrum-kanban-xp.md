@@ -34,7 +34,7 @@ colaboración con el cliente y respuesta ante el cambio, sin negar el valor de l
 | Pocas horas por semana y tareas que se bloquean | 2 | 3 | 5 | 3 |
 | Calidad técnica en las operaciones de venta | 2 | 2 | 2 | 5 |
 | Evidencias para la evaluación del curso | 2 | 5 | 3 | 3 |
-| **Puntaje ponderado** | | **48** | **32** | **42** |
+| **Puntaje ponderado** | | **48** | **32** | **43** |
 
 Cálculo: suma de peso × puntaje. Scrum: 3·5 + 3·5 + 2·3 + 2·2 + 2·5 = 48.
 
