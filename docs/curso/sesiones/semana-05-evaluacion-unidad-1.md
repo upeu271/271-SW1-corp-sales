@@ -313,7 +313,7 @@ Entrega en el repositorio de tu equipo:
 - [ ] Un **pull request** por observación o uno solo que las agrupe, revisado por un integrante distinto del responsable.
 
 > [!TIP]
-> Practica antes con el **Revisor de Charter** de la [explicación interactiva de la semana 5](../../interactivo/semana-05/index.html): evalúas extractos del Charter v1.0 del caso guía con esta rúbrica y comparas tus observaciones con las cinco reales.
+> Practica antes con el **Revisor de Charter** de la [explicación interactiva de la semana 5](https://upeu271.github.io/271-SW1-corp-sales/interactivo/semana-05/): evalúas extractos del Charter v1.0 del caso guía con esta rúbrica y comparas tus observaciones con las cinco reales.
 
 ## 🏁 Cierre
 

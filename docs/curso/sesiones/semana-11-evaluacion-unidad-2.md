@@ -315,7 +315,7 @@ Entrega en el repositorio de tu equipo:
 - [ ] Un **pull request** con las correcciones, revisado por un integrante distinto del responsable de cada observación.
 
 > [!TIP]
-> Practica antes con el **Auditor de evidencias Scrum** de la [explicación interactiva de la semana 11](../../interactivo/semana-11/index.html): decides qué elemento de Scrum evidencia cada registro y si cumple la Guía, y comparas el Sprint 1 con el Sprint 2 del caso guía.
+> Practica antes con el **Auditor de evidencias Scrum** de la [explicación interactiva de la semana 11](https://upeu271.github.io/271-SW1-corp-sales/interactivo/semana-11/): decides qué elemento de Scrum evidencia cada registro y si cumple la Guía, y comparas el Sprint 1 con el Sprint 2 del caso guía.
 
 ## 🏁 Cierre
 

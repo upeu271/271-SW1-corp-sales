@@ -210,7 +210,7 @@ Extracto real del [Charter del Equipo Puente](https://github.com/upeu271/271-SW1
 | R-01 | Patrocinadora no disponible para validar | 3 | 4 | **12** | Reunión fija los jueves |
 
 > [!TIP]
-> Puedes armar el primer borrador con el **constructor de Project Charter** de la [explicación interactiva de la semana 4](../interactivo/semana-04/index.html): valida tus objetivos y tu alcance y te entrega este mismo formato en Markdown.
+> Puedes armar el primer borrador con el **constructor de Project Charter** de la [explicación interactiva de la semana 4](https://upeu271.github.io/271-SW1-corp-sales/interactivo/semana-04/): valida tus objetivos y tu alcance y te entrega este mismo formato en Markdown.
 
 ## Lista de verificación
 

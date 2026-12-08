@@ -70,7 +70,7 @@ Extracto real del diccionario de la [EDT del Equipo Puente](https://github.com/u
 Fíjate en que los cuatro módulos de la rama 1.4 cubren RF-01 a RF-12 sin repetir ninguno, y en que la capacitación prometida en el enunciado del trabajo está dentro de 1.6.2.
 
 > [!TIP]
-> En la [explicación interactiva de la semana 4](../interactivo/semana-04/index.html) puedes desplegar esta EDT completa y ver el diccionario de cada paquete.
+> En la [explicación interactiva de la semana 4](https://upeu271.github.io/271-SW1-corp-sales/interactivo/semana-04/) puedes desplegar esta EDT completa y ver el diccionario de cada paquete.
 
 ## Lista de verificación
 

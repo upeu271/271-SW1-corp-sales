@@ -152,7 +152,7 @@ const filasIndice = cal.semanas.map((s) => {
   const g = hayGuia(s);
   const tema = s.evaluacion ? `**${s.tema}**` : s.tema;
   const m = meditacion(s);
-  return `| ${s.numero} | U${s.unidad} | ${rango(s)} | ${tema} | ${enlaceRama(s)} | ${g ? `[Guía](sesiones/${guia(s)})` : 'pendiente'} | ${hayInteractiva(s) ? `[Interactiva](../interactivo/semana-${nn(s.numero)}/index.html)` : 'pendiente'} | ${m ? `[${m.titulo}](meditaciones/semana-${nn(s.numero)}.md)` : '—'} |`;
+  return `| ${s.numero} | U${s.unidad} | ${rango(s)} | ${tema} | ${enlaceRama(s)} | ${g ? `[Guía](sesiones/${guia(s)})` : 'pendiente'} | ${hayInteractiva(s) ? `[Interactiva](${interactiva(s.numero)})` : 'pendiente'} | ${m ? `[${m.titulo}](meditaciones/semana-${nn(s.numero)}.md)` : '—'} |`;
 });
 const filasSilabo = cal.semanas.map((s) => `| ${s.numero} | ${s.evaluacion ? `**${s.tema}**` : s.tema} | ${s.practica} | ${s.autonoma} |`);
 
@@ -169,7 +169,7 @@ se **gestiona y documenta** el proyecto con artefactos que crecen semana a seman
 | Semestre | ${cal.semestre} (${cal.escuela}, ciclo ${cal.ciclo}) |
 | Duración de cada sesión | **${cal.duracionSesionHoras} horas académicas** (${cal.horasTeoria} h teoría + ${cal.horasPractica} h práctica) |
 | Trabajo autónomo por semana | ${cal.horasAutonomas} h |
-| Explicaciones interactivas | [Portada interactiva](../interactivo/index.html) |
+| Explicaciones interactivas | [Portada interactiva](${cal.urlPages}interactivo/) |
 | Plantillas de artefactos | [Plantillas](../plantillas/README.md) |
 | Meditaciones | [Las 16 meditaciones del curso](../meditaciones.md) |
 

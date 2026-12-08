@@ -70,7 +70,7 @@ R-06,"Si se exponen los datos personales de los clientes, se afecta su privacida
 Fíjate en tres cosas: R-05 nace de un **supuesto** del enunciado del trabajo ("conexión a internet estable"); R-06 tiene impacto máximo pero probabilidad baja, y el equipo eligió **Evitar**; y R-04 se **acepta** con un plan de contingencia.
 
 > [!TIP]
-> En la [explicación interactiva de la semana 4](../interactivo/semana-04/index.html) puedes mover estos riesgos en una matriz 5 × 5, ver cómo cambia su nivel y probar tus propios riesgos.
+> En la [explicación interactiva de la semana 4](https://upeu271.github.io/271-SW1-corp-sales/interactivo/semana-04/) puedes mover estos riesgos en una matriz 5 × 5, ver cómo cambia su nivel y probar tus propios riesgos.
 
 ## Lista de verificación
 
