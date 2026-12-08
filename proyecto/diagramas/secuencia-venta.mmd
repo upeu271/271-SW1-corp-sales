@@ -15,14 +15,13 @@ sequenceDiagram
     S->>BD: Inicia la transacción
     loop por cada línea
         S->>BD: Lee el producto y su stock
-        alt stock suficiente
-            S->>BD: Descuenta el stock
-        else stock insuficiente
+        break stock insuficiente
             S->>BD: Revierte la transacción
             S-->>API: Error "Stock insuficiente"
             API-->>UI: 409 con el producto afectado
             UI-->>V: Muestra el mensaje
         end
+        S->>BD: Descuenta el stock
     end
     S->>BD: Guarda la venta y sus detalles
     S->>BD: Confirma la transacción
