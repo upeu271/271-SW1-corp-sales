@@ -5,8 +5,8 @@
 | Proyecto | Sistema de Ventas del Minimarket El Puente |
 | Patrocinadora | Rosa, gerente y propietaria |
 | Equipo | Equipo Puente (Ana, Bruno, Carla, Diego, Elena) |
-| Fecha | 14/04/2027 (semana 5) |
-| Versión | 1.1 — levanta las observaciones de la evaluación de la Unidad 1 ([detalle](observaciones-u1.md)) |
+| Fecha | 19/04/2027 (semana 6) |
+| Versión | 1.2 — agrega el marco de trabajo Scrum previsto (sección 16). La v1.1 levantó las [observaciones de la Unidad 1](observaciones-u1.md) |
 | Base | [Enunciado del trabajo](../02-requerimientos/enunciado-trabajo.md) · Línea base LB-01.1 |
 
 ## 1. Propósito y justificación
@@ -73,7 +73,7 @@ sistema construido (4 módulos), pruebas y entrega.
 | Diego | Diseño, diagramas y prototipos | 6 h/semana |
 | Elena | Pruebas, documentación y formato APA | 6 h/semana |
 
-> Los roles de Scrum (Product Owner, Scrum Master y Developers) se definen en la versión 1.2 del Charter (semana 6).
+> Desde la versión 1.2, cada integrante tiene además una responsabilidad de Scrum (sección 16.1).
 
 ## 8. Interesados
 
@@ -152,4 +152,48 @@ quedan fuera del alcance de este proyecto: si la patrocinadora los necesita, se 
 | Tareas y bloqueos del equipo | Equipo | Reunión de equipo y tablero del repositorio | Semanal (y diaria desde el Sprint 1) | Bruno |
 | Entregables para validar | Patrocinadora y supervisora | Demostración y enlace al documento | En cada hito | Ana |
 | Evaluaciones del curso | Docente | Repositorio y exposición | Semanas 5, 6, 11 y 16 | Bruno |
+
+## 16. Marco de trabajo Scrum previsto
+
+El proyecto se gestionará con **Scrum** según *La Guía de Scrum* (Schwaber y Sutherland, 2020). En la Unidad 3 el mismo trabajo se ubicará en el ciclo de vida de **OpenUP**.
+
+### 16.1 Scrum Team
+
+| Responsabilidad (Guía 2020) | Integrante | Qué hará en este proyecto |
+|---|---|---|
+| **Product Owner** | Ana | Ordena el Product Backlog según el valor para el minimarket; es la única voz que prioriza; se reúne con Rosa cada semana |
+| **Scrum Master** | Bruno | Facilita los eventos, protege al equipo de interrupciones y ayuda a eliminar impedimentos |
+| **Developers** | Carla, Diego, Elena | Crean el Increment de cada Sprint y se autogestionan para cumplir el Objetivo del Sprint |
+
+Rosa, la patrocinadora, **no es parte del Scrum Team**: es la principal interesada (*stakeholder*) y participa en la Sprint Review.
+Las responsabilidades del Charter (sección 7) se mantienen: Carla sigue a cargo de la configuración y Elena de las pruebas, ahora como Developers.
+
+### 16.2 Artefactos y sus compromisos
+
+| Artefacto | Compromiso | Primera versión prevista |
+|---|---|---|
+| **Product Backlog** | **Objetivo del Producto:** "Que el Minimarket El Puente registre cada venta con su stock actualizado al instante y decida sus compras con datos, antes de abrir nuevas cajas en 2028" | Semana 9, a partir de las historias de usuario de la semana 8 |
+| **Sprint Backlog** | **Objetivo del Sprint**, definido en cada Sprint Planning | Semana 9 (Sprint 1) |
+| **Increment** | **Definición de Terminado** (preliminar): revisado por otro integrante con un pull request aprobado, criterios de aceptación verificados, documentación actualizada y sin defectos críticos abiertos | Semana 10 |
+
+### 16.3 Eventos
+
+Sprints de **una semana** (de lunes a domingo), para que cada sesión de clase coincida con el cierre y el inicio de un Sprint.
+La Guía de Scrum fija duraciones máximas para un Sprint de un mes; para Sprints más cortos, los eventos suelen ser más cortos. El equipo acordó estos máximos:
+
+| Evento | Cuándo | Duración máxima | Participan |
+|---|---|---|---|
+| **Sprint** | Lunes a domingo | 1 semana | Scrum Team |
+| **Sprint Planning** | Lunes, al inicio del Sprint | 2 h | Scrum Team |
+| **Daily Scrum** | Martes a viernes, 21:00 (virtual) | 15 min | Developers (el PO y el SM si hace falta) |
+| **Sprint Review** | Domingo, o lunes antes de la Planning | 1 h | Scrum Team y Rosa |
+| **Sprint Retrospective** | Después de la Review | 45 min | Scrum Team |
+
+### 16.4 Calendario previsto de Sprints
+
+| Sprint | Fechas | Semana del curso | Objetivo tentativo |
+|---|---|:---:|---|
+| Sprint 1 | 10/05 – 16/05/2027 | 9–10 | Catálogo y venta básica |
+| Sprint 2 | 17/05 – 23/05/2027 | 10–11 | Venta completa con stock y seguridad |
+| Sprints siguientes | Desde el 24/05/2027 | 12–15 | Se planifican dentro de las iteraciones de OpenUP |
 
