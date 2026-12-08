@@ -1,9 +1,25 @@
 # Semana 16 · Evaluación de la Unidad III y sustentación del proyecto integrador
 
 <!-- gen:encabezado -->
+| Unidad | Semana | Fechas | Rama de inicio | Rama de llegada | Tiempo total |
+|---|:---:|---|---|---|---|
+| 3. Metodología ágil OpenUP | 16 de 16 | 28/06–04/07/2027 | [`semana-15`](https://github.com/upeu271/271-SW1-corp-sales/tree/semana-15) | [`semana-16`](https://github.com/upeu271/271-SW1-corp-sales/tree/semana-16) | 4 h académicas (2 h teoría + 2 h práctica) + 2 h autónomas |
 <!-- /gen:encabezado -->
 
 <!-- gen:meditacion -->
+## 🙏 Meditación (3–5 min) · Un espíritu superior
+
+**Lectura:** Daniel 6:3-4
+
+**Idea central del pasaje:** Daniel se distinguía entre los gobernantes del reino por un espíritu superior, y quienes buscaron una falta en su trabajo no la encontraron, porque era fiel. Su excelencia era visible en lo profesional y en lo personal.
+
+Llegas al final del semestre con un proyecto integrador: un Charter, un proceso Scrum con evidencias, su adaptación a OpenUP, un documento de arquitectura, casos de prueba ejecutados y un informe en formato APA. En la sustentación, otros revisarán tu trabajo buscando sus puntos débiles, como hicieron con Daniel. La excelencia que se espera de ti no es la perfección, sino la fidelidad: artefactos coherentes entre sí, decisiones justificadas, evidencias reales y la honestidad de reconocer lo que falta. Daniel sirvió con excelencia en un reino ajeno, sin dejar de ser quien era. Tú también llevarás a tu vida profesional lo que practicaste aquí. Que tu trabajo hable bien de ti, de tu equipo y de Aquel a quien sirves.
+
+**Para dialogar:** Mirando todo el semestre, ¿de qué parte de tu trabajo te sientes más satisfecho, y qué harías distinto?
+
+**Aplicación práctica:** Antes de sustentar, revisa con tu equipo la coherencia entre el Charter, el backlog, la arquitectura y las pruebas: que el mismo requerimiento se pueda seguir de principio a fin.
+
+<sub>Esta meditación forma parte de las [16 meditaciones del curso](../../meditaciones.md).</sub>
 <!-- /gen:meditacion -->
 
 ## 🎯 Meta de hoy
@@ -23,6 +39,14 @@ El producto de la Unidad III es el **proyecto integrador sustentado (Scrum adapt
 ## 🗺️ Ruta de la sesión
 
 <!-- gen:ruta -->
+| Bloque | Duración | Reloj |
+|---|:---:|:---:|
+| Meditación | 5 min | 0:00 – 0:05 |
+| Repaso integrador | 25 min | 0:05 – 0:30 |
+| Verificación del producto | 20 min | 0:30 – 0:50 |
+| Evaluación escrita o caso práctico | 70 min | 0:50 – 2:00 |
+| Exposiciones y sustentación | 100 min | 2:00 – 3:40 |
+| Retroalimentación y cierre | 20 min | 3:40 – 4:00 |
 <!-- /gen:ruta -->
 
 ## 🔁 Repaso integrador
@@ -120,6 +144,9 @@ flowchart TB
 | Esfuerzo | 388 horas-persona reales frente a 390 estimadas; T1: 60 h frente a 58 h | Horas por persona · evaluación de T1 |
 
 <!-- gen:enlaces -->
+> [!TIP]
+> **Explicación interactiva de la semana 16:** [ábrela en GitHub Pages](https://upeu271.github.io/271-SW1-corp-sales/interactivo/semana-16/)
+> o, si clonaste el repositorio, con doble clic en [`docs/interactivo/semana-16/index.html`](../../interactivo/semana-16/index.html).
 <!-- /gen:enlaces -->
 
 ## ✅ Lista de verificación del producto

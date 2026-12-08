@@ -19,7 +19,7 @@ Estado actualizado al terminar cada sesión de trabajo. Para retomar, empieza po
 | 13 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
 | 14 | ✅ | | | | | rama ✅ |
 | 15 | ✅ | | | | | rama ✅ |
-| 16 | ✅ | | | | | rama ✅ |
+| 16 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
 
 ## Infraestructura
 

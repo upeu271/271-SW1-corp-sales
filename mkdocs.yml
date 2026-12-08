@@ -56,6 +56,7 @@ nav:
   - "U3. Metodología ágil OpenUP":
       - "S12 · Ciclo de vida OpenUP": curso/sesiones/semana-12-ciclo-vida-openup.md
       - "S13 · OpenUP: fases y disciplinas": curso/sesiones/semana-13-openup-fases-disciplinas.md
+      - "S16 · Evaluación de la Unidad III y sustentación del proyecto integrador": curso/sesiones/semana-16-evaluacion-unidad-3-sustentacion.md
   - Meditaciones:
       - Índice: meditaciones.md
       - "S1 · Una casa edificada con sabiduría": curso/meditaciones/semana-01.md
@@ -71,6 +72,7 @@ nav:
       - "S11 · No nos cansemos de hacer el bien": curso/meditaciones/semana-11.md
       - "S12 · Todo tiene su tiempo": curso/meditaciones/semana-12.md
       - "S13 · Nehemías recorre los muros": curso/meditaciones/semana-13.md
+      - "S16 · Un espíritu superior": curso/meditaciones/semana-16.md
   # /gen:nav
 
 theme:

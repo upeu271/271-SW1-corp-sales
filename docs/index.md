@@ -40,7 +40,7 @@ No vas a escribir código: vas a **gestionar y documentar** un proyecto de softw
 | 13 | 07/06–13/06/2027 | OpenUP: fases y disciplinas | [`semana-13`](https://github.com/upeu271/271-SW1-corp-sales/tree/semana-13) | [Guía](curso/sesiones/semana-13-openup-fases-disciplinas.md) | [▶ Abrir](interactivo/semana-13/index.html) | [Nehemías recorre los muros](curso/meditaciones/semana-13.md) |
 | 14 | 14/06–20/06/2027 | OpenUP: roles y entregables | [`semana-14`](https://github.com/upeu271/271-SW1-corp-sales/tree/semana-14) | pendiente | pendiente | — |
 | 15 | 21/06–27/06/2027 | OpenUP: tareas e iteraciones | [`semana-15`](https://github.com/upeu271/271-SW1-corp-sales/tree/semana-15) | pendiente | pendiente | — |
-| 16 | 28/06–04/07/2027 | **Evaluación de la Unidad III y sustentación del proyecto integrador** | [`semana-16`](https://github.com/upeu271/271-SW1-corp-sales/tree/semana-16) | pendiente | pendiente | — |
+| 16 | 28/06–04/07/2027 | **Evaluación de la Unidad III y sustentación del proyecto integrador** | [`semana-16`](https://github.com/upeu271/271-SW1-corp-sales/tree/semana-16) | [Guía](curso/sesiones/semana-16-evaluacion-unidad-3-sustentacion.md) | [▶ Abrir](interactivo/semana-16/index.html) | [Un espíritu superior](curso/meditaciones/semana-16.md) |
 <!-- /gen:semanas -->
 
 ## Cómo se usa cada semana
