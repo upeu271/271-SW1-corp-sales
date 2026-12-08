@@ -28,6 +28,8 @@ Plantillas listas para copiar al repositorio de tu equipo. Cada una trae instruc
 | [Reporte de métricas](reporte-metricas.md) | S10 | `proyecto/05-scrum/sprint-NN/metricas.md` y `burndown.csv` |
 | [Proceso adaptado a OpenUP](proceso-openup.md) | S12 | `proyecto/06-openup/proceso-openup.md` |
 | [Formatos de gestión de OpenUP](formatos-openup.md) | S13 | `proyecto/06-openup/plan-proyecto.md`, `plan-iteracion-*.md`, `lista-elementos-trabajo.csv`, `evaluacion-iteracion-*.md`, `auditoria-configuracion.md` |
+| [Documento de arquitectura](documento-arquitectura.md) | S14 | `proyecto/07-arquitectura/documento-arquitectura.md` y `diccionario-datos.md` |
+| [Guía de diagramas (buenas prácticas por tipo)](guia-diagramas.md) | S14 | `proyecto/diagramas/*.mmd` |
 | [Caso de prueba y plan de pruebas](caso-prueba.md) | S15 | `proyecto/08-pruebas/plan-pruebas.md`, `casos-prueba.md` y `.csv` |
 | [Reporte de ejecución de pruebas](reporte-ejecucion.md) | S15 | `proyecto/08-pruebas/reporte-ejecucion.md` y `registro-defectos.csv` |
 | [Manual de usuario y técnico](manual-usuario.md) | S15 | `proyecto/09-entrega/manual-usuario.md`, `manual-tecnico.md` y `capacitacion.md` |
