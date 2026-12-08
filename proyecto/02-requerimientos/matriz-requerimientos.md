@@ -4,12 +4,12 @@
 |---|---|
 | Proyecto | Sistema de Ventas del Minimarket El Puente |
 | Fuente de datos | [`matriz-requerimientos.csv`](matriz-requerimientos.csv) (la tabla de abajo es su vista legible) |
-| Fecha | 03/05/2027 (semana 8) |
-| Versión | 1.1 (trazabilidad a historias de usuario agregada en la semana 8) |
+| Fecha | 06/05/2027 (semana 9) |
+| Versión | 1.2 |
 
 **Prioridad (MoSCoW):** Must = imprescindible · Should = importante · Could = deseable · Won't = no en esta versión.
 
-> **Línea base LB-01.1.** Incorpora la [SC-001](../03-configuracion/solicitudes/SC-001.md) aprobada: **RF-11**, **RF-12** y **RNF-07**. En la semana 8 se agregó la columna **HU** (trazabilidad a las [historias de usuario](../05-scrum/historias-usuario.md)); los requerimientos no cambiaron, por eso no hubo solicitud de cambio.
+> **Línea base LB-01.2.** Incorpora la [SC-002](../03-configuracion/solicitudes/SC-002.md): **RF-13** (versión 1.2). La LB-01.1 había incorporado la [SC-001](../03-configuracion/solicitudes/SC-001.md) (**RF-11**, **RF-12**, **RNF-07**). La columna **HU** traza cada requerimiento a sus [historias de usuario](../05-scrum/historias-usuario.md).
 >
 > **Requerimiento ambiguo reformulado.** "Rápido y fácil de usar" (entrevista 01, P8) se dividió en **RNF-03** (rendimiento) y **RNF-04** (usabilidad).
 
@@ -29,6 +29,7 @@
 | **RF-10** | Restringir las funciones según el rol del usuario (ADMIN, SUPERVISOR, VENDEDOR) | Seguridad | Must | Entrevista 01 (P6) | N-04 | Un VENDEDOR no ve las opciones de anular ventas ni de editar precios | Aprobado | HU-10 |
 | **RF-11** | Registrar clientes (tipo y número de documento, nombre) y asociarlos opcionalmente a una venta | Ventas | Should | SC-001 | N-01, N-03 | Una venta sin cliente se registra igual; con cliente, el comprobante muestra su nombre y documento | Aprobado | HU-11 |
 | **RF-12** | Consultar las ventas de un cliente en un periodo | Reportes | Could | SC-001 | N-03 | El total por cliente excluye las ventas anuladas | Aprobado | HU-12 |
+| **RF-13** | Configurar un stock mínimo por producto y mostrar una alerta cuando el stock llegue a ese valor o menos | Catálogo | Should | SC-002 | N-02 | Con stock mínimo 5 y stock 6, al vender 1 unidad el producto aparece en la lista de alertas | Aprobado | HU-13 |
 
 ## 2. Requerimientos no funcionales
 
@@ -60,6 +61,7 @@ Cada necesidad del [problema de negocio](problema.md) debe estar cubierta por al
 | RF-10 |  |  |  | ● |  |
 | RF-11 | ● |  | ● |  |  |
 | RF-12 |  |  | ● |  |  |
+| RF-13 |  | ● |  |  |  |
 | RNF-01 |  |  |  | ● |  |
 | RNF-02 |  |  |  | ● |  |
 | RNF-03 | ● |  |  |  |  |
@@ -67,6 +69,6 @@ Cada necesidad del [problema de negocio](problema.md) debe estar cubierta por al
 | RNF-05 |  | ● |  |  |  |
 | RNF-06 | ● |  |  |  |  |
 | RNF-07 |  |  |  | ● |  |
-| **Cobertura** | 6 | 4 | 4 | 6 | 2 |
+| **Cobertura** | 6 | 5 | 4 | 6 | 2 |
 
-**Resumen:** 12 requerimientos funcionales y 7 no funcionales; 12 con prioridad Must. Ninguna necesidad queda sin cubrir.
+**Resumen:** 13 requerimientos funcionales y 7 no funcionales; 12 con prioridad Must. Ninguna necesidad queda sin cubrir.
