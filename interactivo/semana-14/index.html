@@ -1,0 +1,1196 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Semana 14 · OpenUP: roles y entregables · SW1 Sistema de Ventas</title>
+  <meta name="description" content="Recorre el documento de arquitectura del Equipo Puente, conecta los roles de OpenUP con sus tareas y productos de trabajo, explora las vistas de la arquitectura y decide como Architect.">
+  <link rel="stylesheet" href="../assets/curso.css">
+  <style>
+    /* ---- Recorrido ---- */
+    .diagrama .cuaderno { fill: none; stroke: var(--borde); stroke-width: 2; stroke-dasharray: 8 6; transition: stroke .3s; }
+    .diagrama .cuaderno.activo { stroke: var(--acento); stroke-width: 3; }
+    .diagrama .rotulo { fill: var(--texto-suave); font-family: var(--fuente); font-size: 12px; font-weight: 700; }
+    .diagrama .nodo.futuro rect { stroke-dasharray: 5 4; }
+    .personas { display: flex; flex-wrap: wrap; gap: .35rem; margin: .4rem 0; }
+
+    /* ---- Mapa de roles ---- */
+    .mapa .col-titulo { fill: var(--texto-suave); font-family: var(--fuente); font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; }
+    .mapa .arista { fill: none; stroke: var(--borde); stroke-width: 1.4; opacity: .7; transition: stroke .25s, opacity .25s; }
+    .mapa .arista.on { stroke: var(--acento); stroke-width: 2.6; opacity: 1; }
+    .mapa .m-nodo { cursor: pointer; }
+    .mapa .m-nodo rect { fill: var(--superficie-2); stroke: var(--borde); stroke-width: 1.3; transition: fill .25s, stroke .25s, opacity .25s; }
+    .mapa .m-nodo text { fill: var(--texto); font-family: var(--fuente); font-size: 12px; pointer-events: none; }
+    .mapa .m-nodo .sub { fill: var(--texto-suave); font-size: 10.5px; }
+    .mapa .m-nodo:focus { outline: none; }
+    .mapa .m-nodo:focus-visible rect { stroke: var(--acento); stroke-width: 3; }
+    .mapa .m-nodo.on rect { fill: var(--acento-suave); stroke: var(--acento); stroke-width: 2.2; }
+    .mapa .m-nodo.sel rect { fill: var(--acento); stroke: var(--acento); }
+    .mapa .m-nodo.sel text { fill: var(--acento-texto); font-weight: 700; }
+    .mapa .m-nodo.pregunta rect { fill: var(--aviso-suave); stroke: var(--aviso); stroke-width: 2.6; }
+    .mapa .m-nodo.tenue { opacity: .45; }
+    .mapa .estado-prod { font-size: 11px; }
+    .barra-roles { display: flex; flex-wrap: wrap; gap: .35rem; margin: .25rem 0 .75rem; }
+    .barra-roles button[aria-pressed="true"] { background: var(--acento); color: var(--acento-texto); border-color: var(--acento); }
+    .lista-prod { list-style: none; padding: 0; margin: .4rem 0 0; display: grid; gap: .35rem; }
+    .lista-prod li { border: 1px solid var(--borde); border-radius: 8px; padding: .4rem .55rem; font-size: .9rem; background: var(--superficie-2); overflow-wrap: anywhere; }
+    .lista-prod li b { display: block; }
+    .fila-botones { display: flex; flex-wrap: wrap; gap: .4rem; align-items: center; margin-top: .75rem; }
+    .interruptor { display: inline-flex; align-items: center; gap: .4rem; font-size: .9rem; }
+    .interruptor input { accent-color: var(--acento); width: 18px; height: 18px; }
+    .ej-roles { display: grid; gap: .35rem; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); margin: .5rem 0; }
+    .ej-roles button.correcta { border-color: var(--ok); background: var(--ok-suave); }
+    .ej-roles button.incorrecta { border-color: var(--error); background: var(--error-suave); }
+
+    /* ---- Vistas ---- */
+    .vista .grupo { fill: none; stroke: var(--texto-suave); stroke-width: 1.4; stroke-dasharray: 6 4; }
+    .vista .grupo-t { fill: var(--texto-suave); font-family: var(--fuente); font-size: 11.5px; font-weight: 700; }
+    .vista .caja rect, .vista .caja path { fill: var(--superficie-2); stroke: var(--borde); stroke-width: 1.5; transition: fill .25s, stroke .25s; }
+    .vista .caja text { fill: var(--texto); font-family: var(--fuente); font-size: 12.5px; text-anchor: middle; }
+    .vista .caja .sub { fill: var(--texto-suave); font-size: 10.5px; }
+    .vista .caja .attr { text-anchor: start; font-family: var(--mono); font-size: 10.5px; fill: var(--texto); }
+    .vista .caja .attr.clave { font-weight: 700; }
+    .vista .caja .cab { fill: var(--acento-suave); }
+    .vista .linea { fill: none; stroke: var(--texto-suave); stroke-width: 1.5; transition: stroke .25s; }
+    .vista .linea.punteada { stroke-dasharray: 5 4; }
+    .vista .et { fill: var(--texto-suave); font-family: var(--fuente); font-size: 10.5px; text-anchor: middle; paint-order: stroke; stroke: var(--superficie); stroke-width: 4px; stroke-linejoin: round; }
+    .vista .vida { stroke: var(--borde); stroke-width: 1.5; stroke-dasharray: 4 4; }
+    .vista .marco { fill: none; stroke: var(--texto-suave); stroke-width: 1.2; }
+    .vista .marco-t { fill: var(--texto); font-family: var(--mono); font-size: 10.5px; font-weight: 700; }
+    .vista .msg-t { fill: var(--texto); font-family: var(--fuente); font-size: 11px; text-anchor: middle; paint-order: stroke; stroke: var(--superficie); stroke-width: 4px; stroke-linejoin: round; }
+    .vista .resaltado rect, .vista .resaltado path, .vista rect.resaltado { stroke: var(--aviso); stroke-width: 3; }
+    .vista .caja.resaltado rect, .vista .caja.resaltado path { fill: var(--aviso-suave); }
+    .vista .linea.resaltado, .vista path.linea.resaltado { stroke: var(--aviso); stroke-width: 3; }
+    .vista text.resaltado { fill: var(--texto); font-weight: 700; }
+    .vista .grupo.resaltado { stroke: var(--aviso); stroke-width: 2.5; }
+    .panel-vista { display: grid; gap: 1rem; grid-template-columns: minmax(0, 1fr); }
+    .das { display: flex; flex-wrap: wrap; gap: .35rem; margin: .4rem 0 .6rem; }
+    .das button[aria-pressed="true"] { background: var(--aviso-suave); border-color: var(--aviso); color: var(--texto); font-weight: 700; }
+    .ficha dt { font-weight: 700; font-size: .85rem; color: var(--texto-suave); margin-top: .5rem; }
+    .ficha dd { margin: .1rem 0 0; }
+
+    /* ---- Decisiones ---- */
+    .decision { border: 1px solid var(--borde); border-radius: var(--radio); padding: .9rem; margin-bottom: 1rem; background: var(--superficie); }
+    .decision h3 { margin-bottom: .3rem; }
+    .decision .contexto { font-size: .92rem; color: var(--texto-suave); margin: 0 0 .6rem; }
+    .alts { display: grid; gap: .5rem; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+    @media (max-width: 640px) { .alts { grid-template-columns: minmax(0, 1fr); } }
+    .alts label { display: block; border: 1px solid var(--borde); border-radius: 8px; padding: .55rem .65rem; cursor: pointer; background: var(--superficie-2); min-width: 0; overflow-wrap: anywhere; }
+    .alts label:has(input:checked) { border-color: var(--acento); background: var(--acento-suave); }
+    .alts input { accent-color: var(--acento); margin-right: .35rem; }
+    .efectos { list-style: none; padding: 0; margin: .6rem 0 0; display: grid; gap: .3rem; }
+    .efectos li { font-size: .9rem; padding: .35rem .5rem; border-radius: 6px; border-left: 4px solid var(--borde); background: var(--superficie-2); overflow-wrap: anywhere; }
+    .efectos li.ok { border-left-color: var(--ok); }
+    .efectos li.error { border-left-color: var(--error); }
+    .efectos li.aviso { border-left-color: var(--aviso); }
+    .vista-md { max-height: 300px; overflow: auto; white-space: pre-wrap; word-break: break-word; font-size: .8rem; }
+    .marcador { display: grid; gap: .5rem; grid-template-columns: repeat(3, minmax(0, 1fr)); margin-bottom: .75rem; }
+    @media (max-width: 520px) { .marcador { grid-template-columns: minmax(0, 1fr); } }
+    .marcador div { border: 1px solid var(--borde); border-radius: 8px; padding: .45rem .6rem; text-align: center; background: var(--superficie-2); }
+    .marcador b { display: block; font-size: 1.4rem; }
+    .marcador span { font-size: .8rem; color: var(--texto-suave); }
+    .ayuda { font-size: .82rem; color: var(--texto-suave); margin: 0; }
+  </style>
+</head>
+<body>
+  <a class="saltar" href="#principal">Saltar al contenido</a>
+
+  <header class="barra">
+    <div class="contenedor">
+      <a class="marca" href="../index.html">SW1 · <span>Sistema de Ventas</span></a>
+      <a class="boton chico" data-enlace="guia" href="#">📘 Guía</a>
+      <button class="boton chico" type="button" data-accion="tema" aria-pressed="false">🌙 Oscuro</button>
+    </div>
+  </header>
+
+  <main id="principal" class="contenedor">
+    <div class="portada">
+      <span class="etiqueta">Unidad 3 · Semana 14 · <span data-dato="fecha"></span></span>
+      <h1>OpenUP: roles y entregables</h1>
+      <p>Recorre el documento de arquitectura del Equipo Puente (WI-14), conecta cada rol de OpenUP con sus tareas y productos de trabajo, mira la arquitectura del Sistema de Ventas desde cinco vistas y toma tres decisiones como Architect, con sus consecuencias sobre los requerimientos y riesgos reales.</p>
+      <div class="acciones">
+        <a class="boton primario" data-enlace="guia" href="#">Abrir la guía paso a paso</a>
+        <a class="boton" data-enlace="rama" href="#">Ver los artefactos de la rama <code>semana-14</code></a>
+      </div>
+    </div>
+
+    <!-- ===================== 1. Recorrido ===================== -->
+    <section id="recorrido" aria-labelledby="t-recorrido">
+      <h2 id="t-recorrido">1. Cómo se arma un documento de arquitectura, paso a paso</h2>
+      <p class="bajada">Ocho pasos con los datos reales del <a href="https://github.com/upeu271/271-SW1-corp-sales/blob/semana-14/proyecto/07-arquitectura/documento-arquitectura.md">documento de arquitectura</a> del Equipo Puente (rama <code>semana-14</code>). Avanza con los botones o con las flechas ← →.</p>
+
+      <div class="tarjeta" data-recorrido tabindex="0" aria-label="Recorrido paso a paso; usa las flechas izquierda y derecha">
+        <div class="diagrama-marco" role="region" aria-label="Diagrama del documento de arquitectura (desliza horizontalmente en pantallas pequeñas)" tabindex="0">
+          <svg class="diagrama" viewBox="0 0 900 275" role="img" aria-labelledby="rc-titulo rc-desc">
+            <title id="rc-titulo">Del requerimiento a la prueba: las secciones del documento de arquitectura</title>
+            <desc id="rc-desc">A la izquierda, fuera del documento, los requerimientos del Analyst alimentan los objetivos y restricciones. Dentro del recuadro del Architecture Notebook, en la fila superior: objetivos y restricciones, decisiones DA-01 a DA-06 y vistas. En la fila inferior, de derecha a izquierda: escenario clave, atributos de calidad y riesgos técnicos con el registro de decisiones. Fuera, abajo a la izquierda, las pruebas de la semana 15 del Tester.</desc>
+            <defs>
+              <marker id="punta" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                <path d="M0 0 L10 5 L0 10 z" style="fill:var(--texto-suave)"></path>
+              </marker>
+            </defs>
+            <rect class="cuaderno" data-cuaderno x="232" y="12" width="655" height="252" rx="18"></rect>
+            <text class="rotulo" x="248" y="32">ARCHITECTURE NOTEBOOK · documento-arquitectura.md · Carla (Architect)</text>
+            <g data-rc-flechas></g>
+            <g data-rc-nodos></g>
+          </svg>
+        </div>
+
+        <div class="paso-panel" aria-live="polite">
+          <h3><span class="numero" data-paso-numero></span><span data-paso-titulo></span></h3>
+          <div data-paso-cuerpo></div>
+        </div>
+
+        <div class="controles-paso">
+          <button class="boton" type="button" data-paso="anterior">← Anterior</button>
+          <div class="puntos" data-paso-puntos aria-label="Ir a un paso"></div>
+          <button class="boton primario" type="button" data-paso="siguiente">Siguiente →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 2. Simulador A: mapa de roles ===================== -->
+    <section id="mapa" aria-labelledby="t-mapa">
+      <h2 id="t-mapa">2. Simulador A · Mapa de roles, tareas y productos de trabajo</h2>
+      <p class="bajada">Los siete roles básicos y los productos de trabajo de OpenUP 1.5.1.5, con las tareas tal como las escribió el equipo en <a href="https://github.com/upeu271/271-SW1-corp-sales/blob/semana-14/proyecto/06-openup/roles-entregables.md"><code>roles-entregables.md</code></a>. Elige un rol (o pulsa un nodo del grafo) para resaltar sus tareas y productos, ver quién del Equipo Puente lo cumple y qué archivo real del caso corresponde a cada producto. Activa el <em>modo ejercicio</em> para conectar cada producto con su rol.</p>
+
+      <div class="tarjeta">
+        <div class="barra-roles" data-roles role="group" aria-label="Elegir un rol de OpenUP"></div>
+        <div class="fila-botones" style="margin-top:0">
+          <label class="interruptor"><input type="checkbox" data-ej-activar> Modo ejercicio: conecta el producto con su rol</label>
+          <span class="pequeno" data-ej-mejor></span>
+        </div>
+
+        <div class="diagrama-marco" role="region" aria-label="Grafo de roles, tareas y productos de trabajo (desliza horizontalmente en pantallas pequeñas)" tabindex="0" style="margin-top:.75rem">
+          <svg class="diagrama mapa" data-mapa viewBox="0 0 900 570" role="group" aria-labelledby="mp-titulo mp-desc">
+            <title id="mp-titulo">Mapa de roles, tareas y productos de trabajo de OpenUP</title>
+            <desc id="mp-desc">Tres columnas. A la izquierda, los siete roles; al centro, diez tareas del proyecto; a la derecha, diecisiete productos de trabajo agrupados por categoría. Las líneas unen cada rol con sus tareas y cada tarea con los productos que crea o modifica. Cada nodo es un botón.</desc>
+          </svg>
+        </div>
+
+        <div class="rejilla-2" style="margin-top:1rem">
+          <div class="tarjeta" aria-live="polite" data-mp-detalle></div>
+          <div class="tarjeta" data-ej-panel>
+            <h3>🎯 Ejercicio</h3>
+            <p class="ayuda">Activa el modo ejercicio arriba. Verás un producto de trabajo resaltado en amarillo: elige el rol que responde por él.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 3. Simulador B: vistas ===================== -->
+    <section id="vistas" aria-labelledby="t-vistas">
+      <h2 id="t-vistas">3. Simulador B · Las vistas de la arquitectura del caso</h2>
+      <p class="bajada">Cinco vistas dibujadas a partir de los diagramas reales de <a href="https://github.com/upeu271/271-SW1-corp-sales/tree/semana-14/proyecto/diagramas"><code>proyecto/diagramas/</code></a>. Cada una responde a un interesado distinto (idea de ISO/IEC/IEEE 42010) y se ubica en un nivel del modelo C4. Pulsa una decisión para ver dónde aparece en el diagrama.</p>
+
+      <div class="tarjeta">
+        <div class="pestanas" role="tablist" aria-label="Vistas de la arquitectura" data-vistas-tabs></div>
+        <div data-vistas-paneles></div>
+      </div>
+    </section>
+
+    <!-- ===================== 4. Simulador C: decisiones ===================== -->
+    <section id="decisiones" aria-labelledby="t-decisiones">
+      <h2 id="t-decisiones">4. Simulador C · Registro de decisiones: decide como Architect</h2>
+      <p class="bajada">Tres decisiones reales del documento (DA-05, DA-03 y DA-04). Elige una alternativa en cada una y mira sus consecuencias sobre los requerimientos (RF, RNF) y riesgos del caso. No siempre hay una respuesta «correcta»: lo que no puede faltar es el porqué. Al final, copia tu registro de decisiones en Markdown. Tus elecciones se guardan en este navegador.</p>
+
+      <div class="rejilla-2">
+        <div data-dc-lista></div>
+        <div>
+          <div class="tarjeta" aria-live="polite">
+            <h3>Balance de tus decisiones</h3>
+            <div class="marcador" data-dc-marcador></div>
+            <div data-dc-resumen></div>
+          </div>
+          <div class="tarjeta" style="margin-top:1rem">
+            <h3>Markdown para la sección 2 de <code>documento-arquitectura.md</code></h3>
+            <pre class="vista-md" data-dc-md tabindex="0" aria-label="Vista previa del Markdown"></pre>
+            <div class="fila-botones">
+              <button class="boton chico primario" type="button" data-dc-accion="copiar">Copiar Markdown</button>
+              <button class="boton chico" type="button" data-dc-accion="borrar">Borrar mis elecciones</button>
+            </div>
+            <p class="pequeno" data-dc-aviso aria-live="polite"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 5. Quiz ===================== -->
+    <section id="quiz" aria-labelledby="t-quiz">
+      <h2 id="t-quiz">5. Mini-quiz</h2>
+      <p class="bajada">La retroalimentación es inmediata. Tu mejor puntaje se guarda en este navegador y aparece en la portada del curso.</p>
+      <div class="tarjeta" data-quiz>
+        <div data-quiz-preguntas></div>
+        <p class="puntaje" data-quiz-puntaje aria-live="polite"></p>
+        <button class="boton" type="button" data-quiz-reiniciar>Reintentar</button>
+      </div>
+    </section>
+
+    <nav class="nav-semanas" data-nav-semanas aria-label="Otras semanas"></nav>
+  </main>
+
+  <footer>
+    <div class="contenedor">
+      Ingeniería de Software I · UPeU · Fuentes: Eclipse Process Framework, <em>OpenUP 1.5.1.5</em> (roles y productos de trabajo); ISO/IEC/IEEE 42010:2022, <em>Architecture description</em>; Brown, S. (s. f.). <em>The C4 model for visualising software architecture</em>; Washizaki, H. (Ed.). (2024). <em>SWEBOK Guide</em> v4.0. Datos del caso: rama <code>semana-14</code> (roles-entregables.md, documento-arquitectura.md, diccionario-datos.md y diagramas Mermaid). Las tareas del mapa son las que el equipo escribió en su proyecto y las vistas son redibujos simplificados de sus diagramas.
+    </div>
+  </footer>
+
+  <script src="../assets/calendario.js"></script>
+  <script src="../assets/curso.js"></script>
+  <script>
+  (function () {
+    'use strict';
+    var SEMANA = 14;
+    var el = Curso.el;
+    var esc = Curso.escapar;
+    Curso.navegacion(SEMANA);
+
+    var RAMA = 'https://github.com/upeu271/271-SW1-corp-sales/blob/semana-14/proyecto/';
+    var svgNS = 'http://www.w3.org/2000/svg';
+    function s(tag, at, texto) {
+      var n = document.createElementNS(svgNS, tag);
+      Object.keys(at || {}).forEach(function (k) { n.setAttribute(k, at[k]); });
+      if (texto !== undefined) n.textContent = texto;
+      return n;
+    }
+    function enlace(ruta, texto) {
+      return '<a href="' + RAMA + ruta + '">' + esc(texto) + '</a>';
+    }
+
+    // Decisiones del documento de arquitectura (§2)
+    var DA = {
+      'DA-01': { t: 'Frontend (Angular) y API REST (Spring Boot) separados', alt: 'Aplicación de escritorio; web monolítica', por: 'Una sola instalación sirve a las cajas y a la tableta (RNF-06); el equipo ya domina este estilo', cons: 'Dos componentes que desplegar y versionar' },
+      'DA-02': { t: 'Backend organizado por módulos de negocio, cada uno con sus capas', alt: 'Organización solo por capas técnicas', por: 'Cada historia cambia un módulo; facilita la revisión de código', cons: 'Las dependencias entre módulos deben ser explícitas (ventas usa catálogo y clientes)' },
+      'DA-03': { t: 'Registro de la venta en una sola transacción con el descuento de stock', alt: 'Descontar stock en un proceso posterior', por: 'Cumple RNF-05 y el criterio 3 de HU-05', cons: 'Bloqueos breves en productos muy vendidos' },
+      'DA-04': { t: 'Autenticación con token y control de acceso por rol en la API, no solo en la interfaz', alt: 'Ocultar botones en la interfaz', por: 'Un usuario no puede saltarse la interfaz para anular (RF-06, RF-10)', cons: 'Cada endpoint declara qué roles lo usan' },
+      'DA-05': { t: 'Servidor local en el minimarket (mini PC) con contenedores; respaldo diario a disco externo', alt: 'Servidor en la nube', por: 'R-05: sin internet no se puede vender si el servidor está en la nube', cons: 'El equipo de la tienda debe cuidar el respaldo' },
+      'DA-06': { t: 'Caché solo para reportes', alt: 'Caché también para catálogo', por: 'Los reportes leen muchas ventas; el catálogo cambia con cada venta (stock)', cons: 'La caché se invalida al registrar o anular una venta' }
+    };
+
+    // =====================================================================
+    // 1. Recorrido
+    // =====================================================================
+    var RC_NODOS = [
+      { id: 'req', x: 20, y: 52, t: 'Requerimientos', s: 'matriz v1.3 · historias v1.2' },
+      { id: 'obj', x: 250, y: 52, t: 'Objetivos y restricciones', s: '§1 · RNF, Charter, R-05' },
+      { id: 'dec', x: 470, y: 52, t: 'Decisiones', s: '§2 · DA-01 a DA-06' },
+      { id: 'vis', x: 690, y: 52, t: 'Vistas', s: '§3 · 8 vistas, 11 diagramas' },
+      { id: 'esc', x: 690, y: 180, t: 'Escenario clave', s: '§3.1 · registrar una venta' },
+      { id: 'cal', x: 470, y: 180, t: 'Atributos de calidad', s: '§4 · táctica y CP-xx' },
+      { id: 'rie', x: 250, y: 180, t: 'Riesgos y registro', s: '§5–6 · mini PC, BCrypt' },
+      { id: 'pru', x: 20, y: 180, t: 'Pruebas', s: 'Tester · semana 15', futuro: true }
+    ];
+    var RC_W = 185, RC_H = 58;
+    var RC_FLECHAS = [['req', 'obj'], ['obj', 'dec'], ['dec', 'vis'], ['vis', 'esc'], ['esc', 'cal'], ['cal', 'rie'], ['rie', 'pru']];
+    var rcPorId = {};
+    RC_NODOS.forEach(function (n) { rcPorId[n.id] = n; });
+    var gF = document.querySelector('[data-rc-flechas]');
+    var gN = document.querySelector('[data-rc-nodos]');
+    var rcFlechas = {};
+    RC_FLECHAS.forEach(function (f) {
+      var a = rcPorId[f[0]], b = rcPorId[f[1]], d;
+      if (a.y === b.y) {
+        var izqADer = b.x > a.x;
+        var x1 = izqADer ? a.x + RC_W : a.x, x2 = izqADer ? b.x - 4 : b.x + RC_W + 4, y = a.y + RC_H / 2;
+        d = 'M' + x1 + ' ' + y + ' L' + x2 + ' ' + y;
+      } else {
+        d = 'M' + (a.x + RC_W / 2) + ' ' + (a.y + RC_H) + ' L' + (b.x + RC_W / 2) + ' ' + (b.y - 4);
+      }
+      var p = s('path', { d: d, class: 'flecha ida', 'marker-end': 'url(#punta)' });
+      gF.appendChild(p);
+      rcFlechas[f[0] + '-' + f[1]] = p;
+    });
+    var rcNodos = {};
+    RC_NODOS.forEach(function (n) {
+      var g = s('g', { class: 'nodo' + (n.futuro ? ' futuro' : '') });
+      g.appendChild(s('rect', { x: n.x, y: n.y, width: RC_W, height: RC_H, rx: 10 }));
+      g.appendChild(s('text', { x: n.x + RC_W / 2, y: n.y + 25 }, n.t));
+      g.appendChild(s('text', { x: n.x + RC_W / 2, y: n.y + 43, class: 'sub' }, n.s));
+      gN.appendChild(g);
+      rcNodos[n.id] = g;
+    });
+    var cuaderno = document.querySelector('[data-cuaderno]');
+
+    function chip(texto, clase) { return '<span class="chip ' + (clase || 'acento') + '">' + texto + '</span>'; }
+
+    var PASOS = [
+      { nodo: 'req', titulo: 'El insumo: lo que pidió el negocio',
+        html: '<div class="personas">' + chip('Ana · Analyst') + chip('Rosa · Stakeholder', 'aviso') + '</div>' +
+          '<p>La arquitectura no empieza en una pizarra: empieza en los productos del <strong>Analyst</strong>. El documento declara su base: la ' + enlace('02-requerimientos/matriz-requerimientos.md', 'matriz de requerimientos v1.3') + ' (línea base LB-01.3) y las ' + enlace('05-scrum/historias-usuario.md', 'historias v1.2') + ', más el sistema construido en el curso de LP2.</p>' +
+          '<p>Los que más pesan en la arquitectura son los <strong>no funcionales</strong>: RNF-03 (2 s en el percentil 95 con 5 cajas), RNF-05 (venta y stock juntos o nada) y RNF-07 (datos de clientes solo con sesión).</p>' },
+      { nodo: 'obj', titulo: '§1 · Objetivos y restricciones',
+        html: '<div class="personas">' + chip('Carla · Architect') + '</div>' +
+          '<div class="tabla-marco"><table class="tabla"><thead><tr><th>Tipo</th><th>Descripción</th><th>Origen</th></tr></thead><tbody>' +
+          '<tr><td>Objetivo</td><td>Que la venta y el descuento de stock ocurran juntos o no ocurran</td><td>RNF-05</td></tr>' +
+          '<tr><td>Objetivo</td><td>Usarse desde las PC de caja y la tableta de la supervisora</td><td>RNF-06</td></tr>' +
+          '<tr><td>Restricción</td><td>La conexión a internet es inestable (riesgo R-05)</td><td>Medición del 21–23/04/2027</td></tr>' +
+          '<tr><td>Restricción</td><td>Tecnologías conocidas por el equipo (las del curso de LP2)</td><td>Charter §11</td></tr>' +
+          '</tbody></table></div><p class="pequeno">Un objetivo se busca; una restricción se acepta. Cada fila tiene un origen que se puede abrir.</p>' },
+      { nodo: 'dec', titulo: '§2 · Seis decisiones con alternativas',
+        html: '<p>Cada decisión indica <strong>alternativas evaluadas, porqué y consecuencias</strong>. Por ejemplo:</p>' +
+          '<div class="estado ok"><span class="icono">🧭</span><div><strong>DA-03 · ' + esc(DA['DA-03'].t) + '</strong>Alternativa: ' + esc(DA['DA-03'].alt) + '. Por qué: ' + esc(DA['DA-03'].por) + '. Cuesta: ' + esc(DA['DA-03'].cons) + '.</div></div>' +
+          '<p class="pequeno">Las seis: DA-01 frontend y API separados · DA-02 módulos de negocio · DA-03 transacción única · DA-04 control de acceso en la API · DA-05 servidor local · DA-06 caché solo para reportes. Pruébalas en el simulador C.</p>' },
+      { nodo: 'vis', titulo: '§3 · Vistas: un diagrama para cada interesado',
+        html: '<p>La tabla de vistas tiene una columna <strong>Para quién</strong>. El equipo declara que sigue la idea de ISO/IEC/IEEE 42010 (interesados, inquietudes, vistas) y los niveles del modelo C4.</p>' +
+          '<div class="tabla-marco"><table class="tabla"><thead><tr><th>Vista</th><th>Para quién</th><th>Pregunta</th></tr></thead><tbody>' +
+          '<tr><td>Contexto</td><td>Rosa, docente</td><td>¿Con quién interactúa el sistema?</td></tr>' +
+          '<tr><td>Componentes</td><td>Developers</td><td>¿Cómo se divide el software?</td></tr>' +
+          '<tr><td>Despliegue</td><td>Carla (instalación), Rosa</td><td>¿Dónde se ejecuta cada parte?</td></tr>' +
+          '<tr><td>Datos</td><td>Developers</td><td>¿Cómo se guardan los datos?</td></tr>' +
+          '</tbody></table></div><p class="pequeno">Hay ocho vistas y once diagramas <code>.mmd</code>: dos de la semana 2 y nueve nuevos. Explóralas en el simulador B.</p>' },
+      { nodo: 'esc', titulo: '§3.1 · El escenario clave: registrar una venta',
+        html: '<p>Una vista de comportamiento muestra la decisión más delicada en acción: si <strong>algún</strong> producto no tiene stock suficiente, <strong>toda</strong> la venta se revierte y el vendedor ve qué producto falló (DA-03).</p>' +
+          '<p>Es el escenario de mayor riesgo, el mismo con el que se validó la arquitectura en la Elaboración (venta y stock). Por eso merece su propio diagrama dentro del documento.</p>' },
+      { nodo: 'cal', titulo: '§4 · Atributos de calidad: táctica y verificación',
+        html: '<div class="tabla-marco"><table class="tabla"><thead><tr><th>Requerimiento</th><th>Táctica</th><th>Cómo se verifica</th></tr></thead><tbody>' +
+          '<tr><td>RNF-01 Contraseñas</td><td>Hash con sal (BCrypt, decisión del Sprint 2)</td><td>CP-09</td></tr>' +
+          '<tr><td>RNF-03 Tiempo de respuesta</td><td>Transacción corta; índices en <code>producto(nombre)</code> y <code>venta(fecha)</code></td><td>CP-04 con cronómetro</td></tr>' +
+          '<tr><td>RNF-05 Atomicidad</td><td>DA-03</td><td>CP-06 (fallo simulado)</td></tr>' +
+          '<tr><td>RNF-07 Datos personales</td><td>DA-04 y sin exportación de datos de clientes</td><td>CP-13</td></tr>' +
+          '</tbody></table></div><p class="pequeno">Los CP-xx se escribirán en la semana 15: ya tienen número, todavía no existen.</p>' },
+      { nodo: 'rie', titulo: '§5–6 · Riesgos técnicos y registro de decisiones',
+        html: '<p><strong>Riesgos técnicos:</strong> falla del mini PC servidor (respaldo diario y procedimiento de restauración) y crecimiento de la tabla de ventas (índice por fecha). El primero es la consecuencia negativa de DA-05.</p>' +
+          '<p><strong>Registro:</strong> 19/05/2027 · BCrypt para contraseñas · Carla, revisado por Elena · Sprint 2, T20 y T24. Es la acción <strong>AM-04</strong> de la retrospectiva del Sprint 2 («toda decisión técnica se anota el mismo día») convertida en costumbre.</p>' +
+          '<div class="estado aviso"><span class="icono">🧾</span><div><strong>Por qué recién ahora.</strong>La arquitectura se heredó de LP2 y se validó en la Elaboración, pero nunca se documentó. WI-14 salda esa deuda: en la lista de elementos de trabajo pasa a <em>Terminado</em>.</div></div>' },
+      { nodo: 'pru', titulo: 'Lo que viene: el Tester toma la posta',
+        html: '<div class="personas">' + chip('Elena · Tester') + '</div>' +
+          '<p>Cada decisión debe poder verificarse. La columna «Cómo se verifica» de la sección 4 es el puente hacia la semana 15: el plan y los casos de prueba (<strong>WI-15</strong>, en curso) y su ejecución (<strong>WI-16</strong>).</p>' +
+          '<p class="pequeno">Regla del curso: toda DA-xx se traza hacia atrás (requerimiento, restricción o riesgo) y hacia adelante (vista donde se ve y forma de verificarla).</p>' }
+    ];
+
+    Curso.recorrido(document.querySelector('[data-recorrido]'), {
+      semana: SEMANA,
+      pasos: PASOS,
+      alMostrar: function (i, paso) {
+        var orden = PASOS.map(function (p) { return p.nodo; });
+        RC_NODOS.forEach(function (n) {
+          var k = orden.indexOf(n.id);
+          rcNodos[n.id].classList.toggle('activo', n.id === paso.nodo);
+          rcNodos[n.id].classList.toggle('visitado', k >= 0 && k < i);
+        });
+        RC_FLECHAS.forEach(function (f) {
+          var k = orden.indexOf(f[1]);
+          rcFlechas[f[0] + '-' + f[1]].classList.toggle('activa', k >= 0 && k <= i);
+        });
+        cuaderno.classList.toggle('activo', ['obj', 'dec', 'vis', 'esc', 'cal', 'rie'].indexOf(paso.nodo) >= 0);
+      }
+    });
+
+    // =====================================================================
+    // 2. Simulador A · Mapa de roles
+    // =====================================================================
+    var ROLES = [
+      { id: 'stk', n: 'Stakeholder', es: 'Interesado', quien: 'Rosa (patrocinadora)', scrum: 'Interesada; participa en la Sprint Review', tareas: ['t1'], nota: 'No es dueña de ningún producto de trabajo: en el caso aporta la Entrevista 01, firma el Charter y valida en las Sprint Reviews.' },
+      { id: 'ana', n: 'Analyst', es: 'Analista', quien: 'Ana', scrum: 'Product Owner', tareas: ['t2'] },
+      { id: 'arq', n: 'Architect', es: 'Arquitecto', quien: 'Carla', scrum: 'Developer', tareas: ['t3'], nota: 'Carla cumple dos roles de OpenUP (Architect y Developer) y además gestiona la configuración.' },
+      { id: 'dev', n: 'Developer', es: 'Desarrollador', quien: 'Carla y Diego', scrum: 'Developers', tareas: ['t4', 't5'] },
+      { id: 'tst', n: 'Tester', es: 'Probador', quien: 'Elena', scrum: 'Developer (especializada en pruebas)', tareas: ['t6'] },
+      { id: 'pm', n: 'Project Manager', es: 'Jefe de proyecto', quien: 'Bruno', scrum: 'Scrum Master; en OpenUP además planifica las iteraciones', tareas: ['t7', 't8'] },
+      { id: 'any', n: 'Any Role', es: 'Cualquier rol', quien: 'Todos', scrum: '—', tareas: ['t9', 't10'], nota: 'Usa los productos de los demás: en el caso, las ' + enlace('03-configuracion/solicitudes/', 'solicitudes de cambio') + ' y las ' + enlace('03-configuracion/lineas-base.md', 'líneas base') + '.' }
+    ];
+    var TAREAS = [
+      { id: 't1', t: 'Expresar necesidades, validar y aceptar', rol: 'stk', prod: [] },
+      { id: 't2', t: 'Identificar y detallar requerimientos', rol: 'ana', prod: ['vis', 'glo', 'swr', 'ucm', 'uc'] },
+      { id: 't3', t: 'Concebir y refinar la arquitectura', rol: 'arq', prod: ['an'] },
+      { id: 't4', t: 'Diseñar e implementar', rol: 'dev', prod: ['des', 'imp'] },
+      { id: 't5', t: 'Probar como desarrollador e integrar', rol: 'dev', prod: ['dt', 'bld'] },
+      { id: 't6', t: 'Crear y ejecutar pruebas', rol: 'tst', prod: ['tc', 'ts', 'tl'] },
+      { id: 't7', t: 'Planificar el proyecto y las iteraciones', rol: 'pm', prod: ['pp', 'ip', 'wil', 'rl'] },
+      { id: 't8', t: 'Evaluar resultados', rol: 'pm', prod: ['pp', 'wil', 'rl'] },
+      { id: 't9', t: 'Solicitar cambios', rol: 'any', prod: [] },
+      { id: 't10', t: 'Gestionar la configuración', rol: 'any', prod: [] }
+    ];
+    var LP2 = 'https://github.com/upeu271/271-LP2-corp-sales';
+    var PRODUCTOS = [
+      { id: 'vis', n: 'Vision', cat: 'Requirements', rol: 'ana', est: '✅', art: enlace('02-requerimientos/problema.md', 'problema.md') + ' y objetivos del Charter' },
+      { id: 'glo', n: 'Glossary', cat: 'Requirements', rol: 'ana', est: '🔄', art: 'Pendiente: se hará con el informe final' },
+      { id: 'swr', n: 'System-Wide Requirements', cat: 'Requirements', rol: 'ana', est: '✅', art: enlace('02-requerimientos/matriz-requerimientos.md', 'matriz-requerimientos.md') + ' (RNF-01 a RNF-07)' },
+      { id: 'ucm', n: 'Use-Case Model', cat: 'Requirements', rol: 'ana', est: '✅', art: enlace('diagramas/casos-uso.mmd', 'casos-uso.mmd') + ' (CU-01 a CU-10)' },
+      { id: 'uc', n: 'Use Case', cat: 'Requirements', rol: 'ana', est: '✅', art: 'El detalle de cada caso lo llevan las ' + enlace('05-scrum/historias-usuario.md', 'historias de usuario') },
+      { id: 'an', n: 'Architecture Notebook', cat: 'Architecture', rol: 'arq', est: '✅', art: enlace('07-arquitectura/documento-arquitectura.md', 'documento-arquitectura.md') + ' (WI-14)' },
+      { id: 'des', n: 'Design', cat: 'Development', rol: 'dev', est: '✅', art: 'Diagramas de diseño en ' + enlace('diagramas/clases.mmd', 'proyecto/diagramas/') + ' y ' + enlace('07-arquitectura/diccionario-datos.md', 'diccionario de datos') },
+      { id: 'imp', n: 'Implementation', cat: 'Development', rol: 'dev', est: '✅', art: '<a href="' + LP2 + '">Código del curso de LP2</a>' },
+      { id: 'dt', n: 'Developer Test', cat: 'Development', rol: 'dev', est: '✅', art: 'Pruebas del desarrollador del código de LP2 y pull requests' },
+      { id: 'bld', n: 'Build', cat: 'Development', rol: 'dev', est: '✅', art: 'Integración por pull requests en cada Sprint' },
+      { id: 'tc', n: 'Test Case', cat: 'Test', rol: 'tst', est: '🔄', art: 'Plan y casos de prueba: WI-15 (en curso, semana 15)' },
+      { id: 'ts', n: 'Test Script', cat: 'Test', rol: 'tst', est: '🔄', art: 'Guiones de prueba (semana 15)' },
+      { id: 'tl', n: 'Test Log', cat: 'Test', rol: 'tst', est: '🔄', art: 'Registro de la ejecución: WI-16 (semana 15)' },
+      { id: 'pp', n: 'Project Plan', cat: 'Project Management', rol: 'pm', est: '✅', art: enlace('06-openup/plan-proyecto.md', 'plan-proyecto.md') },
+      { id: 'ip', n: 'Iteration Plan', cat: 'Project Management', rol: 'pm', est: '✅', art: enlace('06-openup/plan-iteracion-t1.md', 'plan-iteracion-t1.md') },
+      { id: 'wil', n: 'Work Items List', cat: 'Project Management', rol: 'pm', est: '✅', art: enlace('06-openup/lista-elementos-trabajo.csv', 'lista-elementos-trabajo.csv') },
+      { id: 'rl', n: 'Risk List', cat: 'Project Management', rol: 'pm', est: '✅', art: enlace('04-charter/riesgos.csv', 'riesgos.csv') + ' (R-01 a R-08)' }
+    ];
+    function porId(lista) { var m = {}; lista.forEach(function (x) { m[x.id] = x; }); return m; }
+    var R = porId(ROLES), T = porId(TAREAS), P = porId(PRODUCTOS);
+
+    var mapa = document.querySelector('[data-mapa]');
+    var COL = { rol: { x: 10, w: 190, h: 46 }, tar: { x: 318, w: 264, h: 36 }, pro: { x: 680, w: 210, h: 26 } };
+    function yRol(i) { return 46 + i * 74; }
+    function yTar(i) { return 46 + i * 51; }
+    function yPro(i) { return 44 + i * 30; }
+    mapa.appendChild(s('text', { x: COL.rol.x, y: 28, class: 'col-titulo' }, 'Roles'));
+    mapa.appendChild(s('text', { x: COL.tar.x, y: 28, class: 'col-titulo' }, 'Tareas (del proyecto)'));
+    mapa.appendChild(s('text', { x: COL.pro.x, y: 28, class: 'col-titulo' }, 'Productos de trabajo'));
+    var gAristas = s('g'); mapa.appendChild(gAristas);
+    var posR = {}, posT = {}, posP = {};
+    ROLES.forEach(function (r, i) { posR[r.id] = yRol(i); });
+    TAREAS.forEach(function (t, i) { posT[t.id] = yTar(i); });
+    PRODUCTOS.forEach(function (p, i) { posP[p.id] = yPro(i); });
+    function curva(x1, y1, x2, y2) {
+      var m = (x1 + x2) / 2;
+      return 'M' + x1 + ' ' + y1 + ' C' + m + ' ' + y1 + ' ' + m + ' ' + y2 + ' ' + x2 + ' ' + y2;
+    }
+    var aristas = [];
+    TAREAS.forEach(function (t) {
+      var a = s('path', { class: 'arista', d: curva(COL.rol.x + COL.rol.w, posR[t.rol] + COL.rol.h / 2, COL.tar.x, posT[t.id] + COL.tar.h / 2) });
+      a._de = t.rol; a._a = t.id; gAristas.appendChild(a); aristas.push(a);
+      t.prod.forEach(function (pid) {
+        var b = s('path', { class: 'arista', d: curva(COL.tar.x + COL.tar.w, posT[t.id] + COL.tar.h / 2, COL.pro.x, posP[pid] + COL.pro.h / 2) });
+        b._de = t.id; b._a = pid; gAristas.appendChild(b); aristas.push(b);
+      });
+    });
+    var nodosMapa = {};
+    function nodoMapa(id, col, y, txt, sub, etiqueta, alActivar) {
+      var c = COL[col];
+      var g = s('g', { class: 'm-nodo', tabindex: '0', role: 'button', 'aria-label': etiqueta });
+      g.appendChild(s('rect', { x: c.x, y: y, width: c.w, height: c.h, rx: col === 'pro' ? 6 : 9 }));
+      if (sub) {
+        g.appendChild(s('text', { x: c.x + 10, y: y + c.h / 2 - 2 }, txt));
+        g.appendChild(s('text', { x: c.x + 10, y: y + c.h / 2 + 12, class: 'sub' }, sub));
+      } else {
+        g.appendChild(s('text', { x: c.x + 10, y: y + c.h / 2 + 4 }, txt));
+      }
+      g.addEventListener('click', alActivar);
+      g.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); alActivar(); } });
+      mapa.appendChild(g);
+      nodosMapa[id] = g;
+      return g;
+    }
+    ROLES.forEach(function (r) {
+      nodoMapa(r.id, 'rol', posR[r.id], r.n, r.quien, 'Rol ' + r.n + ', cumplido por ' + r.quien, function () { alPulsarRol(r.id); });
+    });
+    TAREAS.forEach(function (t) {
+      nodoMapa(t.id, 'tar', posT[t.id], t.t, '', 'Tarea: ' + t.t + ' (rol ' + R[t.rol].n + ')', function () { alPulsarRol(t.rol); });
+    });
+    var catPrevia = '';
+    PRODUCTOS.forEach(function (p) {
+      var g = nodoMapa(p.id, 'pro', posP[p.id], p.n, '', 'Producto de trabajo ' + p.n + ', categoría ' + p.cat, function () { alPulsarProducto(p.id); });
+      g.appendChild(s('text', { x: COL.pro.x + COL.pro.w - 8, y: posP[p.id] + 18, 'text-anchor': 'end', class: 'estado-prod' }, p.est));
+      if (p.cat !== catPrevia) {
+        mapa.appendChild(s('text', { x: COL.pro.x - 8, y: posP[p.id] + 17, 'text-anchor': 'end', class: 'col-titulo', style: 'font-size:9.5px;text-transform:none;letter-spacing:0' }, p.cat));
+        catPrevia = p.cat;
+      }
+    });
+
+    var barraRoles = document.querySelector('[data-roles]');
+    var botonesRol = {};
+    ROLES.forEach(function (r) {
+      var b = el('button', { type: 'button', class: 'boton chico', 'aria-pressed': 'false', texto: r.n });
+      b.addEventListener('click', function () { alPulsarRol(r.id); });
+      barraRoles.appendChild(b);
+      botonesRol[r.id] = b;
+    });
+    var detalle = document.querySelector('[data-mp-detalle]');
+    var ej = { activo: false, cola: [], actual: null, aciertos: 0, intentos: 0, respondida: false };
+
+    function limpiarMapa() {
+      Object.keys(nodosMapa).forEach(function (k) { nodosMapa[k].classList.remove('on', 'sel', 'tenue', 'pregunta'); });
+      aristas.forEach(function (a) { a.classList.remove('on'); });
+      Object.keys(botonesRol).forEach(function (k) { botonesRol[k].setAttribute('aria-pressed', 'false'); });
+    }
+    function iluminarRol(rid, soloProducto) {
+      var rol = R[rid];
+      var tareas = rol.tareas.slice();
+      var prods = [];
+      tareas.forEach(function (tid) { T[tid].prod.forEach(function (p) { if (prods.indexOf(p) < 0) prods.push(p); }); });
+      if (soloProducto) {
+        tareas = tareas.filter(function (tid) { return T[tid].prod.indexOf(soloProducto) >= 0; });
+        prods = [soloProducto];
+      }
+      Object.keys(nodosMapa).forEach(function (k) { nodosMapa[k].classList.add('tenue'); });
+      nodosMapa[rid].classList.remove('tenue'); nodosMapa[rid].classList.add('sel');
+      tareas.forEach(function (t) { nodosMapa[t].classList.remove('tenue'); nodosMapa[t].classList.add('on'); });
+      prods.forEach(function (p) { nodosMapa[p].classList.remove('tenue'); nodosMapa[p].classList.add('on'); });
+      aristas.forEach(function (a) {
+        var on = (a._de === rid && tareas.indexOf(a._a) >= 0) || (tareas.indexOf(a._de) >= 0 && prods.indexOf(a._a) >= 0);
+        a.classList.toggle('on', on);
+      });
+      botonesRol[rid].setAttribute('aria-pressed', 'true');
+      return { tareas: tareas, prods: prods };
+    }
+    function htmlProd(p) {
+      return '<li><b>' + esc(p.n) + ' ' + p.est + '</b><span class="pequeno">' + esc(p.cat) + '</span><br>' + p.art + '</li>';
+    }
+    function mostrarRol(rid) {
+      var rol = R[rid];
+      var r = iluminarRol(rid);
+      detalle.innerHTML = '<h3>' + esc(rol.n) + ' <span class="pequeno">(' + esc(rol.es) + ')</span></h3>' +
+        '<div class="personas">' + chip('En el Equipo Puente: ' + esc(rol.quien)) + (rol.scrum !== '—' ? chip('En Scrum: ' + esc(rol.scrum), 'aviso') : '') + '</div>' +
+        '<p><strong>Tareas:</strong> ' + r.tareas.map(function (t) { return esc(T[t].t); }).join(' · ') + '</p>' +
+        (r.prods.length ? '<p style="margin-bottom:0"><strong>Productos de trabajo y su artefacto real:</strong></p><ul class="lista-prod">' + r.prods.map(function (p) { return htmlProd(P[p]); }).join('') + '</ul>' : '') +
+        (rol.nota ? '<p class="pequeno" style="margin-top:.6rem">' + rol.nota + '</p>' : '') +
+        '<p class="pequeno" style="margin-top:.6rem">✅ hecho · 🔄 en curso o pendiente (estado al 14/06/2027).</p>';
+    }
+    function mostrarProducto(pid) {
+      var p = P[pid];
+      iluminarRol(p.rol, pid);
+      nodosMapa[pid].classList.add('sel');
+      detalle.innerHTML = '<h3>' + esc(p.n) + ' ' + p.est + '</h3>' +
+        '<p class="pequeno">Categoría: ' + esc(p.cat) + '</p>' +
+        '<p><strong>Rol responsable:</strong> ' + esc(R[p.rol].n) + ' · ' + esc(R[p.rol].quien) + '</p>' +
+        '<p><strong>En el caso:</strong> ' + p.art + '</p>';
+    }
+    function alPulsarRol(rid) {
+      if (ej.activo) { responder(rid); return; }
+      limpiarMapa(); mostrarRol(rid);
+    }
+    function alPulsarProducto(pid) {
+      if (ej.activo) {
+        var m = detalleEj.querySelector('[data-ej-msg]');
+        if (m && !ej.respondida) m.textContent = 'En el modo ejercicio, elige un rol: botones de arriba, del panel o nodos de la izquierda.';
+        return;
+      }
+      limpiarMapa(); mostrarProducto(pid);
+    }
+
+    // ---- Modo ejercicio ----
+    var detalleEj = document.querySelector('[data-ej-panel]');
+    var chkEj = document.querySelector('[data-ej-activar]');
+    var mejorEl = document.querySelector('[data-ej-mejor]');
+    function pintarMejor() {
+      var m = Curso.almacen.leer('s14-mapa', null);
+      mejorEl.textContent = m ? 'Tu mejor resultado: ' + m.aciertos + ' de ' + m.total : '';
+    }
+    pintarMejor();
+    function barajar(a) {
+      var b = a.slice();
+      for (var i = b.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var x = b[i]; b[i] = b[j]; b[j] = x; }
+      return b;
+    }
+    function iniciarEj() {
+      ej.activo = true; ej.aciertos = 0; ej.intentos = 0;
+      ej.cola = barajar(PRODUCTOS.map(function (p) { return p.id; }));
+      siguienteEj();
+    }
+    function siguienteEj() {
+      limpiarMapa();
+      ej.respondida = false;
+      if (!ej.cola.length) { finEj(); return; }
+      ej.actual = ej.cola.shift();
+      nodosMapa[ej.actual].classList.add('pregunta');
+      var p = P[ej.actual];
+      detalleEj.innerHTML = '<h3>🎯 Ejercicio · ' + (ej.intentos + 1) + ' de ' + PRODUCTOS.length + '</h3>' +
+        '<p>¿Qué rol responde por <strong>' + esc(p.n) + '</strong> <span class="pequeno">(' + esc(p.cat) + ')</span>?</p>' +
+        '<div class="ej-roles" role="group" aria-label="Roles posibles">' + ROLES.map(function (r) {
+          return '<button type="button" class="boton chico" data-ej-rol="' + r.id + '">' + esc(r.n) + '</button>';
+        }).join('') + '</div>' +
+        '<div data-ej-msg aria-live="polite"></div>' +
+        '<div class="fila-botones"><button type="button" class="boton chico primario" data-ej-sig disabled>Siguiente producto →</button>' +
+        '<span class="pequeno">Aciertos: ' + ej.aciertos + ' de ' + ej.intentos + '</span></div>';
+      Array.prototype.forEach.call(detalleEj.querySelectorAll('[data-ej-rol]'), function (b) {
+        b.addEventListener('click', function () { responder(b.getAttribute('data-ej-rol')); });
+      });
+      detalleEj.querySelector('[data-ej-sig]').addEventListener('click', siguienteEj);
+      detalle.innerHTML = '<h3>Modo ejercicio</h3><p>El producto en <strong>amarillo</strong> es la pregunta. Al responder se ilumina el camino rol → tarea → producto y aparece el artefacto real del caso.</p>';
+    }
+    function responder(rid) {
+      if (!ej.actual || ej.respondida) return;
+      ej.respondida = true;
+      ej.intentos++;
+      var p = P[ej.actual];
+      var ok = rid === p.rol;
+      if (ok) ej.aciertos++;
+      Array.prototype.forEach.call(detalleEj.querySelectorAll('[data-ej-rol]'), function (b) {
+        var id = b.getAttribute('data-ej-rol');
+        b.disabled = true;
+        if (id === p.rol) b.classList.add('correcta');
+        else if (id === rid) b.classList.add('incorrecta');
+      });
+      var actual = ej.actual;
+      limpiarMapa();
+      iluminarRol(p.rol, actual);
+      nodosMapa[actual].classList.add('sel');
+      detalleEj.querySelector('[data-ej-msg]').innerHTML = (ok ? '✅ <strong>Correcto.</strong> ' : '❌ <strong>No exactamente.</strong> Es del rol <strong>' + esc(R[p.rol].n) + '</strong>. ') +
+        'En el Equipo Puente lo cumple ' + esc(R[p.rol].quien) + '. Artefacto real: ' + p.art + '.';
+      var sig = detalleEj.querySelector('[data-ej-sig]');
+      sig.disabled = false;
+      sig.parentNode.querySelector('.pequeno').textContent = 'Aciertos: ' + ej.aciertos + ' de ' + ej.intentos;
+      sig.focus();
+    }
+    function finEj() {
+      ej.actual = null;
+      var previo = Curso.almacen.leer('s14-mapa', null);
+      if (!previo || ej.aciertos >= previo.aciertos) Curso.almacen.guardar('s14-mapa', { aciertos: ej.aciertos, total: PRODUCTOS.length });
+      pintarMejor();
+      detalleEj.innerHTML = '<h3>🎯 Resultado</h3><p aria-live="polite"><strong>' + ej.aciertos + ' de ' + PRODUCTOS.length + '</strong> productos conectados con su rol. ' +
+        (ej.aciertos === PRODUCTOS.length ? '¡Excelente! 🎉' : 'Fíjate en los que fallaste: Stakeholder y Any Role no son dueños de ningún producto de trabajo.') + '</p>' +
+        '<div class="fila-botones"><button type="button" class="boton chico primario" data-ej-otra>Volver a intentar</button></div>';
+      detalleEj.querySelector('[data-ej-otra]').addEventListener('click', iniciarEj);
+    }
+    chkEj.addEventListener('change', function () {
+      if (chkEj.checked) iniciarEj();
+      else {
+        ej.activo = false; ej.actual = null; limpiarMapa(); mostrarRol('arq');
+        detalleEj.innerHTML = '<h3>🎯 Ejercicio</h3><p class="ayuda">Activa el modo ejercicio arriba. Verás un producto de trabajo resaltado en amarillo: elige el rol que responde por él.</p>';
+      }
+    });
+    mostrarRol('arq');
+
+    // =====================================================================
+    // 3. Simulador B · Vistas
+    // =====================================================================
+    // Punto donde el rayo que sale de (cx, cy) hacia (tx, ty) cruza el borde del rectángulo n.
+    function borde(n, cx, cy, tx, ty) {
+      var dx = tx - cx, dy = ty - cy;
+      if (!dx && !dy) return [cx, cy];
+      var t1 = dx > 0 ? (n.x + n.w - cx) / dx : dx < 0 ? (n.x - cx) / dx : Infinity;
+      var t2 = dy > 0 ? (n.y + n.h - cy) / dy : dy < 0 ? (n.y - cy) / dy : Infinity;
+      var t = Math.min(t1, t2);
+      return [cx + dx * t, cy + dy * t];
+    }
+    function marcador(svg, id) {
+      var defs = s('defs');
+      var m = s('marker', { id: id, viewBox: '0 0 10 10', refX: '9', refY: '5', markerWidth: '7', markerHeight: '7', orient: 'auto-start-reverse' });
+      m.appendChild(s('path', { d: 'M0 0 L10 5 L0 10 z', style: 'fill:var(--texto-suave)' }));
+      defs.appendChild(m); svg.appendChild(defs);
+    }
+    function dibujarCajas(svg, v, idMarca) {
+      marcador(svg, idMarca);
+      var nodos = {};
+      v.nodos.forEach(function (n) { nodos[n.id] = n; });
+      (v.grupos || []).forEach(function (g) {
+        svg.appendChild(s('rect', { x: g.x, y: g.y, width: g.w, height: g.h, rx: 12, class: 'grupo', 'data-da': g.da || '' }));
+        svg.appendChild(s('text', { x: g.x + 10, y: g.y + 16, class: 'grupo-t' }, g.t));
+      });
+      var gl = s('g'); svg.appendChild(gl);
+      (v.aristas || []).forEach(function (a) {
+        var d, mx, my;
+        if (a.pts) {
+          d = 'M' + a.pts.map(function (p) { return p[0] + ' ' + p[1]; }).join(' L');
+          var k = Math.floor(a.pts.length / 2);
+          mx = (a.pts[k - 1][0] + a.pts[k][0]) / 2; my = (a.pts[k - 1][1] + a.pts[k][1]) / 2;
+        } else {
+          var A = nodos[a.de], B = nodos[a.a];
+          var ax = A.x + A.w / 2, ay = A.y + A.h / 2, bx = B.x + B.w / 2, by = B.y + B.h / 2;
+          var off = a.off || 0;
+          if (off) {
+            var L = Math.sqrt((bx - ax) * (bx - ax) + (by - ay) * (by - ay));
+            var ox = -(by - ay) / L * off, oy = (bx - ax) / L * off;
+            ax += ox; ay += oy; bx += ox; by += oy;
+          }
+          var p1 = borde(A, ax, ay, bx, by);
+          var p2 = borde(B, bx, by, ax, ay);
+          d = 'M' + p1[0].toFixed(1) + ' ' + p1[1].toFixed(1) + ' L' + p2[0].toFixed(1) + ' ' + p2[1].toFixed(1);
+          mx = (p1[0] + p2[0]) / 2; my = (p1[1] + p2[1]) / 2;
+        }
+        gl.appendChild(s('path', { d: d, class: 'linea' + (a.punteada ? ' punteada' : ''), 'marker-end': a.sinPunta ? '' : 'url(#' + idMarca + ')', 'data-da': a.da || '' }));
+        if (a.et) {
+          var lineas = String(a.et).split('|');
+          lineas.forEach(function (ln, i) {
+            gl.appendChild(s('text', { x: mx + (a.dx || 0), y: my + (a.dy || -4) + i * 12, class: 'et', 'data-da': a.da || '' }, ln));
+          });
+        }
+      });
+      v.nodos.forEach(function (n) {
+        var g = s('g', { class: 'caja', 'data-da': n.da || '' });
+        if (n.attrs) {
+          g.appendChild(s('rect', { x: n.x, y: n.y, width: n.w, height: n.h, rx: 6 }));
+          g.appendChild(s('rect', { x: n.x + 1, y: n.y + 1, width: n.w - 2, height: 22, rx: 5, class: 'cab', style: 'stroke:none' }));
+          g.appendChild(s('text', { x: n.x + n.w / 2, y: n.y + 16, style: 'font-weight:700' }, n.t));
+          n.attrs.forEach(function (at, i) {
+            var clave = / (PK|FK|UK)$/.test(at);
+            g.appendChild(s('text', { x: n.x + 8, y: n.y + 38 + i * 16, class: 'attr' + (clave ? ' clave' : '') }, at));
+          });
+        } else {
+          if (n.forma === 'bd') {
+            var r = 9, x = n.x, y = n.y, w = n.w, h = n.h;
+            g.appendChild(s('path', { d: 'M' + x + ' ' + (y + r) + ' A' + (w / 2) + ' ' + r + ' 0 0 1 ' + (x + w) + ' ' + (y + r) + ' L' + (x + w) + ' ' + (y + h - r) + ' A' + (w / 2) + ' ' + r + ' 0 0 1 ' + x + ' ' + (y + h - r) + ' Z' }));
+            g.appendChild(s('path', { d: 'M' + x + ' ' + (y + r) + ' A' + (w / 2) + ' ' + r + ' 0 0 0 ' + (x + w) + ' ' + (y + r), style: 'fill:none' }));
+          } else {
+            g.appendChild(s('rect', { x: n.x, y: n.y, width: n.w, height: n.h, rx: n.forma === 'actor' ? n.h / 2 : 9 }));
+          }
+          var cy = n.y + n.h / 2 + (n.s ? -2 : 4) + (n.forma === 'bd' ? 4 : 0);
+          g.appendChild(s('text', { x: n.x + n.w / 2, y: cy, style: n.forma === 'sistema' ? 'font-weight:700;font-size:14px' : '' }, n.t));
+          if (n.s) g.appendChild(s('text', { x: n.x + n.w / 2, y: cy + 14, class: 'sub' }, n.s));
+        }
+        svg.appendChild(g);
+      });
+    }
+
+    function dibujarSecuencia(svg, v, idMarca) {
+      marcador(svg, idMarca);
+      var X = {};
+      v.part.forEach(function (p) { X[p.id] = p.x; });
+      var y = 82, alto = 24;
+      var capa = s('g'); var capaMarcos = s('g');
+      var pila = [];
+      var n = 0;
+      v.filas.forEach(function (f) {
+        if (f.marco === 'loop' || f.marco === 'alt') {
+          pila.push({ tipo: f.marco, t: f.t, y0: y, x0: f.marco === 'loop' ? 14 : 24, x1: f.marco === 'loop' ? 886 : 876 });
+          y += 26;
+          return;
+        }
+        if (f.marco === 'else') {
+          var m = pila[pila.length - 1];
+          capaMarcos.appendChild(s('line', { x1: m.x0, y1: y - 4, x2: m.x1, y2: y - 4, class: 'marco', 'stroke-dasharray': '5 4' }));
+          capaMarcos.appendChild(s('text', { x: m.x0 + 8, y: y + 9, class: 'marco-t' }, '[' + f.t + ']'));
+          y += 22;
+          return;
+        }
+        if (f.marco === 'fin') {
+          var c = pila.pop();
+          capaMarcos.appendChild(s('rect', { x: c.x0, y: c.y0, width: c.x1 - c.x0, height: y - c.y0 + 2, class: 'marco' }));
+          var et = c.tipo + ' [' + c.t + ']';
+          capaMarcos.appendChild(s('rect', { x: c.x0, y: c.y0, width: et.length * 6.6 + 12, height: 16, style: 'fill:var(--superficie-2);stroke:var(--texto-suave);stroke-width:1' }));
+          capaMarcos.appendChild(s('text', { x: c.x0 + 6, y: c.y0 + 12, class: 'marco-t' }, et));
+          y += 26;
+          return;
+        }
+        n++;
+        var x1 = X[f.de], x2 = X[f.a];
+        var cls = 'linea' + (f.ret ? ' punteada' : '');
+        if (x1 === x2) {
+          capa.appendChild(s('path', { d: 'M' + x1 + ' ' + y + ' L' + (x1 + 34) + ' ' + y + ' L' + (x1 + 34) + ' ' + (y + 14) + ' L' + (x1 + 3) + ' ' + (y + 14), class: cls, 'marker-end': 'url(#' + idMarca + ')', 'data-da': f.da || '' }));
+          capa.appendChild(s('text', { x: x1 + 40, y: y + 11, class: 'msg-t', style: 'text-anchor:start', 'data-da': f.da || '' }, n + '. ' + f.t));
+          y += alto + 12;
+        } else {
+          var dir = x2 > x1 ? -3 : 3;
+          capa.appendChild(s('path', { d: 'M' + x1 + ' ' + y + ' L' + (x2 + dir) + ' ' + y, class: cls, 'marker-end': 'url(#' + idMarca + ')', 'data-da': f.da || '' }));
+          capa.appendChild(s('text', { x: (x1 + x2) / 2, y: y - 5, class: 'msg-t', 'data-da': f.da || '' }, n + '. ' + f.t));
+          y += alto;
+        }
+      });
+      var fin = y + 6;
+      v.part.forEach(function (p) {
+        svg.appendChild(s('line', { x1: p.x, y1: 52, x2: p.x, y2: fin, class: 'vida' }));
+      });
+      svg.appendChild(capaMarcos);
+      svg.appendChild(capa);
+      v.part.forEach(function (p) {
+        var g = s('g', { class: 'caja', 'data-da': p.da || '' });
+        g.appendChild(s('rect', { x: p.x - 72, y: 14, width: 144, height: 38, rx: p.actor ? 19 : 7 }));
+        g.appendChild(s('text', { x: p.x, y: 37 }, p.t));
+        svg.appendChild(g);
+      });
+      svg.setAttribute('viewBox', '0 0 900 ' + (fin + 10));
+    }
+
+    var VISTAS = [
+      { id: 'contexto', t: 'Contexto', archivo: 'diagramas/contexto.mmd', para: 'Rosa (patrocinadora) y el docente', pregunta: '¿Con quién interactúa el sistema?', nivel: 'C4 nivel 1 · Contexto del sistema', alto: 300,
+        desc: 'El Sistema de Ventas al centro como una caja. A la izquierda, tres actores: Gerente (ADMIN), Supervisora (SUPERVISOR) y Vendedor (VENDEDOR), con flechas hacia el sistema que dicen qué hace cada uno, y flechas de regreso hacia el Vendedor y el Gerente con lo que reciben.',
+        das: { 'DA-04': 'Los tres actores son los tres roles (ADMIN, SUPERVISOR, VENDEDOR) que la API verifica en cada endpoint. En el contexto no se ve el «cómo», solo quiénes son.' },
+        pensar: 'Esta vista casi no muestra decisiones, y está bien: es para Rosa. Tampoco aparece ningún sistema externo. ¿Es correcto o falta algo (por ejemplo, el disco de respaldo o un proveedor de internet)?',
+        modelo: {
+          nodos: [
+            { id: 'G', x: 30, y: 30, w: 180, h: 50, t: 'Gerente', s: '(ADMIN)', forma: 'actor', da: 'DA-04' },
+            { id: 'S', x: 30, y: 125, w: 180, h: 50, t: 'Supervisora', s: '(SUPERVISOR)', forma: 'actor', da: 'DA-04' },
+            { id: 'V', x: 30, y: 220, w: 180, h: 50, t: 'Vendedor', s: '(VENDEDOR)', forma: 'actor', da: 'DA-04' },
+            { id: 'SV', x: 620, y: 40, w: 250, h: 220, t: 'Sistema de Ventas', s: 'Minimarket El Puente', forma: 'sistema' }
+          ],
+          aristas: [
+            { pts: [[210, 46], [617, 66]], et: 'catálogo, precios, usuarios, reportes', dy: -8 },
+            { pts: [[620, 96], [213, 66]], et: 'ventas por fecha, más vendidos', dy: 16 },
+            { pts: [[210, 150], [617, 150]], et: 'anulaciones, reportes del día', dy: -7 },
+            { pts: [[620, 192], [213, 228]], et: 'total de la venta, stock disponible', dy: -9 },
+            { pts: [[210, 242], [617, 222]], et: 'ventas, búsqueda de productos', dy: 18 }
+          ]
+        } },
+      { id: 'componentes', t: 'Componentes', archivo: 'diagramas/componentes.mmd', para: 'Developers', pregunta: '¿Cómo se divide el software?', nivel: 'C4 niveles 2 y 3 · Contenedores y componentes', alto: 350,
+        desc: 'A la izquierda, el navegador con la aplicación web Angular, que se comunica por HTTPS y JSON con la API Spring Boot. Dentro de la API, cinco módulos en fila: Seguridad, Catálogo, Ventas, Clientes y Reportes. Ventas usa Catálogo y Clientes; Reportes usa Ventas. Abajo, la base de datos relacional, que usan Seguridad, Catálogo, Ventas y Clientes, y la caché, que solo usa Reportes.',
+        das: {
+          'DA-01': 'La aplicación web (navegador) y la API son dos contenedores separados que se comunican por HTTPS + JSON.',
+          'DA-02': 'La API se divide en cinco módulos de negocio. La consecuencia se ve en las flechas: Ventas depende de Catálogo y de Clientes.',
+          'DA-03': 'El módulo Ventas escribe en la base de datos la venta y el descuento de stock en una sola transacción.',
+          'DA-04': 'El módulo Seguridad (inicio de sesión, roles, token) y la comunicación con token entre la aplicación y la API.',
+          'DA-06': 'La caché solo la usa Reportes.'
+        },
+        pensar: 'DA-06 dice que la caché «se invalida al registrar o anular una venta», pero no hay ninguna flecha de Ventas hacia la Caché. ¿Quién la invalida? ¿Agregarías la flecha o lo explicarías en el texto?',
+        modelo: {
+          grupos: [
+            { x: 8, y: 60, w: 176, h: 110, t: 'Navegador', da: 'DA-01' },
+            { x: 222, y: 14, w: 668, h: 172, t: 'API del Sistema de Ventas · Spring Boot', da: 'DA-01' }
+          ],
+          nodos: [
+            { id: 'FE', x: 20, y: 92, w: 144, h: 56, t: 'Aplicación web', s: 'Angular', da: 'DA-01' },
+            { id: 'SEG', x: 236, y: 90, w: 116, h: 64, t: 'Seguridad', s: 'sesión, roles, token', da: 'DA-02 DA-04' },
+            { id: 'CAT', x: 366, y: 90, w: 116, h: 64, t: 'Catálogo', s: 'productos, stock', da: 'DA-02' },
+            { id: 'VEN', x: 496, y: 90, w: 116, h: 64, t: 'Ventas', s: 'registro, anulación', da: 'DA-02 DA-03' },
+            { id: 'CLI', x: 626, y: 90, w: 116, h: 64, t: 'Clientes', s: '', da: 'DA-02' },
+            { id: 'REP', x: 756, y: 90, w: 120, h: 64, t: 'Reportes', s: 'fechas, más vendidos', da: 'DA-02' },
+            { id: 'BD', x: 400, y: 250, w: 190, h: 64, t: 'Base de datos', s: 'relacional', forma: 'bd' },
+            { id: 'CA', x: 730, y: 250, w: 150, h: 64, t: 'Caché', s: '', forma: 'bd', da: 'DA-06' }
+          ],
+          aristas: [
+            { pts: [[164, 120], [236, 120]], et: 'HTTPS + JSON', dy: 22, da: 'DA-01 DA-04' },
+            { pts: [[496, 108], [484, 108]], da: 'DA-02' },
+            { pts: [[612, 108], [624, 108]], da: 'DA-02' },
+            { pts: [[816, 90], [816, 62], [554, 62], [554, 88]], et: 'Reportes usa Ventas', dy: -6, da: 'DA-02' },
+            { de: 'SEG', a: 'BD' }, { de: 'CAT', a: 'BD' }, { de: 'VEN', a: 'BD', da: 'DA-03' }, { de: 'CLI', a: 'BD' },
+            { de: 'REP', a: 'CA', da: 'DA-06' }
+          ]
+        } },
+      { id: 'despliegue', t: 'Despliegue', archivo: 'diagramas/despliegue.mmd', para: 'Carla (instalación) y Rosa', pregunta: '¿Dónde se ejecuta cada parte?', nivel: 'Vista de despliegue (C4 la trata como diagrama complementario)', alto: 350,
+        desc: 'A la izquierda, tres dispositivos con navegador: PC de caja 1, PC de caja 2 y la tableta de la supervisora. Se conectan por la red local al mini PC servidor de la trastienda, que corre con Docker Compose cuatro contenedores: frontend, backend, base de datos con volumen persistente y caché. La base de datos se respalda cada día en un disco USB externo.',
+        das: {
+          'DA-01': 'Los tres dispositivos solo necesitan un navegador; el frontend y el backend son contenedores distintos.',
+          'DA-05': 'El servidor está en el local (mini PC en la trastienda) y el respaldo diario va a un disco USB externo. Las cajas usan la red local, no internet.',
+          'DA-06': 'La caché es un contenedor propio en el mismo servidor.'
+        },
+        pensar: 'El problema de negocio habla de hasta 3 cajas y RNF-03 se mide con 5 simultáneas, pero aquí hay 2 PC de caja (y la DA-03 dice «aceptable con 2 cajas»). Además, el Charter presupuestó un servidor en la nube y R-05 dice que no se activó el plan B. ¿Qué artefactos actualizarías?',
+        modelo: {
+          grupos: [
+            { x: 14, y: 22, w: 180, h: 84, t: 'PC de caja 1', da: 'DA-01' },
+            { x: 14, y: 128, w: 180, h: 84, t: 'PC de caja 2', da: 'DA-01' },
+            { x: 14, y: 234, w: 180, h: 84, t: 'Tableta de la supervisora', da: 'DA-01' },
+            { x: 290, y: 14, w: 390, h: 320, t: 'Mini PC servidor (trastienda) · Docker Compose', da: 'DA-05' }
+          ],
+          nodos: [
+            { id: 'N1', x: 40, y: 50, w: 128, h: 40, t: 'Navegador', da: 'DA-01' },
+            { id: 'N2', x: 40, y: 156, w: 128, h: 40, t: 'Navegador', da: 'DA-01' },
+            { id: 'N3', x: 40, y: 262, w: 128, h: 40, t: 'Navegador', da: 'DA-01' },
+            { id: 'F', x: 312, y: 56, w: 160, h: 56, t: 'Contenedor frontend', s: '(servidor web)', da: 'DA-01' },
+            { id: 'B', x: 312, y: 176, w: 160, h: 56, t: 'Contenedor backend', s: '(API)', da: 'DA-01' },
+            { id: 'D', x: 500, y: 160, w: 165, h: 72, t: 'Contenedor BD', s: 'volumen persistente', forma: 'bd', da: 'DA-05' },
+            { id: 'R', x: 500, y: 256, w: 165, h: 62, t: 'Contenedor caché', s: '', forma: 'bd', da: 'DA-06' },
+            { id: 'U', x: 730, y: 40, w: 150, h: 64, t: 'Disco USB externo', s: '', forma: 'bd', da: 'DA-05' }
+          ],
+          aristas: [
+            { pts: [[168, 70], [310, 80]], et: 'Red local (Wi-Fi/cable)', dy: -10, da: 'DA-05' },
+            { pts: [[168, 176], [250, 176], [250, 96], [310, 96]], da: 'DA-05' },
+            { pts: [[168, 282], [250, 282], [250, 104], [310, 104]], da: 'DA-05' },
+            { de: 'F', a: 'B' },
+            { de: 'B', a: 'D' },
+            { de: 'B', a: 'R', da: 'DA-06' },
+            { de: 'D', a: 'U', et: 'Respaldo diario', punteada: true, dx: 34, dy: 8, da: 'DA-05' }
+          ]
+        } },
+      { id: 'datos', t: 'Datos', archivo: 'diagramas/er.mmd', para: 'Developers', pregunta: '¿Cómo se guardan los datos?', nivel: 'Modelo entidad-relación + diccionario de datos', alto: 345,
+        desc: 'Seis tablas. CATEGORIA agrupa PRODUCTO (uno a muchos). VENTA contiene uno o más DETALLE_VENTA, y cada detalle se refiere a un PRODUCTO. CLIENTE aparece opcionalmente en VENTA. USUARIO se relaciona dos veces con VENTA: la registra y la anula.',
+        das: {
+          'DA-03': 'La transacción de DA-03 escribe en tres tablas a la vez: VENTA, DETALLE_VENTA y el stock de PRODUCTO.',
+          'DA-04': 'USUARIO guarda el rol (ADMIN, SUPERVISOR o VENDEDOR) que la API verifica y el hash de la contraseña (RNF-01).'
+        },
+        pensar: 'El diccionario explica por qué precio_unitario se copia en DETALLE_VENTA: «si el precio del producto cambia mañana, la venta de hoy debe seguir mostrando el precio cobrado». Busca otra columna que exista por una razón parecida.',
+        modelo: {
+          nodos: [
+            { id: 'CAT', x: 14, y: 14, w: 196, h: 76, t: 'CATEGORIA', attrs: ['id PK', 'nombre UK', 'activa'] },
+            { id: 'PRO', x: 14, y: 172, w: 196, h: 124, t: 'PRODUCTO', attrs: ['id PK', 'categoria_id FK', 'nombre', 'precio', 'stock', 'stock_minimo'], da: 'DA-03' },
+            { id: 'VEN', x: 334, y: 8, w: 216, h: 156, t: 'VENTA', attrs: ['id PK', 'fecha', 'total', 'estado', 'vendedor_id FK', 'cliente_id FK', 'anulado_por FK', 'motivo_anulacion'], da: 'DA-03' },
+            { id: 'DET', x: 334, y: 204, w: 216, h: 108, t: 'DETALLE_VENTA', attrs: ['id PK', 'venta_id FK', 'producto_id FK', 'cantidad', 'precio_unitario'], da: 'DA-03' },
+            { id: 'CLI', x: 680, y: 14, w: 196, h: 76, t: 'CLIENTE', attrs: ['id PK', 'documento UK', 'nombre'] },
+            { id: 'USU', x: 680, y: 172, w: 196, h: 108, t: 'USUARIO', attrs: ['id PK', 'nombre_usuario UK', 'hash_contrasena', 'rol', 'activo'], da: 'DA-04' }
+          ],
+          aristas: [
+            { de: 'CAT', a: 'PRO', et: '1 agrupa 0..*', sinPunta: true, dx: 46, dy: 4 },
+            { de: 'PRO', a: 'DET', et: '1 se vende en 0..*', sinPunta: true, dy: 16 },
+            { de: 'VEN', a: 'DET', et: '1 contiene 1..*', sinPunta: true, dx: 52, dy: 4 },
+            { de: 'CLI', a: 'VEN', et: '0..1 aparece en 0..*', sinPunta: true, dy: -6 },
+            { de: 'USU', a: 'VEN', et: 'registra', sinPunta: true, off: -10, dx: -24, dy: -14 },
+            { de: 'USU', a: 'VEN', et: 'anula', sinPunta: true, off: 10, dx: 22, dy: 20 }
+          ]
+        } },
+      { id: 'secuencia', t: 'Secuencia', archivo: 'diagramas/secuencia-venta.mmd', para: 'Developers y Tester', pregunta: '¿Cómo se registra una venta?', nivel: 'Vista de comportamiento (escenario clave)', alto: 0,
+        desc: 'Cinco participantes: Vendedor, Pantalla de venta, API de ventas, VentaService y Base de datos. El vendedor agrega productos y confirma; la pantalla envía POST /ventas con el token; la API verifica el rol VENDEDOR y llama a VentaService, que inicia la transacción. Por cada línea lee el stock: si alcanza, lo descuenta; si no, revierte y el error llega al vendedor con un 409. Después guarda la venta, confirma la transacción y responde 201 con número y total.',
+        das: {
+          'DA-01': 'La pantalla (frontend) y la API son participantes distintos: se hablan con POST /ventas y códigos HTTP (409, 201).',
+          'DA-03': 'Inicio, descuento, reversión, guardado y confirmación de la transacción.',
+          'DA-04': 'La petición lleva el token de sesión y la API verifica el rol antes de llamar al servicio.'
+        },
+        pensar: 'Después de «Revierte la transacción», el diagrama sigue con «Guarda la venta y sus detalles». Al pie de la letra, ¿se guarda la venta aunque se revirtió? Mermaid tiene el bloque break para cortar el flujo: es el reto básico de la guía.',
+        seq: {
+          part: [
+            { id: 'V', x: 90, t: 'Vendedor', actor: true },
+            { id: 'UI', x: 265, t: 'Pantalla de venta', da: 'DA-01' },
+            { id: 'API', x: 440, t: 'API de ventas', da: 'DA-01 DA-04' },
+            { id: 'S', x: 615, t: 'VentaService', da: 'DA-03' },
+            { id: 'BD', x: 800, t: 'Base de datos' }
+          ],
+          filas: [
+            { de: 'V', a: 'UI', t: 'Agrega productos y cantidades' },
+            { de: 'UI', a: 'UI', t: 'Calcula subtotales y total' },
+            { de: 'V', a: 'UI', t: 'Confirma la venta' },
+            { de: 'UI', a: 'API', t: 'POST /ventas (token de sesión)', da: 'DA-01 DA-04' },
+            { de: 'API', a: 'API', t: 'Verifica el rol VENDEDOR', da: 'DA-04' },
+            { de: 'API', a: 'S', t: 'registrar(venta, usuario)' },
+            { de: 'S', a: 'BD', t: 'Inicia la transacción', da: 'DA-03' },
+            { marco: 'loop', t: 'por cada línea' },
+            { de: 'S', a: 'BD', t: 'Lee el producto y su stock' },
+            { marco: 'alt', t: 'stock suficiente' },
+            { de: 'S', a: 'BD', t: 'Descuenta el stock', da: 'DA-03' },
+            { marco: 'else', t: 'stock insuficiente' },
+            { de: 'S', a: 'BD', t: 'Revierte la transacción', da: 'DA-03' },
+            { de: 'S', a: 'API', t: 'Error «Stock insuficiente»', ret: true },
+            { de: 'API', a: 'UI', t: '409 con el producto afectado', ret: true, da: 'DA-01' },
+            { de: 'UI', a: 'V', t: 'Muestra el mensaje', ret: true },
+            { marco: 'fin' },
+            { marco: 'fin' },
+            { de: 'S', a: 'BD', t: 'Guarda la venta y sus detalles', da: 'DA-03' },
+            { de: 'S', a: 'BD', t: 'Confirma la transacción', da: 'DA-03' },
+            { de: 'S', a: 'API', t: 'Venta registrada', ret: true },
+            { de: 'API', a: 'UI', t: '201 con número y total', ret: true, da: 'DA-01' },
+            { de: 'UI', a: 'V', t: 'Muestra la venta registrada', ret: true }
+          ]
+        } }
+    ];
+
+    var tabsCont = document.querySelector('[data-vistas-tabs]');
+    var panelesCont = document.querySelector('[data-vistas-paneles]');
+    var vistaGuardada = Curso.almacen.leer('s14-vista', 'contexto');
+    VISTAS.forEach(function (v) {
+      var tab = el('button', { type: 'button', role: 'tab', id: 'tab-' + v.id, 'aria-controls': 'panel-' + v.id, 'aria-selected': v.id === vistaGuardada ? 'true' : 'false', 'data-vista': v.id, texto: v.t });
+      tabsCont.appendChild(tab);
+      var panel = el('div', { id: 'panel-' + v.id, role: 'tabpanel', 'aria-labelledby': 'tab-' + v.id, class: 'panel-vista' });
+      var marco = el('div', { class: 'diagrama-marco', role: 'region', tabindex: '0', 'aria-label': 'Diagrama de la vista ' + v.t + ' (desliza horizontalmente en pantallas pequeñas)' });
+      var svg = s('svg', { class: 'diagrama vista', viewBox: '0 0 900 ' + (v.alto || 600), role: 'img', 'aria-labelledby': 'vt-' + v.id + ' vd-' + v.id });
+      svg.appendChild(s('title', { id: 'vt-' + v.id }, 'Vista de ' + v.t.toLowerCase() + ' del Sistema de Ventas'));
+      svg.appendChild(s('desc', { id: 'vd-' + v.id }, v.desc));
+      if (v.seq) dibujarSecuencia(svg, v.seq, 'pv-' + v.id);
+      else dibujarCajas(svg, v.modelo, 'pv-' + v.id);
+      marco.appendChild(svg);
+      var izq = el('div', { class: 'tarjeta', style: 'padding:.75rem' }, [marco,
+        el('p', { class: 'pequeno', style: 'margin:.5rem 0 0', html: 'Redibujo simplificado de ' + enlace(v.archivo, v.archivo.replace('diagramas/', '')) + '.' })]);
+      var das = Object.keys(v.das);
+      var info = el('div', { class: 'tarjeta' });
+      info.innerHTML = '<h3>' + esc(v.t) + '</h3>' +
+        '<dl class="ficha"><dt>Para quién</dt><dd>' + esc(v.para) + '</dd><dt>Pregunta que responde</dt><dd>' + esc(v.pregunta) + '</dd><dt>Nivel</dt><dd>' + esc(v.nivel) + '</dd></dl>' +
+        '<p style="margin:.75rem 0 0"><strong>Decisiones que se ven aquí</strong> <span class="pequeno">(pulsa para resaltar)</span></p>' +
+        '<div class="das" role="group" aria-label="Decisiones visibles en esta vista">' + das.map(function (k) {
+          return '<button type="button" class="boton chico" aria-pressed="false" data-da-btn="' + k + '">' + k + '</button>';
+        }).join('') + '</div>' +
+        '<div data-da-texto aria-live="polite"><p class="ayuda">Elige una decisión para ver qué parte del diagrama la muestra.</p></div>' +
+        '<div class="estado aviso" style="margin-top:.75rem"><span class="icono">🤔</span><div><strong>Para pensar</strong>' + esc(v.pensar) + '</div></div>';
+      var txt = info.querySelector('[data-da-texto]');
+      Array.prototype.forEach.call(info.querySelectorAll('[data-da-btn]'), function (b) {
+        b.addEventListener('click', function () {
+          var k = b.getAttribute('data-da-btn');
+          var activo = b.getAttribute('aria-pressed') === 'true';
+          Array.prototype.forEach.call(info.querySelectorAll('[data-da-btn]'), function (x) { x.setAttribute('aria-pressed', 'false'); });
+          Array.prototype.forEach.call(svg.querySelectorAll('.resaltado'), function (x) { x.classList.remove('resaltado'); });
+          if (activo) { txt.innerHTML = '<p class="ayuda">Elige una decisión para ver qué parte del diagrama la muestra.</p>'; return; }
+          b.setAttribute('aria-pressed', 'true');
+          Array.prototype.forEach.call(svg.querySelectorAll('[data-da]'), function (x) {
+            if ((' ' + x.getAttribute('data-da') + ' ').indexOf(' ' + k + ' ') >= 0) x.classList.add('resaltado');
+          });
+          var d = DA[k];
+          txt.innerHTML = '<div class="estado ok"><span class="icono">🧭</span><div><strong>' + k + ' · ' + esc(d.t) + '</strong>' + esc(v.das[k]) +
+            '<br><span class="pequeno">Alternativa descartada: ' + esc(d.alt) + ' · Consecuencia: ' + esc(d.cons) + '</span></div></div>';
+        });
+      });
+      panel.appendChild(izq);
+      panel.appendChild(info);
+      panelesCont.appendChild(panel);
+    });
+    Curso.pestanas(tabsCont, function (t) { Curso.almacen.guardar('s14-vista', t.getAttribute('data-vista')); });
+
+    // =====================================================================
+    // 4. Simulador C · Registro de decisiones
+    // =====================================================================
+    var DECISIONES = [
+      { id: 'despliegue', da: 'DA-05', titulo: '¿Dónde se ejecuta el servidor?',
+        contexto: 'R-05: «Si la conexión a internet del minimarket es inestable, no se pueden registrar ventas» (impacto 5). Medición del 21 al 23/04/2027: una caída de 4 min en 3 días. El Charter §9 presupuestó un servidor en la nube (4 × S/ 60). RNF-03: 2 s o menos en el percentil 95.',
+        real: 'local',
+        opciones: [
+          { id: 'local', t: 'Servidor local en el minimarket (mini PC) con respaldo diario a disco externo', corto: 'Servidor local con respaldo diario',
+            efectos: [
+              ['ok', 'R-05', 'Si se cae internet, las cajas siguen vendiendo: usan la red local.'],
+              ['ok', 'RNF-03', 'La venta viaja por la red local; el tiempo de respuesta no depende de la conexión a internet.'],
+              ['aviso', 'Riesgo técnico', 'Falla del mini PC servidor: hace falta respaldo diario y un procedimiento de restauración (documento §5).'],
+              ['aviso', 'Coherencia', 'El Charter §9 presupuesta un servidor en la nube y R-05 dice «no se activa el plan B». Si eliges local, actualiza el presupuesto y el registro de riesgos.']
+            ], cons: 'El equipo de la tienda debe cuidar el respaldo; hay que actualizar Charter §9 y R-05' },
+          { id: 'nube', t: 'Servidor en la nube', corto: 'Servidor en la nube',
+            efectos: [
+              ['error', 'R-05', 'Una caída de internet detiene todas las cajas. La medición vio solo 4 min en 3 días, pero el impacto sigue siendo 5: sin ventas no hay negocio.'],
+              ['aviso', 'RNF-03', 'Cada venta cruza internet: el percentil 95 de 2 s depende de la conexión del local.'],
+              ['ok', 'Respaldo', 'El proveedor se encarga del equipo y de los respaldos; nadie en la tienda cuida un disco.'],
+              ['ok', 'Charter §9', 'Coincide con el presupuesto aprobado (servidor en la nube, 4 × S/ 60).']
+            ], cons: 'Sin internet no se puede vender; costo mensual del servidor' }
+        ] },
+      { id: 'transaccion', da: 'DA-03', titulo: '¿Cómo se descuenta el stock al vender?',
+        contexto: 'RNF-05 (Must): «La venta y el descuento de stock se guardan juntos o no se guarda nada». RF-05: rechazar la venta si algún producto no tiene stock suficiente. HU-05, criterio 3: si falla el descuento del segundo producto, no se guarda la venta ni cambia ningún stock.',
+        real: 'unica',
+        opciones: [
+          { id: 'unica', t: 'Registrar la venta y descontar el stock en una sola transacción', corto: 'Una sola transacción',
+            efectos: [
+              ['ok', 'RNF-05', 'La venta y el stock se guardan juntos o no se guarda nada.'],
+              ['ok', 'RF-05 · HU-05', '«Pan de molde» con stock 2 y una venta de 3: se rechaza y el stock sigue en 2.'],
+              ['ok', 'HU-05 crit. 3', 'Si falla el segundo producto, se revierte todo.'],
+              ['aviso', 'RNF-03', 'Bloqueos breves en productos muy vendidos mientras dura la transacción: debe ser corta.']
+            ], cons: 'Bloqueos breves en productos muy vendidos' },
+          { id: 'posterior', t: 'Confirmar la venta y descontar el stock en un proceso posterior', corto: 'Proceso posterior',
+            efectos: [
+              ['error', 'RNF-05', 'Por un momento existe una venta sin su descuento de stock; si el proceso posterior falla, quedan desincronizados.'],
+              ['error', 'RF-05 · HU-05', 'Cuando se descubre que no había stock, la venta ya se confirmó: no se puede rechazar lo que ya se cobró.'],
+              ['error', 'HU-05 crit. 3', 'El criterio no se cumple: la venta queda guardada aunque falle el descuento.'],
+              ['ok', 'RNF-03', 'La confirmación es un poco más rápida.']
+            ], cons: 'Ventas registradas sin stock descontado; hay que corregir a mano' }
+        ] },
+      { id: 'acceso', da: 'DA-04', titulo: '¿Dónde se controla quién puede anular una venta?',
+        contexto: 'RF-06: «Solo SUPERVISOR o ADMIN pueden anular». RF-10, criterio: «Un VENDEDOR no ve las opciones de anular ventas ni de editar precios». RNF-07: sin sesión iniciada, ninguna consulta devuelve datos de clientes. R-06: exposición de datos personales.',
+        real: 'api',
+        opciones: [
+          { id: 'api', t: 'Autenticación con token y control por rol en la API (además de ocultar opciones en la interfaz)', corto: 'Control de acceso en la API',
+            efectos: [
+              ['ok', 'RF-06', 'Aunque alguien llame a la API sin usar la interfaz, si su rol es VENDEDOR la anulación se rechaza.'],
+              ['ok', 'RF-10', 'La interfaz igual oculta las opciones: se cumple el criterio y la experiencia es clara.'],
+              ['ok', 'RNF-07 · R-06', 'Las consultas de clientes exigen un token válido.'],
+              ['aviso', 'Costo', 'Cada endpoint declara qué roles lo usan: más configuración y más casos de prueba (CP-13).']
+            ], cons: 'Cada endpoint declara qué roles lo usan' },
+          { id: 'ui', t: 'Solo ocultar los botones en la interfaz según el rol', corto: 'Solo ocultar botones',
+            efectos: [
+              ['ok', 'RF-10', 'El criterio se cumple al pie de la letra: el VENDEDOR no ve el botón.'],
+              ['error', 'RF-06', 'Cualquiera con sesión puede enviar la anulación directamente a la API: el botón oculto no lo impide.'],
+              ['error', 'RNF-07', 'Una consulta directa a la API devolvería datos de clientes.'],
+              ['error', 'R-06', 'Aumenta la probabilidad de exponer datos personales.']
+            ], cons: 'La seguridad depende de que nadie use la API directamente' }
+        ] }
+    ];
+    var elecciones = Curso.almacen.leer('s14-decisiones', {}) || {};
+    var listaDc = document.querySelector('[data-dc-lista]');
+    var marcadorDc = document.querySelector('[data-dc-marcador]');
+    var resumenDc = document.querySelector('[data-dc-resumen]');
+    var mdDc = document.querySelector('[data-dc-md]');
+    var avisoDc = document.querySelector('[data-dc-aviso]');
+    var ICONO = { ok: '✔', error: '✘', aviso: '⚠' };
+
+    DECISIONES.forEach(function (d) {
+      var caja = el('fieldset', { class: 'decision' });
+      caja.appendChild(el('legend', { style: 'font-weight:700;font-size:1.1rem;padding:0 .3rem', texto: d.da + ' · ' + d.titulo }));
+      caja.appendChild(el('p', { class: 'contexto', html: '<strong>Contexto.</strong> ' + esc(d.contexto) }));
+      var alts = el('div', { class: 'alts' });
+      d.opciones.forEach(function (o) {
+        var inp = el('input', { type: 'radio', name: 'dc-' + d.id, value: o.id });
+        if (elecciones[d.id] && elecciones[d.id].op === o.id) inp.checked = true;
+        inp.addEventListener('change', function () {
+          elecciones[d.id] = elecciones[d.id] || {};
+          elecciones[d.id].op = o.id;
+          guardarDc(); pintarDecision(d); pintarResumen();
+        });
+        alts.appendChild(el('label', {}, [inp, document.createTextNode(o.t)]));
+      });
+      caja.appendChild(alts);
+      var efectos = el('div', { 'data-efectos': d.id, 'aria-live': 'polite' });
+      caja.appendChild(efectos);
+      var campo = el('div', { class: 'campo', style: 'margin:.75rem 0 0' });
+      var idTa = 'por-' + d.id;
+      campo.appendChild(el('label', { for: idTa, texto: 'Tu porqué (con IDs de requerimientos o riesgos)' }));
+      var ta = el('textarea', { id: idTa, rows: '2', placeholder: 'Ej.: Cumple RNF-05 y el criterio 3 de HU-05' });
+      ta.value = (elecciones[d.id] && elecciones[d.id].por) || '';
+      ta.addEventListener('input', function () {
+        elecciones[d.id] = elecciones[d.id] || {};
+        elecciones[d.id].por = ta.value;
+        guardarDc(); pintarResumen();
+      });
+      campo.appendChild(ta);
+      caja.appendChild(campo);
+      listaDc.appendChild(caja);
+      pintarDecision(d);
+    });
+    function guardarDc() { Curso.almacen.guardar('s14-decisiones', elecciones); }
+    function opcionElegida(d) {
+      var e = elecciones[d.id];
+      return e && e.op ? d.opciones.filter(function (o) { return o.id === e.op; })[0] : null;
+    }
+    function pintarDecision(d) {
+      var cont = listaDc.querySelector('[data-efectos="' + d.id + '"]');
+      var o = opcionElegida(d);
+      if (!o) { cont.innerHTML = '<p class="ayuda" style="margin-top:.5rem">Elige una alternativa para ver sus consecuencias.</p>'; return; }
+      var real = d.opciones.filter(function (x) { return x.id === d.real; })[0];
+      cont.innerHTML = '<ul class="efectos">' + o.efectos.map(function (e) {
+        return '<li class="' + e[0] + '">' + ICONO[e[0]] + ' <strong>' + esc(e[1]) + '</strong> · ' + esc(e[2]) + '</li>';
+      }).join('') + '</ul>' +
+        '<p class="pequeno" style="margin:.5rem 0 0">' + (o.id === d.real ? '📋 Es la alternativa que eligió el Equipo Puente (' + d.da + ').' : '📋 El Equipo Puente eligió: «' + esc(real.corto) + '» (' + d.da + '). Para defender tu alternativa, tu porqué debe responder a los ✘.') + '</p>';
+    }
+    function pintarResumen() {
+      var ok = 0, err = 0, av = 0, hechas = 0;
+      DECISIONES.forEach(function (d) {
+        var o = opcionElegida(d);
+        if (!o) return;
+        hechas++;
+        o.efectos.forEach(function (e) { if (e[0] === 'ok') ok++; else if (e[0] === 'error') err++; else av++; });
+      });
+      marcadorDc.innerHTML = '<div><b>' + ok + '</b><span>✔ se cumple</span></div><div><b>' + av + '</b><span>⚠ costo o advertencia</span></div><div><b>' + err + '</b><span>✘ se rompe</span></div>';
+      var sinPor = DECISIONES.filter(function (d) { return opcionElegida(d) && !((elecciones[d.id].por || '').trim()); }).length;
+      var msg;
+      if (hechas < DECISIONES.length) msg = '<p class="ayuda">Decidiste ' + hechas + ' de ' + DECISIONES.length + '.</p>';
+      else if (err === 0) msg = '<div class="estado ok"><span class="icono">✅</span><div><strong>Ninguna decisión rompe un requerimiento.</strong>Aun así, cada una tiene un costo (⚠): escríbelo en la columna de consecuencias.</div></div>';
+      else msg = '<div class="estado error"><span class="icono">⚠️</span><div><strong>Tus decisiones rompen ' + err + ' compromiso' + (err === 1 ? '' : 's') + '.</strong>Si las mantienes, el porqué debe explicar qué harás con cada ✘ (por ejemplo, una solicitud de cambio o un riesgo aceptado).</div></div>';
+      if (hechas && sinPor) msg += '<p class="pequeno">Te falta el porqué en ' + sinPor + ' decisión' + (sinPor === 1 ? '' : 'es') + ': una decisión sin porqué es una opinión.</p>';
+      resumenDc.innerHTML = msg;
+      mdDc.textContent = markdownDc();
+    }
+    function celda(t) { return String(t || '').replace(/\|/g, '/').replace(/\s*\n\s*/g, ' ').trim(); }
+    function markdownDc() {
+      var filas = ['| ID | Decisión | Alternativas evaluadas | Por qué | Consecuencias |', '|---|---|---|---|---|'];
+      DECISIONES.forEach(function (d) {
+        var o = opcionElegida(d);
+        if (!o) return;
+        var otra = d.opciones.filter(function (x) { return x.id !== o.id; })[0];
+        filas.push('| ' + d.da + ' | ' + celda(o.t) + ' | ' + celda(otra.t) + ' | ' + celda((elecciones[d.id].por || '').trim() || '<completa el porqué>') + ' | ' + celda(o.cons) + ' |');
+      });
+      return filas.length > 2 ? filas.join('\n') : '(Elige al menos una alternativa para generar la tabla.)';
+    }
+    function copiar(texto) {
+      function respaldo() {
+        var ta = el('textarea', { style: 'position:fixed;left:-9999px', 'aria-hidden': 'true' });
+        ta.value = texto; document.body.appendChild(ta); ta.select();
+        var ok = false;
+        try { ok = document.execCommand('copy'); } catch (x) { ok = false; }
+        document.body.removeChild(ta);
+        avisoDc.textContent = ok ? 'Markdown copiado al portapapeles.' : 'No se pudo copiar automáticamente: selecciona la vista previa y usa Ctrl+C.';
+      }
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(texto).then(function () { avisoDc.textContent = 'Markdown copiado al portapapeles.'; }, respaldo);
+      } else respaldo();
+    }
+    document.querySelector('[data-dc-accion="copiar"]').addEventListener('click', function () { copiar(markdownDc()); });
+    var btnBorrar = document.querySelector('[data-dc-accion="borrar"]');
+    var borrarArmado = false, borrarTimer = null;
+    btnBorrar.addEventListener('click', function () {
+      if (!borrarArmado) {
+        borrarArmado = true;
+        btnBorrar.textContent = '¿Seguro? Pulsa otra vez para borrar';
+        avisoDc.textContent = 'Pulsa de nuevo en los próximos 4 segundos para borrar tus elecciones y tus porqués.';
+        borrarTimer = setTimeout(function () { borrarArmado = false; btnBorrar.textContent = 'Borrar mis elecciones'; avisoDc.textContent = ''; }, 4000);
+        return;
+      }
+      clearTimeout(borrarTimer);
+      borrarArmado = false;
+      btnBorrar.textContent = 'Borrar mis elecciones';
+      elecciones = {};
+      Curso.almacen.borrar('s14-decisiones');
+      Array.prototype.forEach.call(listaDc.querySelectorAll('input[type="radio"]'), function (i) { i.checked = false; });
+      Array.prototype.forEach.call(listaDc.querySelectorAll('textarea'), function (t) { t.value = ''; });
+      DECISIONES.forEach(pintarDecision);
+      pintarResumen();
+      avisoDc.textContent = 'Elecciones borradas.';
+    });
+    pintarResumen();
+
+    // =====================================================================
+    // 5. Quiz
+    // =====================================================================
+    Curso.quiz(document.querySelector('[data-quiz]'), {
+      semana: SEMANA,
+      preguntas: [
+        { texto: 'En el Equipo Puente, ¿quién responde por el <em>Architecture Notebook</em> (documento de arquitectura)?',
+          opciones: ['Bruno, porque es el Project Manager', 'Carla, en el rol de Architect, con revisión de Diego y Elena', 'Todo el equipo por igual', 'Rosa, porque es la Stakeholder que lo aprueba'],
+          correcta: 1, explicacion: 'El Architecture Notebook es el producto de trabajo del rol Architect. Varias personas pueden revisarlo, pero tiene un solo responsable. Carla además cumple el rol de Developer.' },
+        { texto: '¿Cuál de estos productos de trabajo pertenece a la categoría <em>Test</em> de OpenUP?',
+          opciones: ['Iteration Plan', 'Test Log', 'Architecture Notebook', 'Vision'],
+          correcta: 1, explicacion: 'Test agrupa Test Case, Test Script y Test Log, del rol Tester. Iteration Plan es de Project Management, Architecture Notebook de Architecture y Vision de Requirements.' },
+        { texto: 'Rosa pregunta: «¿qué pasa con las ventas si se corta internet?». ¿Qué vista le muestras?',
+          opciones: ['El diagrama de clases', 'El modelo entidad-relación', 'La vista de despliegue: el servidor está en la tienda y las cajas usan la red local (DA-05)', 'El mapa de navegación'],
+          correcta: 2, explicacion: 'Cada vista responde a interesados concretos (ISO/IEC/IEEE 42010). La de despliegue es para Carla, que instala, y para Rosa: dice dónde se ejecuta cada parte.' },
+        { texto: '¿Por qué la DA-04 controla el acceso por rol en la API y no solo ocultando botones en la interfaz?',
+          opciones: ['Porque Angular no permite ocultar botones', 'Porque ocultar un botón no impide llamar a la API directamente, y RF-06 exige que solo SUPERVISOR o ADMIN anulen', 'Porque así la venta es más rápida (RNF-03)', 'Porque lo exige la Guía de Scrum'],
+          correcta: 1, explicacion: 'El criterio de RF-10 (el VENDEDOR no ve la opción) se cumple en la interfaz, pero RF-06 y RNF-07 solo se garantizan si el servidor verifica el rol en cada petición.' },
+        { texto: 'En el modelo C4, ¿qué es un «contenedor»?',
+          opciones: ['Siempre un contenedor de Docker', 'Una clase con muchos atributos', 'Una aplicación o un almacén de datos que se ejecuta por separado, como la API o la base de datos', 'Una carpeta del repositorio'],
+          correcta: 2, explicacion: 'Es el nivel 2 de C4. En el caso: la aplicación web Angular, la API Spring Boot, la base de datos y la caché. Que en el despliegue corran en contenedores de Docker es otra cosa.' }
+      ]
+    });
+  })();
+  </script>
+</body>
+</html>
