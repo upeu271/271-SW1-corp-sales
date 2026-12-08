@@ -19,6 +19,7 @@ nav:
   - Plantillas:
       - Todas las plantillas: plantillas/README.md
       - "Acta de constitución del equipo": plantillas/acta-equipo.md
+      - "Acta de reunión": plantillas/acta-reunion.md
       - "Estructura de desglose del trabajo (EDT)": plantillas/edt.md
       - "Enunciado del trabajo (Statement of Work)": plantillas/enunciado-trabajo.md
       - "Especificación de requerimientos": plantillas/especificacion-requerimientos.md
@@ -34,12 +35,14 @@ nav:
       - "S2 · SWEBOK: Requerimientos, Arquitectura y Diseño": curso/sesiones/semana-02-requerimientos-arquitectura-diseno.md
       - "S3 · SWEBOK: Construcción, Pruebas y Gestión de la Configuración": curso/sesiones/semana-03-construccion-pruebas-configuracion.md
       - "S4 · SWEBOK: Operaciones y Mantenimiento · Project Charter": curso/sesiones/semana-04-operaciones-mantenimiento-charter.md
+      - "S5 · Evaluación de la Unidad I": curso/sesiones/semana-05-evaluacion-unidad-1.md
   - Meditaciones:
       - Índice: meditaciones.md
       - "S1 · Una casa edificada con sabiduría": curso/meditaciones/semana-01.md
       - "S2 · Pronto para oír": curso/meditaciones/semana-02.md
       - "S3 · Que tu sí sea sí": curso/meditaciones/semana-03.md
       - "S4 · Calcular el costo antes de edificar": curso/meditaciones/semana-04.md
+      - "S5 · Preparados para presentar defensa": curso/meditaciones/semana-05.md
   # /gen:nav
 
 theme:

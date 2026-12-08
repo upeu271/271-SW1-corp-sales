@@ -25,19 +25,19 @@ No vas a escribir código: vas a **gestionar y documentar** un proyecto de softw
 <!-- gen:semanas -->
 | Sem | Fechas | Tema | Rama | Guía | Interactiva | Meditación |
 |:---:|---|---|---|---|---|---|
-| 1 | 15/03–21/03/2027 | Introducción al curso y SWEBOK | [`semana-01`](https://github.com/upeu271/271-SW1-corp-sales/tree/semana-01) | [Guía](curso/sesiones/semana-01-introduccion-swebok.md) | [▶ Abrir](interactivo/semana-01/index.html) | [Una casa edificada con sabiduría](curso/meditaciones/semana-01.md) |
-| 2 | 22/03–28/03/2027 | SWEBOK: Requerimientos, Arquitectura y Diseño | [`semana-02`](https://github.com/upeu271/271-SW1-corp-sales/tree/semana-02) | [Guía](curso/sesiones/semana-02-requerimientos-arquitectura-diseno.md) | [▶ Abrir](interactivo/semana-02/index.html) | [Pronto para oír](curso/meditaciones/semana-02.md) |
-| 3 | 29/03–04/04/2027 | SWEBOK: Construcción, Pruebas y Gestión de la Configuración | [`semana-03`](https://github.com/upeu271/271-SW1-corp-sales/tree/semana-03) | [Guía](curso/sesiones/semana-03-construccion-pruebas-configuracion.md) | [▶ Abrir](interactivo/semana-03/index.html) | [Que tu sí sea sí](curso/meditaciones/semana-03.md) |
-| 4 | 05/04–11/04/2027 | SWEBOK: Operaciones y Mantenimiento · Project Charter | [`semana-04`](https://github.com/upeu271/271-SW1-corp-sales/tree/semana-04) | [Guía](curso/sesiones/semana-04-operaciones-mantenimiento-charter.md) | [▶ Abrir](interactivo/semana-04/index.html) | [Calcular el costo antes de edificar](curso/meditaciones/semana-04.md) |
-| 5 | 12/04–18/04/2027 | **Evaluación de la Unidad I** | [`semana-05`](https://github.com/upeu271/271-SW1-corp-sales/tree/semana-05) | pendiente | pendiente | — |
-| 6 | 19/04–25/04/2027 | **Sustentación del Project Charter: roles, artefactos y eventos Scrum** | [`semana-06`](https://github.com/upeu271/271-SW1-corp-sales/tree/semana-06) | pendiente | pendiente | — |
-| 7 | 26/04–02/05/2027 | Fundamentos ágiles: Scrum, Kanban y XP | [`semana-07`](https://github.com/upeu271/271-SW1-corp-sales/tree/semana-07) | pendiente | pendiente | — |
-| 8 | 03/05–09/05/2027 | Scrum: roles y eventos | [`semana-08`](https://github.com/upeu271/271-SW1-corp-sales/tree/semana-08) | pendiente | pendiente | — |
-| 9 | 10/05–16/05/2027 | Scrum: artefactos y herramientas | [`semana-09`](https://github.com/upeu271/271-SW1-corp-sales/tree/semana-09) | pendiente | pendiente | — |
-| 10 | 17/05–23/05/2027 | Scrum: sprints, retrospectiva y métricas | [`semana-10`](https://github.com/upeu271/271-SW1-corp-sales/tree/semana-10) | pendiente | pendiente | — |
-| 11 | 24/05–30/05/2027 | **Evaluación de la Unidad II** | [`semana-11`](https://github.com/upeu271/271-SW1-corp-sales/tree/semana-11) | pendiente | pendiente | — |
-| 12 | 31/05–06/06/2027 | Ciclo de vida OpenUP | [`semana-12`](https://github.com/upeu271/271-SW1-corp-sales/tree/semana-12) | pendiente | pendiente | — |
-| 13 | 07/06–13/06/2027 | OpenUP: fases y disciplinas | [`semana-13`](https://github.com/upeu271/271-SW1-corp-sales/tree/semana-13) | pendiente | pendiente | — |
+| 1 | 15/03–21/03/2027 | Introducción al curso y SWEBOK | `semana-01` | [Guía](curso/sesiones/semana-01-introduccion-swebok.md) | [▶ Abrir](interactivo/semana-01/index.html) | [Una casa edificada con sabiduría](curso/meditaciones/semana-01.md) |
+| 2 | 22/03–28/03/2027 | SWEBOK: Requerimientos, Arquitectura y Diseño | `semana-02` | [Guía](curso/sesiones/semana-02-requerimientos-arquitectura-diseno.md) | [▶ Abrir](interactivo/semana-02/index.html) | [Pronto para oír](curso/meditaciones/semana-02.md) |
+| 3 | 29/03–04/04/2027 | SWEBOK: Construcción, Pruebas y Gestión de la Configuración | `semana-03` | [Guía](curso/sesiones/semana-03-construccion-pruebas-configuracion.md) | [▶ Abrir](interactivo/semana-03/index.html) | [Que tu sí sea sí](curso/meditaciones/semana-03.md) |
+| 4 | 05/04–11/04/2027 | SWEBOK: Operaciones y Mantenimiento · Project Charter | `semana-04` | [Guía](curso/sesiones/semana-04-operaciones-mantenimiento-charter.md) | [▶ Abrir](interactivo/semana-04/index.html) | [Calcular el costo antes de edificar](curso/meditaciones/semana-04.md) |
+| 5 | 12/04–18/04/2027 | **Evaluación de la Unidad I** | `semana-05` | [Guía](curso/sesiones/semana-05-evaluacion-unidad-1.md) | [▶ Abrir](interactivo/semana-05/index.html) | [Preparados para presentar defensa](curso/meditaciones/semana-05.md) |
+| 6 | 19/04–25/04/2027 | **Sustentación del Project Charter: roles, artefactos y eventos Scrum** | `semana-06` | pendiente | pendiente | — |
+| 7 | 26/04–02/05/2027 | Fundamentos ágiles: Scrum, Kanban y XP | `semana-07` | pendiente | pendiente | — |
+| 8 | 03/05–09/05/2027 | Scrum: roles y eventos | `semana-08` | pendiente | pendiente | — |
+| 9 | 10/05–16/05/2027 | Scrum: artefactos y herramientas | `semana-09` | pendiente | pendiente | — |
+| 10 | 17/05–23/05/2027 | Scrum: sprints, retrospectiva y métricas | `semana-10` | pendiente | pendiente | — |
+| 11 | 24/05–30/05/2027 | **Evaluación de la Unidad II** | `semana-11` | pendiente | pendiente | — |
+| 12 | 31/05–06/06/2027 | Ciclo de vida OpenUP | `semana-12` | pendiente | pendiente | — |
+| 13 | 07/06–13/06/2027 | OpenUP: fases y disciplinas | `semana-13` | pendiente | pendiente | — |
 | 14 | 14/06–20/06/2027 | OpenUP: roles y entregables | `semana-14` | pendiente | pendiente | — |
 | 15 | 21/06–27/06/2027 | OpenUP: tareas e iteraciones | `semana-15` | pendiente | pendiente | — |
 | 16 | 28/06–04/07/2027 | **Evaluación de la Unidad III y sustentación del proyecto integrador** | `semana-16` | pendiente | pendiente | — |

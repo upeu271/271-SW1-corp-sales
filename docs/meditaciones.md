@@ -15,6 +15,7 @@ idea central del pasaje, reflexión breve, una pregunta para dialogar y una apli
 | 2 | 22/03–28/03/2027 | SWEBOK: Requerimientos, Arquitectura y Diseño | [Pronto para oír](curso/meditaciones/semana-02.md) | Santiago 1:19 |
 | 3 | 29/03–04/04/2027 | SWEBOK: Construcción, Pruebas y Gestión de la Configuración | [Que tu sí sea sí](curso/meditaciones/semana-03.md) | Mateo 5:37 |
 | 4 | 05/04–11/04/2027 | SWEBOK: Operaciones y Mantenimiento · Project Charter | [Calcular el costo antes de edificar](curso/meditaciones/semana-04.md) | Lucas 14:28-30 |
+| 5 | 12/04–18/04/2027 | Evaluación de la Unidad I | [Preparados para presentar defensa](curso/meditaciones/semana-05.md) | 1 Pedro 3:15 |
 
 > [!TIP]
 > Cada meditación aparece también al inicio de su guía de sesión. El texto se edita en un solo lugar,
