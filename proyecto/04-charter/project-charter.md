@@ -5,8 +5,8 @@
 | Proyecto | Sistema de Ventas del Minimarket El Puente |
 | Patrocinadora | Rosa, gerente y propietaria |
 | Equipo | Equipo Puente (Ana, Bruno, Carla, Diego, Elena) |
-| Fecha | 09/04/2027 (semana 4) |
-| Versión | 1.0 |
+| Fecha | 14/04/2027 (semana 5) |
+| Versión | 1.1 — levanta las observaciones de la evaluación de la Unidad 1 ([detalle](observaciones-u1.md)) |
 | Base | [Enunciado del trabajo](../02-requerimientos/enunciado-trabajo.md) · Línea base LB-01.1 |
 
 ## 1. Propósito y justificación
@@ -28,7 +28,7 @@ Registrar las ventas a mano y sin control de stock provoca errores de cálculo e
 |---|---|---|---|---|
 | OE-1 | Reducir el tiempo de registro de una venta | Venta de 6 productos en **≤ 1 min** (hoy 3 min 40 s) | N-01 | RF-03, RF-04, RNF-03, RNF-04, RNF-06 |
 | OE-2 | Mantener el stock actualizado en tiempo real | **0** ventas registradas con stock insuficiente | N-02 | RF-02, RF-05, RF-06, RNF-05 |
-| OE-3 | Entregar información para decidir compras | Reporte diario y de más vendidos en **≤ 5 s** | N-03 | RF-07, RF-08, RF-11, RF-12 |
+| OE-3 | Entregar información para decidir compras y cerrar caja | Cierre de caja con el reporte del día en **≤ 10 min** (hoy 40 min) | N-03 | RF-07, RF-08, RF-11, RF-12 |
 | OE-4 | Controlar las operaciones sensibles por rol | **100 %** de anulaciones con usuario y motivo registrados | N-04 | RF-06, RF-09, RF-10, RNF-01, RNF-02, RNF-07 |
 | OE-5 | Ordenar el catálogo de productos | **350** productos cargados con categoría, precio y stock | N-05 | RF-01, RF-02 |
 
@@ -52,16 +52,16 @@ sistema construido (4 módulos), pruebas y entrega.
 
 ## 6. Hitos
 
-| Hito | Fecha | Criterio |
-|---|---|---|
-| H1 · Charter aprobado | 12/04/2027 | Firma de la patrocinadora (evaluación de la Unidad 1) |
-| H2 · Charter sustentado con el marco Scrum | 19/04/2027 | Roles, artefactos y eventos definidos |
-| H3 · Product Backlog listo | 10/05/2027 | Historias priorizadas y estimadas |
-| H4 · Sprint 1 cerrado | 17/05/2027 | Incremento revisado en la Sprint Review |
-| H5 · Avance Scrum evaluado | 24/05/2027 | Evaluación de la Unidad 2 |
-| H6 · Arquitectura estabilizada | 14/06/2027 | Documento de arquitectura aprobado |
-| H7 · Pruebas ejecutadas | 21/06/2027 | Todos los casos *Must* aprobados |
-| H8 · Entrega y sustentación | 28/06/2027 | Acta de aceptación e informe final |
+| Hito | Fecha | Criterio | Responsable |
+|---|---|---|---|
+| H1 · Charter aprobado | 14/04/2027 | Firma de la patrocinadora tras levantar las observaciones de la Unidad 1 | Bruno |
+| H2 · Charter sustentado con el marco Scrum | 19/04/2027 | Roles, artefactos y eventos definidos | Bruno |
+| H3 · Product Backlog listo | 10/05/2027 | Historias priorizadas y estimadas | Ana |
+| H4 · Sprint 1 cerrado | 17/05/2027 | Incremento revisado en la Sprint Review | Ana |
+| H5 · Avance Scrum evaluado | 24/05/2027 | Evaluación de la Unidad 2 | Bruno |
+| H6 · Arquitectura estabilizada | 14/06/2027 | Documento de arquitectura aprobado | Carla |
+| H7 · Pruebas ejecutadas | 21/06/2027 | Todos los casos *Must* aprobados | Elena |
+| H8 · Entrega y sustentación | 28/06/2027 | Acta de aceptación e informe final | Bruno |
 
 ## 7. Equipo
 
@@ -86,7 +86,17 @@ sistema construido (4 módulos), pruebas y entrega.
 
 ## 9. Estimación y presupuesto referencial
 
-Estimación por **juicio de expertos** del equipo sobre la EDT: 5 integrantes × 6 h/semana × 13 semanas (S4 a S16) = **390 horas-persona**.
+Estimación por **juicio de expertos** del equipo sobre la EDT: 5 integrantes × 6 h/semana × 13 semanas (S4 a S16) = **390 horas-persona**, distribuidas así:
+
+| Entregable de la EDT | Horas | % |
+|---|---:|---:|
+| 1.1 Gestión del proyecto | 70 | 18 % |
+| 1.2 Requerimientos | 60 | 15 % |
+| 1.3 Arquitectura y diseño | 60 | 15 % |
+| 1.4 Sistema construido (gestión y documentación de la construcción) | 90 | 23 % |
+| 1.5 Pruebas | 60 | 15 % |
+| 1.6 Entrega | 50 | 13 % |
+| **Total** | **390** | **100 %** |
 
 | Concepto | Cálculo | Monto (S/) |
 |---|---|---:|
@@ -105,7 +115,7 @@ Del [registro de riesgos](riesgos.csv) (probabilidad × impacto, escala 1 a 5; A
 
 | ID | Riesgo | P | I | Puntaje | Respuesta |
 |---|---|:---:|:---:|:---:|---|
-| R-05 | Conexión a internet inestable en el minimarket | 3 | 5 | **15** | Verificar en S7; plan B en red local |
+| R-05 | Conexión a internet inestable en el minimarket | 3 | 5 | **15** | Medir la conexión 3 días antes del 26/04; si falla más de 2 veces al día, servidor en la red local |
 | R-01 | Patrocinadora no disponible para validar | 3 | 4 | **12** | Reunión fija los jueves |
 | R-02 | Cambios de alcance frecuentes | 4 | 3 | **12** | Control de cambios |
 | R-07 | Carga académica de fin de ciclo | 4 | 3 | **12** | Adelantar arquitectura y pruebas |
@@ -130,5 +140,16 @@ quedan fuera del alcance de este proyecto: si la patrocinadora los necesita, se 
 
 | Nombre | Rol | Firma | Fecha |
 |---|---|:---:|---|
-| Rosa | Patrocinadora | Pendiente (evaluación del 12/04/2027) | |
-| Bruno | Coordinador del equipo | ✔ | 09/04/2027 |
+| Rosa | Patrocinadora | ✔ | 14/04/2027 |
+| Bruno | Coordinador del equipo | ✔ | 14/04/2027 |
+
+## 15. Plan de comunicación
+
+| Qué | A quién | Cómo | Frecuencia | Responsable |
+|---|---|---|---|---|
+| Avance del proyecto y decisiones pendientes | Patrocinadora | Reunión presencial o virtual de 20 min | Semanal (jueves) | Bruno |
+| Solicitudes de cambio y su decisión | Comité de control de cambios | Documento SC en el repositorio + reunión | Cuando haya solicitudes | Carla |
+| Tareas y bloqueos del equipo | Equipo | Reunión de equipo y tablero del repositorio | Semanal (y diaria desde el Sprint 1) | Bruno |
+| Entregables para validar | Patrocinadora y supervisora | Demostración y enlace al documento | En cada hito | Ana |
+| Evaluaciones del curso | Docente | Repositorio y exposición | Semanas 5, 6, 11 y 16 | Bruno |
+
