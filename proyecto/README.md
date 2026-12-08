@@ -6,7 +6,7 @@ Esta carpeta crece semana a semana: cada rama `semana-NN` la muestra tal como qu
 > El minimarket, la patrocinadora y el equipo son ficticios. El software es el Sistema de Ventas construido en
 > [Lenguaje de Programación II](https://github.com/upeu271/271-LP2-corp-sales).
 
-## Estado en esta rama: semana 4
+## Estado en esta rama: semana 5
 
 | Carpeta | Artefacto | Desde |
 |---|---|:---:|
@@ -14,10 +14,11 @@ Esta carpeta crece semana a semana: cada rama `semana-NN` la muestra tal como qu
 | [`01-swebok/`](01-swebok/) | [Mapa de áreas SWEBOK aplicables](01-swebok/mapa-swebok.md) | S1 |
 | [`02-requerimientos/`](02-requerimientos/) | [Entrevista 01](02-requerimientos/entrevista-01.md) · [Problema de negocio](02-requerimientos/problema.md) · [Matriz de requerimientos v1.1](02-requerimientos/matriz-requerimientos.md) ([CSV](02-requerimientos/matriz-requerimientos.csv)) | S2 |
 | | [Enunciado del trabajo](02-requerimientos/enunciado-trabajo.md) | S3 |
-| [`04-charter/`](04-charter/) | [Project Charter v1.0](04-charter/project-charter.md) · [EDT](04-charter/edt.md) · [Registro de riesgos](04-charter/riesgos.csv) | S4 |
+| [`04-charter/`](04-charter/) | [Project Charter v1.1](04-charter/project-charter.md) · [EDT](04-charter/edt.md) · [Registro de riesgos](04-charter/riesgos.csv) | S4 |
+| | [Observaciones de la evaluación U1](04-charter/observaciones-u1.md) | S5 |
 | [`03-configuracion/`](03-configuracion/) | [Plan de gestión de la configuración](03-configuracion/plan-gcs.md) · [Líneas base](03-configuracion/lineas-base.md) · [SC-001](03-configuracion/solicitudes/SC-001.md) · [Registro de cambios](03-configuracion/registro-cambios.csv) | S3 |
 | [`diagramas/`](diagramas/) | [Contexto](diagramas/contexto.mmd) · [Casos de uso](diagramas/casos-uso.mmd) (Mermaid) | S2 |
 
 ## Qué viene
 
-La semana 5 es la evaluación de la Unidad 1: el Charter se expone y se corrigen sus observaciones.
+La semana 6 sustenta el Charter v1.2 con los roles, artefactos y eventos de Scrum previstos.
