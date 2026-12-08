@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Semana 11 · Evaluación de la Unidad II · SW1 Sistema de Ventas</title>
+  <meta name="description" content="Repasa la Unidad II del Manifiesto Ágil al reporte de avance Scrum, audita evidencias reales e inventadas contra la Guía de Scrum y compara el Sprint 1 con el Sprint 2 del caso guía.">
+  <link rel="stylesheet" href="../assets/curso.css">
+  <style>
+    .barra-acciones { display: flex; flex-wrap: wrap; gap: .4rem; align-items: center; margin: .6rem 0; }
+    .evidencias { display: grid; gap: 1rem; grid-template-columns: minmax(0, 1fr); }
+    @media (min-width: 900px) { .evidencias { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
+    .evidencias > *, .evidencia fieldset { min-width: 0; }
+    .evidencia { border-left: 4px solid var(--borde); overflow-wrap: anywhere; display: flex; flex-direction: column; }
+    .evidencia.res-ok { border-left-color: var(--ok); }
+    .evidencia.res-error { border-left-color: var(--error); }
+    .evidencia.res-aviso { border-left-color: var(--aviso); }
+    .evidencia h3 { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; margin-top: 0; }
+    .evidencia .cita { background: var(--superficie-2); border-radius: 8px; padding: .6rem .8rem; font-size: .9rem; margin-bottom: .8rem; }
+    .evidencia .cita p { margin: .2rem 0; }
+    .evidencia select { width: 100%; }
+    .evidencia .retro-ev { font-size: .92rem; margin-top: .4rem; }
+    .evidencia .retro-ev p { margin: .3rem 0; }
+    .resumen-cifras { display: flex; flex-wrap: wrap; gap: .5rem; margin: .5rem 0; }
+    .contador { font-size: .9rem; color: var(--texto-suave); }
+    .leyenda { display: flex; flex-wrap: wrap; gap: .8rem; font-size: .85rem; color: var(--texto-suave); margin: .4rem 0; }
+    .leyenda span { display: inline-flex; align-items: center; gap: .35rem; }
+    .muestra { display: inline-block; width: 14px; height: 14px; border-radius: 3px; border: 2px solid var(--acento); }
+    .muestra.solida { background: var(--acento); }
+    .muestra.palida { background: var(--acento-suave); }
+    .muestra.linea { height: 0; border: 0; border-top: 2px dashed var(--texto-suave); width: 18px; border-radius: 0; }
+    .muestra.real { height: 0; border: 0; border-top: 3px solid var(--acento); width: 18px; border-radius: 0; }
+    .grafico .pronostico { fill: var(--acento-suave); stroke: var(--acento); stroke-width: 1.5; }
+    .grafico .promedio { stroke: var(--texto-suave); stroke-width: 2; stroke-dasharray: 6 4; }
+    .grafico .punto { fill: var(--acento); stroke: var(--superficie); stroke-width: 2; }
+    .grafico-marco { overflow-x: auto; }
+    .grafico-marco .grafico { min-width: 300px; max-width: 560px; }
+    .salida-grande { font-size: 1.4rem; font-weight: 700; margin: .2rem 0; }
+  </style>
+</head>
+<body>
+  <a class="saltar" href="#principal">Saltar al contenido</a>
+
+  <header class="barra">
+    <div class="contenedor">
+      <a class="marca" href="../index.html">SW1 · <span>Sistema de Ventas</span></a>
+      <a class="boton chico" data-enlace="guia" href="#">📘 Guía</a>
+      <button class="boton chico" type="button" data-accion="tema" aria-pressed="false">🌙 Oscuro</button>
+    </div>
+  </header>
+
+  <main id="principal" class="contenedor">
+    <div class="portada">
+      <span class="etiqueta">Unidad 2 · Semana 11 · Evaluación · <span data-dato="fecha"></span></span>
+      <h1>Evaluación de la Unidad II</h1>
+      <p>Repasa en ocho pasos cómo el Equipo Puente pasó de elegir Scrum a medir dos Sprints. Luego audita doce evidencias, reales e inventadas, contra la Guía de Scrum y compara el Sprint 1 con el Sprint 2 del caso guía.</p>
+      <div class="acciones">
+        <a class="boton primario" data-enlace="guia" href="#">Abrir la guía de la evaluación</a>
+        <a class="boton" data-enlace="rama" href="#">Ver los artefactos de la rama <code>semana-11</code></a>
+      </div>
+    </div>
+
+    <!-- ===================== 1. Recorrido ===================== -->
+    <section id="recorrido" aria-labelledby="t-recorrido">
+      <h2 id="t-recorrido">1. Repaso de la Unidad II, paso a paso</h2>
+      <p class="bajada">De la comparación Scrum, Kanban y XP al reporte de avance. Datos reales de las ramas <code>semana-07</code> a <code>semana-11</code>. Avanza con los botones o con las flechas ← →.</p>
+
+      <div class="tarjeta" data-recorrido tabindex="0" aria-label="Recorrido paso a paso; usa las flechas izquierda y derecha">
+        <div class="diagrama-marco" role="region" aria-label="Diagrama del repaso de la Unidad II (desliza horizontalmente en pantallas pequeñas)" tabindex="0">
+          <svg class="diagrama" viewBox="0 0 900 250" role="img" aria-labelledby="svg-titulo svg-desc">
+            <title id="svg-titulo">Camino de la Unidad II: de la elección de Scrum al reporte de avance</title>
+            <desc id="svg-desc">Fila superior, de izquierda a derecha: comparación Scrum, Kanban y XP; proceso Scrum; historias de usuario; Product Backlog. Fila inferior, de derecha a izquierda: Sprint 1; Review y retrospectiva del Sprint 1; Sprint 2; reporte de avance de la Unidad 2.</desc>
+            <g data-flechas></g>
+            <g data-nodos></g>
+            <g class="paquete" data-paquete>
+              <circle r="15" data-paquete-circulo></circle>
+              <text y="4" data-paquete-texto>S7</text>
+            </g>
+          </svg>
+        </div>
+        <div class="paso-panel" aria-live="polite">
+          <h3><span class="numero" data-paso-numero></span><span data-paso-titulo></span></h3>
+          <div data-paso-cuerpo></div>
+        </div>
+        <div class="controles-paso">
+          <button class="boton" type="button" data-paso="anterior">← Anterior</button>
+          <div class="puntos" data-paso-puntos aria-label="Ir a un paso"></div>
+          <button class="boton primario" type="button" data-paso="siguiente">Siguiente →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 2. Auditor ===================== -->
+    <section id="auditor" aria-labelledby="t-auditor">
+      <h2 id="t-auditor">2. Simulador · Auditor de evidencias Scrum</h2>
+      <p class="bajada">Eres jurado el 24/05/2027. Para cada evidencia decide <strong>qué elemento de Scrum evidencia</strong> y si <strong>cumple</strong> la Guía de Scrum 2020 (o la regla del curso, en el caso de las métricas). Seis evidencias salen de los artefactos reales del caso guía (📁) y seis son <strong>inventadas</strong> para practicar (🧪): no forman parte del caso guía.</p>
+
+      <div class="rejilla-2">
+        <div class="tarjeta">
+          <h3>Cómo se puntúa</h3>
+          <ul class="pequeno">
+            <li>1 punto por identificar el elemento de Scrum.</li>
+            <li>1 punto por acertar si cumple o no cumple.</li>
+            <li>Máximo: 24 puntos. Tus respuestas se guardan en este navegador.</li>
+          </ul>
+          <p class="pequeno">Las métricas (velocidad y burndown) no son artefactos de la Guía de Scrum: son herramientas que el curso usa para pronosticar.</p>
+        </div>
+        <div class="tarjeta">
+          <h3>Tu auditoría</h3>
+          <p class="contador" data-contador aria-live="polite"></p>
+          <div class="resumen-cifras" data-cifras></div>
+          <div class="barra-acciones">
+            <button class="boton primario" type="button" data-accion="revisar-todas">🔍 Revisar todas</button>
+            <button class="boton" type="button" data-accion="reiniciar">↺ Reiniciar la auditoría</button>
+          </div>
+          <p class="pequeno" data-aviso-reinicio aria-live="polite"></p>
+        </div>
+      </div>
+
+      <div class="evidencias" data-evidencias style="margin-top:1rem"></div>
+    </section>
+
+    <!-- ===================== 3. Tablero comparativo ===================== -->
+    <section id="tablero" aria-labelledby="t-tablero">
+      <h2 id="t-tablero">3. Tablero comparativo · Sprint 1 frente a Sprint 2</h2>
+      <p class="bajada">Datos de <code>sprint-01/metricas.md</code>, <code>sprint-02/metricas.md</code> y <code>reporte-avance-u2.md</code> (rama <code>semana-11</code>). Pasa el cursor o el foco por las barras y los puntos para ver su valor.</p>
+
+      <div class="rejilla-2">
+        <div class="tarjeta">
+          <h3>Velocidad: pronóstico frente a terminado</h3>
+          <div class="leyenda" aria-hidden="true">
+            <span><i class="muestra palida"></i>Pronóstico</span>
+            <span><i class="muestra solida"></i>Terminado (velocidad)</span>
+            <span data-leyenda-promedio><i class="muestra linea"></i>Promedio 12.5</span>
+          </div>
+          <div class="grafico-marco">
+            <svg class="grafico" data-velocidad viewBox="0 0 360 240" role="img" aria-labelledby="vel-t vel-d">
+              <title id="vel-t">Velocidad por Sprint del Equipo Puente</title>
+              <desc id="vel-d">Sprint 1: pronóstico 15 puntos, terminado 13. Sprint 2: pronóstico 12 puntos, terminado 12. Promedio de velocidad: 12.5 puntos.</desc>
+            </svg>
+          </div>
+          <div class="opciones" style="margin-top:.5rem">
+            <label><input type="checkbox" data-ver-promedio checked> Mostrar el promedio</label>
+          </div>
+        </div>
+        <div class="tarjeta">
+          <h3>Pronóstico de cierre del Product Backlog</h3>
+          <p class="pequeno">Quedan <strong>24 de 49 puntos</strong> en 7 historias pendientes. Mueve la velocidad que usarías para pronosticar.</p>
+          <div class="campo">
+            <label for="vel-rango">Velocidad usada para pronosticar: <span data-vel-valor>12.5</span> pts por Sprint</label>
+            <input id="vel-rango" type="range" min="8" max="16" step="0.5" value="12.5" data-vel-rango>
+          </div>
+          <div aria-live="polite" data-pronostico></div>
+        </div>
+      </div>
+
+      <div class="tarjeta" style="margin-top:1rem">
+        <h3>Burndown de cada Sprint (horas restantes)</h3>
+        <div class="pestanas" role="tablist" aria-label="Elegir Sprint" data-pestanas-burndown>
+          <button type="button" role="tab" id="tab-b1" aria-controls="panel-b1" aria-selected="true">Sprint 1</button>
+          <button type="button" role="tab" id="tab-b2" aria-controls="panel-b2" aria-selected="false">Sprint 2</button>
+        </div>
+        <div class="leyenda" aria-hidden="true">
+          <span><i class="muestra linea"></i>Ideal</span>
+          <span><i class="muestra real"></i>Real</span>
+        </div>
+        <div id="panel-b1" role="tabpanel" aria-labelledby="tab-b1" data-burndown="0"></div>
+        <div id="panel-b2" role="tabpanel" aria-labelledby="tab-b2" data-burndown="1" class="oculto"></div>
+      </div>
+
+      <div class="rejilla-2" style="margin-top:1rem">
+        <div class="tarjeta">
+          <h3>Indicadores</h3>
+          <div class="tabla-marco">
+            <table class="tabla">
+              <thead><tr><th scope="col">Indicador</th><th scope="col">Sprint 1</th><th scope="col">Sprint 2</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Pronóstico</th><td>4 historias · 15 pts · 17 h</td><td>3 historias · 12 pts · 16 h</td></tr>
+                <tr><th scope="row">Terminado</th><td>3 historias · <strong>13 pts</strong></td><td>3 historias · <strong>12 pts</strong></td></tr>
+                <tr><th scope="row">Cumplimiento</th><td>87 %</td><td>100 %</td></tr>
+                <tr><th scope="row">Burndown al cierre</th><td>1.5 h (T08 y T09)</td><td>0 h</td></tr>
+                <tr><th scope="row">Daily Scrum</th><td>4 · de 12 a 15 min</td><td>4 · de 11 a 14 min</td></tr>
+                <tr><th scope="row">Objetivo del Sprint</th><td>✅ Cumplido</td><td>✅ Cumplido</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div class="tarjeta">
+          <h3>Acciones de mejora</h3>
+          <div class="tabla-marco">
+            <table class="tabla">
+              <thead><tr><th scope="col">ID</th><th scope="col">Acción</th><th scope="col">Estado</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">AM-01</th><td>Pareja de apoyo asignada en la misma Daily (Bruno)</td><td><span class="chip ok">✅ Cumplida</span> Daily del 21/05</td></tr>
+                <tr><th scope="row">AM-02</th><td>Verificar después de cada tarea (Elena)</td><td><span class="chip ok">✅ Cumplida</span> Burndown sin acumulación final</td></tr>
+                <tr><th scope="row">AM-03</th><td>Pronóstico ≤ velocidad, 13 pts (Ana y Developers)</td><td><span class="chip ok">✅ Cumplida</span> Pronóstico de 12</td></tr>
+                <tr><th scope="row">AM-04</th><td>Anotar cada decisión técnica en <code>proyecto/</code> el mismo día (Carla)</td><td><span class="chip aviso">⏳ Pendiente</span> Retro del Sprint 2</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 4. Quiz ===================== -->
+    <section id="quiz" aria-labelledby="t-quiz">
+      <h2 id="t-quiz">4. Mini-quiz de repaso</h2>
+      <p class="bajada">La retroalimentación es inmediata. Tu mejor puntaje se guarda en este navegador y aparece en la portada del curso.</p>
+      <div class="tarjeta" data-quiz>
+        <div data-quiz-preguntas></div>
+        <p class="puntaje" data-quiz-puntaje aria-live="polite"></p>
+        <button class="boton" type="button" data-quiz-reiniciar>Reintentar</button>
+      </div>
+    </section>
+
+    <nav class="nav-semanas" data-nav-semanas aria-label="Otras semanas"></nav>
+  </main>
+
+  <footer>
+    <div class="contenedor">
+      Ingeniería de Software I · UPeU · Fuentes: <em>La Guía de Scrum</em> (Schwaber y Sutherland, 2020), traducción oficial al español; Manifiesto por el Desarrollo Ágil de Software (2001); Wake (2003), criterios INVEST.
+      Datos del caso guía: <code>proyecto/05-scrum/</code> de las ramas <code>semana-07</code> a <code>semana-11</code> (organización y equipo ficticios). Las evidencias marcadas 🧪 son inventadas para practicar.
+    </div>
+  </footer>
+
+  <script src="../assets/calendario.js"></script>
+  <script src="../assets/curso.js"></script>
+  <script>
+  (function () {
+    'use strict';
+    var SEMANA = 11;
+    var el = Curso.el;
+    Curso.navegacion(SEMANA);
+    var svgNS = 'http://www.w3.org/2000/svg';
+    function s(tag, at, texto) {
+      var n = document.createElementNS(svgNS, tag);
+      Object.keys(at || {}).forEach(function (k) { n.setAttribute(k, at[k]); });
+      if (texto !== undefined) n.textContent = texto;
+      return n;
+    }
+
+    // =====================================================================
+    // 1. Recorrido
+    // =====================================================================
+    var NODOS = [
+      { id: 'cmp', x: 110, y: 60, t: 'Scrum, Kanban, XP', s: '48 · 32 · 43 (S7)' },
+      { id: 'pro', x: 336, y: 60, t: 'Proceso Scrum v1.0', s: 'DoD · WIP 3 (S7)' },
+      { id: 'hu', x: 562, y: 60, t: 'Historias de usuario', s: 'HU-01 … HU-13 (S8)' },
+      { id: 'pb', x: 788, y: 60, t: 'Product Backlog', s: '49 pts (S9)' },
+      { id: 'sp1', x: 788, y: 190, t: 'Sprint 1', s: '15 → 13 pts (S9–S10)' },
+      { id: 're1', x: 562, y: 190, t: 'Review + Retro 1', s: 'AM-01 … 03 (S10)' },
+      { id: 'sp2', x: 336, y: 190, t: 'Sprint 2', s: '12 → 12 pts (S11)' },
+      { id: 'rep', x: 110, y: 190, t: 'Reporte de avance', s: '25/49 pts (S11)' }
+    ];
+    var ANCHO = 90;
+    var gN = document.querySelector('[data-nodos]'), gF = document.querySelector('[data-flechas]');
+    for (var k = 0; k < NODOS.length - 1; k++) {
+      var a = NODOS[k], b = NODOS[k + 1], d;
+      if (a.y === b.y && b.x > a.x) d = 'M' + (a.x + ANCHO) + ' ' + a.y + ' H' + (b.x - ANCHO);
+      else if (a.y === b.y) d = 'M' + (a.x - ANCHO) + ' ' + a.y + ' H' + (b.x + ANCHO);
+      else d = 'M' + a.x + ' ' + (a.y + 26) + ' V' + (b.y - 26);
+      gF.appendChild(s('path', { class: 'flecha ida', 'data-f': b.id, d: d }));
+    }
+    var nodosSvg = {};
+    NODOS.forEach(function (n) {
+      var g = s('g', { class: 'nodo', 'data-n': n.id });
+      g.appendChild(s('rect', { x: n.x - ANCHO, y: n.y - 26, width: ANCHO * 2, height: 52, rx: 10 }));
+      g.appendChild(s('text', { x: n.x, y: n.y - 2 }, n.t));
+      g.appendChild(s('text', { x: n.x, y: n.y + 15, class: 'sub' }, n.s));
+      gN.appendChild(g); nodosSvg[n.id] = g;
+    });
+
+    var PASOS = [
+      { titulo: 'Elegir el marco: Scrum, Kanban y XP', nodo: 'cmp', color: 'var(--acento)', txt: 'S7',
+        html: '<p>Los tres enfoques comparten los valores del <strong>Manifiesto Ágil</strong>. Scrum es un marco de trabajo con Sprints; Kanban, un método de flujo con <strong>límite de trabajo en curso</strong>; XP, un conjunto de prácticas de ingeniería.</p><p>Con cinco criterios ponderados, el Equipo Puente obtuvo <strong>Scrum 48</strong>, XP 43 y Kanban 32. Decisión: Scrum como marco, más programación en pareja e integración continua (XP) y un límite de 3 tarjetas en curso (Kanban).</p>' },
+      { titulo: 'El proceso Scrum del equipo', nodo: 'pro', color: 'var(--acento)', txt: 'S7',
+        html: '<p><strong>Ana</strong> es Product Owner, <strong>Bruno</strong> Scrum Master y <strong>Carla, Diego y Elena</strong> Developers. Cada responsabilidad dice qué decide y qué <em>no</em> hace.</p><p>Eventos con duración máxima para Sprints de una semana (Daily de 15 min a las 21:00, de martes a viernes) y una <strong>Definición de Terminado v1.0</strong> verificable, que levantó la observación OB-06 de la sustentación.</p>' },
+      { titulo: 'Historias de usuario con criterios', nodo: 'hu', color: 'var(--aviso)', txt: 'S8',
+        html: '<p>Trece historias trazadas a los RF de la línea base, con criterios <strong>Dado / Cuando / Entonces</strong> y revisadas con INVEST. Ejemplo, HU-04: «Dado que agrego 2 Leche entera 1 L (S/ 4.80) y 1 Pan de molde (S/ 7.50), cuando reviso la venta, entonces el total es <strong>S/ 17.10</strong>».</p><p class="pequeno">«Como usuario quiero un sistema seguro» no pasó INVEST: se reescribió como HU-09 Iniciar sesión.</p>' },
+      { titulo: 'Product Backlog estimado y ordenado', nodo: 'pb', color: 'var(--acento)', txt: 'S9',
+        html: '<p>Planning poker con <strong>HU-02 = 3 puntos</strong> como referencia: 49 puntos en total. En HU-04 salieron 5, 13 y 8; tras discutir los supuestos, 8 · 8 · 8.</p><p>Ana ordenó por valor, dependencias y riesgo bajo el <strong>Objetivo del Producto</strong>. La SC-002 (alerta de stock) entró como HU-13 en el puesto 10, no al Sprint en curso.</p>' },
+      { titulo: 'Sprint 1: pronóstico de 15 puntos', nodo: 'sp1', color: 'var(--aviso)', txt: '15',
+        html: '<p>Objetivo: «que un vendedor pueda registrar una venta con productos del catálogo y ver su total calculado». Capacidad 18 h; pronóstico 4 historias, 15 puntos, 17 h.</p><p>El jueves Diego enfermó y T08 (filtro por categoría) se detuvo. El equipo protegió el objetivo: HU-04 primero. El burndown cerró en <strong>1.5 h</strong>: HU-03 no se terminó y la velocidad fue <strong>13</strong>.</p>' },
+      { titulo: 'Review y retrospectiva del Sprint 1', nodo: 're1', color: 'var(--error)', txt: 'AM',
+        html: '<p>En la <strong>Sprint Review</strong> (17/05, con Rosa) HU-03 no se presentó como terminada y volvió al Product Backlog con sus 2 puntos. Rosa pidió ver el total más grande: tarea de ajuste dentro de HU-04.</p><p>La <strong>retrospectiva</strong> usó Mantener / Mejorar / Probar y cinco porqués: el acuerdo de ayuda no decía quién asignaba la pareja. Salieron <strong>AM-01, AM-02 y AM-03</strong>, cada una con responsable y forma de verificarla.</p>' },
+      { titulo: 'Sprint 2: las mejoras se aplican', nodo: 'sp2', color: 'var(--ok)', txt: '12',
+        html: '<p>Objetivo: «que cada venta descuente el stock de forma segura y que solo usuarios autenticados puedan registrarla». Pronóstico <strong>12 puntos</strong> por AM-03; verificaciones justo después de cada tarea por AM-02.</p><p>El 21/05 Bruno asignó a Carla como pareja de Diego <strong>en la misma Daily</strong> (AM-01). Terminado: 12 de 12 puntos, burndown en cero. La retro creó <strong>AM-04</strong>: registrar las decisiones técnicas.</p>' },
+      { titulo: 'Reporte de avance de la Unidad 2', nodo: 'rep', color: 'var(--ok)', txt: 'U2',
+        html: '<p>El reporte integra todo: <strong>6 de 13 historias, 25 de 49 puntos (51 %)</strong>, ambos Objetivos de Sprint cumplidos, velocidad promedio 12.5 y unos <strong>2 Sprints</strong> más para los 24 pendientes.</p><p>En la evaluación el jurado dejó OB-07 (horas por Developer, pendiente para S16) y OB-08 (fecha de la Review, levantada).</p><p class="pequeno">Ahora te toca auditar: baja al simulador.</p>' }
+    ];
+    var paquete = document.querySelector('[data-paquete]');
+    var circulo = document.querySelector('[data-paquete-circulo]');
+    var textoP = document.querySelector('[data-paquete-texto]');
+    textoP.setAttribute('fill', '#ffffff');
+    Curso.recorrido(document.querySelector('[data-recorrido]'), {
+      semana: SEMANA,
+      pasos: PASOS,
+      alMostrar: function (i, paso) {
+        var n = NODOS.filter(function (x) { return x.id === paso.nodo; })[0];
+        var vis = {};
+        PASOS.slice(0, i + 1).forEach(function (p) { vis[p.nodo] = true; });
+        Object.keys(nodosSvg).forEach(function (id) {
+          nodosSvg[id].classList.toggle('activo', id === paso.nodo);
+          nodosSvg[id].classList.toggle('visitado', !!vis[id] && id !== paso.nodo);
+        });
+        gF.querySelectorAll('[data-f]').forEach(function (f) { f.classList.toggle('activa', !!vis[f.getAttribute('data-f')]); });
+        paquete.setAttribute('transform', 'translate(' + n.x + ',' + (n.y - 40) + ')');
+        circulo.style.fill = paso.color;
+        textoP.textContent = paso.txt;
+      }
+    });
+
+    // =====================================================================
+    // 2. Auditor de evidencias Scrum
+    // =====================================================================
+    var ELEMENTOS = [
+      { id: 'pb', t: 'Product Backlog (y sus elementos)' },
+      { id: 'sb', t: 'Sprint Backlog' },
+      { id: 'inc', t: 'Increment y Definición de Terminado' },
+      { id: 'plan', t: 'Sprint Planning' },
+      { id: 'daily', t: 'Daily Scrum' },
+      { id: 'review', t: 'Sprint Review' },
+      { id: 'retro', t: 'Sprint Retrospective' },
+      { id: 'met', t: 'Métricas: velocidad y burndown (herramienta del curso)' }
+    ];
+    function nombreEl(id) { var e = ELEMENTOS.filter(function (x) { return x.id === id; })[0]; return e ? e.t : ''; }
+
+    var EVIDENCIAS = [
+      { id: 'e1', real: true, fuente: 'semana-11 · product-backlog.md', titulo: 'Encabezado del Product Backlog',
+        cita: '<p><strong>Objetivo del Producto:</strong> «Que el Minimarket El Puente registre cada venta con su stock actualizado al instante y decida sus compras con datos, antes de abrir nuevas cajas en 2028».</p><p>«El orden lo decide la Product Owner según el valor, las dependencias y el riesgo.» HU-04 (8 pts) va antes que HU-05 porque sin ventas no hay stock que descontar.</p>',
+        el: 'pb', cumple: true,
+        por: 'El compromiso del Product Backlog es el <strong>Objetivo del Producto</strong>, y la Product Owner es responsable de ordenarlo. Aquí están ambos, con el criterio de orden explicado.' },
+      { id: 'e2', real: false, fuente: 'Ejemplo inventado', titulo: 'Una historia en el Product Backlog de otro equipo',
+        cita: '<p>«HU-15 · Como usuario, quiero reportes, para tener información.» Estimación: 8 pts. Criterios de aceptación: —</p>',
+        el: 'pb', cumple: false,
+        por: 'Es un elemento del Product Backlog que no está listo: sin criterios no es <strong>testable</strong> ni bien estimable (INVEST). Corrección: como HU-07 del caso guía, «Dado tres ventas y una anulada el 10/05/2027, cuando consulto, entonces el total suma solo las tres registradas».' },
+      { id: 'e3', real: false, fuente: 'Ejemplo inventado', titulo: 'Sprint Backlog de otro equipo',
+        cita: '<p>Sprint 2 · Tareas: T01 pantalla de reportes (4 h), T02 corregir login (2 h), T03 manual de usuario (3 h), T04 estilos (2 h).</p><p>Objetivo del Sprint: «terminar las tareas de la lista».</p>',
+        el: 'sb', cumple: false,
+        por: 'El compromiso del Sprint Backlog es el <strong>Objetivo del Sprint</strong>, que da coherencia y foco; «terminar las tareas» no es un objetivo. Además, las tareas no se agrupan en elementos del Product Backlog. Compáralo con el Sprint 2 del caso: «que cada venta descuente el stock de forma segura y que solo usuarios autenticados puedan registrarla».' },
+      { id: 'e4', real: true, fuente: 'semana-11 · sprint-02/sprint-backlog.md', titulo: 'Sprint Backlog del Sprint 2',
+        cita: '<p>Capacidad: 3 Developers × 6 h = 18 h. Velocidad de referencia: 13. Pronóstico: 3 historias · 12 puntos · 16 h (AM-03).</p><p>Objetivo: «Que cada venta descuente el stock de forma segura y que solo usuarios autenticados puedan registrarla». Tareas T08 a T25 con responsable y horas.</p>',
+        el: 'sb', cumple: true,
+        por: 'Tiene <strong>Objetivo del Sprint</strong>, los elementos elegidos y el plan para entregarlos (tareas con responsable). El pronóstico respeta la velocidad y la capacidad.' },
+      { id: 'e5', real: false, fuente: 'Ejemplo inventado', titulo: 'Acta de Sprint Planning de otro equipo',
+        cita: '<p>Duración: 1 h 20 min. Primero la PO propuso cómo el Sprint aumenta el valor y todo el equipo redactó el Objetivo del Sprint; después los Developers eligieron 10 puntos (velocidad anterior: 11) y descompusieron el trabajo en tareas de un día o menos.</p>',
+        el: 'plan', cumple: true,
+        por: 'La Sprint Planning responde por qué es valioso el Sprint (Objetivo), qué se puede terminar y cómo se hará; los Developers seleccionan el trabajo y la duración está dentro del máximo. Esta evidencia es inventada, pero cumple.' },
+      { id: 'e6', real: true, fuente: 'semana-11 · sprint-02/eventos.md', titulo: 'Daily Scrum del viernes 21/05',
+        cita: '<p>Duración: 14 min. Avance: T20 terminada; T21 en curso. Impedimento: Diego no puede probar la expiración sin esperar 30 min. Decisión: Bruno asigna a Carla como pareja <strong>en esta misma Daily</strong> (AM-01).</p>',
+        el: 'daily', cumple: true,
+        por: 'Dura menos de 15 minutos, inspecciona el avance hacia el Objetivo del Sprint y hace visible un impedimento que se atiende de inmediato.' },
+      { id: 'e7', real: false, fuente: 'Ejemplo inventado', titulo: 'Daily Scrum de otro equipo',
+        cita: '<p>Duración: <strong>40 min</strong>. Cada Developer informa al Scrum Master lo que hizo; el Scrum Master revisa el código de cada uno en pantalla y asigna las tareas del día.</p>',
+        el: 'daily', cumple: false,
+        por: 'La Daily Scrum dura como máximo <strong>15 minutos</strong> y es un evento de los Developers para inspeccionar el avance y adaptar su plan; no es un informe al Scrum Master ni el momento de asignar tareas. Los temas técnicos se tratan después, con quien corresponda.' },
+      { id: 'e8', real: true, fuente: 'semana-11 · sprint-02/eventos.md', titulo: 'HU-05 en la Review del Sprint 2',
+        cita: '<p>HU-05 Descontar el stock (5 pts) ✅. Evidencia: stock 24 → 22; venta de 3 con stock 2 rechazada; fallo simulado sin cambios en el stock.</p><p>Definición de Terminado: criterios verificados, pull request aprobado, matriz y diagramas actualizados, sin defectos críticos ni altos, revisado por la PO.</p>',
+        el: 'inc', cumple: true,
+        por: 'Un elemento forma parte del Increment solo cuando cumple la <strong>Definición de Terminado</strong>. Los tres criterios de aceptación de HU-05 tienen evidencia.' },
+      { id: 'e9', real: false, fuente: 'Ejemplo inventado', titulo: 'Sprint Review de otro equipo',
+        cita: '<p>Asistentes: solo el Scrum Team (el cliente «no tenía tiempo»). Se mostró HU-07 al 80 % «como terminada, para no bajar la velocidad». No se actualizó el Product Backlog.</p>',
+        el: 'review', cumple: false,
+        por: 'En la Sprint Review el Scrum Team presenta el resultado a los <strong>interesados clave</strong> y juntos deciden qué sigue; el Product Backlog puede ajustarse. Además, trabajo que no cumple la Definición de Terminado no se presenta como terminado: vuelve al Product Backlog, como HU-03 en el caso guía.' },
+      { id: 'e10', real: true, fuente: 'semana-10 · sprint-01/retrospectiva.md', titulo: 'Retrospectiva del Sprint 1',
+        cita: '<p>Técnica: Mantener / Mejorar / Probar con votación. Cinco porqués del problema más votado. Acciones: <strong>AM-01</strong> pareja de apoyo en la misma Daily (Bruno), <strong>AM-02</strong> verificar tras cada tarea (Elena), <strong>AM-03</strong> pronóstico ≤ 13 puntos (Ana y Developers), cada una con «cómo se verificará».</p>',
+        el: 'retro', cumple: true,
+        por: 'La Sprint Retrospective busca formas de aumentar la calidad y la efectividad e identifica los cambios más útiles. Aquí hay causa raíz, acciones con responsable y verificación, que se aplicaron en el Sprint 2.' },
+      { id: 'e11', real: false, fuente: 'Ejemplo inventado', titulo: 'Retrospectiva de otro equipo',
+        cita: '<p>Duración: 10 min. «Todo salió bien. No hay nada que mejorar.» Acciones: ninguna. Un Developer no asistió porque «la retro es opcional».</p>',
+        el: 'retro', cumple: false,
+        por: 'Sin <strong>acciones concretas</strong> no hay adaptación: el Scrum Team debe identificar los cambios más útiles para mejorar. Tampoco es opcional: es el evento que cierra el Sprint, con todo el Scrum Team. Compárala con AM-01 a AM-03 del caso guía.' },
+      { id: 'e12', real: false, fuente: 'Ejemplo inventado', titulo: 'Mensaje del coordinador de otro equipo',
+        cita: '<p>«Nuestra velocidad fue 11 y la del equipo 3 fue 18. <strong>Meta del Sprint 3: superar 15 puntos.</strong> Si no llegamos, la retro será para buscar culpables.»</p>',
+        el: 'met', cumple: false,
+        por: 'La velocidad no es una meta ni se compara entre equipos (cada equipo estima con su propia escala relativa): sirve para <strong>pronosticar</strong> el siguiente Sprint. Usarla como meta invita a inflar puntos. En el caso guía la velocidad «bajó» de 13 a 12 a propósito (AM-03) y el equipo mejoró.' }
+    ];
+    // Orden de presentación mezclado (fijo, para que todos vean lo mismo)
+    var ORDEN = ['e7', 'e1', 'e9', 'e4', 'e12', 'e10', 'e3', 'e8', 'e2', 'e6', 'e11', 'e5'];
+
+    var CLAVE = 's11-auditor';
+    var estado = Curso.almacen.leer(CLAVE, null) || { resp: {} };
+    if (!estado.resp) estado.resp = {};
+    function guardar() { Curso.almacen.guardar(CLAVE, estado); }
+
+    var cont = document.querySelector('[data-evidencias]');
+    var contador = document.querySelector('[data-contador]');
+    var cifras = document.querySelector('[data-cifras]');
+    var tarjetas = {};
+
+    function evaluar(ev) {
+      var r = estado.resp[ev.id] || {};
+      return { elOk: r.el === ev.el, verOk: r.ver === (ev.cumple ? 'si' : 'no'), completo: !!r.el && !!r.ver };
+    }
+
+    function mostrarRetro(ev) {
+      var t = tarjetas[ev.id];
+      var r = estado.resp[ev.id] || {};
+      t.nodo.classList.remove('res-ok', 'res-error', 'res-aviso');
+      if (!r.revisado) { t.retro.innerHTML = ''; return; }
+      var e = evaluar(ev);
+      if (!e.completo) {
+        t.nodo.classList.add('res-aviso');
+        t.retro.innerHTML = '<div class="estado aviso"><span class="icono">⚠️</span><div><strong>Falta una respuesta.</strong>Elige el elemento de Scrum y si cumple o no.</div></div>';
+        return;
+      }
+      var pts = (e.elOk ? 1 : 0) + (e.verOk ? 1 : 0);
+      t.nodo.classList.add(pts === 2 ? 'res-ok' : (pts === 1 ? 'res-aviso' : 'res-error'));
+      var clase = pts === 2 ? 'ok' : (pts === 1 ? 'aviso' : 'error');
+      var icono = pts === 2 ? '✅' : (pts === 1 ? '🟡' : '❌');
+      t.retro.innerHTML = '<div class="estado ' + clase + '"><span class="icono">' + icono + '</span><div>' +
+        '<strong>' + pts + ' de 2 puntos.</strong>' +
+        '<p>Elemento: ' + (e.elOk ? '✔ ' : '✘ era ') + '<em>' + nombreEl(ev.el) + '</em>.</p>' +
+        '<p>Veredicto: ' + (e.verOk ? '✔ ' : '✘ ') + (ev.cumple ? '<strong>cumple</strong>.' : '<strong>no cumple</strong>.') + '</p>' +
+        '<p>' + ev.por + '</p>' +
+        '<p class="pequeno">Origen: ' + (ev.real ? '📁 artefacto real del caso guía (' + ev.fuente + ').' : '🧪 ejemplo inventado; no forma parte del caso guía.') + '</p>' +
+        '</div></div>';
+    }
+
+    function actualizarResumen() {
+      var respondidas = 0, revisadas = 0, puntos = 0, elOk = 0, verOk = 0;
+      EVIDENCIAS.forEach(function (ev) {
+        var r = estado.resp[ev.id] || {};
+        var e = evaluar(ev);
+        if (e.completo) respondidas++;
+        if (r.revisado && e.completo) {
+          revisadas++;
+          if (e.elOk) { puntos++; elOk++; }
+          if (e.verOk) { puntos++; verOk++; }
+        }
+      });
+      contador.textContent = 'Respondiste ' + respondidas + ' de ' + EVIDENCIAS.length + ' evidencias · revisadas: ' + revisadas + '.';
+      cifras.innerHTML = '';
+      cifras.appendChild(el('span', { class: 'chip acento', texto: 'Puntaje: ' + puntos + ' / 24' }));
+      cifras.appendChild(el('span', { class: 'chip', texto: 'Elementos acertados: ' + elOk }));
+      cifras.appendChild(el('span', { class: 'chip', texto: 'Veredictos acertados: ' + verOk }));
+      if (revisadas === EVIDENCIAS.length) {
+        cifras.appendChild(el('span', { class: 'chip ' + (puntos >= 20 ? 'ok' : 'aviso'), texto: puntos >= 20 ? '¡Listo para el jurado!' : 'Repasa las explicaciones' }));
+      }
+    }
+
+    function construir() {
+      cont.innerHTML = '';
+      tarjetas = {};
+      ORDEN.forEach(function (id, i) {
+        var ev = EVIDENCIAS.filter(function (x) { return x.id === id; })[0];
+        var r = estado.resp[ev.id] || {};
+        var nodo = el('article', { class: 'tarjeta evidencia', 'aria-labelledby': 't-' + ev.id });
+        var chip = el('span', { class: 'chip ' + (ev.real ? 'acento' : 'aviso'), texto: ev.real ? '📁 Caso guía' : '🧪 Inventada' });
+        nodo.appendChild(el('h3', { id: 't-' + ev.id }, [el('span', { texto: (i + 1) + '. ' + ev.titulo }), chip]));
+        nodo.appendChild(el('p', { class: 'pequeno', texto: 'Fuente: ' + ev.fuente }));
+        nodo.appendChild(el('div', { class: 'cita', html: ev.cita }));
+
+        var idSel = 'sel-' + ev.id;
+        var sel = el('select', { id: idSel });
+        sel.appendChild(el('option', { value: '', texto: '— Elige —' }));
+        ELEMENTOS.forEach(function (e) {
+          var o = el('option', { value: e.id, texto: e.t });
+          if (r.el === e.id) o.selected = true;
+          sel.appendChild(o);
+        });
+        sel.addEventListener('change', function () {
+          estado.resp[ev.id] = estado.resp[ev.id] || {};
+          estado.resp[ev.id].el = sel.value;
+          estado.resp[ev.id].revisado = false;
+          guardar(); mostrarRetro(ev); actualizarResumen();
+        });
+        nodo.appendChild(el('div', { class: 'campo' }, [el('label', { for: idSel, texto: '¿Qué elemento de Scrum evidencia?' }), sel]));
+
+        var fs = el('fieldset', { class: 'campo' });
+        fs.appendChild(el('legend', { texto: '¿Cumple la Guía de Scrum (o la regla del curso)?' }));
+        var ops = el('div', { class: 'opciones' });
+        [['si', '✔ Cumple'], ['no', '✘ No cumple']].forEach(function (op) {
+          var inp = el('input', { type: 'radio', name: 'ver-' + ev.id, value: op[0] });
+          if (r.ver === op[0]) inp.checked = true;
+          inp.addEventListener('change', function () {
+            estado.resp[ev.id] = estado.resp[ev.id] || {};
+            estado.resp[ev.id].ver = op[0];
+            estado.resp[ev.id].revisado = false;
+            guardar(); mostrarRetro(ev); actualizarResumen();
+          });
+          var lab = el('label', {}, [inp]);
+          lab.appendChild(document.createTextNode(op[1]));
+          ops.appendChild(lab);
+        });
+        fs.appendChild(ops);
+        nodo.appendChild(fs);
+
+        var btn = el('button', { class: 'boton chico', type: 'button', texto: 'Revisar esta evidencia' });
+        btn.addEventListener('click', function () {
+          estado.resp[ev.id] = estado.resp[ev.id] || {};
+          estado.resp[ev.id].revisado = true;
+          guardar(); mostrarRetro(ev); actualizarResumen();
+        });
+        nodo.appendChild(btn);
+        var retro = el('div', { class: 'retro-ev', 'aria-live': 'polite' });
+        nodo.appendChild(retro);
+        cont.appendChild(nodo);
+        tarjetas[ev.id] = { nodo: nodo, retro: retro };
+        mostrarRetro(ev);
+      });
+      actualizarResumen();
+    }
+
+    document.querySelector('[data-accion="revisar-todas"]').addEventListener('click', function () {
+      EVIDENCIAS.forEach(function (ev) {
+        estado.resp[ev.id] = estado.resp[ev.id] || {};
+        estado.resp[ev.id].revisado = true;
+        mostrarRetro(ev);
+      });
+      guardar(); actualizarResumen();
+    });
+
+    var btnReiniciar = document.querySelector('[data-accion="reiniciar"]');
+    var avisoReinicio = document.querySelector('[data-aviso-reinicio]');
+    var esperaConfirmar = null;
+    btnReiniciar.addEventListener('click', function () {
+      if (!esperaConfirmar) {
+        btnReiniciar.textContent = '⚠️ Pulsa otra vez para confirmar';
+        btnReiniciar.classList.add('primario');
+        avisoReinicio.textContent = 'Se borrarán tus respuestas. Pulsa de nuevo en 4 segundos para confirmar.';
+        esperaConfirmar = setTimeout(function () {
+          esperaConfirmar = null;
+          btnReiniciar.textContent = '↺ Reiniciar la auditoría';
+          btnReiniciar.classList.remove('primario');
+          avisoReinicio.textContent = '';
+        }, 4000);
+        return;
+      }
+      clearTimeout(esperaConfirmar); esperaConfirmar = null;
+      btnReiniciar.textContent = '↺ Reiniciar la auditoría';
+      btnReiniciar.classList.remove('primario');
+      estado = { resp: {} };
+      Curso.almacen.borrar(CLAVE);
+      construir();
+      avisoReinicio.textContent = 'Auditoría reiniciada.';
+    });
+
+    construir();
+
+    // =====================================================================
+    // 3. Tablero comparativo
+    // =====================================================================
+    var SPRINTS = [
+      { n: 'Sprint 1', pron: 15, term: 13 },
+      { n: 'Sprint 2', pron: 12, term: 12 }
+    ];
+    var PROMEDIO = 12.5;
+    var svgVel = document.querySelector('[data-velocidad]');
+    var verProm = document.querySelector('[data-ver-promedio]');
+    var leyendaProm = document.querySelector('[data-leyenda-promedio]');
+
+    function dibujarVelocidad() {
+      Array.prototype.slice.call(svgVel.querySelectorAll('g')).forEach(function (g) { g.remove(); });
+      var g = s('g');
+      var x0 = 44, x1 = 340, y0 = 200, yTop = 20, maxY = 16;
+      function y(v) { return y0 - (v / maxY) * (y0 - yTop); }
+      [0, 4, 8, 12, 16].forEach(function (v) {
+        g.appendChild(s('line', { class: v === 0 ? 'eje' : 'rejilla', x1: x0, x2: x1, y1: y(v), y2: y(v) }));
+        g.appendChild(s('text', { class: 'tenue', x: x0 - 8, y: y(v) + 4, 'text-anchor': 'end' }, String(v)));
+      });
+      g.appendChild(s('text', { class: 'tenue', x: 12, y: 14 }, 'Puntos'));
+      var ancho = (x1 - x0) / SPRINTS.length;
+      var barra = 38;
+      SPRINTS.forEach(function (sp, i) {
+        var cx = x0 + ancho * i + ancho / 2;
+        var xp = cx - barra - 1, xt = cx + 1;
+        var bp = s('rect', { class: 'pronostico', x: xp, y: y(sp.pron), width: barra, height: y0 - y(sp.pron), rx: 4, tabindex: '0', 'aria-label': sp.n + ': pronóstico ' + sp.pron + ' puntos' });
+        bp.appendChild(s('title', {}, sp.n + ' · pronóstico: ' + sp.pron + ' pts'));
+        g.appendChild(bp);
+        var bt = s('rect', { class: 'barra', x: xt, y: y(sp.term), width: barra, height: y0 - y(sp.term), rx: 4, tabindex: '0', 'aria-label': sp.n + ': terminado ' + sp.term + ' puntos, ' + Math.round(sp.term / sp.pron * 100) + ' por ciento del pronóstico' });
+        bt.appendChild(s('title', {}, sp.n + ' · terminado: ' + sp.term + ' pts (' + Math.round(sp.term / sp.pron * 100) + ' %)'));
+        g.appendChild(bt);
+        g.appendChild(s('text', { x: xp + barra / 2, y: y(sp.pron) - 5, 'text-anchor': 'middle', class: 'tenue' }, String(sp.pron)));
+        g.appendChild(s('text', { x: xt + barra / 2, y: y(sp.term) - 5, 'text-anchor': 'middle' }, String(sp.term)));
+        g.appendChild(s('text', { x: cx, y: y0 + 18, 'text-anchor': 'middle' }, sp.n));
+        g.appendChild(s('text', { x: cx, y: y0 + 33, 'text-anchor': 'middle', class: 'tenue' }, Math.round(sp.term / sp.pron * 100) + ' % del pronóstico'));
+      });
+      if (verProm.checked) {
+        g.appendChild(s('line', { class: 'promedio', x1: x0, x2: x1, y1: y(PROMEDIO), y2: y(PROMEDIO) }));
+        g.appendChild(s('text', { x: x1, y: y(PROMEDIO) - 6, 'text-anchor': 'end', class: 'tenue' }, 'promedio 12.5'));
+      }
+      leyendaProm.classList.toggle('oculto', !verProm.checked);
+      svgVel.appendChild(g);
+    }
+    verProm.addEventListener('change', dibujarVelocidad);
+    dibujarVelocidad();
+
+    // Pronosticador
+    var PENDIENTES = 24;
+    var rango = document.querySelector('[data-vel-rango]');
+    var velValor = document.querySelector('[data-vel-valor]');
+    var salida = document.querySelector('[data-pronostico]');
+    function fecha(d) { return String(d.getDate()).padStart(2, '0') + '/' + String(d.getMonth() + 1).padStart(2, '0') + '/' + d.getFullYear(); }
+    function pronosticar() {
+      var v = parseFloat(rango.value);
+      velValor.textContent = String(v);
+      var n = Math.ceil(PENDIENTES / v);
+      var fin = new Date(2027, 4, 23 + 7 * n); // el Sprint 2 cerró el domingo 23/05/2027
+      var nota;
+      if (v > 13) nota = '⚠️ Ninguno de los dos Sprints llegó a ' + v + ' puntos: pronosticar con una velocidad que nunca tuviste es una promesa, no un pronóstico.';
+      else if (v === PROMEDIO) nota = '✅ Es el cálculo del reporte de avance: velocidad promedio de los dos Sprints.';
+      else if (v < 12) nota = 'ℹ️ Un pronóstico prudente: por debajo de las dos velocidades medidas. Úsalo si esperas menos capacidad (por ejemplo, por R-07, la carga de fin de ciclo).';
+      else nota = 'ℹ️ Dentro del rango medido (12 a 13 puntos).';
+      salida.innerHTML = '<p class="salida-grande">' + n + ' Sprint' + (n === 1 ? '' : 's') + ' más</p>' +
+        '<p>24 ÷ ' + v + ' = ' + (PENDIENTES / v).toFixed(2) + ' → se redondea hacia arriba a <strong>' + n + '</strong>. Cierre estimado: <strong>' + fecha(fin) + '</strong> (Sprints de una semana).</p>' +
+        '<p class="pequeno">' + nota + '</p>';
+    }
+    rango.addEventListener('input', pronosticar);
+    pronosticar();
+
+    // Burndown
+    var BURNDOWN = [
+      { titulo: 'Sprint 1 · 17 h pronosticadas', dias: ['Lun 10', 'Mar 11', 'Mié 12', 'Jue 13', 'Vie 14', 'Sáb 15', 'Dom 16', 'Cierre'],
+        ideal: [17, 14.6, 12.1, 9.7, 7.3, 4.9, 2.4, 0], real: [17, 14, 11.5, 9.5, 7.5, 4, 1.5, 1.5],
+        lectura: 'El viernes la línea real cruza por encima de la ideal (Diego enfermo) y al cierre quedan <strong>1.5 h</strong>: T08 y T09 de HU-03, una historia no terminada.' },
+      { titulo: 'Sprint 2 · 16 h pronosticadas', dias: ['Lun 17', 'Mar 18', 'Mié 19', 'Jue 20', 'Vie 21', 'Sáb 22', 'Dom 23', 'Cierre'],
+        ideal: [16, 13.7, 11.4, 9.1, 6.9, 4.6, 2.3, 0], real: [16, 13.5, 11, 8.5, 6, 3.5, 1, 0],
+        lectura: 'La línea real va ligeramente por debajo de la ideal todo el Sprint y llega a <strong>cero</strong>: las verificaciones inmediatas (AM-02) evitaron la acumulación del Sprint 1.' }
+    ];
+    function dibujarBurndown(i) {
+      var datos = BURNDOWN[i];
+      var panel = document.querySelector('[data-burndown="' + i + '"]');
+      var svg = s('svg', { class: 'grafico', viewBox: '0 0 560 250', role: 'img', 'aria-label': 'Burndown del ' + datos.titulo + '. Real: ' + datos.real.join(', ') + ' horas.' });
+      var x0 = 44, x1 = 540, y0 = 200, yTop = 16, maxY = 18;
+      function y(v) { return y0 - (v / maxY) * (y0 - yTop); }
+      function x(j) { return x0 + j * (x1 - x0) / (datos.dias.length - 1); }
+      [0, 6, 12, 18].forEach(function (v) {
+        svg.appendChild(s('line', { class: v === 0 ? 'eje' : 'rejilla', x1: x0, x2: x1, y1: y(v), y2: y(v) }));
+        svg.appendChild(s('text', { class: 'tenue', x: x0 - 8, y: y(v) + 4, 'text-anchor': 'end' }, String(v)));
+      });
+      svg.appendChild(s('text', { class: 'tenue', x: 6, y: 12 }, 'Horas'));
+      datos.dias.forEach(function (dia, j) {
+        svg.appendChild(s('text', { class: 'tenue', x: x(j), y: y0 + 18, 'text-anchor': 'middle', 'font-size': '11' }, dia));
+      });
+      function puntos(serie) { return serie.map(function (v, j) { return x(j) + ',' + y(v); }).join(' '); }
+      svg.appendChild(s('polyline', { class: 'ideal', points: puntos(datos.ideal) }));
+      svg.appendChild(s('polyline', { class: 'real', points: puntos(datos.real) }));
+      datos.real.forEach(function (v, j) {
+        var c = s('circle', { class: 'punto', cx: x(j), cy: y(v), r: 5, tabindex: '0', 'aria-label': datos.dias[j] + ': real ' + v + ' h, ideal ' + datos.ideal[j] + ' h' });
+        c.appendChild(s('title', {}, datos.dias[j] + ' · real ' + v + ' h · ideal ' + datos.ideal[j] + ' h'));
+        svg.appendChild(c);
+      });
+      var ult = datos.real.length - 1;
+      svg.appendChild(s('text', { x: x(ult) - 6, y: y(datos.real[ult]) - 10, 'text-anchor': 'end' }, datos.real[ult] + ' h al cierre'));
+      var marco = el('div', { class: 'grafico-marco' });
+      marco.appendChild(svg);
+      panel.appendChild(el('p', { class: 'pequeno', texto: datos.titulo }));
+      panel.appendChild(marco);
+      panel.appendChild(el('p', { html: datos.lectura }));
+    }
+    dibujarBurndown(0);
+    dibujarBurndown(1);
+    Curso.pestanas(document.querySelector('[data-pestanas-burndown]'));
+
+    // =====================================================================
+    // 4. Quiz
+    // =====================================================================
+    Curso.quiz(document.querySelector('[data-quiz]'), {
+      semana: SEMANA,
+      preguntas: [
+        { texto: 'El Sprint 1 del caso guía pronosticó 15 puntos y terminó 13; el Sprint 2 pronosticó 12 y terminó 12. ¿Qué lectura es correcta?',
+          opciones: ['El equipo empeoró porque su velocidad bajó', 'El equipo mejoró su pronóstico: bajó el compromiso a propósito (AM-03) y cumplió el 100 %', 'Hay un error: la velocidad nunca puede bajar', 'Debieron sumar los 1.5 h de HU-03 a la velocidad del Sprint 1'],
+          correcta: 1, explicacion: 'La velocidad sirve para <strong>pronosticar</strong>, no es una meta. AM-03 pedía no superar los 13 puntos; el equipo pronosticó 12 y los terminó todos.' },
+        { texto: '¿Cuál es el compromiso del Sprint Backlog según la Guía de Scrum 2020?',
+          opciones: ['El Objetivo del Producto', 'La Definición de Terminado', 'El Objetivo del Sprint', 'La velocidad del Sprint anterior'],
+          correcta: 2, explicacion: 'Product Backlog → Objetivo del Producto · <strong>Sprint Backlog → Objetivo del Sprint</strong> · Increment → Definición de Terminado.' },
+        { texto: 'En el Sprint 1, HU-03 tenía el 70 % de sus horas hechas al cierre. ¿Cuántos puntos aportó a la velocidad?',
+          opciones: ['0 puntos', '1.4 puntos (70 % de 2)', '2 puntos, porque el objetivo se cumplió', '1 punto, por redondeo'],
+          correcta: 0, explicacion: 'La velocidad cuenta <strong>solo historias terminadas</strong>. HU-03 volvió al Product Backlog con sus 2 puntos y los aportó en el Sprint 2, cuando cumplió la Definición de Terminado.' },
+        { texto: 'Rosa pide una alerta de stock mínimo cuando el Sprint 1 está por empezar. ¿Qué hizo el Equipo Puente?',
+          opciones: ['La agregó al Sprint 1 para complacer a la patrocinadora', 'La rechazó porque el alcance estaba cerrado', 'Registró la SC-002; aprobada, entró al Product Backlog como HU-13, no al Sprint en curso', 'La dejó para la Unidad III sin registrarla'],
+          correcta: 2, explicacion: 'El cambio se controla con una <strong>solicitud de cambio</strong> y, si se aprueba, la Product Owner lo ordena en el Product Backlog. HU-13 quedó en el puesto 10.' },
+        { texto: '¿Qué hace que una acción de la retrospectiva sea útil, como AM-01?',
+          opciones: ['Que la proponga el Scrum Master', 'Que tenga responsable y una forma de verificarla en el Sprint siguiente', 'Que sea general, para que aplique a todo', 'Que se vote por unanimidad'],
+          correcta: 1, explicacion: 'AM-01 tenía responsable (Bruno) y verificación («ningún bloqueo dura más de un día»); se comprobó en la Daily del 21/05 del Sprint 2.' }
+      ]
+    });
+  })();
+  </script>
+</body>
+</html>

@@ -24,6 +24,8 @@ Plantillas listas para copiar al repositorio de tu equipo. Cada una trae instruc
 | [Acta de Daily Scrum](acta-daily.md) | S8–S10 | `proyecto/05-scrum/sprint-NN/dailies.md` |
 | [Product Backlog](product-backlog.md) | S9 | `proyecto/05-scrum/product-backlog.md` y `.csv` |
 | [Sprint Backlog](sprint-backlog.md) | S9 | `proyecto/05-scrum/sprint-NN/sprint-backlog.md` |
+| [Acta de Sprint Review y Retrospective](sprint-review-retrospectiva.md) | S10 | `proyecto/05-scrum/sprint-NN/sprint-review.md` y `retrospectiva.md` |
+| [Reporte de métricas](reporte-metricas.md) | S10 | `proyecto/05-scrum/sprint-NN/metricas.md` y `burndown.csv` |
 | [Proceso adaptado a OpenUP](proceso-openup.md) | S12 | `proyecto/06-openup/proceso-openup.md` |
 | [Formatos de gestión de OpenUP](formatos-openup.md) | S13 | `proyecto/06-openup/plan-proyecto.md`, `plan-iteracion-*.md`, `lista-elementos-trabajo.csv`, `evaluacion-iteracion-*.md`, `auditoria-configuracion.md` |
 <!-- lista:plantillas -->
