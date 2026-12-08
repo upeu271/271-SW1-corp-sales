@@ -1,0 +1,1219 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Semana 10 · Scrum: sprints, retrospectiva y métricas · SW1 Sistema de Ventas</title>
+  <meta name="description" content="Recorre el cierre del Sprint 1 del Equipo Puente, juega un Sprint con su burndown y su velocidad, y facilita una retrospectiva con Mantener/Mejorar/Probar, votación por puntos, 5 porqués y acciones SMART.">
+  <link rel="stylesheet" href="../assets/curso.css">
+  <style>
+    /* ---- Recorrido ---- */
+    .diagrama .nodo.artefacto rect { rx: 22; }
+    .diagrama .etiqueta-flecha { fill: var(--texto-suave); font-family: var(--fuente); font-size: 11px; }
+    .dato-clave { display: flex; flex-wrap: wrap; gap: .35rem; margin: .4rem 0; }
+    /* ---- Simulador de Sprint ---- */
+    .sim-cabecera { display: flex; flex-wrap: wrap; gap: .5rem; align-items: flex-end; margin-bottom: .75rem; }
+    .sim-cabecera .campo { margin: 0; min-width: 0; }
+    .sim-cabecera input[type="number"] { width: 8rem; }
+    .decisiones { display: grid; gap: .4rem; grid-template-columns: minmax(0, 1fr); }
+    .decision {
+      display: flex; gap: .55rem; align-items: flex-start; padding: .5rem .65rem; min-width: 0;
+      border: 1px solid var(--borde); border-radius: 8px; cursor: pointer; background: var(--superficie);
+    }
+    .decision input { accent-color: var(--acento); margin-top: .3rem; flex: none; }
+    .decision span { min-width: 0; }
+    .decision small { display: block; color: var(--texto-suave); font-size: .82rem; line-height: 1.4; }
+    .decision:has(input:checked) { border-color: var(--acento); background: var(--acento-suave); }
+    .decision:has(input:disabled) { opacity: .55; cursor: not-allowed; }
+    .sim-grid { display: grid; gap: 1rem; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); }
+    @media (max-width: 820px) { .sim-grid { grid-template-columns: minmax(0, 1fr); } }
+    .sim-grid > * { min-width: 0; }
+    .fila-botones { display: flex; flex-wrap: wrap; gap: .4rem; align-items: center; margin-top: .75rem; }
+    .grafico .caso { stroke: var(--aviso); stroke-width: 3; stroke-dasharray: 2 5; stroke-linecap: round; fill: none; }
+    .grafico .punto { fill: var(--acento); stroke: var(--superficie); stroke-width: 2; }
+    .grafico .punto-caso { fill: var(--aviso); stroke: var(--superficie); stroke-width: 2; }
+    .grafico .sube { fill: var(--error); }
+    .leyenda { display: flex; flex-wrap: wrap; gap: .75rem; font-size: .85rem; color: var(--texto-suave); margin: .4rem 0 0; padding: 0; list-style: none; }
+    .leyenda i { display: inline-block; width: 22px; height: 0; border-top: 3px solid var(--acento); vertical-align: middle; margin-right: .3rem; }
+    .leyenda i.l-ideal { border-top: 2px dashed var(--texto-suave); }
+    .leyenda i.l-caso { border-top: 3px dotted var(--aviso); }
+    .tareas td, .tareas th { font-size: .84rem; padding: .3rem .45rem; }
+    .tareas tr.hecha td { color: var(--texto-suave); }
+    .tareas tr.hecha td:first-child::after { content: " ✓"; color: var(--ok); font-weight: 700; }
+    .tareas tr.extra td:first-child { color: var(--error); font-weight: 700; }
+    .barrita { height: 6px; background: var(--superficie-2); border-radius: 3px; overflow: hidden; min-width: 50px; }
+    .barrita span { display: block; height: 100%; background: var(--acento); }
+    .bitacora { list-style: none; margin: 0; padding: 0; display: grid; gap: .4rem; }
+    .bitacora li { border-left: 3px solid var(--borde); padding: .25rem .6rem; font-size: .88rem; }
+    .bitacora li.problema { border-left-color: var(--aviso); }
+    .bitacora li b { display: block; }
+    .resultado-sprint .tabla td, .resultado-sprint .tabla th { font-size: .88rem; }
+    .cifra { font-size: 2rem; font-weight: 800; line-height: 1.1; color: var(--acento); }
+    .cifras { display: grid; gap: .5rem; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); margin: .5rem 0 1rem; }
+    .cifras > div { border: 1px solid var(--borde); border-radius: 8px; padding: .5rem .7rem; background: var(--superficie-2); min-width: 0; }
+    .cifras small { display: block; color: var(--texto-suave); font-size: .8rem; }
+    /* ---- Tablero de retrospectiva ---- */
+    .retro-entrada { display: grid; gap: .5rem; grid-template-columns: minmax(0, 1fr); }
+    @media (min-width: 700px) { .retro-entrada { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) auto; align-items: end; } }
+    .retro-entrada .campo { margin: 0; }
+    .columna h3 .chip { font-weight: 700; }
+    .tarjetita .votos { font-weight: 700; color: var(--acento); }
+    .tarjetita.top { border-color: var(--acento); box-shadow: 0 0 0 2px var(--acento-suave); }
+    .tarjetita p { margin: 0; overflow-wrap: anywhere; }
+    .puntos-votos { display: flex; flex-wrap: wrap; gap: .75rem; align-items: end; margin: .5rem 0 1rem; }
+    .puntos-votos .campo { margin: 0; }
+    .puntos-votos input { width: 6rem; }
+    .porques { counter-reset: pq; list-style: none; padding: 0; margin: 0; display: grid; gap: .55rem; }
+    .porques li { display: grid; gap: .25rem; grid-template-columns: minmax(0, 1fr); }
+    .porques label { font-weight: 600; font-size: .9rem; overflow-wrap: anywhere; }
+    .porques label span { color: var(--acento); }
+    .smart { display: flex; flex-wrap: wrap; gap: .25rem; margin: .35rem 0; }
+    .smart .chip { font-size: .72rem; }
+    .accion-item { border: 1px solid var(--borde); border-radius: 8px; padding: .55rem .7rem; margin-bottom: .5rem; background: var(--superficie); }
+    .accion-item p { margin: .1rem 0; font-size: .9rem; overflow-wrap: anywhere; }
+    .vista-md { max-height: 320px; overflow: auto; white-space: pre-wrap; word-break: break-word; font-size: .8rem; }
+    .ayuda { font-size: .82rem; color: var(--texto-suave); margin: .3rem 0 0; }
+  </style>
+</head>
+<body>
+  <a class="saltar" href="#principal">Saltar al contenido</a>
+
+  <header class="barra">
+    <div class="contenedor">
+      <a class="marca" href="../index.html">SW1 · <span>Sistema de Ventas</span></a>
+      <a class="boton chico" data-enlace="guia" href="#">📘 Guía</a>
+      <button class="boton chico" type="button" data-accion="tema" aria-pressed="false">🌙 Oscuro</button>
+    </div>
+  </header>
+
+  <main id="principal" class="contenedor">
+    <div class="portada">
+      <span class="etiqueta">Unidad 2 · Semana 10 · <span data-dato="fecha"></span></span>
+      <h1>Scrum: sprints, retrospectiva y métricas</h1>
+      <p>Recorre el cierre del Sprint 1 del Equipo Puente con sus datos reales: Daily, burndown, Sprint Review y retrospectiva. Después juega tu propio Sprint con el mismo Sprint Backlog y mira cómo cada decisión dibuja el burndown, y facilita una retrospectiva con tablero, votación por puntos, 5 porqués y acciones SMART.</p>
+      <div class="acciones">
+        <a class="boton primario" data-enlace="guia" href="#">Abrir la guía paso a paso</a>
+        <a class="boton" data-enlace="rama" href="#">Ver los artefactos de la rama <code>semana-10</code></a>
+      </div>
+    </div>
+
+    <!-- ===================== 1. Recorrido ===================== -->
+    <section id="recorrido" aria-labelledby="t-recorrido">
+      <h2 id="t-recorrido">1. El cierre del Sprint 1, paso a paso</h2>
+      <p class="bajada">Nueve pasos con los datos reales de <code>proyecto/05-scrum/sprint-01/</code> (rama <code>semana-10</code>). Avanza con los botones o con las flechas ← →.</p>
+
+      <div class="tarjeta" data-recorrido tabindex="0" aria-label="Recorrido paso a paso; usa las flechas izquierda y derecha">
+        <div class="diagrama-marco" role="region" aria-label="Diagrama del cierre del Sprint (desliza horizontalmente en pantallas pequeñas)" tabindex="0">
+          <svg class="diagrama" viewBox="0 0 900 335" role="img" aria-labelledby="svg-titulo svg-desc">
+            <title id="svg-titulo">Del Sprint Backlog a las acciones de mejora del Sprint 1</title>
+            <desc id="svg-desc">Fila superior: Sprint Backlog, Daily Scrum (se repite cada día), Increment y Sprint Review. Bajo la Daily, el burndown con las horas restantes; bajo la Review, el Product Backlog actualizado. Fila inferior: la Sprint Retrospective recibe los datos del burndown y la experiencia de la Review, y produce acciones de mejora que llegan, junto con el Product Backlog, a la Sprint Planning del Sprint 2.</desc>
+            <defs>
+              <marker id="punta" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                <path d="M0 0 L10 5 L0 10 z" style="fill:var(--texto-suave)"></path>
+              </marker>
+            </defs>
+            <g data-flechas></g>
+            <g data-nodos></g>
+            <g class="paquete" data-paquete>
+              <circle r="15" data-paquete-circulo></circle>
+              <text y="4" data-paquete-texto>SB</text>
+            </g>
+          </svg>
+        </div>
+
+        <div class="paso-panel" aria-live="polite">
+          <h3><span class="numero" data-paso-numero></span><span data-paso-titulo></span></h3>
+          <div data-paso-cuerpo></div>
+        </div>
+
+        <div class="controles-paso">
+          <button class="boton" type="button" data-paso="anterior">← Anterior</button>
+          <div class="puntos" data-paso-puntos aria-label="Ir a un paso"></div>
+          <button class="boton primario" type="button" data-paso="siguiente">Siguiente →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 2. Simulador A: Sprint con burndown ===================== -->
+    <section id="sprint" aria-labelledby="t-sprint">
+      <h2 id="t-sprint">2. Simulador A · Juega el Sprint 1 y dibuja su burndown</h2>
+      <p class="bajada">Partes del Sprint Backlog real: <strong>14 tareas, 17 h, 4 historias (15 puntos)</strong> y tres Developers (Carla, Diego y Elena) con 1 h por persona y día (18 h de capacidad). Cada día eliges cómo trabaja el equipo; el simulador dibuja la línea <strong>real</strong> frente a la <strong>ideal</strong>. Los imprevistos (enfermedad, duda del cliente, el vendedor que no llega) se basan en los del caso y salen de una <strong>semilla</strong>: con la misma semilla y las mismas decisiones obtienes el mismo Sprint (la semilla <strong>6</strong> trae imprevistos parecidos a los del caso real). Es un modelo simplificado para pensar, no una predicción.</p>
+
+      <div class="tarjeta">
+        <div class="sim-cabecera">
+          <div class="campo">
+            <label for="sim-semilla">Semilla</label>
+            <input type="number" id="sim-semilla" min="1" max="999999" step="1" inputmode="numeric">
+          </div>
+          <button class="boton" type="button" data-sim="nuevo">Nuevo Sprint con esta semilla</button>
+          <button class="boton" type="button" data-sim="azar">Semilla al azar</button>
+          <span class="pequeno" data-sim-dia aria-live="polite"></span>
+        </div>
+
+        <div class="sim-grid">
+          <div>
+            <div data-sim-eventos aria-live="polite"></div>
+            <fieldset class="campo" data-sim-decisiones>
+              <legend>¿Cómo trabaja el equipo hoy?</legend>
+              <div class="decisiones">
+                <label class="decision"><input type="radio" name="decision" value="normal" checked><span><b>Trabajar normal</b><small>Cada Developer toma sus tareas y, si queda libre, ayuda con las de quien <em>está presente</em>. Lo bloqueado espera a su dueño.</small></span></label>
+                <label class="decision"><input type="radio" name="decision" value="ayuda"><span><b>Aplicar el acuerdo de ayuda</b><small>Los impedimentos se atienden en la misma Daily: se reparten las tareas de quien no puede avanzar, Ana resuelve las dudas con Rosa y se protege el Objetivo del Sprint (HU-04 antes que HU-03).</small></span></label>
+                <label class="decision"><input type="radio" name="decision" value="agregar"><span><b>Agregar trabajo</b><small>Entra una tarea nueva al Sprint Backlog (un pedido por WhatsApp o una idea del equipo). Mira qué pasa con la línea.</small></span></label>
+                <label class="decision"><input type="radio" name="decision" value="final"><span><b>Verificar al final</b><small>Hoy nadie verifica criterios: todos implementan. Las verificaciones se acumulan para el final del Sprint.</small></span></label>
+              </div>
+            </fieldset>
+            <div class="fila-botones">
+              <button class="boton primario" type="button" data-sim="jugar">Jugar el día →</button>
+              <button class="boton" type="button" data-sim="deshacer">↶ Deshacer el día</button>
+              <button class="boton" type="button" data-sim="real" aria-pressed="false">Ver el Sprint real del caso</button>
+            </div>
+            <p class="pequeno" data-sim-aviso aria-live="polite"></p>
+          </div>
+
+          <div>
+            <div class="diagrama-marco" role="region" aria-label="Gráfico burndown (desliza horizontalmente en pantallas pequeñas)" tabindex="0">
+              <svg class="grafico" data-burndown viewBox="0 0 640 300" role="img" aria-labelledby="bd-titulo bd-desc" style="min-width:460px">
+                <title id="bd-titulo">Burndown del Sprint simulado</title>
+                <desc id="bd-desc" data-bd-desc>Horas restantes por día frente a la línea ideal.</desc>
+                <g data-bd></g>
+              </svg>
+            </div>
+            <ul class="leyenda">
+              <li><i class="l-ideal"></i>Ideal (17 h en 7 tramos)</li>
+              <li><i></i>Tu Sprint</li>
+              <li data-leyenda-caso class="oculto"><i class="l-caso"></i>Sprint real del caso (<code>burndown.csv</code>)</li>
+            </ul>
+            <details style="margin-top:.5rem">
+              <summary>Datos del gráfico en tabla</summary>
+              <div class="tabla-marco"><table class="tabla" data-bd-tabla></table></div>
+            </details>
+          </div>
+        </div>
+
+        <div data-sim-real class="oculto" style="margin-top:1rem" aria-live="polite"></div>
+        <div data-sim-resultado class="resultado-sprint" style="margin-top:1rem" aria-live="polite"></div>
+
+        <div class="rejilla-2" style="margin-top:1rem">
+          <div>
+            <h3>Sprint Backlog (tablero)</h3>
+            <div class="tabla-marco"><table class="tabla tareas" data-sim-tareas></table></div>
+          </div>
+          <div>
+            <h3>Bitácora de las Daily</h3>
+            <ol class="bitacora" data-sim-bitacora></ol>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 3. Simulador B: retrospectiva ===================== -->
+    <section id="retro" aria-labelledby="t-retro">
+      <h2 id="t-retro">3. Simulador B · Tablero de retrospectiva</h2>
+      <p class="bajada">Facilita la retrospectiva de tu equipo: escribe tarjetas en <strong>Mantener / Mejorar / Probar</strong>, reparte los puntos de votación, analiza el problema más votado con los <strong>5 porqués</strong> y redacta <strong>acciones SMART</strong> con responsable. Puedes precargar la retrospectiva real del Equipo Puente. Todo se guarda en este navegador y al final copias el Markdown para <code>retrospectiva.md</code>.</p>
+
+      <div class="tarjeta">
+        <div class="fila-botones" style="margin-top:0">
+          <button class="boton" type="button" data-retro="precargar">Precargar la retro real del Sprint 1</button>
+          <button class="boton" type="button" data-retro="vaciar">Vaciar el tablero</button>
+          <span class="pequeno" data-retro-aviso aria-live="polite"></span>
+        </div>
+
+        <h3 style="margin-top:1rem">Paso 1 · Tarjetas</h3>
+        <div class="retro-entrada">
+          <div class="campo">
+            <label for="retro-texto">Texto de la tarjeta (un hecho observable sobre el proceso)</label>
+            <input type="text" id="retro-texto" maxlength="160" autocomplete="off" placeholder="Las tareas de verificación quedaron para el final">
+          </div>
+          <div class="campo">
+            <label for="retro-col">Columna</label>
+            <select id="retro-col">
+              <option value="mantener">👍 Mantener</option>
+              <option value="mejorar" selected>🔧 Mejorar</option>
+              <option value="probar">🧪 Probar</option>
+            </select>
+          </div>
+          <button class="boton primario" type="button" data-retro="agregar">Agregar tarjeta</button>
+        </div>
+        <p class="ayuda" data-retro-entrada-aviso aria-live="polite"></p>
+
+        <h3 style="margin-top:1rem">Paso 2 · Votación por puntos</h3>
+        <div class="puntos-votos">
+          <div class="campo">
+            <label for="retro-personas">Participantes</label>
+            <input type="number" id="retro-personas" min="1" max="12" step="1">
+          </div>
+          <div class="campo">
+            <label for="retro-puntos">Puntos por persona</label>
+            <input type="number" id="retro-puntos" min="1" max="10" step="1">
+          </div>
+          <p class="pequeno" style="margin:0" data-retro-bolsa aria-live="polite"></p>
+        </div>
+
+        <div class="tablero" data-retro-tablero></div>
+
+        <h3 style="margin-top:1.25rem">Paso 3 · 5 porqués del problema más votado</h3>
+        <div class="rejilla-2">
+          <div>
+            <div class="campo">
+              <label for="retro-problema-tarjeta">Tarjeta que se analiza</label>
+              <select id="retro-problema-tarjeta"></select>
+            </div>
+            <div class="campo">
+              <label for="retro-problema">Problema, en una frase (el síntoma)</label>
+              <input type="text" id="retro-problema" maxlength="140" autocomplete="off" placeholder="HU-03 no se terminó">
+            </div>
+            <ol class="porques" data-retro-porques></ol>
+          </div>
+          <div aria-live="polite" data-retro-causa></div>
+        </div>
+
+        <h3 style="margin-top:1.25rem">Paso 4 · Acciones de mejora (SMART)</h3>
+        <div class="rejilla-2">
+          <div>
+            <div class="campo">
+              <label for="acc-texto">Acción (qué cambia exactamente)</label>
+              <textarea id="acc-texto" rows="2" maxlength="240"></textarea>
+            </div>
+            <div class="campo">
+              <label for="acc-resp">Responsable</label>
+              <input type="text" id="acc-resp" list="resp-caso" autocomplete="off" placeholder="Bruno">
+              <datalist id="resp-caso"><option value="Ana"><option value="Bruno"><option value="Carla"><option value="Diego"><option value="Elena"><option value="Ana y Developers"></datalist>
+            </div>
+            <div class="campo">
+              <label for="acc-verif">Cómo se verificará (con un dato del siguiente Sprint)</label>
+              <input type="text" id="acc-verif" maxlength="200" autocomplete="off" placeholder="En la retrospectiva del Sprint 2: ningún bloqueo dura más de un día">
+            </div>
+            <div class="campo">
+              <label for="acc-plazo">Plazo</label>
+              <input type="text" id="acc-plazo" maxlength="60" autocomplete="off" value="Sprint 2">
+            </div>
+            <div class="campo">
+              <label for="acc-tarjeta">Tarjeta que atiende</label>
+              <select id="acc-tarjeta"></select>
+            </div>
+            <button class="boton primario" type="button" data-retro="accion">Agregar acción</button>
+            <p class="ayuda">La revisión SMART es <strong>heurística</strong>: busca señales en el texto (verbo concreto, número o dato verificable, responsable, plazo y relación con una tarjeta). No reemplaza la conversación del equipo.</p>
+          </div>
+          <div>
+            <div data-retro-acciones aria-live="polite"></div>
+          </div>
+        </div>
+
+        <h3 style="margin-top:1.25rem">Paso 5 · Markdown para <code>retrospectiva.md</code></h3>
+        <pre class="vista-md" data-retro-md tabindex="0" aria-label="Vista previa del Markdown de la retrospectiva"></pre>
+        <div class="fila-botones">
+          <button class="boton chico primario" type="button" data-retro="copiar">Copiar Markdown</button>
+          <span class="pequeno" data-retro-copia aria-live="polite"></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 4. Quiz ===================== -->
+    <section id="quiz" aria-labelledby="t-quiz">
+      <h2 id="t-quiz">4. Mini-quiz</h2>
+      <p class="bajada">La retroalimentación es inmediata. Tu mejor puntaje se guarda en este navegador y aparece en la portada del curso.</p>
+      <div class="tarjeta" data-quiz>
+        <div data-quiz-preguntas></div>
+        <p class="puntaje" data-quiz-puntaje aria-live="polite"></p>
+        <button class="boton" type="button" data-quiz-reiniciar>Reintentar</button>
+      </div>
+    </section>
+
+    <nav class="nav-semanas" data-nav-semanas aria-label="Otras semanas"></nav>
+  </main>
+
+  <footer>
+    <div class="contenedor">
+      Ingeniería de Software I · UPeU · Fuentes: Schwaber, K., y Sutherland, J. (2020). <em>La Guía de Scrum</em> (Sprint, Sprint Review, Sprint Retrospective y prácticas de pronóstico); Wake, B. (2003). <em>INVEST in good stories, and SMART tasks</em>. Datos del caso: rama <code>semana-10</code> (<code>proyecto/05-scrum/sprint-01/</code>: Sprint Backlog, dailies, burndown, métricas, Sprint Review y retrospectiva). El simulador de Sprint y la revisión SMART son modelos simplificados propios del curso.
+    </div>
+  </footer>
+
+  <script src="../assets/calendario.js"></script>
+  <script src="../assets/curso.js"></script>
+  <script>
+  (function () {
+    'use strict';
+    var SEMANA = 10;
+    var el = Curso.el;
+    var esc = Curso.escapar;
+    Curso.navegacion(SEMANA);
+
+    var svgNS = 'http://www.w3.org/2000/svg';
+    function s(tag, at, texto) {
+      var n = document.createElementNS(svgNS, tag);
+      Object.keys(at || {}).forEach(function (k) { n.setAttribute(k, at[k]); });
+      if (texto !== undefined) n.textContent = texto;
+      return n;
+    }
+    function num(v) { return (Math.round(v * 10) / 10).toString(); }
+    function chips(lista, clase) {
+      return '<div class="dato-clave">' + lista.map(function (t) { return '<span class="chip ' + (clase || 'acento') + '">' + t + '</span>'; }).join(' ') + '</div>';
+    }
+
+    // =====================================================================
+    // 1. Recorrido
+    // =====================================================================
+    var NODOS = [
+      { id: 'sb', x: 110, y: 60, t: 'Sprint Backlog', s: '17 h · 14 tareas', art: true },
+      { id: 'ds', x: 340, y: 60, t: 'Daily Scrum', s: '4 Daily · 12–15 min' },
+      { id: 'in', x: 570, y: 60, t: 'Increment', s: '3 de 4 historias', art: true },
+      { id: 'sr', x: 790, y: 60, t: 'Sprint Review', s: 'con Rosa · 50 min' },
+      { id: 'bd', x: 340, y: 165, t: 'Burndown', s: 'velocidad 13 puntos', art: true },
+      { id: 'pb', x: 790, y: 165, t: 'Product Backlog', s: 'v1.1 · 36 pendientes', art: true },
+      { id: 're', x: 570, y: 270, t: 'Retrospective', s: 'Mantener·Mejorar·Probar' },
+      { id: 'sp', x: 110, y: 270, t: 'Sprint Planning 2', s: 'AM-01 a AM-03' }
+    ];
+    var gN = document.querySelector('[data-nodos]'), gF = document.querySelector('[data-flechas]');
+    var POS = {};
+    NODOS.forEach(function (n) { POS[n.id] = n; });
+    var W = 78, H = 26;
+    function flecha(d, clave, etiqueta, ex, ey) {
+      gF.appendChild(s('path', { class: 'flecha ida', 'data-f': clave, d: d, 'marker-end': 'url(#punta)' }));
+      if (etiqueta) gF.appendChild(s('text', { class: 'etiqueta-flecha', x: ex, y: ey, 'text-anchor': 'middle' }, etiqueta));
+    }
+    flecha('M' + (110 + W) + ' 60 H' + (340 - W - 2), 'ds');
+    flecha('M318 ' + (60 - H) + ' C 318 6, 362 6, 362 ' + (60 - H - 2), 'ds', 'cada día', 405, 16);
+    flecha('M' + (340 + W) + ' 60 H' + (570 - W - 2), 'in');
+    flecha('M' + (570 + W) + ' 60 H' + (790 - W - 2), 'sr');
+    flecha('M340 ' + (60 + H) + ' V' + (165 - H - 2), 'bd', 'horas restantes', 395, 118);
+    flecha('M790 ' + (60 + H) + ' V' + (165 - H - 2), 'pb', 'adapta', 820, 118);
+    flecha('M' + (340 + 40) + ' ' + (165 + H) + ' L' + (570 - 40) + ' ' + (270 - H - 2), 're', 'datos', 430, 228);
+    flecha('M' + (790 - 50) + ' ' + (60 + H) + ' C 700 160, 640 200, ' + (570 + 30) + ' ' + (270 - H - 2), 're');
+    flecha('M' + (570 - W) + ' 270 H' + (110 + W + 2), 'sp', 'acciones de mejora', 330, 262);
+    flecha('M790 ' + (165 + H) + ' V318 H110 V' + (270 + H + 2), 'sp', 'orden para el Sprint 2', 450, 312);
+
+    var nodosSvg = {};
+    NODOS.forEach(function (n) {
+      var g = s('g', { class: 'nodo' + (n.art ? ' artefacto' : ''), 'data-n': n.id });
+      g.appendChild(s('rect', { x: n.x - W, y: n.y - H, width: W * 2, height: H * 2, rx: n.art ? 22 : 8 }));
+      g.appendChild(s('text', { x: n.x, y: n.y - 2 }, n.t));
+      g.appendChild(s('text', { x: n.x, y: n.y + 14, class: 'sub' }, n.s));
+      gN.appendChild(g); nodosSvg[n.id] = g;
+    });
+
+    var PASOS = [
+      { titulo: 'El punto de partida: el Sprint Backlog', nodo: 'sb', color: 'var(--acento)', txt: 'SB',
+        html: '<p>Objetivo del Sprint 1: <em>«Que un vendedor pueda registrar una venta con productos del catálogo y ver su total calculado»</em>. Cuatro historias (HU-01, HU-02, HU-03 y HU-04) suman <strong>15 puntos</strong> y se descomponen en <strong>14 tareas</strong> (T01 a T14) con <strong>17 h</strong>, dentro de una capacidad de 3 Developers × 6 h = <strong>18 h</strong>.</p>' + chips(['HU-01 · 2 pts', 'HU-02 · 3 pts', 'HU-03 · 2 pts', 'HU-04 · 8 pts']) + '<p class="pequeno">Los puntos miden el tamaño de las historias; las horas, las tareas. La velocidad se mide en puntos y el burndown en horas.</p>' },
+      { titulo: 'Daily Scrum: impedimentos y decisiones', nodo: 'ds', color: 'var(--acento)', txt: 'DS',
+        html: '<p>Cuatro Daily (martes a viernes, 21:00, virtual) de 12, 14, 15 y 13 minutos. El equipo registra solo avance, <strong>impedimentos</strong>, <strong>decisiones</strong> y horas restantes. Dos impedimentos:</p><ul><li><strong>Miércoles:</strong> Carla no sabe si el precio admite 3 decimales → Ana consulta con Rosa: 2 decimales (resuelto en menos de un día).</li><li><strong>Jueves:</strong> Diego está enfermo y T08 (filtro por categoría) se detiene → se decide esperar al viernes.</li></ul><p>El viernes, con Diego aún enfermo, el equipo <strong>protege el Objetivo del Sprint</strong>: HU-04 primero, T08 después.</p>' },
+      { titulo: 'El burndown: cuándo se notó el problema', nodo: 'bd', color: 'var(--acento)', txt: 'BD',
+        html: '<p>Horas restantes reales: <strong>17 → 14 → 11.5 → 9.5 → 7.5 → 4 → 1.5</strong>, frente a la ideal 17 → 14.6 → 12.1 → 9.7 → 7.3 → 4.9 → 2.4 → 0.</p><ul><li>Martes y miércoles la real va <strong>por debajo</strong> (tareas conocidas de LP2).</li><li>Jueves y viernes la pendiente <strong>se aplana</strong> y cruza por encima: Diego enfermo.</li><li>Al cierre <strong>no llega a cero</strong>: quedan 1.5 h (T08 y T09).</li></ul><p class="pequeno">Compáralo con tu propio Sprint en el simulador A.</p>' },
+      { titulo: 'El Increment: solo cuenta lo terminado', nodo: 'in', color: 'var(--ok)', txt: 'INC',
+        html: '<p>HU-01, HU-02 y HU-04 cumplen la Definición de Terminado. <strong>HU-03 no</strong>: la búsqueda por nombre está lista, pero falta el filtro por categoría (T08) y su verificación (T09).</p>' + chips(['HU-01 ✅', 'HU-02 ✅', 'HU-04 ✅'], 'ok') + chips(['HU-03 ❌'], 'error') + '<p><strong>Velocidad = 2 + 3 + 8 = 13 puntos</strong> (87 % de los 15 pronosticados). HU-03 aporta <strong>0</strong>, aunque tenga trabajo hecho.</p>' },
+      { titulo: 'Sprint Review con Rosa', nodo: 'sr', color: 'var(--aviso)', txt: 'SR',
+        html: '<p>Lunes 17/05/2027, 19:00, 50 minutos, con el Scrum Team y Rosa. Resultado: <strong>objetivo cumplido</strong> con 3 de 4 historias: el vendedor ya registra una venta buscando por nombre. HU-03 <strong>no se presenta como terminada</strong>.</p><p>Evidencia de HU-04: 2 «Leche entera 1 L» + 1 «Pan de molde» = <strong>S/ 17.10</strong>; prueba de usabilidad: <strong>1 min 50 s</strong>.</p><p>Retroalimentación: <em>«El total debería verse más grande»</em> (mejora dentro de HU-04: tarea del Sprint 2), <em>«¿Puede calcular el vuelto?»</em> (idea nueva: Rosa decide no pedirla por ahora) y <em>«Me gusta que no deje guardar precios negativos»</em> (validación).</p>' },
+      { titulo: 'El Product Backlog se adapta', nodo: 'pb', color: 'var(--acento)', txt: 'PB',
+        html: '<p>Product Backlog <strong>v1.1</strong> (17/05/2027): HU-01, HU-02 y HU-04 pasan a <strong>Terminada</strong>; <strong>HU-03 sube al primer lugar de lo pendiente</strong> con 1.5 h de trabajo y <strong>conserva sus 2 puntos</strong>: «la estimación mide el tamaño de la historia, no lo que falta».</p>' + chips(['Terminados: 13', 'Pendientes: 36', 'Total: 49']) + '<p class="pequeno">Lo que no cumple la Definición de Terminado vuelve al Product Backlog (Guía de Scrum 2020).</p>' },
+      { titulo: 'Retrospective: el tablero', nodo: 're', color: 'var(--ok)', txt: 'RE',
+        html: '<p>Lunes 17/05, 20:00, 40 minutos, sin la patrocinadora; facilita Bruno. Datos de entrada: burndown y dailies. Técnica: <strong>Mantener / Mejorar / Probar</strong> con votación por puntos.</p><ul><li>🔧 <strong>El acuerdo de ayuda se aplicó un día tarde cuando Diego enfermó (4 votos)</strong></li><li>🔧 Las tareas de verificación quedaron todas para el final (3 votos)</li><li>👍 La programación en pareja en T12 evitó errores en el cálculo del total (3 votos)</li><li>🧪 Verificar cada criterio apenas termina su tarea (3 votos)</li></ul><p class="pequeno">Cada tarjeta es un hecho sobre el proceso, no un juicio sobre una persona.</p>' },
+      { titulo: 'Retrospective: los 5 porqués', nodo: 're', color: 'var(--ok)', txt: '5?',
+        html: '<ol><li>¿Por qué HU-03 no se terminó? Porque T08 quedó detenida dos días.</li><li>¿Por qué quedó detenida? Porque Diego enfermó y nadie la tomó.</li><li>¿Por qué nadie la tomó el jueves? Porque se decidió esperar al viernes.</li><li>¿Por qué se esperó? Porque el acuerdo de ayuda no decía <strong>quién</strong> decide la pareja de apoyo.</li><li>¿Por qué no lo decía? Porque se escribió sin un caso real.</li></ol><p>El análisis no se detiene en «Diego enfermó» (eso no se puede cambiar): sigue hasta una causa que el equipo <strong>sí</strong> controla.</p>' },
+      { titulo: 'Acciones de mejora hacia el Sprint 2', nodo: 'sp', color: 'var(--acento)', txt: 'AM',
+        html: '<ul><li><strong>AM-01 · Bruno:</strong> el Scrum Master asigna la pareja de apoyo en la misma Daily en que se reporta el bloqueo. <em>Verificación:</em> ningún bloqueo dura más de un día.</li><li><strong>AM-02 · Elena:</strong> cada tarea de implementación tiene su verificación inmediatamente después. <em>Verificación:</em> el burndown del Sprint 2 no acumula horas de verificación al final.</li><li><strong>AM-03 · Ana y Developers:</strong> el pronóstico del Sprint 2 no supera la velocidad del Sprint 1 (13 puntos). <em>Verificación:</em> Sprint Backlog del Sprint 2.</li></ul><p>La velocidad sirve para <strong>pronosticar</strong> dentro del equipo; no es una nota ni se compara con otros equipos.</p>' }
+    ];
+
+    var paquete = document.querySelector('[data-paquete]');
+    var circulo = document.querySelector('[data-paquete-circulo]');
+    var textoP = document.querySelector('[data-paquete-texto]');
+    textoP.setAttribute('fill', '#ffffff');
+    Curso.recorrido(document.querySelector('[data-recorrido]'), {
+      semana: SEMANA,
+      pasos: PASOS,
+      alMostrar: function (i, paso) {
+        var visitados = {};
+        PASOS.slice(0, i + 1).forEach(function (p) { visitados[p.nodo] = true; });
+        Object.keys(nodosSvg).forEach(function (k) {
+          nodosSvg[k].classList.toggle('activo', k === paso.nodo);
+          nodosSvg[k].classList.toggle('visitado', !!visitados[k] && k !== paso.nodo);
+        });
+        gF.querySelectorAll('[data-f]').forEach(function (f) { f.classList.toggle('activa', !!visitados[f.getAttribute('data-f')]); });
+        var n = POS[paso.nodo];
+        paquete.setAttribute('transform', 'translate(' + (n.x + W - 6) + ',' + (n.y - H - 2) + ')');
+        circulo.style.fill = paso.color;
+        textoP.textContent = paso.txt;
+        textoP.setAttribute('font-size', paso.txt.length > 2 ? '9' : '10');
+      }
+    });
+
+    // =====================================================================
+    // 2. Simulador A: Sprint con burndown
+    // =====================================================================
+    var DEVS = [{ id: 'carla', n: 'Carla' }, { id: 'diego', n: 'Diego' }, { id: 'elena', n: 'Elena' }];
+    function nombreDev(id) { return DEVS.filter(function (d) { return d.id === id; })[0].n; }
+    var HISTORIAS = [
+      { id: 'HU-01', t: 'Registrar categorías', p: 2 },
+      { id: 'HU-02', t: 'Registrar productos', p: 3 },
+      { id: 'HU-03', t: 'Buscar productos', p: 2 },
+      { id: 'HU-04', t: 'Registrar una venta', p: 8 }
+    ];
+    var OBJETIVO = ['HU-01', 'HU-02', 'HU-04'];
+    var PRIORIDAD = { 'HU-01': 0, 'HU-02': 1, 'HU-04': 2, 'HU-03': 3 };
+    // Sprint Backlog real (sprint-backlog.md). Las dependencias son una simplificación del simulador.
+    var TAREAS_BASE = [
+      { id: 'T01', hu: 'HU-01', t: 'Revisar criterios y diseñar el formulario de categoría', r: ['diego'], h: 1, dep: [] },
+      { id: 'T02', hu: 'HU-01', t: 'Implementar el registro y la edición con nombre único', r: ['carla'], h: 1.5, dep: ['T01'] },
+      { id: 'T03', hu: 'HU-01', t: 'Verificar los 3 criterios de aceptación', r: ['elena'], h: 0.5, dep: ['T02'], ver: true },
+      { id: 'T04', hu: 'HU-02', t: 'Diseñar el formulario de producto', r: ['diego'], h: 1, dep: [] },
+      { id: 'T05', hu: 'HU-02', t: 'Implementar las validaciones de precio, stock y categoría', r: ['carla'], h: 2, dep: ['T04'] },
+      { id: 'T06', hu: 'HU-02', t: 'Verificar los 3 criterios de aceptación', r: ['elena'], h: 1, dep: ['T05'], ver: true },
+      { id: 'T07', hu: 'HU-03', t: 'Implementar la búsqueda por nombre', r: ['carla'], h: 1, dep: ['T05'] },
+      { id: 'T08', hu: 'HU-03', t: 'Implementar el filtro por categoría', r: ['diego'], h: 1, dep: ['T02'] },
+      { id: 'T09', hu: 'HU-03', t: 'Verificar los 2 criterios de aceptación', r: ['elena'], h: 0.5, dep: ['T07', 'T08'], ver: true },
+      { id: 'T10', hu: 'HU-04', t: 'Diseñar la pantalla de venta', r: ['diego'], h: 1.5, dep: [] },
+      { id: 'T11', hu: 'HU-04', t: 'Calcular subtotales y total en pantalla', r: ['carla'], h: 2, dep: ['T10'] },
+      { id: 'T12', hu: 'HU-04', t: 'Registrar la venta cabecera–detalle (en pareja)', r: ['carla', 'elena'], h: 2, dep: ['T11'] },
+      { id: 'T13', hu: 'HU-04', t: 'Prueba de usabilidad con un vendedor (RNF-04)', r: ['elena'], h: 1, dep: ['T12'], ver: true },
+      { id: 'T14', hu: 'HU-04', t: 'Verificar los 3 criterios de aceptación', r: ['elena'], h: 1, dep: ['T12'], ver: true }
+    ];
+    var ADICIONALES = [
+      { id: 'T15', hu: 'HU-04', t: 'Calcular el vuelto (Rosa lo pide por WhatsApp)', r: ['carla'], h: 1.5, dep: ['T11'], extra: true },
+      { id: 'T16', hu: 'HU-02', t: 'Importar productos desde Excel (idea del equipo)', r: ['diego'], h: 2, dep: ['T05'], extra: true },
+      { id: 'T17', hu: 'HU-04', t: 'Imprimir un comprobante (idea del equipo)', r: ['elena'], h: 2, dep: ['T12'], extra: true }
+    ];
+    var ETIQUETAS = ['Lun 10', 'Mar 11', 'Mié 12', 'Jue 13', 'Vie 14', 'Sáb 15', 'Dom 16', 'Cierre'];
+    var FECHAS = ['', 'martes 11/05', 'miércoles 12/05', 'jueves 13/05', 'viernes 14/05', 'sábado 15/05', 'domingo 16/05'];
+    var DIAS_TRABAJO = 6;
+    var TOTAL0 = 17;
+    var REAL_CASO = [17, 14, 11.5, 9.5, 7.5, 4, 1.5, 1.5];
+    var NOTAS_CASO = [
+      'Lun 10/05 · Sprint Planning: 17 h de tareas.',
+      'Mar 11/05 · T01 y T02 terminadas; T04 en curso. Sin impedimentos. Quedan 14 h.',
+      'Mié 12/05 · T04 y T03 terminadas. Duda: ¿3 decimales en el precio? Ana consulta con Rosa: 2. Quedan 11.5 h.',
+      'Jue 13/05 · T05 y T07 terminadas. Diego enfermo: T08 detenida; se decide esperar al viernes. Quedan 9.5 h.',
+      'Vie 14/05 · T10 terminada. Diego sigue enfermo: se protege el objetivo (HU-04 primero, T08 después). Quedan 7.5 h.',
+      'Sáb 15/05 (sin Daily) · T11, T12 en pareja y T06. Quedan 4 h.',
+      'Dom 16/05 (sin Daily) · T13 (prueba de usabilidad: 1 min 50 s) y T14. Quedan 1.5 h: T08 y T09.',
+      'Cierre · HU-03 no terminada. Velocidad: 13 puntos (HU-01 + HU-02 + HU-04).'
+    ];
+
+    // Generador pseudoaleatorio con semilla (mulberry32)
+    function generador(semilla) {
+      var a = semilla >>> 0;
+      return function () {
+        a = (a + 0x6D2B79F5) >>> 0;
+        var t = a;
+        t = Math.imul(t ^ (t >>> 15), t | 1);
+        t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+        return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+      };
+    }
+    function planEventos(semilla) {
+      var rnd = generador(semilla);
+      var ev = {};
+      ev.enfermo = rnd() < 0.75;
+      var r = rnd();
+      ev.quien = r < 0.6 ? 'diego' : (r < 0.8 ? 'carla' : 'elena');
+      ev.enfIni = 2 + Math.floor(rnd() * 3); // jueves, miércoles o viernes: 2..4
+      ev.duda = rnd() < 0.7;
+      ev.dudaDia = 1 + Math.floor(rnd() * 3);
+      ev.vendedor = rnd() < 0.5;
+      ev.defectos = [];
+      for (var i = 0; i < 12; i++) ev.defectos.push(rnd());
+      return ev;
+    }
+
+    function copiarTareas() {
+      return TAREAS_BASE.map(function (t) {
+        return { id: t.id, hu: t.hu, t: t.t, r: t.r.slice(), h: t.h, rem: t.h, dep: t.dep.slice(), ver: !!t.ver, extra: false };
+      });
+    }
+    function buscar(tareas, id) { return tareas.filter(function (t) { return t.id === id; })[0]; }
+    function restante(tareas) { return tareas.reduce(function (a, t) { return a + t.rem; }, 0); }
+
+    // Eventos del día d (1..6), según el estado al empezar el día
+    function eventosDelDia(ev, d, tareas) {
+      var out = { ausente: null, duda: null, vendedor: false, textos: [] };
+      if (ev.enfermo && d >= ev.enfIni && d <= ev.enfIni + 1) {
+        out.ausente = ev.quien;
+        out.textos.push('🤒 <strong>' + nombreDev(ev.quien) + (ev.quien === 'diego' ? ' está enfermo' : ' está enferma') + '</strong> y no trabajará hoy' + (d === ev.enfIni ? ' (probablemente tampoco mañana)' : '') + '.');
+      }
+      if (ev.duda && d === ev.dudaDia) {
+        var cand = ['T05', 'T02', 'T11'].map(function (id) { return buscar(tareas, id); }).filter(function (t) { return t.rem > 0; })[0];
+        if (cand) {
+          out.duda = cand.id;
+          var preg = cand.id === 'T05' ? '¿el precio admite 3 decimales?' : (cand.id === 'T02' ? '¿dos categorías pueden llamarse igual si una está inactiva?' : '¿el total se redondea a 0.10?');
+          out.textos.push('❓ <strong>Duda del cliente</strong> en ' + cand.id + ': ' + preg + ' Sin respuesta, la tarea no avanza.');
+        }
+      }
+      if (ev.vendedor && d === 5) {
+        var t13 = buscar(tareas, 'T13');
+        if (t13 && t13.rem > 0) {
+          out.vendedor = true;
+          out.textos.push('🧑‍💼 <strong>El vendedor del minimarket no puede venir hoy</strong> para la prueba de usabilidad (T13). El Sprint Backlog tenía un plan B.');
+        }
+      }
+      return out;
+    }
+
+    function simular(semilla, decisiones) {
+      var ev = planEventos(semilla);
+      var tareas = copiarTareas();
+      var restantes = [TOTAL0];
+      var dias = [];
+      var extrasUsadas = 0, defIdx = 0, nRetrabajo = 0;
+      for (var d = 1; d <= decisiones.length; d++) {
+        var modo = decisiones[d - 1];
+        var evd = eventosDelDia(ev, d, tareas);
+        var reg = { d: d, modo: modo, eventos: evd.textos.slice(), notas: [], hechas: [], ocioso: 0, trabajo: {} };
+        var bloqueadas = {};
+        if (evd.duda) {
+          if (modo === 'ayuda') reg.notas.push('Ana consultó a Rosa en la misma Daily: ' + evd.duda + ' sigue sin perder el día.');
+          else { bloqueadas[evd.duda] = true; reg.notas.push(evd.duda + ' quedó detenida todo el día esperando la respuesta.'); }
+        }
+        if (evd.vendedor) {
+          var t13 = buscar(tareas, 'T13');
+          if (modo === 'ayuda') {
+            if (!t13.planB) { t13.planB = true; t13.h += 0.5; t13.rem += 0.5; }
+            reg.notas.push('Plan B: un compañero de otro equipo hace la prueba de usabilidad (+0.5 h de preparación).');
+          } else { bloqueadas.T13 = true; reg.notas.push('T13 espera al vendedor: hoy no avanza.'); }
+        }
+        if (modo === 'agregar') {
+          if (extrasUsadas < ADICIONALES.length) {
+            var a = ADICIONALES[extrasUsadas++];
+            tareas.push({ id: a.id, hu: a.hu, t: a.t, r: a.r.slice(), h: a.h, rem: a.h, dep: a.dep.slice(), ver: false, extra: true });
+            reg.notas.push('Entró ' + a.id + ' «' + a.t + '» (+' + num(a.h) + ' h) a ' + a.hu + ': la historia no está terminada hasta que también se haga.');
+          } else reg.notas.push('Ya no quedan ideas para agregar; el equipo trabaja normal.');
+        }
+        var diferir = modo === 'final' && d < DIAS_TRABAJO;
+        if (modo === 'final' && d === DIAS_TRABAJO) reg.notas.push('Es el último día: ya no se puede postergar la verificación.');
+        var presentes = DEVS.map(function (x) { return x.id; }).filter(function (id) { return id !== evd.ausente; });
+        function depsListas(t) { return t.dep.every(function (id) { var x = buscar(tareas, id); return !x || x.rem === 0; }); }
+        if (diferir) tareas.forEach(function (t) { if (t.ver && t.rem > 0 && depsListas(t)) t.diferida = true; });
+        function disponible(t) { return t.rem > 0 && depsListas(t) && !bloqueadas[t.id] && !(diferir && t.ver); }
+        for (var ronda = 0; ronda < 2; ronda++) {
+          presentes.forEach(function (dev) {
+            var cand = tareas.filter(function (t) {
+              if (!disponible(t)) return false;
+              if (t.r.indexOf(dev) >= 0) return true;
+              if (modo === 'ayuda') return true;
+              return t.r.some(function (o) { return presentes.indexOf(o) >= 0; });
+            });
+            if (modo === 'ayuda') {
+              cand.sort(function (x, y) {
+                var px = PRIORIDAD[x.hu] - PRIORIDAD[y.hu];
+                if (px) return px;
+                var ox = (x.r.indexOf(dev) >= 0 ? 0 : 1) - (y.r.indexOf(dev) >= 0 ? 0 : 1);
+                if (ox) return ox;
+                return tareas.indexOf(x) - tareas.indexOf(y);
+              });
+            } else {
+              cand.sort(function (x, y) {
+                var ox = (x.r.indexOf(dev) >= 0 ? 0 : 1) - (y.r.indexOf(dev) >= 0 ? 0 : 1);
+                return ox || tareas.indexOf(x) - tareas.indexOf(y);
+              });
+            }
+            var t = cand[0];
+            if (!t) { reg.ocioso += 0.5; return; }
+            t.rem = Math.max(0, t.rem - 0.5);
+            reg.trabajo[t.id] = (reg.trabajo[t.id] || 0) + 0.5;
+            if (t.rem === 0) {
+              t.diaFin = d;
+              reg.hechas.push(t.id);
+              if (t.ver && t.diferida && !t.evaluada) {
+                t.evaluada = true;
+                if (ev.defectos[defIdx++ % ev.defectos.length] < 0.5) {
+                  nRetrabajo++;
+                  var impl = tareas.filter(function (x) { return x.hu === t.hu && !x.ver && !x.extra; });
+                  var dueno = impl.length ? impl[impl.length - 1].r[0] : 'carla';
+                  tareas.push({ id: 'R' + nRetrabajo, hu: t.hu, t: 'Corregir el defecto hallado tarde por ' + t.id, r: [dueno], h: 1, rem: 1, dep: [], ver: false, extra: true, retrabajo: true });
+                  reg.notas.push('🐞 La verificación tardía ' + t.id + ' encontró un defecto en ' + t.hu + ': se agrega R' + nRetrabajo + ' (+1 h de corrección).');
+                }
+              }
+            }
+          });
+        }
+        if (reg.ocioso > 0) reg.notas.push(num(reg.ocioso) + ' h de capacidad sin tarea disponible (esperando dependencias o tareas bloqueadas).');
+        reg.restante = restante(tareas);
+        restantes.push(reg.restante);
+        dias.push(reg);
+      }
+      var proximo = decisiones.length < DIAS_TRABAJO ? eventosDelDia(ev, decisiones.length + 1, tareas) : null;
+      return { tareas: tareas, restantes: restantes, dias: dias, proximo: proximo, ev: ev };
+    }
+
+    function evaluarHistorias(tareas) {
+      return HISTORIAS.map(function (h) {
+        var ts = tareas.filter(function (t) { return t.hu === h.id; });
+        var total = ts.reduce(function (a, t) { return a + t.h; }, 0);
+        var hecho = ts.reduce(function (a, t) { return a + (t.h - t.rem); }, 0);
+        var terminada = ts.every(function (t) { return t.rem === 0; });
+        return { id: h.id, t: h.t, p: h.p, total: total, hecho: hecho, terminada: terminada, faltan: ts.filter(function (t) { return t.rem > 0; }).map(function (t) { return t.id; }) };
+      });
+    }
+
+    // ---- Estado persistente ----
+    var estSim = Curso.almacen.leer('s10-sprint', { semilla: 6, decisiones: [], cerrado: false, verReal: false });
+    if (!Array.isArray(estSim.decisiones)) estSim.decisiones = [];
+    estSim.decisiones = estSim.decisiones.filter(function (x) { return ['normal', 'ayuda', 'agregar', 'final'].indexOf(x) >= 0; }).slice(0, DIAS_TRABAJO);
+    if (!(estSim.semilla >= 1 && estSim.semilla <= 999999)) estSim.semilla = 6;
+    function guardarSim() { Curso.almacen.guardar('s10-sprint', estSim); }
+
+    var inSemilla = document.getElementById('sim-semilla');
+    var outDia = document.querySelector('[data-sim-dia]');
+    var outEventos = document.querySelector('[data-sim-eventos]');
+    var outAviso = document.querySelector('[data-sim-aviso]');
+    var outTareas = document.querySelector('[data-sim-tareas]');
+    var outBitacora = document.querySelector('[data-sim-bitacora]');
+    var outResultado = document.querySelector('[data-sim-resultado]');
+    var outReal = document.querySelector('[data-sim-real]');
+    var gBD = document.querySelector('[data-bd]');
+    var bdDesc = document.querySelector('[data-bd-desc]');
+    var bdTabla = document.querySelector('[data-bd-tabla]');
+    var btnJugar = document.querySelector('[data-sim="jugar"]');
+    var btnDeshacer = document.querySelector('[data-sim="deshacer"]');
+    var btnReal = document.querySelector('[data-sim="real"]');
+    var fsDecisiones = document.querySelector('[data-sim-decisiones]');
+    var leyendaCaso = document.querySelector('[data-leyenda-caso]');
+    var MODO_TXT = { normal: 'Trabajar normal', ayuda: 'Acuerdo de ayuda', agregar: 'Agregar trabajo', final: 'Verificar al final' };
+
+    function dibujarBurndown(restantes, cerrado) {
+      gBD.innerHTML = '';
+      var serie = restantes.slice();
+      if (cerrado && serie.length === DIAS_TRABAJO + 1) serie.push(serie[DIAS_TRABAJO]);
+      var maximo = Math.max(18, Math.ceil(Math.max.apply(null, serie.concat(estSim.verReal ? REAL_CASO : [])) + 1));
+      if (maximo % 2) maximo++;
+      var L = 44, R = 16, T = 18, B = 42, ANCHO = 640, ALTO = 300;
+      function x(i) { return L + i * (ANCHO - L - R) / 7; }
+      function y(v) { return T + (1 - v / maximo) * (ALTO - T - B); }
+      var paso = maximo > 24 ? 4 : 2;
+      for (var v = 0; v <= maximo; v += paso) {
+        gBD.appendChild(s('line', { class: v === 0 ? 'eje' : 'rejilla', x1: L, x2: ANCHO - R, y1: y(v), y2: y(v) }));
+        gBD.appendChild(s('text', { class: 'tenue', x: L - 8, y: y(v) + 4, 'text-anchor': 'end' }, String(v)));
+      }
+      gBD.appendChild(s('line', { class: 'eje', x1: L, x2: L, y1: T, y2: y(0) }));
+      ETIQUETAS.forEach(function (et, i) {
+        gBD.appendChild(s('text', { class: 'tenue', x: x(i), y: ALTO - B + 18, 'text-anchor': 'middle' }, et));
+      });
+      gBD.appendChild(s('text', { class: 'tenue', x: 12, y: T + 4, 'font-size': '11' }, 'h'));
+      var ideal = [];
+      for (var i = 0; i <= 7; i++) ideal.push(TOTAL0 - TOTAL0 * i / 7);
+      gBD.appendChild(s('polyline', { class: 'ideal', points: ideal.map(function (v, i) { return x(i) + ',' + y(v); }).join(' ') }));
+      if (estSim.verReal) {
+        gBD.appendChild(s('polyline', { class: 'caso', points: REAL_CASO.map(function (v, i) { return x(i) + ',' + y(v); }).join(' ') }));
+        REAL_CASO.forEach(function (v, i) {
+          var c = s('circle', { class: 'punto-caso', cx: x(i), cy: y(v), r: 3.5 });
+          c.appendChild(s('title', {}, 'Caso real · ' + ETIQUETAS[i] + ': ' + num(v) + ' h'));
+          gBD.appendChild(c);
+        });
+      }
+      if (serie.length > 1) gBD.appendChild(s('polyline', { class: 'real', points: serie.map(function (v, i) { return x(i) + ',' + y(v); }).join(' ') }));
+      serie.forEach(function (v, i) {
+        var sube = i > 0 && v > serie[i - 1];
+        var c = s('circle', { class: sube ? 'punto sube' : 'punto', cx: x(i), cy: y(v), r: 5 });
+        c.appendChild(s('title', {}, 'Tu Sprint · ' + ETIQUETAS[i] + ': ' + num(v) + ' h' + (sube ? ' (subió: se agregó trabajo)' : '')));
+        gBD.appendChild(c);
+      });
+      var ult = serie[serie.length - 1];
+      gBD.appendChild(s('text', { x: x(serie.length - 1), y: y(ult) - 10, 'text-anchor': 'middle', 'font-weight': '700' }, num(ult) + ' h'));
+      bdDesc.textContent = 'Horas restantes de tu Sprint: ' + serie.map(function (v, i) { return ETIQUETAS[i] + ' ' + num(v); }).join(', ') + '. Ideal: de 17 a 0 en 7 tramos.' + (estSim.verReal ? ' Caso real: ' + REAL_CASO.join(', ') + '.' : '');
+      // Tabla de respaldo
+      var filas = '<tr><th>Día</th>' + ETIQUETAS.map(function (e) { return '<th class="centro">' + e + '</th>'; }).join('') + '</tr>';
+      filas += '<tr><td>Ideal</td>' + ideal.map(function (v) { return '<td class="centro">' + num(v) + '</td>'; }).join('') + '</tr>';
+      filas += '<tr><td>Tu Sprint</td>' + ETIQUETAS.map(function (e, i) { return '<td class="centro">' + (i < serie.length ? num(serie[i]) : '—') + '</td>'; }).join('') + '</tr>';
+      if (estSim.verReal) filas += '<tr><td>Caso real</td>' + REAL_CASO.map(function (v) { return '<td class="centro">' + num(v) + '</td>'; }).join('') + '</tr>';
+      bdTabla.innerHTML = filas;
+    }
+
+    function dibujarTareas(tareas) {
+      var filas = '<tr><th>Tarea</th><th>HU</th><th>Responsable</th><th class="centro">Restan</th><th>Avance</th></tr>';
+      tareas.forEach(function (t) {
+        var pct = t.h ? Math.round((t.h - t.rem) / t.h * 100) : 100;
+        filas += '<tr class="' + (t.rem === 0 ? 'hecha' : '') + (t.extra ? ' extra' : '') + '"><td title="' + esc(t.t) + '">' + t.id + '</td><td>' + t.hu + '</td><td>' + t.r.map(nombreDev).join(' y ') + '</td><td class="centro">' + num(t.rem) + ' / ' + num(t.h) + '</td><td><div class="barrita" role="img" aria-label="' + pct + ' % hecho"><span style="width:' + pct + '%"></span></div></td></tr>';
+      });
+      outTareas.innerHTML = filas;
+    }
+
+    function dibujarBitacora(dias) {
+      outBitacora.innerHTML = '';
+      if (!dias.length) { outBitacora.appendChild(el('li', { html: '<b>Lun 10/05 · Sprint Planning</b>17 h de tareas en el Sprint Backlog. El trabajo empieza el martes.' })); return; }
+      dias.slice().reverse().forEach(function (r) {
+        var problema = r.eventos.length || r.ocioso > 0 || r.modo === 'agregar' || r.notas.some(function (n) { return n.indexOf('🐞') === 0; });
+        var html = '<b>' + ETIQUETAS[r.d] + ' · ' + MODO_TXT[r.modo] + ' · quedan ' + num(r.restante) + ' h</b>';
+        if (r.eventos.length) html += r.eventos.join(' ') + ' ';
+        html += (r.hechas.length ? 'Terminadas: ' + r.hechas.join(', ') + '. ' : 'Ninguna tarea terminada. ');
+        html += r.notas.join(' ');
+        outBitacora.appendChild(el('li', { class: problema ? 'problema' : '', html: html }));
+      });
+    }
+
+    function dibujarResultado(res) {
+      if (!estSim.cerrado) { outResultado.innerHTML = ''; return; }
+      var hs = evaluarHistorias(res.tareas);
+      var vel = hs.reduce(function (a, h) { return a + (h.terminada ? h.p : 0); }, 0);
+      var nTerm = hs.filter(function (h) { return h.terminada; }).length;
+      var objetivo = OBJETIVO.every(function (id) { return hs.filter(function (h) { return h.id === id; })[0].terminada; });
+      var totalH = res.tareas.reduce(function (a, t) { return a + t.h; }, 0);
+      var hechoH = res.tareas.reduce(function (a, t) { return a + (t.h - t.rem); }, 0);
+      var agregadas = res.tareas.filter(function (t) { return t.extra && !t.retrabajo; });
+      var retrabajo = res.tareas.filter(function (t) { return t.retrabajo; });
+      var html = '<div class="estado ' + (objetivo ? 'ok' : 'error') + '"><span class="icono">' + (objetivo ? '✅' : '❌') + '</span><div><strong>' +
+        (objetivo ? 'Objetivo del Sprint cumplido' : 'Objetivo del Sprint no cumplido') + '</strong>' +
+        (objetivo ? 'El vendedor registra una venta con productos del catálogo y ve el total (HU-01, HU-02 y HU-04 terminadas).' : 'Para cumplirlo hacían falta HU-01, HU-02 y HU-04 terminadas.') + '</div></div>';
+      html += '<div class="cifras"><div><small>Velocidad</small><span class="cifra">' + vel + '</span> puntos</div><div><small>Pronóstico</small><span class="cifra">15</span> puntos</div><div><small>Historias terminadas</small><span class="cifra">' + nTerm + '/4</span></div><div><small>Horas completadas</small><span class="cifra">' + num(hechoH) + '</span> de ' + num(totalH) + ' h</div></div>';
+      html += '<div class="tabla-marco"><table class="tabla"><tr><th>Historia</th><th class="centro">Pts</th><th class="centro">Horas hechas</th><th class="centro">¿Terminada?</th><th class="centro">Aporta a la velocidad</th></tr>';
+      hs.forEach(function (h) {
+        var pct = h.total ? Math.round(h.hecho / h.total * 100) : 0;
+        html += '<tr><td>' + h.id + ' ' + esc(h.t) + '</td><td class="centro">' + h.p + '</td><td class="centro">' + num(h.hecho) + ' de ' + num(h.total) + ' h (' + pct + ' %)</td><td class="centro">' + (h.terminada ? '✅' : '❌ falta ' + h.faltan.join(', ')) + '</td><td class="centro"><strong>' + (h.terminada ? h.p : 0) + '</strong></td></tr>';
+      });
+      html += '</table></div>';
+      var lecciones = [];
+      var parciales = hs.filter(function (h) { return !h.terminada && h.hecho > 0; });
+      if (parciales.length) lecciones.push('Las historias con trabajo a medias (' + parciales.map(function (h) { return h.id; }).join(', ') + ') aportan <strong>0 puntos</strong>: la velocidad cuenta solo lo que cumple la Definición de Terminado. Vuelven al Product Backlog con sus puntos originales.');
+      if (agregadas.length) lecciones.push('Agregaste ' + agregadas.map(function (t) { return t.id; }).join(', ') + ' (+' + num(agregadas.reduce(function (a, t) { return a + t.h; }, 0)) + ' h) durante el Sprint: mira el tramo que <strong>sube</strong>. En el caso real, el vuelto quedó como idea en el Product Backlog y no entró al Sprint.');
+      if (retrabajo.length) lecciones.push('Verificar al final costó ' + retrabajo.length + ' corrección(es) de defectos hallados tarde. Es lo que la acción AM-02 quiere evitar.');
+      var ociosas = res.dias.reduce(function (a, r) { return a + r.ocioso; }, 0);
+      if (ociosas >= 1) lecciones.push('Hubo ' + num(ociosas) + ' h de capacidad sin tarea disponible. ¿Se aplicó a tiempo el acuerdo de ayuda? (5 porqués del caso real).');
+      lecciones.push('Usa la velocidad para <strong>pronosticar tu siguiente Sprint</strong>, no para compararte con otro equipo. Pulsa «Ver el Sprint real del caso» para comparar tu línea con la del Equipo Puente.');
+      html += '<ul>' + lecciones.map(function (l) { return '<li>' + l + '</li>'; }).join('') + '</ul>';
+      outResultado.innerHTML = '<h3>Resultado del Sprint (Sprint Review)</h3>' + html;
+    }
+
+    function dibujarReal() {
+      leyendaCaso.classList.toggle('oculto', !estSim.verReal);
+      btnReal.setAttribute('aria-pressed', estSim.verReal ? 'true' : 'false');
+      btnReal.textContent = estSim.verReal ? 'Ocultar el Sprint real del caso' : 'Ver el Sprint real del caso';
+      outReal.classList.toggle('oculto', !estSim.verReal);
+      if (!estSim.verReal) { outReal.innerHTML = ''; return; }
+      outReal.innerHTML = '<div class="estado aviso"><span class="icono">📈</span><div><strong>Sprint real del Equipo Puente (burndown.csv y dailies.md)</strong>' +
+        '<ul style="margin:.3rem 0 0;padding-left:1.1rem">' + NOTAS_CASO.map(function (n) { return '<li>' + esc(n) + '</li>'; }).join('') + '</ul></div></div>';
+    }
+
+    function render() {
+      inSemilla.value = estSim.semilla;
+      var res = simular(estSim.semilla, estSim.decisiones);
+      var jugados = estSim.decisiones.length;
+      dibujarBurndown(res.restantes, estSim.cerrado);
+      dibujarTareas(res.tareas);
+      dibujarBitacora(res.dias);
+      dibujarReal();
+      var radios = fsDecisiones.querySelectorAll('input');
+      if (estSim.cerrado) {
+        outDia.textContent = 'Sprint cerrado · semilla ' + estSim.semilla;
+        outEventos.innerHTML = '';
+        btnJugar.disabled = true;
+        btnJugar.textContent = 'Sprint cerrado';
+        Array.prototype.forEach.call(radios, function (r) { r.disabled = true; });
+      } else if (jugados >= DIAS_TRABAJO) {
+        outDia.textContent = 'Terminó el último día de trabajo · semilla ' + estSim.semilla;
+        outEventos.innerHTML = '<div class="estado aviso"><span class="icono">🏁</span><div><strong>Es lunes 17/05: toca la Sprint Review.</strong>Cierra el Sprint para ver qué historias cumplen la Definición de Terminado y calcular la velocidad.</div></div>';
+        btnJugar.disabled = false;
+        btnJugar.textContent = 'Cerrar el Sprint y calcular la velocidad';
+        Array.prototype.forEach.call(radios, function (r) { r.disabled = true; });
+      } else {
+        var d = jugados + 1;
+        outDia.textContent = 'Día ' + d + ' de ' + DIAS_TRABAJO + ' (' + FECHAS[d] + ') · quedan ' + num(res.restantes[res.restantes.length - 1]) + ' h';
+        var txt = res.proximo.textos;
+        outEventos.innerHTML = txt.length
+          ? '<div class="estado aviso"><span class="icono">📣</span><div><strong>Daily del ' + FECHAS[d] + ': hay impedimentos</strong>' + txt.join('<br>') + '</div></div>'
+          : '<div class="estado ok"><span class="icono">☀️</span><div><strong>Daily del ' + FECHAS[d] + '</strong>Sin impedimentos nuevos.' + (d >= 5 ? ' Es fin de semana: no hay Daily, pero el trabajo sigue.' : '') + '</div></div>';
+        btnJugar.disabled = false;
+        btnJugar.textContent = 'Jugar el ' + FECHAS[d].split(' ')[0] + ' →';
+        Array.prototype.forEach.call(radios, function (r) { r.disabled = false; });
+      }
+      btnDeshacer.disabled = jugados === 0 && !estSim.cerrado;
+      dibujarResultado(res);
+    }
+
+    btnJugar.addEventListener('click', function () {
+      if (estSim.cerrado) return;
+      if (estSim.decisiones.length >= DIAS_TRABAJO) {
+        estSim.cerrado = true; guardarSim(); render();
+        outAviso.textContent = 'Sprint cerrado. Revisa el resultado debajo del gráfico.';
+        return;
+      }
+      var marcado = fsDecisiones.querySelector('input:checked');
+      var modo = marcado ? marcado.value : 'normal';
+      estSim.decisiones.push(modo); guardarSim(); render();
+      var r = simular(estSim.semilla, estSim.decisiones);
+      var ultimo = r.dias[r.dias.length - 1];
+      outAviso.textContent = ETIQUETAS[ultimo.d] + ': ' + MODO_TXT[modo] + '. Quedan ' + num(ultimo.restante) + ' h. Terminadas hoy: ' + (ultimo.hechas.length ? ultimo.hechas.join(', ') : 'ninguna') + '.';
+    });
+    btnDeshacer.addEventListener('click', function () {
+      if (estSim.cerrado) estSim.cerrado = false;
+      else estSim.decisiones.pop();
+      guardarSim(); render();
+      outAviso.textContent = 'Se deshizo el último paso.';
+    });
+    btnReal.addEventListener('click', function () { estSim.verReal = !estSim.verReal; guardarSim(); render(); });
+    function nuevoSprint(semilla) {
+      estSim.semilla = semilla; estSim.decisiones = []; estSim.cerrado = false; guardarSim(); render();
+      outAviso.textContent = 'Nuevo Sprint con la semilla ' + semilla + '. Empieza el martes 11/05.';
+    }
+    document.querySelector('[data-sim="nuevo"]').addEventListener('click', function () {
+      var v = parseInt(inSemilla.value, 10);
+      if (!(v >= 1 && v <= 999999)) { outAviso.textContent = 'Escribe una semilla entera entre 1 y 999999.'; inSemilla.focus(); return; }
+      nuevoSprint(v);
+    });
+    document.querySelector('[data-sim="azar"]').addEventListener('click', function () { nuevoSprint(1 + Math.floor(Math.random() * 999999)); });
+    render();
+
+    // =====================================================================
+    // 3. Simulador B: tablero de retrospectiva
+    // =====================================================================
+    var COLS = [
+      { id: 'mantener', t: '👍 Mantener' },
+      { id: 'mejorar', t: '🔧 Mejorar' },
+      { id: 'probar', t: '🧪 Probar' }
+    ];
+    var RETRO_REAL = {
+      personas: 5, puntos: 4,
+      tarjetas: [
+        { id: 'c1', col: 'mantener', texto: 'La programación en pareja en T12 evitó errores en el cálculo del total', votos: 3 },
+        { id: 'c2', col: 'mantener', texto: 'Las preguntas a Rosa se resolvieron en menos de un día', votos: 2 },
+        { id: 'c3', col: 'mantener', texto: 'La Daily nunca pasó de 15 minutos', votos: 1 },
+        { id: 'c4', col: 'mejorar', texto: 'El acuerdo de ayuda se aplicó un día tarde cuando Diego enfermó', votos: 4 },
+        { id: 'c5', col: 'mejorar', texto: 'Las tareas de verificación quedaron todas para el final del Sprint', votos: 3 },
+        { id: 'c6', col: 'mejorar', texto: 'Se pronosticaron 15 puntos sin velocidad histórica', votos: 2 },
+        { id: 'c7', col: 'probar', texto: 'Revisar el burndown al inicio de cada Daily', votos: 2 },
+        { id: 'c8', col: 'probar', texto: 'Verificar cada criterio apenas termina su tarea, no al final', votos: 3 }
+      ],
+      problemaTarjeta: 'c4',
+      problema: 'HU-03 no se terminó',
+      porques: ['T08 quedó detenida dos días', 'Diego enfermó y nadie la tomó', 'se decidió esperar al viernes', 'el acuerdo de ayuda no decía quién decide la pareja de apoyo', 'se escribió sin un caso real'],
+      acciones: [
+        { id: 'AM-01', texto: 'El acuerdo de ayuda ahora dice: "el Scrum Master asigna la pareja de apoyo en la misma Daily en que se reporta el bloqueo"', resp: 'Bruno', verif: 'En la retrospectiva del Sprint 2: ningún bloqueo dura más de un día', plazo: 'Sprint 2', tarjeta: 'c4' },
+        { id: 'AM-02', texto: 'Cada tarea de implementación tiene su verificación inmediatamente después en el tablero', resp: 'Elena', verif: 'En el burndown del Sprint 2 no se acumulan horas de verificación al final', plazo: 'Sprint 2', tarjeta: 'c5' },
+        { id: 'AM-03', texto: 'El pronóstico del Sprint 2 no supera la velocidad del Sprint 1 (13 puntos)', resp: 'Ana y Developers', verif: 'Sprint Backlog del Sprint 2', plazo: 'Sprint 2', tarjeta: 'c6' }
+      ]
+    };
+    function retroVacia() { return { personas: 5, puntos: 4, tarjetas: [], problemaTarjeta: '', problema: '', porques: ['', '', '', '', ''], acciones: [], sig: 1 }; }
+    function clonar(o) { return JSON.parse(JSON.stringify(o)); }
+    var retro = Curso.almacen.leer('s10-retro', null);
+    if (!retro || !Array.isArray(retro.tarjetas)) retro = retroVacia();
+    if (!Array.isArray(retro.porques) || retro.porques.length !== 5) retro.porques = ['', '', '', '', ''];
+    if (!Array.isArray(retro.acciones)) retro.acciones = [];
+    if (!(retro.sig >= 1)) retro.sig = 100;
+    if (!(retro.personas >= 1)) retro.personas = 5;
+    if (!(retro.puntos >= 1)) retro.puntos = 4;
+    function guardarRetro() { Curso.almacen.guardar('s10-retro', retro); }
+
+    var inTexto = document.getElementById('retro-texto');
+    var inCol = document.getElementById('retro-col');
+    var inPersonas = document.getElementById('retro-personas');
+    var inPuntos = document.getElementById('retro-puntos');
+    var outBolsa = document.querySelector('[data-retro-bolsa]');
+    var outTablero = document.querySelector('[data-retro-tablero]');
+    var outRetroAviso = document.querySelector('[data-retro-aviso]');
+    var outEntradaAviso = document.querySelector('[data-retro-entrada-aviso]');
+    var selProblema = document.getElementById('retro-problema-tarjeta');
+    var inProblema = document.getElementById('retro-problema');
+    var listaPorques = document.querySelector('[data-retro-porques]');
+    var outCausa = document.querySelector('[data-retro-causa]');
+    var selAccTarjeta = document.getElementById('acc-tarjeta');
+    var outAcciones = document.querySelector('[data-retro-acciones]');
+    var outMd = document.querySelector('[data-retro-md]');
+
+    function bolsa() { return Math.max(1, retro.personas | 0) * Math.max(1, retro.puntos | 0); }
+    function usados() { return retro.tarjetas.reduce(function (a, c) { return a + c.votos; }, 0); }
+    function tarjeta(id) { return retro.tarjetas.filter(function (c) { return c.id === id; })[0]; }
+    function masVotadaMejorar() {
+      var mj = retro.tarjetas.filter(function (c) { return c.col === 'mejorar'; }).slice().sort(function (a, b) { return b.votos - a.votos; });
+      return mj[0] || null;
+    }
+    function sinPunto(t) { return String(t || '').trim().replace(/[.\s]+$/, ''); }
+    var NOMBRES = /^(Ana|Bruno|Carla|Diego|Elena|Rosa)\b/;
+    function minusSiPalabra(t) { return (/^[A-ZÁÉÍÓÚÑ][a-záéíóúñ]/.test(t) && !NOMBRES.test(t)) ? t.charAt(0).toLowerCase() + t.slice(1) : t; }
+    function preguntaPorque(i) {
+      var base = i === 0 ? retro.problema : retro.porques[i - 1];
+      base = sinPunto(base);
+      if (!base) return i === 0 ? '¿Por qué ocurrió el problema?' : '¿Por qué ocurrió la respuesta anterior?';
+      return '¿Por qué ' + minusSiPalabra(base) + '?';
+    }
+
+    var armadoBorrar = null;
+    function botonConfirmar(texto, alConfirmar) {
+      var b = el('button', { type: 'button', texto: texto });
+      b.addEventListener('click', function () {
+        if (armadoBorrar === b) { armadoBorrar = null; alConfirmar(); return; }
+        if (armadoBorrar) { armadoBorrar.textContent = armadoBorrar.getAttribute('data-texto'); }
+        armadoBorrar = b;
+        b.setAttribute('data-texto', texto);
+        b.textContent = '¿Seguro? Clic otra vez';
+        setTimeout(function () { if (armadoBorrar === b) { armadoBorrar = null; b.textContent = texto; } }, 3500);
+      });
+      return b;
+    }
+
+    function dibujarTablero() {
+      inPersonas.value = retro.personas;
+      inPuntos.value = retro.puntos;
+      var libres = bolsa() - usados();
+      outBolsa.textContent = 'Bolsa: ' + bolsa() + ' puntos · usados ' + usados() + ' · quedan ' + libres + '.';
+      var top = masVotadaMejorar();
+      outTablero.innerHTML = '';
+      COLS.forEach(function (col) {
+        var cs = retro.tarjetas.filter(function (c) { return c.col === col.id; });
+        var votosCol = cs.reduce(function (a, c) { return a + c.votos; }, 0);
+        var colEl = el('div', { class: 'columna', role: 'group', 'aria-label': col.t.replace(/^\S+\s/, '') });
+        colEl.appendChild(el('h3', { html: '<span>' + col.t + '</span><span class="chip">' + cs.length + ' · ' + votosCol + ' votos</span>' }));
+        if (!cs.length) colEl.appendChild(el('p', { class: 'pequeno', texto: 'Sin tarjetas.' }));
+        cs.forEach(function (c) {
+          var t = el('div', { class: 'tarjetita' + (top && top.id === c.id && c.votos > 0 ? ' top' : '') });
+          t.appendChild(el('p', { texto: c.texto }));
+          var acc = el('div', { class: 'acciones-mini' });
+          acc.appendChild(el('span', { class: 'votos', 'aria-live': 'polite', texto: '● ' + c.votos }));
+          var mas = el('button', { type: 'button', texto: '+1', 'aria-label': 'Sumar un punto a: ' + c.texto });
+          mas.disabled = libres <= 0;
+          mas.addEventListener('click', function () { if (bolsa() - usados() > 0) { c.votos++; guardarRetro(); todoRetro(); } });
+          var menos = el('button', { type: 'button', texto: '−1', 'aria-label': 'Quitar un punto a: ' + c.texto });
+          menos.disabled = c.votos <= 0;
+          menos.addEventListener('click', function () { if (c.votos > 0) { c.votos--; guardarRetro(); todoRetro(); } });
+          var mover = el('button', { type: 'button', texto: '⇄', 'aria-label': 'Mover a la siguiente columna: ' + c.texto });
+          mover.addEventListener('click', function () {
+            var i = COLS.map(function (x) { return x.id; }).indexOf(c.col);
+            c.col = COLS[(i + 1) % COLS.length].id; guardarRetro(); todoRetro();
+          });
+          acc.appendChild(mas); acc.appendChild(menos); acc.appendChild(mover);
+          acc.appendChild(botonConfirmar('Eliminar', function () {
+            retro.tarjetas = retro.tarjetas.filter(function (x) { return x.id !== c.id; });
+            if (retro.problemaTarjeta === c.id) retro.problemaTarjeta = '';
+            retro.acciones.forEach(function (a) { if (a.tarjeta === c.id) a.tarjeta = ''; });
+            guardarRetro(); todoRetro();
+            outRetroAviso.textContent = 'Tarjeta eliminada.';
+          }));
+          t.appendChild(acc);
+          colEl.appendChild(t);
+        });
+        outTablero.appendChild(colEl);
+      });
+    }
+
+    function opcionesTarjetas(sel, actual, vacio) {
+      sel.innerHTML = '';
+      sel.appendChild(el('option', { value: '', texto: vacio }));
+      COLS.forEach(function (col) {
+        var cs = retro.tarjetas.filter(function (c) { return c.col === col.id; }).slice().sort(function (a, b) { return b.votos - a.votos; });
+        if (!cs.length) return;
+        var g = el('optgroup', { label: col.t });
+        cs.forEach(function (c) { g.appendChild(el('option', { value: c.id, texto: '(' + c.votos + ') ' + c.texto })); });
+        sel.appendChild(g);
+      });
+      sel.value = actual && tarjeta(actual) ? actual : '';
+    }
+
+    function dibujarPorques() {
+      opcionesTarjetas(selProblema, retro.problemaTarjeta, '— Elige una tarjeta —');
+      inProblema.value = retro.problema || '';
+      listaPorques.innerHTML = '';
+      for (var i = 0; i < 5; i++) {
+        (function (i) {
+          var id = 'porque-' + i;
+          var li = el('li');
+          var lab = el('label', { for: id, html: '<span>' + (i + 1) + '.</span> ' + esc(preguntaPorque(i)) });
+          var inp = el('input', { type: 'text', id: id, maxlength: '160', autocomplete: 'off', placeholder: 'Porque…' });
+          inp.value = retro.porques[i] || '';
+          inp.addEventListener('input', function () {
+            retro.porques[i] = inp.value.replace(/^\s*porque\s+/i, '');
+            guardarRetro();
+            var sigLab = listaPorques.querySelector('label[for="porque-' + (i + 1) + '"]');
+            if (sigLab) sigLab.innerHTML = '<span>' + (i + 2) + '.</span> ' + esc(preguntaPorque(i + 1));
+            dibujarCausa(); dibujarMd();
+          });
+          li.appendChild(lab); li.appendChild(inp);
+          listaPorques.appendChild(li);
+        })(i);
+      }
+      dibujarCausa();
+    }
+
+    function dibujarCausa() {
+      var llenas = retro.porques.filter(function (p) { return sinPunto(p); });
+      if (!retro.problema && !llenas.length) {
+        var top = masVotadaMejorar();
+        outCausa.innerHTML = '<div class="estado aviso"><span class="icono">🔎</span><div><strong>Empieza por el síntoma.</strong>Elige la tarjeta más votada de <em>Mejorar</em>' + (top && top.votos > 0 ? ' («' + esc(top.texto) + '»)' : '') + ', escribe el problema en una frase y responde cada «¿por qué?».</div></div>';
+        return;
+      }
+      var ult = '';
+      for (var i = 4; i >= 0; i--) if (sinPunto(retro.porques[i])) { ult = retro.porques[i]; break; }
+      var html = '<h4 style="margin:0 0 .4rem">Causa raíz (por ahora)</h4><p>' + (ult ? '«' + esc(sinPunto(ult)) + '»' : '—') + '</p>';
+      var avisos = [];
+      if (llenas.length < 3) avisos.push('Llevas ' + llenas.length + ' porqués. Sigue preguntando: la primera respuesta casi siempre es un síntoma.');
+      if (/enferm|cliente cambi|mala suerte|no quiso|flojo|culpa/i.test(ult)) avisos.push('La respuesta parece algo que el equipo <strong>no controla</strong> o que señala a una persona. Pregunta por qué el equipo no pudo reaccionar.');
+      if (/acuerdo|proceso|tablero|regla|definici|plantilla|criterio|daily|burndown|revisi/i.test(ult) && llenas.length >= 3) avisos.push('Bien: llegaste a algo del <strong>proceso</strong> que el equipo puede cambiar. Ahora conviértelo en una acción SMART.');
+      html += avisos.map(function (a) { return '<p class="pequeno">' + a + '</p>'; }).join('');
+      outCausa.innerHTML = '<div class="tarjeta">' + html + '</div>';
+    }
+
+    var VAGAS = /^(comunicarnos mejor|mejorar la comunicaci[oó]n|probar m[aá]s|estimar mejor|esforzarnos( m[aá]s)?|ser m[aá]s responsables|trabajar m[aá]s|organizarnos mejor)\.?$/i;
+    function revisarSmart(a) {
+      var palabras = sinPunto(a.texto).split(/\s+/).filter(Boolean).length;
+      return [
+        { l: 'S', n: 'Específica', ok: palabras >= 6 && !VAGAS.test(sinPunto(a.texto)), msg: 'Di qué cambia exactamente (al menos 6 palabras, nada de «comunicarnos mejor»).' },
+        { l: 'M', n: 'Medible', ok: /\d|ning[uú]n|ninguna|cada|todos|todas|no se acumulan|no supera|no pasa|menos de|m[aá]s de/i.test(a.verif || ''), msg: 'La verificación necesita un número o un criterio de sí/no («ningún bloqueo dura más de un día»).' },
+        { l: 'A', n: 'Alcanzable', ok: retro.acciones.length <= 3, msg: 'Más de tres acciones por retrospectiva rara vez se cumplen: elige las de mayor impacto.' },
+        { l: 'R', n: 'Relevante', ok: !!(a.tarjeta && tarjeta(a.tarjeta)), msg: 'Relaciónala con una tarjeta del tablero (idealmente una muy votada).' },
+        { l: 'T', n: 'Con plazo', ok: !!sinPunto(a.plazo), msg: 'Indica el plazo (por ejemplo, «Sprint 2»).' }
+      ];
+    }
+
+    function dibujarAcciones() {
+      opcionesTarjetas(selAccTarjeta, selAccTarjeta.value, '— Sin relacionar —');
+      outAcciones.innerHTML = '';
+      if (!retro.acciones.length) { outAcciones.appendChild(el('p', { class: 'pequeno', texto: 'Todavía no hay acciones. Redacta de una a tres.' })); return; }
+      retro.acciones.forEach(function (a, i) {
+        var chequeo = revisarSmart(a);
+        var box = el('div', { class: 'accion-item' });
+        box.appendChild(el('p', { html: '<strong>' + esc(a.id) + '</strong> · ' + esc(a.texto) }));
+        box.appendChild(el('p', { class: 'pequeno', html: 'Responsable: <strong>' + esc(a.resp || '— falta —') + '</strong> · Plazo: ' + esc(a.plazo || '—') + (a.tarjeta && tarjeta(a.tarjeta) ? ' · Atiende: «' + esc(tarjeta(a.tarjeta).texto) + '»' : '') }));
+        box.appendChild(el('p', { class: 'pequeno', html: 'Verificación: ' + esc(a.verif || '— falta —') }));
+        var sm = el('div', { class: 'smart' });
+        chequeo.forEach(function (c) { sm.appendChild(el('span', { class: 'chip ' + (c.ok ? 'ok' : 'aviso'), title: c.n, texto: c.l + ' ' + (c.ok ? '✓' : '·') + ' ' + c.n })); });
+        if (!a.resp) sm.appendChild(el('span', { class: 'chip error', texto: 'Sin responsable' }));
+        box.appendChild(sm);
+        var faltas = chequeo.filter(function (c) { return !c.ok; });
+        if (faltas.length) box.appendChild(el('p', { class: 'pequeno', texto: faltas.map(function (c) { return c.msg; }).join(' ') }));
+        var fila = el('div', { class: 'acciones-mini' });
+        var arriba = el('button', { type: 'button', class: 'boton chico', texto: '↑', 'aria-label': 'Subir ' + a.id });
+        arriba.disabled = i === 0;
+        arriba.addEventListener('click', function () { var x = retro.acciones.splice(i, 1)[0]; retro.acciones.splice(i - 1, 0, x); guardarRetro(); dibujarAcciones(); dibujarMd(); });
+        fila.appendChild(arriba);
+        var b = botonConfirmar('Eliminar', function () { retro.acciones.splice(i, 1); guardarRetro(); dibujarAcciones(); dibujarMd(); outRetroAviso.textContent = 'Acción eliminada.'; });
+        b.className = 'boton chico';
+        fila.appendChild(b);
+        box.appendChild(fila);
+        outAcciones.appendChild(box);
+      });
+      if (retro.acciones.length > 3) outAcciones.appendChild(el('div', { class: 'estado aviso', html: '<span class="icono">⚖️</span><div><strong>Demasiadas acciones.</strong>Con más de tres, el equipo suele no cumplir ninguna. Quédate con las que atacan lo más votado.</div>' }));
+    }
+
+    function celda(t) { return String(t).replace(/\|/g, '\\|'); }
+    function dibujarMd() {
+      var md = '# Sprint Retrospective · Sprint <n>\n\n';
+      md += '| Campo | Valor |\n|---|---|\n| Técnica | Tablero **Mantener / Mejorar / Probar** con votación por puntos (' + retro.personas + ' personas × ' + retro.puntos + ' puntos) |\n\n';
+      md += '## Tablero\n\n| 👍 Mantener | 🔧 Mejorar | 🧪 Probar |\n|---|---|---|\n';
+      var porCol = COLS.map(function (col) {
+        return retro.tarjetas.filter(function (c) { return c.col === col.id; }).slice().sort(function (a, b) { return b.votos - a.votos; });
+      });
+      var n = Math.max(1, porCol[0].length, porCol[1].length, porCol[2].length);
+      for (var i = 0; i < n; i++) {
+        md += '| ' + porCol.map(function (cs) {
+          var c = cs[i]; return c ? celda(c.texto) + ' (' + c.votos + ' voto' + (c.votos === 1 ? '' : 's') + ')' : '—';
+        }).join(' | ') + ' |\n';
+      }
+      md += '\n## Análisis de la causa (5 porqués) del problema más votado\n\n';
+      var hay = false;
+      for (var k = 0; k < 5; k++) {
+        if (!sinPunto(retro.porques[k])) continue;
+        hay = true;
+        md += (k + 1) + '. ' + preguntaPorque(k) + ' Porque ' + sinPunto(retro.porques[k]) + '.\n';
+      }
+      if (!hay) md += '<pendiente>\n';
+      md += '\n## Acciones de mejora para el Sprint <n + 1>\n\n| ID | Acción | Responsable | Cómo se verificará |\n|---|---|---|---|\n';
+      if (!retro.acciones.length) md += '| AM-01 | <pendiente> | <nombre> | <dato del siguiente Sprint> |\n';
+      retro.acciones.forEach(function (a) { md += '| ' + celda(a.id) + ' | ' + celda(a.texto) + ' | ' + celda(a.resp || '<nombre>') + ' | ' + celda(a.verif || '<verificación>') + ' |\n'; });
+      outMd.textContent = md;
+      return md;
+    }
+
+    function todoRetro() { dibujarTablero(); dibujarPorques(); dibujarAcciones(); dibujarMd(); }
+
+    document.querySelector('[data-retro="agregar"]').addEventListener('click', function () {
+      var t = inTexto.value.trim();
+      if (t.length < 5) { outEntradaAviso.textContent = 'Escribe una tarjeta de al menos 5 caracteres.'; inTexto.focus(); return; }
+      var aviso = /\b(Ana|Bruno|Carla|Diego|Elena)\b.*\b(no (hace|hizo|quiere|quiso|revisa|ayuda)|flojo|floja|culpa)/i.test(t) ? 'Ojo: la tarjeta parece señalar a una persona. Reescríbela como un problema del proceso (por ejemplo, «Los pull requests esperan más de un día sin revisor»).' : 'Tarjeta agregada en ' + inCol.options[inCol.selectedIndex].text + '.';
+      retro.tarjetas.push({ id: 'u' + (retro.sig++), col: inCol.value, texto: t, votos: 0 });
+      inTexto.value = '';
+      guardarRetro(); todoRetro();
+      outEntradaAviso.textContent = aviso;
+      inTexto.focus();
+    });
+    inTexto.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); document.querySelector('[data-retro="agregar"]').click(); } });
+    function cambiarBolsa() {
+      var p = parseInt(inPersonas.value, 10), q = parseInt(inPuntos.value, 10);
+      if (p >= 1 && p <= 12) retro.personas = p;
+      if (q >= 1 && q <= 10) retro.puntos = q;
+      while (usados() > bolsa()) {
+        var mx = retro.tarjetas.slice().sort(function (a, b) { return b.votos - a.votos; })[0];
+        if (!mx || mx.votos <= 0) break;
+        mx.votos--;
+      }
+      guardarRetro(); dibujarTablero(); dibujarMd();
+    }
+    inPersonas.addEventListener('change', cambiarBolsa);
+    inPuntos.addEventListener('change', cambiarBolsa);
+    selProblema.addEventListener('change', function () {
+      retro.problemaTarjeta = selProblema.value;
+      var c = tarjeta(selProblema.value);
+      if (c && !sinPunto(retro.problema)) retro.problema = c.texto;
+      guardarRetro(); dibujarPorques(); dibujarMd();
+    });
+    inProblema.addEventListener('input', function () {
+      retro.problema = inProblema.value; guardarRetro();
+      var lab = listaPorques.querySelector('label[for="porque-0"]');
+      if (lab) lab.innerHTML = '<span>1.</span> ' + esc(preguntaPorque(0));
+      dibujarCausa(); dibujarMd();
+    });
+    document.querySelector('[data-retro="accion"]').addEventListener('click', function () {
+      var texto = document.getElementById('acc-texto').value.trim();
+      var resp = document.getElementById('acc-resp').value.trim();
+      var verif = document.getElementById('acc-verif').value.trim();
+      var plazo = document.getElementById('acc-plazo').value.trim();
+      if (texto.length < 5) { outRetroAviso.textContent = 'Escribe la acción antes de agregarla.'; document.getElementById('acc-texto').focus(); return; }
+      var nId = 'AM-' + String(retro.acciones.length + 1).padStart(2, '0');
+      while (retro.acciones.some(function (a) { return a.id === nId; })) nId = 'AM-' + String(parseInt(nId.slice(3), 10) + 1).padStart(2, '0');
+      retro.acciones.push({ id: nId, texto: texto, resp: resp, verif: verif, plazo: plazo, tarjeta: selAccTarjeta.value });
+      document.getElementById('acc-texto').value = '';
+      document.getElementById('acc-verif').value = '';
+      guardarRetro(); dibujarAcciones(); dibujarMd();
+      outRetroAviso.textContent = 'Acción ' + nId + ' agregada.' + (resp ? '' : ' Falta el responsable.');
+    });
+    document.querySelector('[data-retro="precargar"]').addEventListener('click', function () {
+      retro = clonar(RETRO_REAL); retro.sig = 100;
+      guardarRetro(); todoRetro();
+      outRetroAviso.textContent = 'Retrospectiva real del Sprint 1 cargada (retrospectiva.md, rama semana-10): 8 tarjetas, 20 puntos, 5 porqués y AM-01 a AM-03.';
+    });
+    var vaciarArmado = false;
+    var btnVaciar = document.querySelector('[data-retro="vaciar"]');
+    btnVaciar.addEventListener('click', function () {
+      if (!vaciarArmado) {
+        vaciarArmado = true; btnVaciar.textContent = '¿Vaciar todo? Clic otra vez';
+        setTimeout(function () { vaciarArmado = false; btnVaciar.textContent = 'Vaciar el tablero'; }, 3500);
+        return;
+      }
+      vaciarArmado = false; btnVaciar.textContent = 'Vaciar el tablero';
+      retro = retroVacia(); guardarRetro(); todoRetro();
+      outRetroAviso.textContent = 'Tablero vacío.';
+    });
+    document.querySelector('[data-retro="copiar"]').addEventListener('click', function () {
+      var texto = dibujarMd();
+      var aviso = document.querySelector('[data-retro-copia]');
+      function respaldo() {
+        var ta = el('textarea', { style: 'position:fixed;left:-9999px', 'aria-hidden': 'true' });
+        ta.value = texto; document.body.appendChild(ta); ta.select();
+        var ok = false;
+        try { ok = document.execCommand('copy'); } catch (x) { ok = false; }
+        document.body.removeChild(ta);
+        aviso.textContent = ok ? 'Markdown copiado al portapapeles.' : 'No se pudo copiar automáticamente: selecciona la vista previa y usa Ctrl+C.';
+      }
+      if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(texto).then(function () { aviso.textContent = 'Markdown copiado al portapapeles.'; }, respaldo);
+      else respaldo();
+    });
+    todoRetro();
+
+    // =====================================================================
+    // 4. Quiz
+    // =====================================================================
+    Curso.quiz(document.querySelector('[data-quiz]'), {
+      semana: SEMANA,
+      preguntas: [
+        { texto: 'El Sprint 1 pronosticó HU-01 (2), HU-02 (3), HU-03 (2) y HU-04 (8). HU-03 quedó sin su filtro por categoría. ¿Cuál es la velocidad?',
+          opciones: ['15 puntos: es lo que se pronosticó', '14 puntos: HU-03 cuenta a medias', '13 puntos: solo cuentan las historias terminadas', '15.5: las horas completadas'],
+          correcta: 2, explicacion: 'HU-01 + HU-02 + HU-04 = 13. Una historia que no cumple la Definición de Terminado aporta 0 puntos, aunque tenga horas hechas. Y la velocidad se mide en puntos, no en horas.' },
+        { texto: 'En el burndown del caso, de jueves a viernes la línea real casi no baja y cruza por encima de la ideal. ¿Qué indica?',
+          opciones: ['Que el equipo agregó trabajo al Sprint', 'Que se terminó menos trabajo de lo previsto: Diego enfermo y T08 detenida', 'Que la estimación inicial estaba inflada', 'Nada: el burndown solo se lee al final'],
+          correcta: 1, explicacion: 'Un tramo plano significa que se terminó poco trabajo. Si la línea subiera, indicaría trabajo agregado. El burndown sirve para reaccionar durante el Sprint, no solo al final.' },
+        { texto: '¿Qué pasa en la Sprint Review con una historia que no cumple la Definición de Terminado?',
+          opciones: ['Se presenta como «casi lista» para no desanimar a la patrocinadora', 'Se reestima con los puntos que le faltan', 'No se presenta como terminada y vuelve al Product Backlog con sus puntos originales', 'Se alarga el Sprint hasta terminarla'],
+          correcta: 2, explicacion: 'Así lo hizo el Equipo Puente con HU-03: vuelve al primer lugar de lo pendiente y conserva sus 2 puntos, porque la estimación mide el tamaño de la historia, no lo que falta.' },
+        { texto: 'En la retrospectiva, alguien propone detener los 5 porqués en «porque Diego se enfermó». ¿Qué conviene hacer?',
+          opciones: ['Aceptarlo: es la causa real', 'Seguir preguntando hasta llegar a una causa que el equipo pueda cambiar, como la redacción del acuerdo de ayuda', 'Pedirle a Diego que no vuelva a enfermarse', 'Saltar a votar otra tarjeta'],
+          correcta: 1, explicacion: 'La retrospectiva analiza el proceso, no a las personas. Una enfermedad no se controla; cómo reacciona el equipo, sí. De ahí salió la acción AM-01.' },
+        { texto: 'El docente propone premiar al equipo con mayor velocidad del salón. ¿Qué es lo más probable?',
+          opciones: ['Que todos los equipos trabajen más rápido', 'Que los equipos inflen sus estimaciones: la métrica sube y el producto no', 'Que las velocidades se vuelvan comparables', 'Nada, porque los puntos son universales'],
+          correcta: 1, explicacion: 'Los puntos son una escala relativa de cada equipo (en el caso, HU-02 = 3 puntos como referencia). La velocidad sirve para que el mismo equipo pronostique su siguiente Sprint, como en la acción AM-03; no es meta ni se compara entre equipos.' }
+      ]
+    });
+  })();
+  </script>
+</body>
+</html>

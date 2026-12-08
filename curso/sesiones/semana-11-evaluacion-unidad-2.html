@@ -1,0 +1,3112 @@
+
+<!doctype html>
+<html lang="es" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="UPeU · EP Ingeniería de Sistemas · SWEBOK, Scrum y OpenUP aplicados a un proyecto de software">
+      
+      
+        <meta name="author" content="Noe Wilber Tipo Mamani">
+      
+      
+        <link rel="canonical" href="https://upeu271.github.io/271-SW1-corp-sales/curso/sesiones/semana-11-evaluacion-unidad-2.html">
+      
+      
+        <link rel="prev" href="semana-10-sprint-retrospectiva-metricas.html">
+      
+      
+        <link rel="next" href="semana-12-ciclo-vida-openup.html">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+  
+    <title>Ingeniería de Software I · Sistema de Ventas - S11 · Evaluación de la Unidad II</title>
+  
+
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/extra.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="amber">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#semana-11-evaluacion-de-la-unidad-ii" class="md-skip">
+          Saltar a contenido
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Cabecera">
+    <a href="../../index.html" title="Ingeniería de Software I · Sistema de Ventas" class="md-header__button md-logo" aria-label="Ingeniería de Software I · Sistema de Ventas" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Ingeniería de Software I · Sistema de Ventas
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              S11 · Evaluación de la Unidad II
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="amber"  aria-label="Cambiar a tema oscuro"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Cambiar a tema oscuro" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="amber"  aria-label="Cambiar a tema claro"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Cambiar a tema claro" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Búsqueda" placeholder="Búsqueda" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Buscar">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Limpiar" aria-label="Limpiar" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Inicializando búsqueda
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/upeu271/271-SW1-corp-sales" title="Ir al repositorio" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    upeu271/271-SW1-corp-sales
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navegación" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../index.html" title="Ingeniería de Software I · Sistema de Ventas" class="md-nav__button md-logo" aria-label="Ingeniería de Software I · Sistema de Ventas" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Ingeniería de Software I · Sistema de Ventas
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/upeu271/271-SW1-corp-sales" title="Ir al repositorio" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    upeu271/271-SW1-corp-sales
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Inicio
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Índice del curso
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../interactivo/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Explicaciones interactivas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../fuentes.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Fuentes verificadas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../plantillas/index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Plantillas
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_5" id="__nav_5_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Plantillas
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../plantillas/acta-daily.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Acta de Daily Scrum
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../plantillas/acta-equipo.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Acta de constitución del equipo
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../plantillas/acta-reunion.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Acta de reunión
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../plantillas/edt.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Estructura de desglose del trabajo (EDT)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../plantillas/enunciado-trabajo.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Enunciado del trabajo (Statement of Work)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../plantillas/especificacion-requerimientos.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Especificación de requerimientos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../plantillas/formatos-openup.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Formatos de seguimiento y control de OpenUP
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../plantillas/historia-usuario.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Historias de usuario
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../plantillas/informe/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Informe del proyecto en formato APA 7
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../plantillas/mapa-swebok.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Mapa de áreas SWEBOK aplicables
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../plantillas/matriz-requerimientos.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Matriz de requerimientos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../plantillas/plan-gcs.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Plan de gestión de la configuración del software
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../plantillas/problema-negocio.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Problema de negocio
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../plantillas/proceso-desarrollo.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Proceso de desarrollo con Scrum
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../plantillas/proceso-openup.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Proceso adaptado al ciclo de vida de OpenUP
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../plantillas/product-backlog.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Product Backlog
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../plantillas/project-charter.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Project Charter
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../plantillas/registro-riesgos.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Registro de riesgos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../plantillas/reporte-metricas.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reporte de métricas del Sprint
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../plantillas/solicitud-cambio.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Solicitud de cambio
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../plantillas/sprint-backlog.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sprint Backlog
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../plantillas/sprint-review-retrospectiva.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Acta de Sprint Review y Sprint Retrospective
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    U1. Cuerpo de Conocimiento de Ingeniería de Software
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    U1. Cuerpo de Conocimiento de Ingeniería de Software
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="semana-01-introduccion-swebok.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S1 · Introducción al curso y SWEBOK
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="semana-02-requerimientos-arquitectura-diseno.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S2 · SWEBOK: Requerimientos, Arquitectura y Diseño
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="semana-03-construccion-pruebas-configuracion.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S3 · SWEBOK: Construcción, Pruebas y Gestión de la Configuración
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="semana-04-operaciones-mantenimiento-charter.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S4 · SWEBOK: Operaciones y Mantenimiento · Project Charter
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="semana-05-evaluacion-unidad-1.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S5 · Evaluación de la Unidad I
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="semana-06-sustentacion-charter-scrum.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S6 · Sustentación del Project Charter: roles, artefactos y eventos Scrum
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    U2. Metodología ágil Scrum
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    U2. Metodología ágil Scrum
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="semana-07-fundamentos-agiles.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S7 · Fundamentos ágiles: Scrum, Kanban y XP
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="semana-08-scrum-roles-eventos.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S8 · Scrum: roles y eventos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="semana-09-scrum-artefactos.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S9 · Scrum: artefactos y herramientas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="semana-10-sprint-retrospectiva-metricas.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S10 · Scrum: sprints, retrospectiva y métricas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S11 · Evaluación de la Unidad II
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="semana-11-evaluacion-unidad-2.html" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S11 · Evaluación de la Unidad II
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Tabla de contenidos">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Tabla de contenidos
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#meditacion-35-min-no-nos-cansemos-de-hacer-el-bien" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🙏 Meditación (3–5 min) · No nos cansemos de hacer el bien
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#meta-de-hoy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🎯 Meta de hoy
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ruta-de-la-sesion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🗺️ Ruta de la sesión
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#repaso-integrador" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🔁 Repaso integrador
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#lista-de-verificacion-del-producto" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ✅ Lista de verificación del producto
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#guion-de-exposicion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🎤 Guion de exposición
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#preguntas-de-practica" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ❓ Preguntas de práctica
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#rubrica" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        📊 Rúbrica
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#te-atascaste" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🆘 ¿Te atascaste?
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#actividad-autonoma-2-h" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🏠 Actividad autónoma (2 h)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cierre" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🏁 Cierre
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" >
+        
+          
+          <label class="md-nav__link" for="__nav_8" id="__nav_8_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    U3. Metodología ágil OpenUP
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    U3. Metodología ágil OpenUP
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="semana-12-ciclo-vida-openup.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S12 · Ciclo de vida OpenUP
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="semana-13-openup-fases-disciplinas.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S13 · OpenUP: fases y disciplinas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9" >
+        
+          
+          <label class="md-nav__link" for="__nav_9" id="__nav_9_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Meditaciones
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_9">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Meditaciones
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../meditaciones.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Índice
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../meditaciones/semana-01.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S1 · Una casa edificada con sabiduría
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../meditaciones/semana-02.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S2 · Pronto para oír
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../meditaciones/semana-03.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S3 · Que tu sí sea sí
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../meditaciones/semana-04.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S4 · Calcular el costo antes de edificar
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../meditaciones/semana-05.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S5 · Preparados para presentar defensa
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../meditaciones/semana-06.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S6 · En la multitud de consejeros
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../meditaciones/semana-07.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S7 · Mejores son dos que uno
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../meditaciones/semana-08.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S8 · Diversidad de dones, un mismo propósito
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../meditaciones/semana-09.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S9 · Administradores de talentos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../meditaciones/semana-10.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S10 · Escudriñemos nuestros caminos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../meditaciones/semana-11.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S11 · No nos cansemos de hacer el bien
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../meditaciones/semana-12.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S12 · Todo tiene su tiempo
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../meditaciones/semana-13.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S13 · Nehemías recorre los muros
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Tabla de contenidos">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Tabla de contenidos
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#meditacion-35-min-no-nos-cansemos-de-hacer-el-bien" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🙏 Meditación (3–5 min) · No nos cansemos de hacer el bien
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#meta-de-hoy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🎯 Meta de hoy
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ruta-de-la-sesion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🗺️ Ruta de la sesión
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#repaso-integrador" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🔁 Repaso integrador
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#lista-de-verificacion-del-producto" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ✅ Lista de verificación del producto
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#guion-de-exposicion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🎤 Guion de exposición
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#preguntas-de-practica" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ❓ Preguntas de práctica
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#rubrica" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        📊 Rúbrica
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#te-atascaste" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🆘 ¿Te atascaste?
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#actividad-autonoma-2-h" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🏠 Actividad autónoma (2 h)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cierre" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🏁 Cierre
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+    
+      
+    
+    <a href="https://github.com/upeu271/271-SW1-corp-sales/raw/main/docs/curso/sesiones/semana-11-evaluacion-unidad-2.md" title="Ver código fuente de esta página" class="md-content__button md-icon">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M17 18c.56 0 1 .44 1 1s-.44 1-1 1-1-.44-1-1 .44-1 1-1m0-3c-2.73 0-5.06 1.66-6 4 .94 2.34 3.27 4 6 4s5.06-1.66 6-4c-.94-2.34-3.27-4-6-4m0 6.5a2.5 2.5 0 0 1-2.5-2.5 2.5 2.5 0 0 1 2.5-2.5 2.5 2.5 0 0 1 2.5 2.5 2.5 2.5 0 0 1-2.5 2.5M9.27 20H6V4h7v5h5v4.07c.7.08 1.36.25 2 .49V8l-6-6H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h4.5a8.2 8.2 0 0 1-1.23-2"/></svg>
+    </a>
+  
+
+
+<h1 id="semana-11-evaluacion-de-la-unidad-ii">Semana 11 · Evaluación de la Unidad II<a class="headerlink" href="#semana-11-evaluacion-de-la-unidad-ii" title="Permanent link">&para;</a></h1>
+<!-- gen:encabezado -->
+<table>
+<thead>
+<tr>
+<th>Unidad</th>
+<th style="text-align: center;">Semana</th>
+<th>Fechas</th>
+<th>Rama de inicio</th>
+<th>Rama de llegada</th>
+<th>Tiempo total</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2. Metodología ágil Scrum</td>
+<td style="text-align: center;">11 de 16</td>
+<td>24/05–30/05/2027</td>
+<td><a href="https://github.com/upeu271/271-SW1-corp-sales/tree/semana-10"><code>semana-10</code></a></td>
+<td><a href="https://github.com/upeu271/271-SW1-corp-sales/tree/semana-11"><code>semana-11</code></a></td>
+<td>4 h académicas (2 h teoría + 2 h práctica) + 2 h autónomas</td>
+</tr>
+</tbody>
+</table>
+<!-- /gen:encabezado -->
+
+<!-- gen:meditacion -->
+<h2 id="meditacion-35-min-no-nos-cansemos-de-hacer-el-bien">🙏 Meditación (3–5 min) · No nos cansemos de hacer el bien<a class="headerlink" href="#meditacion-35-min-no-nos-cansemos-de-hacer-el-bien" title="Permanent link">&para;</a></h2>
+<p><strong>Lectura:</strong> Gálatas 6:9</p>
+<p><strong>Idea central del pasaje:</strong> Pablo anima a no desanimarse en hacer el bien, porque la cosecha llega a su tiempo para quien no abandona. La perseverancia es la condición de la cosecha.</p>
+<p>A mitad del semestre el cansancio se nota: hay entregas de otros cursos, los artefactos se acumulan y el entusiasmo de la primera semana ya pasó. Justo ahora llega la evaluación de la Unidad II, en la que muestras tu avance con Scrum: el backlog, los Sprints, las métricas y las evidencias de los eventos. Scrum está pensado para el largo plazo: no premia el esfuerzo heroico de una noche, sino el ritmo sostenible, Sprint tras Sprint. Por eso las evidencias pequeñas —el acta de una Daily, el burndown actualizado— valen tanto: son la prueba de que el equipo no se cansó de hacer bien lo cotidiano. La cosecha de este curso no es solo una nota; es el hábito profesional de terminar lo que se empieza.</p>
+<p><strong>Para dialogar:</strong> ¿Qué te ayuda a seguir cuando un trabajo se vuelve rutinario o pesado?</p>
+<p><strong>Aplicación práctica:</strong> Revisa la lista de evidencias de la evaluación y completa hoy la que más has postergado.</p>
+<p><sub>Esta meditación forma parte de las <a href="../../meditaciones.html">16 meditaciones del curso</a>.</sub></p>
+<!-- /gen:meditacion -->
+
+<h2 id="meta-de-hoy">🎯 Meta de hoy<a class="headerlink" href="#meta-de-hoy" title="Permanent link">&para;</a></h2>
+<p>Hoy cierras la Unidad II. Al terminar la sesión, tu equipo habrá:</p>
+<ol>
+<li>Resuelto el <strong>examen de caso práctico</strong> de la unidad (Manifiesto Ágil, Scrum, Kanban y XP; historias de usuario; Product Backlog y Sprint Backlog; eventos, burndown y velocidad).</li>
+<li><strong>Expuesto su avance gestionado con Scrum</strong> en 10 minutos, mostrando los artefactos y las evidencias de sus Sprints en el repositorio.</li>
+<li>Registrado <strong>todas las observaciones recibidas</strong> en su reporte de avance, con una acción, un responsable y un estado para cada una.</li>
+</ol>
+<p>El producto de la Unidad II es el <strong>avance del proyecto gestionado con Scrum</strong> y vale el <strong>20 %</strong> de la nota final. No se evalúa si «usaron Scrum» de palabra: se evalúa que cada responsabilidad, evento y artefacto de Scrum deje una <strong>evidencia</strong> en el repositorio y que el equipo sepa leer sus propias métricas.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Hoy también es la <strong>Sprint Review del Sprint 2</strong> del caso guía: el Equipo Puente la hizo durante la evaluación, el lunes 24/05/2027, con Rosa presente. Si tu equipo cierra un Sprint esta semana, tu exposición puede ser también tu Review: muestra el Increment, no diapositivas.</p>
+</div>
+<h2 id="ruta-de-la-sesion">🗺️ Ruta de la sesión<a class="headerlink" href="#ruta-de-la-sesion" title="Permanent link">&para;</a></h2>
+<!-- gen:ruta -->
+<table>
+<thead>
+<tr>
+<th>Bloque</th>
+<th style="text-align: center;">Duración</th>
+<th style="text-align: center;">Reloj</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Meditación</td>
+<td style="text-align: center;">5 min</td>
+<td style="text-align: center;">0:00 – 0:05</td>
+</tr>
+<tr>
+<td>Repaso integrador</td>
+<td style="text-align: center;">25 min</td>
+<td style="text-align: center;">0:05 – 0:30</td>
+</tr>
+<tr>
+<td>Verificación del producto</td>
+<td style="text-align: center;">20 min</td>
+<td style="text-align: center;">0:30 – 0:50</td>
+</tr>
+<tr>
+<td>Evaluación escrita o caso práctico</td>
+<td style="text-align: center;">70 min</td>
+<td style="text-align: center;">0:50 – 2:00</td>
+</tr>
+<tr>
+<td>Exposiciones y sustentación</td>
+<td style="text-align: center;">100 min</td>
+<td style="text-align: center;">2:00 – 3:40</td>
+</tr>
+<tr>
+<td>Retroalimentación y cierre</td>
+<td style="text-align: center;">20 min</td>
+<td style="text-align: center;">3:40 – 4:00</td>
+</tr>
+</tbody>
+</table>
+<!-- /gen:ruta -->
+
+<h2 id="repaso-integrador">🔁 Repaso integrador<a class="headerlink" href="#repaso-integrador" title="Permanent link">&para;</a></h2>
+<p>En cuatro semanas pasaste de <strong>elegir un marco de trabajo</strong> a <strong>medir dos Sprints reales</strong>. Cada semana dejó un artefacto que la siguiente necesitó.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: center;">Semana</th>
+<th>Tema</th>
+<th>Idea que debes dominar</th>
+<th>Artefacto del caso guía</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;">7</td>
+<td>Fundamentos ágiles: Scrum, Kanban y XP</td>
+<td>Manifiesto Ágil; Scrum es un <strong>marco de trabajo</strong>, Kanban un <strong>método de flujo</strong> y XP un conjunto de <strong>prácticas de ingeniería</strong>; se pueden combinar</td>
+<td><a href="https://github.com/upeu271/271-SW1-corp-sales/blob/semana-11/proyecto/05-scrum/comparativa-scrum-kanban-xp.md">Comparación</a> (Scrum 48 · XP 43 · Kanban 32) · <a href="https://github.com/upeu271/271-SW1-corp-sales/blob/semana-11/proyecto/05-scrum/proceso-scrum.md">Proceso Scrum v1.0</a></td>
+</tr>
+<tr>
+<td style="text-align: center;">8</td>
+<td>Scrum: roles y eventos</td>
+<td>Tres responsabilidades, cinco eventos con duración máxima; historias «Como… quiero… para…» con criterios <strong>Dado / Cuando / Entonces</strong> e INVEST</td>
+<td><a href="https://github.com/upeu271/271-SW1-corp-sales/blob/semana-11/proyecto/05-scrum/historias-usuario.md">Historias de usuario</a> (HU-01 a HU-13)</td>
+</tr>
+<tr>
+<td style="text-align: center;">9</td>
+<td>Scrum: artefactos y herramientas</td>
+<td>Tres artefactos y sus <strong>compromisos</strong>; estimación relativa con planning poker; Sprint Planning con capacidad</td>
+<td><a href="https://github.com/upeu271/271-SW1-corp-sales/blob/semana-11/proyecto/05-scrum/product-backlog.md">Product Backlog</a> (49 pts) · <a href="https://github.com/upeu271/271-SW1-corp-sales/blob/semana-11/proyecto/05-scrum/estimacion-planning-poker.md">Planning poker</a> · <a href="https://github.com/upeu271/271-SW1-corp-sales/blob/semana-11/proyecto/05-scrum/sprint-01/sprint-backlog.md">Sprint Backlog 1</a></td>
+</tr>
+<tr>
+<td style="text-align: center;">10</td>
+<td>Sprints, retrospectiva y métricas</td>
+<td>Daily, Review y Retrospective con evidencia; burndown; velocidad = <strong>solo puntos terminados</strong>; acciones de mejora verificables</td>
+<td><a href="https://github.com/upeu271/271-SW1-corp-sales/blob/semana-11/proyecto/05-scrum/sprint-01/dailies.md">Dailies</a> · <a href="https://github.com/upeu271/271-SW1-corp-sales/blob/semana-11/proyecto/05-scrum/sprint-01/sprint-review.md">Review 1</a> · <a href="https://github.com/upeu271/271-SW1-corp-sales/blob/semana-11/proyecto/05-scrum/sprint-01/retrospectiva.md">Retro 1</a> · <a href="https://github.com/upeu271/271-SW1-corp-sales/blob/semana-11/proyecto/05-scrum/sprint-01/metricas.md">Métricas 1</a></td>
+</tr>
+<tr>
+<td style="text-align: center;">11</td>
+<td>Evaluación</td>
+<td>Un segundo Sprint que <strong>aplica</strong> las mejoras del primero, y un reporte que lo integra todo</td>
+<td><a href="https://github.com/upeu271/271-SW1-corp-sales/blob/semana-11/proyecto/05-scrum/sprint-02/sprint-backlog.md">Sprint Backlog 2</a> · <a href="https://github.com/upeu271/271-SW1-corp-sales/blob/semana-11/proyecto/05-scrum/sprint-02/eventos.md">Eventos 2</a> · <a href="https://github.com/upeu271/271-SW1-corp-sales/blob/semana-11/proyecto/05-scrum/sprint-02/metricas.md">Métricas 2</a> · <a href="https://github.com/upeu271/271-SW1-corp-sales/blob/semana-11/proyecto/05-scrum/reporte-avance-u2.md">Reporte de avance</a></td>
+</tr>
+</tbody>
+</table>
+<p><strong>El hilo conductor es el empirismo: transparencia, inspección y adaptación.</strong> En el caso guía puedes seguirlo de punta a punta con una sola historia: <strong>HU-03 Buscar productos</strong>. En el Sprint 1 Diego enfermó y el filtro por categoría (T08) quedó detenido; en la Sprint Review del 17/05 HU-03 <strong>no se presentó como terminada</strong> (transparencia); la velocidad contó 13 puntos y no 15 (inspección honesta); la retrospectiva encontró la causa con cinco porqués y creó <strong>AM-01</strong> («el Scrum Master asigna la pareja de apoyo en la misma Daily»); y el 21/05, en el Sprint 2, Bruno asignó a Carla como pareja de Diego <strong>en esa misma Daily</strong> (adaptación). HU-03 terminó el 18/05 con sus mismos 2 puntos.</p>
+<p><strong>Las métricas sirven para pronosticar, no para calificar.</strong> El Sprint 1 pronosticó 15 puntos y terminó 13; por AM-03 el Sprint 2 pronosticó 12 y terminó 12. La velocidad «bajó», pero el equipo mejoró: cumplió el 100 % de lo pronosticado y el burndown llegó a cero. Con 12.5 puntos de promedio y 24 pendientes, el reporte estima 2 Sprints más.</p>
+<p><strong>El cambio no entra por la puerta del Sprint.</strong> La SC-002 (alerta de stock mínimo) se aprobó antes del Sprint 1 y entró al <strong>Product Backlog</strong> como HU-13, no al Sprint en curso. Lo que Rosa pidió en las Reviews se resolvió sin cambiar el alcance: el total grande fue la tarea T23 dentro de HU-04, y el stock visible en la venta, un criterio más de HU-13.</p>
+<pre class="mermaid"><code>flowchart LR
+    CMP["Comparación&lt;br/&gt;Scrum 48 · XP 43 · Kanban 32 (S7)"] --&gt; PRO["Proceso Scrum v1.0&lt;br/&gt;DoD · eventos · WIP 3 (S7)"]
+    PRO --&gt; HU["Historias HU-01 … HU-13&lt;br/&gt;Dado / Cuando / Entonces (S8)"]
+    SC2["SC-002&lt;br/&gt;alerta de stock"] --&gt; HU
+    HU --&gt; PB["Product Backlog&lt;br/&gt;49 pts · Objetivo del Producto (S9)"]
+    PB --&gt; SB1["Sprint Backlog 1&lt;br/&gt;pronóstico 15 pts (S9)"]
+    SB1 --&gt; EV1["Dailies · Review 1&lt;br/&gt;HU-03 no terminada (S10)"]
+    EV1 --&gt; RE1["Retro 1 · 5 porqués&lt;br/&gt;AM-01 · AM-02 · AM-03 (S10)"]
+    EV1 --&gt; M1["Velocidad 13&lt;br/&gt;burndown sin llegar a 0"]
+    RE1 --&gt; SB2["Sprint Backlog 2&lt;br/&gt;pronóstico 12 pts (S11)"]
+    M1 --&gt; SB2
+    SB2 --&gt; EV2["Review 2 · Retro 2&lt;br/&gt;velocidad 12 · AM-04"]
+    EV2 --&gt; REP["Reporte de avance U2&lt;br/&gt;25 de 49 pts (51 %)"]
+    EV2 --&gt;|"retroalimentación"| PB</code></pre>
+<p><strong>Conceptos que entran en el examen de caso práctico</strong> (con la terminología de las <a href="../fuentes.html">fuentes del curso</a>; la Guía de Scrum conserva en inglés los nombres de responsabilidades, eventos y artefactos):</p>
+<table>
+<thead>
+<tr>
+<th>Concepto</th>
+<th>En una línea</th>
+<th>Dónde lo viste</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Manifiesto Ágil</td>
+<td>Cuatro valores y doce principios; valora más lo de la izquierda sin negar lo de la derecha</td>
+<td><a href="semana-07-fundamentos-agiles.html">Semana 7</a></td>
+</tr>
+<tr>
+<td>Pilares y valores de Scrum</td>
+<td>Transparencia, inspección, adaptación · compromiso, foco, franqueza, respeto, coraje</td>
+<td>Semana 7</td>
+</tr>
+<tr>
+<td>Scrum, Kanban y XP</td>
+<td>Marco con Sprints · método de flujo con límite de trabajo en curso · prácticas técnicas (pareja, integración continua)</td>
+<td>Semana 7</td>
+</tr>
+<tr>
+<td>Responsabilidades</td>
+<td>Product Owner (orden del Product Backlog), Scrum Master (efectividad del equipo), Developers (el Increment)</td>
+<td><a href="semana-08-scrum-roles-eventos.html">Semana 8</a></td>
+</tr>
+<tr>
+<td>Eventos y duración máxima</td>
+<td>Sprint (contenedor), Sprint Planning, Daily Scrum (15 min), Sprint Review, Sprint Retrospective; más cortos en Sprints de menos de un mes</td>
+<td>Semana 8</td>
+</tr>
+<tr>
+<td>Historia de usuario e INVEST</td>
+<td>«Como… quiero… para…» con criterios verificables; Independiente, Negociable, Valiosa, Estimable, Pequeña, Testable</td>
+<td>Semana 8</td>
+</tr>
+<tr>
+<td>Artefactos y compromisos</td>
+<td>Product Backlog → Objetivo del Producto · Sprint Backlog → Objetivo del Sprint · Increment → Definición de Terminado</td>
+<td><a href="semana-09-scrum-artefactos.html">Semana 9</a></td>
+</tr>
+<tr>
+<td>Puntos de historia y planning poker</td>
+<td>Tamaño <strong>relativo</strong> frente a una historia de referencia (HU-02 = 3), no horas</td>
+<td>Semana 9</td>
+</tr>
+<tr>
+<td>Burndown y velocidad</td>
+<td>Horas restantes por día · puntos de historias <strong>terminadas</strong> por Sprint; sirven para pronosticar</td>
+<td><a href="semana-10-sprint-retrospectiva-metricas.html">Semana 10</a></td>
+</tr>
+<tr>
+<td>Acción de mejora</td>
+<td>Sale de la retrospectiva con responsable y forma de verificarla; se revisa en la siguiente</td>
+<td>Semana 10</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Sprint 1 frente a Sprint 2 del caso guía</strong> (datos de <a href="https://github.com/upeu271/271-SW1-corp-sales/blob/semana-11/proyecto/05-scrum/reporte-avance-u2.md"><code>reporte-avance-u2.md</code></a> y de las métricas de cada Sprint):</p>
+<table>
+<thead>
+<tr>
+<th>Indicador</th>
+<th>Sprint 1 (10/05–16/05)</th>
+<th>Sprint 2 (17/05–23/05)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Objetivo del Sprint</td>
+<td>Que un vendedor pueda registrar una venta con productos del catálogo y ver su total calculado ✅</td>
+<td>Que cada venta descuente el stock de forma segura y que solo usuarios autenticados puedan registrarla ✅</td>
+</tr>
+<tr>
+<td>Pronóstico</td>
+<td>4 historias · 15 pts · 17 h</td>
+<td>3 historias · 12 pts · 16 h</td>
+</tr>
+<tr>
+<td>Terminado</td>
+<td>3 historias · <strong>13 pts</strong> (87 %)</td>
+<td>3 historias · <strong>12 pts</strong> (100 %)</td>
+</tr>
+<tr>
+<td>Burndown al cierre</td>
+<td>1.5 h sin terminar (T08 y T09)</td>
+<td>0 h</td>
+</tr>
+<tr>
+<td>Daily Scrum</td>
+<td>4 registros (12–15 min)</td>
+<td>4 registros (11–14 min)</td>
+</tr>
+<tr>
+<td>Impedimentos</td>
+<td>Duda de decimales (1 día) · Diego enfermo (2 días)</td>
+<td>Algoritmo de hash · prueba de expiración (resueltos el mismo día)</td>
+</tr>
+<tr>
+<td>Acciones de la retrospectiva</td>
+<td>AM-01, AM-02, AM-03</td>
+<td>AM-01 a AM-03 cumplidas ✅ · nueva AM-04</td>
+</tr>
+</tbody>
+</table>
+<!-- gen:enlaces -->
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p><strong>Explicación interactiva de la semana 11:</strong> <a href="https://upeu271.github.io/271-SW1-corp-sales/interactivo/semana-11/">ábrela en GitHub Pages</a>
+o, si clonaste el repositorio, con doble clic en <a href="../../interactivo/semana-11/index.html"><code>docs/interactivo/semana-11/index.html</code></a>.</p>
+</div>
+<!-- /gen:enlaces -->
+
+<h2 id="lista-de-verificacion-del-producto">✅ Lista de verificación del producto<a class="headerlink" href="#lista-de-verificacion-del-producto" title="Permanent link">&para;</a></h2>
+<p>Revisa tu repositorio <strong>antes</strong> de exponer. Cada casilla dice qué archivo la evidencia. Los criterios son los mismos de la rúbrica que aparece más abajo.</p>
+<p><strong>Criterio 1 · Proceso y responsabilidades de Scrum</strong></p>
+<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <code>proyecto/05-scrum/comparativa-scrum-kanban-xp.md</code> compara los tres enfoques con criterios del proyecto y termina en una <strong>decisión</strong> justificada.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <code>proyecto/05-scrum/proceso-scrum.md</code> dice quién es Product Owner, Scrum Master y Developers, qué decide cada uno y <strong>qué no hace</strong>.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> El mismo archivo tiene el calendario de eventos con duración máxima y la <strong>Definición de Terminado</strong> con casillas verificables.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> El proceso no contradice la sección de Scrum de tu Project Charter (si cambió algo, hay versión nueva o solicitud de cambio).</li>
+</ul>
+<p><strong>Criterio 2 · Historias de usuario y Product Backlog</strong></p>
+<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <code>proyecto/05-scrum/historias-usuario.md</code>: al menos una historia por RF de la línea base, con criterios <strong>Dado / Cuando / Entonces</strong> y la revisión INVEST.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <code>proyecto/05-scrum/estimacion-planning-poker.md</code>: historia de referencia, rondas y la discusión de las diferencias grandes.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <code>proyecto/05-scrum/product-backlog.md</code> (y su <code>.csv</code>): <strong>Objetivo del Producto</strong>, orden explicado (valor, dependencias, riesgo), puntos, estado y Sprint de cada elemento.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Si entró un requerimiento nuevo, hay una <code>SC-xxx.md</code> aprobada y el elemento entró al Product Backlog, no al Sprint en curso.</li>
+</ul>
+<p><strong>Criterio 3 · Sprints ejecutados con evidencia de sus eventos</strong></p>
+<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <code>proyecto/05-scrum/sprint-01/sprint-backlog.md</code> y <code>sprint-02/sprint-backlog.md</code>: <strong>Objetivo del Sprint</strong>, capacidad, pronóstico y tareas con responsable y horas.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Registro de <strong>Daily Scrum</strong> de cada Sprint (<code>dailies.md</code> o <code>eventos.md</code>): duración ≤ 15 min, avance hacia el objetivo, impedimentos y decisiones.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <strong>Sprint Review</strong> con los interesados: qué se terminó, qué no y la retroalimentación recibida con su acción.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> El Increment solo incluye elementos que cumplen la Definición de Terminado; lo no terminado vuelve al Product Backlog.</li>
+</ul>
+<p><strong>Criterio 4 · Métricas e interpretación</strong></p>
+<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <code>sprint-NN/burndown.csv</code> con datos diarios y <code>sprint-NN/metricas.md</code> con el gráfico (ideal y real) y su <strong>lectura</strong>.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> La velocidad cuenta <strong>solo historias terminadas</strong>; el reporte compara pronóstico y terminado por Sprint.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Hay un pronóstico de cuántos Sprints faltan, calculado con la velocidad promedio y los puntos pendientes.</li>
+</ul>
+<p><strong>Criterio 5 · Mejora continua y reporte de avance</strong></p>
+<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <code>sprint-01/retrospectiva.md</code>: técnica usada, análisis de causa del problema más votado y acciones <strong>AM-xx</strong> con responsable y forma de verificarlas.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> La retrospectiva del Sprint 2 <strong>verifica</strong> cada acción anterior con una evidencia y propone al menos una nueva.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <code>proyecto/05-scrum/reporte-avance-u2.md</code>: resumen, tabla de evidencias por elemento de Scrum, métricas, gestión del alcance, mejora continua y riesgos.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <code>proyecto/05-scrum/guion-exposicion-u2.md</code> con el minuto, el integrante y la evidencia de cada bloque.</li>
+</ul>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p><strong>Ejemplo de cumplimiento.</strong> Compara la retrospectiva del <a href="https://github.com/upeu271/271-SW1-corp-sales/blob/semana-10/proyecto/05-scrum/sprint-01/retrospectiva.md">Sprint 1 (rama <code>semana-10</code>)</a> con la <a href="https://github.com/upeu271/271-SW1-corp-sales/blob/semana-11/proyecto/05-scrum/sprint-02/eventos.md#sprint-retrospective">sección <em>Sprint Retrospective</em> del Sprint 2 (rama <code>semana-11</code>)</a>: cumple el criterio 5 porque cada acción del Sprint 1 tiene su <strong>evidencia</strong> en el Sprint 2 (AM-01 → Daily del 21/05; AM-02 → burndown sin acumulación; AM-03 → pronóstico de 12 puntos). Ve todo el avance de la semana con
+<code>git diff semana-10 semana-11 -- proyecto/05-scrum</code>.</p>
+</div>
+<h2 id="guion-de-exposicion">🎤 Guion de exposición<a class="headerlink" href="#guion-de-exposicion" title="Permanent link">&para;</a></h2>
+<p>Tienes <strong>10 minutos</strong> de exposición y hasta <strong>5 minutos</strong> de preguntas. Todos los integrantes hablan; se muestra el <strong>repositorio</strong> (y, si cierran un Sprint hoy, el Increment funcionando). Este es el <a href="https://github.com/upeu271/271-SW1-corp-sales/blob/semana-11/proyecto/05-scrum/guion-exposicion-u2.md">guion real del Equipo Puente</a>:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: center;">Minuto</th>
+<th>Quién (Equipo Puente)</th>
+<th>Qué muestra</th>
+<th>Evidencia en el repositorio</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;">0:00 – 1:30</td>
+<td>Bruno (Scrum Master)</td>
+<td>Proceso Scrum y por qué no Kanban ni XP puros</td>
+<td><code>proceso-scrum.md</code> · <code>comparativa-scrum-kanban-xp.md</code></td>
+</tr>
+<tr>
+<td style="text-align: center;">1:30 – 3:00</td>
+<td>Ana (Product Owner)</td>
+<td>Objetivo del Producto y orden del Product Backlog</td>
+<td><code>product-backlog.md</code></td>
+</tr>
+<tr>
+<td style="text-align: center;">3:00 – 4:30</td>
+<td>Diego (Developer)</td>
+<td>Una historia con sus criterios y su estimación</td>
+<td>HU-04 en <code>historias-usuario.md</code> y en <code>estimacion-planning-poker.md</code></td>
+</tr>
+<tr>
+<td style="text-align: center;">4:30 – 6:00</td>
+<td>Carla (Developer)</td>
+<td>Sprint 1: burndown y por qué HU-03 no se terminó</td>
+<td><code>sprint-01/metricas.md</code></td>
+</tr>
+<tr>
+<td style="text-align: center;">6:00 – 7:30</td>
+<td>Elena (Developer)</td>
+<td>Retrospectiva: de los 5 porqués a las acciones</td>
+<td><code>sprint-01/retrospectiva.md</code></td>
+</tr>
+<tr>
+<td style="text-align: center;">7:30 – 9:00</td>
+<td>Bruno (Scrum Master)</td>
+<td>Sprint 2: acciones cumplidas y velocidad</td>
+<td><code>sprint-02/eventos.md</code></td>
+</tr>
+<tr>
+<td style="text-align: center;">9:00 – 10:00</td>
+<td>Ana (Product Owner)</td>
+<td>Qué falta y cuándo se terminará</td>
+<td>Sección 3 de <code>reporte-avance-u2.md</code></td>
+</tr>
+<tr>
+<td style="text-align: center;">10:00 – 15:00</td>
+<td>Todos</td>
+<td>Preguntas del jurado; el relator anota cada observación literal</td>
+<td>Borrador de la sección 7 de <code>reporte-avance-u2.md</code></td>
+</tr>
+</tbody>
+</table>
+<p>Fíjate en el diseño del guion: <strong>cada responsabilidad de Scrum expone lo suyo</strong>. La Product Owner habla del Product Backlog y del pronóstico; el Scrum Master, del proceso y de la mejora; los Developers, de las historias, el burndown y la retrospectiva.</p>
+<p><strong>Reglas de tiempo:</strong></p>
+<ul>
+<li>A los 8 minutos el docente muestra una tarjeta; a los 10 minutos se corta la exposición, aunque falte contenido.</li>
+<li>Cada integrante tiene un bloque; si alguien falta, lo cubre quien revisó ese artefacto en su pull request.</li>
+<li>Las preguntas las responde quien expuso esa sección; el Scrum Master solo complementa.</li>
+<li>El relator escribe <strong>la observación tal como la dijo el jurado</strong>, sin discutirla: el análisis se hace después.</li>
+<li>Abre los archivos antes de empezar, en pestañas ordenadas según el guion: buscar un archivo en vivo consume tu tiempo.</li>
+</ul>
+<h2 id="preguntas-de-practica">❓ Preguntas de práctica<a class="headerlink" href="#preguntas-de-practica" title="Permanent link">&para;</a></h2>
+<p>Así pregunta un jurado. Responde en voz alta antes de abrir la respuesta modelo. Las tres primeras son las que el Equipo Puente preparó en su guion.</p>
+<details>
+<summary><b>1. ¿Por qué la velocidad bajó de 13 a 12?</b></summary>
+<p>Porque el equipo <strong>pronosticó menos a propósito</strong> (acción AM-03: no superar la velocidad del Sprint 1). La velocidad no es una meta que haya que superar: sirve para pronosticar. El dato que muestra la mejora es otro: el Sprint 2 cumplió el 100 % de lo pronosticado (frente al 87 % del Sprint 1) y su burndown llegó a cero.</p>
+</details>
+<details>
+<summary><b>2. ¿Por qué HU-03 conserva 2 puntos si ya tenía trabajo hecho?</b></summary>
+<p>Porque los puntos miden el <strong>tamaño</strong> de la historia, no lo que falta; los puntos se ganan solo al <strong>terminarla</strong>. En el Sprint 1 HU-03 tenía el 70 % de sus horas hechas y aportó 0 puntos; en el Sprint 2 se terminó y sus 2 puntos se sumaron a esa velocidad.</p>
+</details>
+<details>
+<summary><b>3. ¿Qué harían si Rosa pide un cambio grande a mitad de un Sprint?</b></summary>
+<p>Registrar una solicitud de cambio; si se aprueba, la Product Owner la ordena en el Product Backlog para un Sprint siguiente, salvo que el Objetivo del Sprint pierda sentido. Así pasó con la SC-002: se aprobó el 06/05/2027 y entró al Product Backlog como HU-13, no al Sprint 1.</p>
+</details>
+<details>
+<summary><b>4. ¿Por qué eligieron Scrum y no Kanban, si Kanban ganó en «pocas horas y tareas que se bloquean»?</b></summary>
+<p>Porque la decisión se tomó con <strong>todos</strong> los criterios ponderados: Scrum obtuvo 48, XP 43 y Kanban 32. Pesaron más las revisiones con la patrocinadora en fechas fijas y los roles claros (peso 3 cada uno). Lo que Kanban hace mejor no se descartó: el tablero tiene un <strong>límite de 3 tarjetas en curso</strong>. De XP se adoptaron la programación en pareja y la integración continua.</p>
+</details>
+<details>
+<summary><b>5. ¿Cuáles son los tres artefactos de Scrum y qué compromiso tiene cada uno en su proyecto?</b></summary>
+<p>Product Backlog → <strong>Objetivo del Producto</strong> («que el Minimarket El Puente registre cada venta con su stock actualizado al instante y decida sus compras con datos, antes de abrir nuevas cajas en 2028»). Sprint Backlog → <strong>Objetivo del Sprint</strong> (Sprint 2: «que cada venta descuente el stock de forma segura y que solo usuarios autenticados puedan registrarla»). Increment → <strong>Definición de Terminado</strong> (criterios verificados, pull request aprobado, matriz y diagramas actualizados, sin defectos críticos ni altos, revisado por la PO).</p>
+</details>
+<details>
+<summary><b>6. Muéstrenme una historia que cumpla INVEST y otra que no lo cumplía.</b></summary>
+<p>HU-04 cumple: es valiosa para el vendedor, estimable (8 puntos) y testable («2 Leche entera 1 L + 1 Pan de molde = S/ 17.10»); se separó de HU-05 para que fuera pequeña. La que no cumplía era la versión original de HU-09: «como usuario quiero un sistema seguro» no era estimable ni testable; se reescribió como «iniciar sesión» con criterios de mensaje genérico y expiración a los 30 minutos.</p>
+</details>
+<details>
+<summary><b>7. En el planning poker de HU-04 salieron 5, 13 y 8. ¿Promediaron?</b></summary>
+<p>No. La diferencia grande revelaba <strong>supuestos distintos</strong>: Diego (13) pensaba en la cabecera–detalle y la prueba de usabilidad; Carla (5), en que ya existía en LP2. Tras la discusión, la segunda ronda dio 8 · 8 · 8. Lo valioso fue la conversación, no el número.</p>
+</details>
+<details>
+<summary><b>8. ¿Por qué el Objetivo del Sprint 1 se cumplió si HU-03 no se terminó?</b></summary>
+<p>Porque el objetivo era que un vendedor registrara una venta y viera el total, y eso se logró buscando productos <strong>por nombre</strong>. El equipo protegió el objetivo: el viernes priorizó HU-04 sobre el filtro por categoría. Aun así, HU-03 no se presentó como terminada: no se muestra trabajo a medias como si estuviera listo.</p>
+</details>
+<details>
+<summary><b>9. ¿Cómo saben que la retrospectiva sirvió para algo?</b></summary>
+<p>Porque cada acción tenía una forma de <strong>verificarse</strong> y en la retrospectiva del Sprint 2 se verificó: AM-01 se aplicó en la Daily del 21/05 (el bloqueo no pasó de un día); AM-02 se ve en el burndown, que no acumuló horas al final; AM-03, en el pronóstico de 12 puntos. Una retrospectiva sin acciones verificables es solo una conversación.</p>
+</details>
+<details>
+<summary><b>10. Lean el burndown del Sprint 1: ¿qué pasó el jueves y el viernes?</b></summary>
+<p>La pendiente se aplanó (de 11.5 h a 9.5 h y luego a 7.5 h) y el viernes la línea real cruzó por encima de la ideal (7.5 h frente a 7.3 h) porque Diego enfermó y T08 se detuvo. El fin de semana el equipo recuperó con la pareja Carla–Elena, pero la línea cerró en <strong>1.5 h</strong>, no en cero: esas horas eran de una historia no terminada.</p>
+</details>
+<details>
+<summary><b>11. ¿Quién decide el orden del Product Backlog y quién decide cómo se hace el trabajo?</b></summary>
+<p>El orden lo decide <strong>Ana, la Product Owner</strong>, por valor, dependencias y riesgo (por ejemplo, HU-04 antes que HU-05 porque sin ventas no hay stock que descontar). Cómo convertir el Sprint Backlog en un Increment lo deciden <strong>los Developers</strong> (Carla, Diego y Elena); por eso, en la Daily del 19/05, fueron ellos quienes eligieron BCrypt. El Scrum Master no decide el alcance ni da órdenes técnicas.</p>
+</details>
+<details>
+<summary><b>12. ¿Cuándo terminará el Product Backlog y qué tan seguro están?</b></summary>
+<p>Quedan 24 puntos; con una velocidad promedio de 12.5 puntos por Sprint se necesitan unos <strong>2 Sprints</strong> más (fin estimado: 06/06/2027). Es un <strong>pronóstico</strong>, no una promesa: se basa en solo dos Sprints y el riesgo R-07 (carga de fin de ciclo) sigue Alto. Se revisa al final de cada Sprint con la velocidad real.</p>
+</details>
+<h2 id="rubrica">📊 Rúbrica<a class="headerlink" href="#rubrica" title="Permanent link">&para;</a></h2>
+<p>Producto de la Unidad II: <strong>avance del proyecto gestionado con Scrum</strong> (20 % de la nota final). La rúbrica se califica sobre <strong>20 puntos</strong>.</p>
+<table>
+<thead>
+<tr>
+<th>Criterio</th>
+<th>Excelente</th>
+<th>Bueno</th>
+<th>En proceso</th>
+<th>Inicial</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>1. Proceso y responsabilidades de Scrum</strong> · 3 pts</td>
+<td><strong>3</strong> · Comparación con decisión justificada; responsabilidades con «decide / no hace»; eventos con duración máxima; DoD verificable</td>
+<td><strong>2</strong> · Falta un elemento (p. ej., DoD genérica)</td>
+<td><strong>1</strong> · Proceso copiado de la Guía, sin adaptar al equipo</td>
+<td><strong>0</strong> · Sin proceso documentado</td>
+</tr>
+<tr>
+<td><strong>2. Historias de usuario y Product Backlog</strong> · 4 pts</td>
+<td><strong>4</strong> · Historias trazadas a los RF con criterios Dado / Cuando / Entonces e INVEST; estimación relativa documentada; Product Backlog con Objetivo del Producto y orden justificado</td>
+<td><strong>3</strong> · Orden sin justificar o algunas historias sin criterios verificables</td>
+<td><strong>2</strong> · Historias sin estimación o Product Backlog sin Objetivo del Producto</td>
+<td><strong>0–1</strong> · Lista de tareas en lugar de historias</td>
+</tr>
+<tr>
+<td><strong>3. Sprints ejecutados con evidencia de sus eventos</strong> · 4 pts</td>
+<td><strong>4</strong> · Dos Sprint Backlogs con Objetivo del Sprint y capacidad; Dailies ≤ 15 min con impedimentos; Reviews con interesados; lo no terminado vuelve al Product Backlog</td>
+<td><strong>3</strong> · Falta la evidencia de un evento en un Sprint</td>
+<td><strong>2</strong> · Un solo Sprint o eventos sin registro</td>
+<td><strong>0–1</strong> · Sin Sprint ejecutado</td>
+</tr>
+<tr>
+<td><strong>4. Métricas e interpretación</strong> · 3 pts</td>
+<td><strong>3</strong> · Burndown con datos y lectura; velocidad solo con historias terminadas; pronóstico de Sprints restantes</td>
+<td><strong>2</strong> · Gráficos correctos sin interpretación</td>
+<td><strong>1</strong> · Velocidad con historias a medias o usada como meta</td>
+<td><strong>0</strong> · Sin métricas</td>
+</tr>
+<tr>
+<td><strong>5. Mejora continua y reporte de avance</strong> · 3 pts</td>
+<td><strong>3</strong> · Acciones con responsable y verificación, cumplidas y evidenciadas en el Sprint siguiente; reporte integrado con alcance y riesgos</td>
+<td><strong>2</strong> · Acciones sin verificar o reporte incompleto</td>
+<td><strong>1</strong> · Retrospectiva sin acciones concretas</td>
+<td><strong>0</strong> · Sin retrospectiva ni reporte</td>
+</tr>
+<tr>
+<td><strong>6. Exposición y respuestas</strong> · 3 pts</td>
+<td><strong>3</strong> · En tiempo, cada responsabilidad expone lo suyo mostrando el repositorio y responde con evidencia</td>
+<td><strong>2</strong> · Se pasan del tiempo o un integrante no expone</td>
+<td><strong>1</strong> · Leen diapositivas; respuestas sin evidencia</td>
+<td><strong>0</strong> · No exponen</td>
+</tr>
+<tr>
+<td><strong>Total</strong></td>
+<td><strong>20</strong></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>El <strong>examen de caso práctico</strong> se rinde en el bloque «Evaluación escrita o caso práctico» de la sesión. Cómo se combina con esta rúbrica dentro de la nota de la unidad lo indica el docente según el sílabo (PENDIENTE: confirmar la ponderación examen/exposición con el sílabo oficial).</p>
+</div>
+<h2 id="te-atascaste">🆘 ¿Te atascaste?<a class="headerlink" href="#te-atascaste" title="Permanent link">&para;</a></h2>
+<details>
+<summary><b>Solo alcanzamos a ejecutar un Sprint</b></summary>
+<p>Expón el que tienes con todas sus evidencias y muestra el <strong>Sprint Backlog del segundo</strong> ya planificado, con su objetivo y con las acciones de la retrospectiva incorporadas (como hizo el caso guía con AM-02 y AM-03). Es mejor un Sprint honesto y bien medido que dos inventados. El criterio 3 te penalizará, pero el 4 y el 5 se pueden cumplir.</p>
+</details>
+<details>
+<summary><b>Nuestra velocidad bajó y tenemos miedo de que nos baje la nota</b></summary>
+<p>La rúbrica no premia una velocidad alta: premia que la <strong>interpretes</strong>. Explica por qué cambió (menos capacidad, historias más grandes, una acción como AM-03) y muestra si el cumplimiento del pronóstico mejoró. Inflar puntos para «subir» la velocidad sí se nota y sí resta.</p>
+</details>
+<details>
+<summary><b>No tenemos registro de algunas Daily</b></summary>
+<p>No las inventes. Registra en el reporte cuántas hubo y por qué faltan las otras, y para el resto del proyecto usa la <a href="../../plantillas/acta-daily.html">plantilla de acta de Daily Scrum</a>: toma dos minutos al terminar la reunión.</p>
+</details>
+<details>
+<summary><b>El jurado nos observa algo que ya está en el repositorio</b></summary>
+<p>Anótalo igual, literal. Después regístralo en la sección de observaciones del reporte con estado <em>Levantada</em> y el enlace exacto a la evidencia, como hizo el caso guía con OB-08 (proceso v1.0, sección 5).</p>
+</details>
+<h2 id="actividad-autonoma-2-h">🏠 Actividad autónoma (2 h)<a class="headerlink" href="#actividad-autonoma-2-h" title="Permanent link">&para;</a></h2>
+<p><strong>Levantamiento de observaciones.</strong></p>
+<p>Entrega en el repositorio de tu equipo:</p>
+<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Una sección <strong>Observaciones de la evaluación de la Unidad 2</strong> en <code>proyecto/05-scrum/reporte-avance-u2.md</code> con <strong>todas</strong> las observaciones recibidas: ID (OB-xx, siguiendo la numeración de la Unidad I), texto, acción, estado (<em>Levantada</em> o <em>Pendiente para S-nn</em>). Ejemplo real: <a href="https://github.com/upeu271/271-SW1-corp-sales/blob/semana-11/proyecto/05-scrum/reporte-avance-u2.md#7-observaciones-de-la-evaluación-de-la-unidad-2">sección 7 del reporte del caso guía</a> (OB-07 pendiente para S16; OB-08 levantada).</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Las correcciones en los artefactos observados (proceso, historias, métricas…), cada una con su versión nueva.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Si una observación cambia el alcance, la <code>SC-xxx.md</code> correspondiente y su fila en <code>registro-cambios.csv</code>.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <code>proyecto/05-scrum/product-backlog.md</code> actualizado tras la última Sprint Review: estados, puntos terminados y pendientes, y el pronóstico de Sprints restantes.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Un <strong>pull request</strong> con las correcciones, revisado por un integrante distinto del responsable de cada observación.</li>
+</ul>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p>Practica antes con el <strong>Auditor de evidencias Scrum</strong> de la <a href="../../interactivo/semana-11/index.html">explicación interactiva de la semana 11</a>: decides qué elemento de Scrum evidencia cada registro y si cumple la Guía, y comparas el Sprint 1 con el Sprint 2 del caso guía.</p>
+</div>
+<h2 id="cierre">🏁 Cierre<a class="headerlink" href="#cierre" title="Permanent link">&para;</a></h2>
+<p><strong>Ya sé hacer…</strong></p>
+<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Explicar cómo cada semana de la Unidad II aporta un artefacto al avance gestionado con Scrum.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Relacionar cada artefacto de Scrum con su compromiso y mostrar su evidencia en el repositorio.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Leer un burndown y explicar una velocidad sin usarla como meta.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Mostrar cómo una acción de la retrospectiva se aplicó y se verificó en el Sprint siguiente.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Exponer el avance en 10 minutos con cada responsabilidad de Scrum hablando de lo suyo.</li>
+</ul>
+<p><strong>Guarda tu avance:</strong></p>
+<div class="highlight"><pre><span></span><code>git<span class="w"> </span>switch<span class="w"> </span>-c<span class="w"> </span>semana-11-observaciones
+git<span class="w"> </span>add<span class="w"> </span>proyecto/05-scrum/<span class="w"> </span>proyecto/03-configuracion/<span class="w"> </span>proyecto/README.md
+git<span class="w"> </span>commit<span class="w"> </span>-m<span class="w"> </span><span class="s2">"Levanta las observaciones de la evaluación U2 y actualiza el Product Backlog"</span>
+git<span class="w"> </span>push<span class="w"> </span>-u<span class="w"> </span>origin<span class="w"> </span>semana-11-observaciones<span class="w">   </span><span class="c1"># luego abre el pull request en GitHub</span>
+</code></pre></div>
+<p>Compara con el caso guía: <code>git diff origin/semana-10 origin/semana-11 -- proyecto/</code> desde el repositorio del curso.</p>
+<p><strong>La próxima semana:</strong> empieza la Unidad III con el <strong>ciclo de vida de OpenUP</strong> (Inicio, Elaboración, Construcción y Transición). Verás cómo los Sprints que ya sabes ejecutar se convierten en iteraciones dentro de esas fases; los 24 puntos pendientes de tu Product Backlog serán el punto de partida.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Volver al principio
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.instant", "navigation.tracking", "navigation.top", "navigation.sections", "navigation.indexes", "search.highlight", "content.code.copy", "content.action.view"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copiado al portapapeles", "clipboard.copy": "Copiar al portapapeles", "search.result.more.one": "1 m\u00e1s en esta p\u00e1gina", "search.result.more.other": "# m\u00e1s en esta p\u00e1gina", "search.result.none": "No se encontraron documentos", "search.result.one": "1 documento encontrado", "search.result.other": "# documentos encontrados", "search.result.placeholder": "Teclee para comenzar b\u00fasqueda", "search.result.term.missing": "Falta", "select.version": "Seleccionar versi\u00f3n"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>
