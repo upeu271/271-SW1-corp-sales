@@ -1,0 +1,31 @@
+%% Diagrama de secuencia: registrar una venta (HU-04 y HU-05; RNF-05 operación atómica)
+sequenceDiagram
+    autonumber
+    actor V as Vendedor
+    participant UI as Pantalla de venta
+    participant API as API de ventas
+    participant S as VentaService
+    participant BD as Base de datos
+    V->>UI: Agrega productos y cantidades
+    UI->>UI: Calcula subtotales y total
+    V->>UI: Confirma la venta
+    UI->>API: POST /ventas (token de sesión)
+    API->>API: Verifica el rol VENDEDOR
+    API->>S: registrar(venta, usuario)
+    S->>BD: Inicia la transacción
+    loop por cada línea
+        S->>BD: Lee el producto y su stock
+        alt stock suficiente
+            S->>BD: Descuenta el stock
+        else stock insuficiente
+            S->>BD: Revierte la transacción
+            S-->>API: Error "Stock insuficiente"
+            API-->>UI: 409 con el producto afectado
+            UI-->>V: Muestra el mensaje
+        end
+    end
+    S->>BD: Guarda la venta y sus detalles
+    S->>BD: Confirma la transacción
+    S-->>API: Venta registrada
+    API-->>UI: 201 con número y total
+    UI-->>V: Muestra la venta registrada

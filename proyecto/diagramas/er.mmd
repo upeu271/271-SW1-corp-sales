@@ -1,0 +1,50 @@
+%% Modelo entidad-relación (semana 14); detalle en 07-arquitectura/diccionario-datos.md
+erDiagram
+    CATEGORIA ||--o{ PRODUCTO : agrupa
+    PRODUCTO ||--o{ DETALLE_VENTA : "se vende en"
+    VENTA ||--|{ DETALLE_VENTA : contiene
+    CLIENTE |o--o{ VENTA : "aparece en"
+    USUARIO ||--o{ VENTA : registra
+    USUARIO ||--o{ VENTA : anula
+    CATEGORIA {
+        number id PK
+        varchar nombre UK
+        char activa
+    }
+    PRODUCTO {
+        number id PK
+        number categoria_id FK
+        varchar nombre
+        number precio
+        number stock
+        number stock_minimo
+    }
+    VENTA {
+        number id PK
+        timestamp fecha
+        number total
+        varchar estado
+        number vendedor_id FK
+        number cliente_id FK
+        number anulado_por FK
+        varchar motivo_anulacion
+    }
+    DETALLE_VENTA {
+        number id PK
+        number venta_id FK
+        number producto_id FK
+        number cantidad
+        number precio_unitario
+    }
+    CLIENTE {
+        number id PK
+        varchar documento UK
+        varchar nombre
+    }
+    USUARIO {
+        number id PK
+        varchar nombre_usuario UK
+        varchar hash_contrasena
+        varchar rol
+        char activo
+    }

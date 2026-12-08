@@ -1,0 +1,66 @@
+%% Diagrama de clases de diseño (semana 14): capa de dominio y servicio de ventas
+classDiagram
+    direction TB
+    class Categoria {
+        -Long id
+        -String nombre
+        -boolean activa
+    }
+    class Producto {
+        -Long id
+        -String nombre
+        -BigDecimal precio
+        -int stock
+        -int stockMinimo
+        +descontar(int cantidad)
+        +estaEnStockMinimo() boolean
+    }
+    class Venta {
+        -Long id
+        -LocalDateTime fecha
+        -EstadoVenta estado
+        -String motivoAnulacion
+        +agregarLinea(Producto p, int cantidad)
+        +calcularTotal() BigDecimal
+        +anular(Usuario u, String motivo)
+    }
+    class DetalleVenta {
+        -int cantidad
+        -BigDecimal precioUnitario
+        +subtotal() BigDecimal
+    }
+    class EstadoVenta {
+        <<enumeration>>
+        REGISTRADA
+        ANULADA
+    }
+    class Cliente {
+        -Long id
+        -String documento
+        -String nombre
+    }
+    class Usuario {
+        -Long id
+        -String nombreUsuario
+        -String hashContrasena
+        -boolean activo
+    }
+    class Rol {
+        <<enumeration>>
+        ADMIN
+        SUPERVISOR
+        VENDEDOR
+    }
+    class VentaService {
+        +registrar(VentaRequest r, Usuario u) Venta
+        +anular(Long id, String motivo, Usuario u)
+    }
+    Categoria "1" o-- "0..*" Producto
+    Venta "1" *-- "1..*" DetalleVenta
+    DetalleVenta "0..*" --> "1" Producto
+    Venta --> EstadoVenta
+    Venta "0..*" --> "0..1" Cliente
+    Venta "0..*" --> "1" Usuario : vendedor
+    Usuario --> Rol
+    VentaService ..> Venta : crea
+    VentaService ..> Producto : descuenta stock

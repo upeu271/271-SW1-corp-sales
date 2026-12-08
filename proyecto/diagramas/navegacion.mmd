@@ -1,0 +1,20 @@
+%% Mapa de navegación de la aplicación web (pantallas según el rol)
+flowchart LR
+    L["Inicio de sesión"] --> M["Menú principal<br/>(según el rol)"]
+    M --> V["Nueva venta"]
+    V --> VC["Buscar o registrar cliente"]
+    V --> VR["Venta registrada"]
+    M --> CAT["Categorías"]
+    M --> P["Productos"]
+    P --> PA["Alertas de stock mínimo"]
+    M --> H["Historial de ventas"]
+    H --> HA["Anular venta"]
+    M --> R["Reportes"]
+    R --> R1["Ventas por fechas"]
+    R --> R2["Más vendidos"]
+    R --> R3["Ventas por cliente"]
+    M --> U["Usuarios y roles"]
+    classDef admin fill:#fde68a,stroke:#92400e,color:#111
+    classDef sup fill:#bfdbfe,stroke:#1e3a8a,color:#111
+    class U,CAT admin
+    class HA,R sup

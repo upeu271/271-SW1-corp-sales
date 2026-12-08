@@ -1,0 +1,24 @@
+%% Vista de despliegue en el minimarket (DA-05)
+flowchart TB
+    subgraph Caja1["PC de caja 1"]
+        N1["Navegador"]
+    end
+    subgraph Caja2["PC de caja 2"]
+        N2["Navegador"]
+    end
+    subgraph Tableta["Tableta de la supervisora"]
+        N3["Navegador"]
+    end
+    subgraph Servidor["Mini PC servidor en la trastienda · Docker Compose"]
+        F["Contenedor frontend<br/>(servidor web)"]
+        B["Contenedor backend<br/>(API)"]
+        D[("Contenedor base de datos<br/>volumen persistente")]
+        R[("Contenedor caché")]
+    end
+    N1 -- "Red local (Wi-Fi/cable)" --> F
+    N2 --> F
+    N3 --> F
+    F --> B
+    B --> D
+    B --> R
+    D -. "Respaldo diario" .-> U[("Disco USB externo")]

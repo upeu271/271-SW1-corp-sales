@@ -1,0 +1,27 @@
+%% Vista de componentes (estilo C4, nivel 2 y 3)
+flowchart LR
+    subgraph Navegador
+        FE["Aplicación web<br/>Angular"]
+    end
+    subgraph Backend["API del Sistema de Ventas · Spring Boot"]
+        SEG["Seguridad<br/>(inicio de sesión, roles, token)"]
+        CAT["Catálogo<br/>(categorías, productos, stock mínimo)"]
+        VEN["Ventas<br/>(registro, anulación)"]
+        CLI["Clientes"]
+        REP["Reportes<br/>(rango de fechas, más vendidos)"]
+    end
+    BD[("Base de datos<br/>relacional")]
+    CACHE[("Caché")]
+    FE -- "HTTPS + JSON" --> SEG
+    FE --> CAT
+    FE --> VEN
+    FE --> CLI
+    FE --> REP
+    VEN --> CAT
+    VEN --> CLI
+    REP --> VEN
+    CAT --> BD
+    VEN --> BD
+    CLI --> BD
+    SEG --> BD
+    REP --> CACHE
