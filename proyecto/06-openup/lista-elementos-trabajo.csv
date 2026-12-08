@@ -1,0 +1,23 @@
+id,elemento,tipo,origen,fase,iteracion,responsable,estimacion,estado
+WI-01,HU-01 Registrar categorías,Historia,Product Backlog,Construcción,C1,Developers,2 pts,Terminado
+WI-02,HU-02 Registrar productos,Historia,Product Backlog,Construcción,C1,Developers,3 pts,Terminado
+WI-03,HU-04 Registrar una venta,Historia,Product Backlog,Construcción,C1,Developers,8 pts,Terminado
+WI-04,HU-03 Buscar productos,Historia,Product Backlog,Construcción,C1,Developers,2 pts,Terminado
+WI-05,HU-05 Descontar el stock,Historia,Product Backlog,Construcción,C1,Developers,5 pts,Terminado
+WI-06,HU-09 Iniciar sesión,Historia,Product Backlog,Construcción,C1,Developers,5 pts,Terminado
+WI-07,HU-10 Asignar roles,Historia,Product Backlog,Construcción,C2,Developers,3 pts,Terminado
+WI-08,HU-07 Ventas por rango de fechas,Historia,Product Backlog,Construcción,C2,Developers,3 pts,Terminado
+WI-09,HU-06 Anular una venta,Historia,Product Backlog,Construcción,C2,Developers,5 pts,Terminado
+WI-10,HU-13 Alerta de stock mínimo,Historia,Product Backlog,Construcción,C2,Developers,3 pts,Terminado
+WI-11,HU-08 Productos más vendidos,Historia,Product Backlog,Construcción,C2,Developers,3 pts,Terminado
+WI-12,HU-11 Registrar al cliente en la venta,Historia,Product Backlog,Construcción,C2,Developers,5 pts,Terminado
+WI-13,HU-12 Ventas por cliente,Historia,Product Backlog,Construcción,C2,Developers,2 pts,Terminado
+WI-14,Documento de arquitectura (Architecture Notebook),Arquitectura,AM-04 y proceso OpenUP,Transición,T1,Carla,8 h,Por hacer
+WI-15,Plan de pruebas y casos de prueba,Pruebas,EDT 1.5.1,Transición,T1,Elena,8 h,Por hacer
+WI-16,Ejecución de casos de prueba y registro de defectos,Pruebas,EDT 1.5.2,Transición,T1,Elena y Diego,10 h,Por hacer
+WI-17,Corrección de defectos encontrados,Desarrollo,Disciplina Development,Transición,T1,Carla y Diego,6 h,Por hacer
+WI-18,Manual de usuario,Despliegue,EDT 1.6.2,Transición,T1,Elena,6 h,Por hacer
+WI-19,Capacitación de vendedores (15 min c/u),Despliegue,EDT 1.6.2,Transición,T1,Ana,3 h,Por hacer
+WI-20,Instalación en el minimarket,Despliegue,EDT 1.6.1,Transición,T1,Carla,4 h,Por hacer
+WI-21,Informe final APA 7 y acta de aceptación,Gestión,EDT 1.6.3,Transición,T1,Bruno y Elena,12 h,Por hacer
+WI-22,Distribución de horas por persona (OB-07),Gestión,Evaluación U2,Transición,T1,Bruno,1 h,Por hacer

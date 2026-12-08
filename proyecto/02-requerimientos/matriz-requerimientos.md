@@ -4,12 +4,12 @@
 |---|---|
 | Proyecto | Sistema de Ventas del Minimarket El Puente |
 | Fuente de datos | [`matriz-requerimientos.csv`](matriz-requerimientos.csv) (la tabla de abajo es su vista legible) |
-| Fecha | 06/05/2027 (semana 9) |
-| Versión | 1.2 |
+| Fecha | 07/06/2027 (semana 13) |
+| Versión | 1.3 |
 
 **Prioridad (MoSCoW):** Must = imprescindible · Should = importante · Could = deseable · Won't = no en esta versión.
 
-> **Línea base LB-01.2.** Incorpora la [SC-002](../03-configuracion/solicitudes/SC-002.md): **RF-13** (versión 1.2). La LB-01.1 había incorporado la [SC-001](../03-configuracion/solicitudes/SC-001.md) (**RF-11**, **RF-12**, **RNF-07**). La columna **HU** traza cada requerimiento a sus [historias de usuario](../05-scrum/historias-usuario.md).
+> **Línea base LB-01.3.** Corrige la redacción de **RF-10** y **RNF-07** y la fuente de **RNF-06** tras la [auditoría de la configuración](../06-openup/auditoria-configuracion.md) (sin cambio de alcance). Antes: LB-01.2 incorporó la [SC-002](../03-configuracion/solicitudes/SC-002.md) (**RF-13**) y LB-01.1 la [SC-001](../03-configuracion/solicitudes/SC-001.md) (**RF-11**, **RF-12**, **RNF-07**). La columna **HU** traza cada requerimiento a sus [historias de usuario](../05-scrum/historias-usuario.md).
 >
 > **Requerimiento ambiguo reformulado.** "Rápido y fácil de usar" (entrevista 01, P8) se dividió en **RNF-03** (rendimiento) y **RNF-04** (usabilidad).
 
@@ -26,7 +26,7 @@
 | **RF-07** | Consultar las ventas de un rango de fechas con su total | Reportes | Must | Entrevista 01 (P4) | N-03 | Las ventas anuladas no suman al total del rango | Aprobado | HU-07 |
 | **RF-08** | Mostrar los productos más vendidos en un periodo | Reportes | Should | Entrevista 01 (P4) | N-03 | Lista ordenada por cantidad vendida, de mayor a menor | Aprobado | HU-08 |
 | **RF-09** | Iniciar y cerrar sesión con usuario y contraseña | Seguridad | Must | Entrevista 01 (P5) | N-04 | Con credenciales incorrectas no se ingresa y no se indica cuál dato falló | Aprobado | HU-09 |
-| **RF-10** | Restringir las funciones según el rol del usuario (ADMIN, SUPERVISOR, VENDEDOR) | Seguridad | Must | Entrevista 01 (P6) | N-04 | Un VENDEDOR no ve las opciones de anular ventas ni de editar precios | Aprobado | HU-10 |
+| **RF-10** | Gestionar usuarios y asignarles un rol (ADMIN, SUPERVISOR, VENDEDOR) que restringe las funciones que pueden usar | Seguridad | Must | Entrevista 01 (P6) | N-04 | Un VENDEDOR no ve las opciones de anular ventas ni de editar precios | Aprobado | HU-10 |
 | **RF-11** | Registrar clientes (tipo y número de documento, nombre) y asociarlos opcionalmente a una venta | Ventas | Should | SC-001 | N-01, N-03 | Una venta sin cliente se registra igual; con cliente, el comprobante muestra su nombre y documento | Aprobado | HU-11 |
 | **RF-12** | Consultar las ventas de un cliente en un periodo | Reportes | Could | SC-001 | N-03 | El total por cliente excluye las ventas anuladas | Aprobado | HU-12 |
 | **RF-13** | Configurar un stock mínimo por producto y mostrar una alerta cuando el stock llegue a ese valor o menos | Catálogo | Should | SC-002 | N-02 | Con stock mínimo 5 y stock 6, al vender 1 unidad el producto aparece en la lista de alertas | Aprobado | HU-13 |
@@ -40,8 +40,8 @@
 | **RNF-03** | Registrar una venta responde en 2 segundos o menos (percentil 95) con 5 cajas simultáneas | Rendimiento | Must | Entrevista 01 (P7 y P8) | N-01 | Prueba con 5 usuarios simultáneos: 95 % de las ventas en 2 s o menos | Aprobado | HU-04 |
 | **RNF-04** | Un vendedor nuevo, tras 15 minutos de capacitación, registra una venta de 3 productos en 2 minutos o menos | Usabilidad | Should | Entrevista 01 (P8) | N-01 | Prueba con un vendedor que no usó el sistema: 2 min o menos | Aprobado | HU-04 |
 | **RNF-05** | La venta y el descuento de stock se guardan juntos o no se guarda nada (operación atómica) | Integridad | Must | Equipo (análisis de RF-05) | N-02 | Si falla el descuento de stock, la venta no queda registrada | Aprobado | HU-05 |
-| **RNF-06** | Funciona en las versiones actuales de Chrome y Edge en pantallas desde 1366 px y en tabletas de 10 pulgadas | Compatibilidad | Could | Entrevista 01 (P7) | N-01 | Prueba visual en los tres dispositivos sin desplazamiento horizontal | Aprobado | — |
-| **RNF-07** | Los datos personales del cliente (DNI, nombre) solo los ven usuarios autenticados y no aparecen en reportes públicos | Seguridad | Must | SC-001 (análisis de impacto) | N-04 | Sin sesión iniciada, ninguna consulta devuelve datos de clientes | Aprobado | HU-11 |
+| **RNF-06** | Funciona en las versiones actuales de Chrome y Edge en pantallas desde 1366 px y en tabletas de 10 pulgadas | Compatibilidad | Could | Observación en caja (la supervisora usa una tableta) | N-01 | Prueba visual en los tres dispositivos sin desplazamiento horizontal | Aprobado | — |
+| **RNF-07** | Los datos personales del cliente (DNI, nombre) solo los ven usuarios autenticados y no se imprimen ni se exportan fuera del sistema | Seguridad | Must | SC-001 (análisis de impacto) | N-04 | Sin sesión iniciada, ninguna consulta devuelve datos de clientes | Aprobado | HU-11 |
 
 ## 3. Trazabilidad necesidad → requerimiento
 

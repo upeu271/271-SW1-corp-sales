@@ -1,8 +1,9 @@
 id,riesgo,categoria,probabilidad,impacto,puntaje,nivel,respuesta,accion,responsable,estado
-R-01,"Si la patrocinadora no está disponible para validar, los requerimientos se aprueban tarde",Interesados,3,4,12,Alto,Mitigar,"Reunión fija los jueves; validación por mensaje con plazo de 48 h",Ana,Abierto
+R-01,"Si la patrocinadora no está disponible para validar, los requerimientos se aprueban tarde",Interesados,3,4,12,Alto,Mitigar,Reunión fija los jueves; validación por mensaje con plazo de 48 h,Ana,Cerrado (la patrocinadora validó todas las Reviews)
 R-02,"Si llegan cambios de alcance frecuentes, el cronograma se extiende",Alcance,4,3,12,Alto,Mitigar,Todo cambio pasa por solicitud y comité de control de cambios,Carla,Abierto
-R-03,"Si un integrante abandona el curso, sus tareas quedan sin responsable",Equipo,2,4,8,Medio,Mitigar,"Revisión cruzada: cada artefacto lo conocen al menos dos integrantes",Bruno,Abierto
-R-04,"Si la lista de productos llega tarde, no se puede probar con datos reales",Datos,3,3,9,Medio,Aceptar (plan de contingencia),Usar 50 productos de prueba hasta recibir la lista real,Diego,Abierto
-R-05,"Si la conexión a internet del minimarket es inestable, no se pueden registrar ventas",Tecnología,2,5,10,Medio,Mitigar,"Medición del 21 al 23/04/2027: una caída de 4 min en 3 días. No se activa el plan B; se vuelve a medir antes de la entrega",Carla,Abierto
+R-03,"Si un integrante abandona el curso, sus tareas quedan sin responsable",Equipo,2,4,8,Medio,Mitigar,Revisión cruzada: cada artefacto lo conocen al menos dos integrantes,Bruno,Abierto
+R-04,"Si la lista de productos llega tarde, no se puede probar con datos reales",Datos,3,3,9,Medio,Aceptar (plan de contingencia),Usar 50 productos de prueba hasta recibir la lista real,Diego,Cerrado (lista recibida el 30/04)
+R-05,"Si la conexión a internet del minimarket es inestable, no se pueden registrar ventas",Tecnología,2,5,10,Medio,Mitigar,Medición del 21 al 23/04/2027: una caída de 4 min en 3 días. No se activa el plan B; se vuelve a medir antes de la entrega,Carla,Abierto
 R-06,"Si se exponen los datos personales de los clientes, se afecta su privacidad y la reputación del negocio",Seguridad,2,5,10,Medio,Evitar,Cumplir RNF-07 y RF-10; no usar datos reales en pruebas,Elena,Abierto
 R-07,"Si la carga académica de fin de ciclo es alta, las tareas de las semanas 13 a 16 se atrasan",Cronograma,4,3,12,Alto,Mitigar,Adelantar el documento de arquitectura y el plan de pruebas una semana,Bruno,Abierto
+R-08,"Si se aceptan cambios de alcance durante la Transición, no se llega a la entrega del 28/06",Alcance,3,4,12,Alto,Evitar,En Transición el comité solo aprueba correcciones de defectos; las mejoras se difieren (SC-003),Carla,Abierto

@@ -6,7 +6,7 @@
 | Patrocinadora | Rosa, gerente y propietaria |
 | Equipo | Equipo Puente (Ana, Bruno, Carla, Diego, Elena) |
 | Fecha | 19/04/2027 (semana 6) |
-| Versión | 1.2 — agrega el marco de trabajo Scrum previsto (sección 16). La v1.1 levantó las [observaciones de la Unidad 1](observaciones-u1.md) |
+| Versión | 1.3 — corrige porcentajes, calendario de Sprints y plan de comunicación según la [auditoría de la configuración](../06-openup/auditoria-configuracion.md) (07/06/2027), sin cambio de alcance. La v1.2 agregó el marco Scrum (sección 16) y la v1.1 levantó las [observaciones de la Unidad 1](observaciones-u1.md) |
 | Base | [Enunciado del trabajo](../02-requerimientos/enunciado-trabajo.md) · Línea base LB-01.1 |
 
 ## 1. Propósito y justificación
@@ -90,13 +90,13 @@ Estimación por **juicio de expertos** del equipo sobre la EDT: 5 integrantes ×
 
 | Entregable de la EDT | Horas | % |
 |---|---:|---:|
-| 1.1 Gestión del proyecto | 70 | 18 % |
-| 1.2 Requerimientos | 60 | 15 % |
-| 1.3 Arquitectura y diseño | 60 | 15 % |
-| 1.4 Sistema construido (gestión y documentación de la construcción) | 90 | 23 % |
-| 1.5 Pruebas | 60 | 15 % |
-| 1.6 Entrega | 50 | 13 % |
-| **Total** | **390** | **100 %** |
+| 1.1 Gestión del proyecto | 70 | 17.9 % |
+| 1.2 Requerimientos | 60 | 15.4 % |
+| 1.3 Arquitectura y diseño | 60 | 15.4 % |
+| 1.4 Sistema construido (gestión y documentación de la construcción) | 90 | 23.1 % |
+| 1.5 Pruebas | 60 | 15.4 % |
+| 1.6 Entrega | 50 | 12.8 % |
+| **Total** | **390** | **100.0 %** |
 
 | Concepto | Cálculo | Monto (S/) |
 |---|---|---:|
@@ -142,12 +142,13 @@ quedan fuera del alcance de este proyecto: si la patrocinadora los necesita, se 
 |---|---|:---:|---|
 | Rosa | Patrocinadora | ✔ | 14/04/2027 |
 | Bruno | Coordinador del equipo | ✔ | 14/04/2027 |
+| Rosa | Patrocinadora (versión 1.3, correcciones de la auditoría) | ✔ | 07/06/2027 |
 
 ## 15. Plan de comunicación
 
 | Qué | A quién | Cómo | Frecuencia | Responsable |
 |---|---|---|---|---|
-| Avance del proyecto y decisiones pendientes | Patrocinadora | Reunión presencial o virtual de 20 min | Semanal (jueves) | Bruno |
+| Avance del proyecto y decisiones pendientes | Patrocinadora | Reunión presencial o virtual de 20 min | Semanal (jueves) | Bruno hasta la semana 8; Ana (Product Owner) desde el Sprint 1 |
 | Solicitudes de cambio y su decisión | Comité de control de cambios | Documento SC en el repositorio + reunión | Cuando haya solicitudes | Carla |
 | Tareas y bloqueos del equipo | Equipo | Reunión de equipo y tablero del repositorio | Semanal (y diaria desde el Sprint 1) | Bruno |
 | Entregables para validar | Patrocinadora y supervisora | Demostración y enlace al documento | En cada hito | Ana |
@@ -174,7 +175,7 @@ Las responsabilidades del Charter (sección 7) se mantienen: Carla sigue a cargo
 |---|---|---|
 | **Product Backlog** | **Objetivo del Producto:** "Que el Minimarket El Puente registre cada venta con su stock actualizado al instante y decida sus compras con datos, antes de abrir nuevas cajas en 2028" | Semana 9, a partir de las historias de usuario de la semana 8 |
 | **Sprint Backlog** | **Objetivo del Sprint**, definido en cada Sprint Planning | Semana 9 (Sprint 1) |
-| **Increment** | **Definición de Terminado** (preliminar): revisado por otro integrante con un pull request aprobado, criterios de aceptación verificados, documentación actualizada y sin defectos críticos abiertos | Semana 10 |
+| **Increment** | **Definición de Terminado** (preliminar; la versión vigente es la 1.0 del [proceso Scrum](../05-scrum/proceso-scrum.md)): revisado por otro integrante con un pull request aprobado, criterios de aceptación verificados, documentación actualizada y sin defectos críticos abiertos | Semana 10 |
 
 ### 16.3 Eventos
 
@@ -183,17 +184,17 @@ La Guía de Scrum fija duraciones máximas para un Sprint de un mes; para Sprint
 
 | Evento | Cuándo | Duración máxima | Participan |
 |---|---|---|---|
-| **Sprint** | Lunes a domingo | 1 semana | Scrum Team |
+| **Sprint** | De la Sprint Planning del lunes a la Sprint Retrospective del lunes siguiente (en clase) | 1 semana | Scrum Team |
 | **Sprint Planning** | Lunes, al inicio del Sprint | 2 h | Scrum Team |
 | **Daily Scrum** | Martes a viernes, 21:00 (virtual) | 15 min | Developers (el PO y el SM si hace falta) |
-| **Sprint Review** | Domingo, o lunes antes de la Planning | 1 h | Scrum Team y Rosa |
+| **Sprint Review** | Lunes, en la sesión de clase, al cierre del Sprint | 1 h | Scrum Team y Rosa |
 | **Sprint Retrospective** | Después de la Review | 45 min | Scrum Team |
 
 ### 16.4 Calendario previsto de Sprints
 
 | Sprint | Fechas | Semana del curso | Objetivo tentativo |
 |---|---|:---:|---|
-| Sprint 1 | 10/05 – 16/05/2027 | 9–10 | Catálogo y venta básica |
-| Sprint 2 | 17/05 – 23/05/2027 | 10–11 | Venta completa con stock y seguridad |
+| Sprint 1 | 10/05 – 17/05/2027 (cierra con la Retrospective del 17/05) | 9–10 | Catálogo y venta básica |
+| Sprint 2 | 17/05 – 24/05/2027 (cierra con la Retrospective del 24/05) | 10–11 | Venta completa con stock y seguridad |
 | Sprints siguientes | Desde el 24/05/2027 | 12–15 | Se planifican dentro de las iteraciones de OpenUP |
 

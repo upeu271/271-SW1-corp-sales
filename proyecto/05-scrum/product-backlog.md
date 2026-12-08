@@ -4,8 +4,8 @@
 |---|---|
 | Proyecto | Sistema de Ventas del Minimarket El Puente |
 | Product Owner | Ana |
-| Fecha | 24/05/2027 (semana 11, tras la Sprint Review del Sprint 2) |
-| Versión | 1.2 · Fuente de datos: [`product-backlog.csv`](product-backlog.csv) |
+| Fecha | 07/06/2027 (semana 13, tras la iteración C2) |
+| Versión | 1.3 · Fuente de datos: [`product-backlog.csv`](product-backlog.csv) |
 | Línea base | LB-01.2 (13 historias, 49 puntos) |
 
 ## Objetivo del Producto
@@ -25,14 +25,14 @@ Las estimaciones vienen del [planning poker](estimacion-planning-poker.md).
 | 4 | HU-03 | Buscar productos | 2 | Alto | RF-03 | ✅ Terminada | Sprint 2 |
 | 5 | HU-05 | Descontar el stock | 5 | Muy alto | RF-05, RNF-05 | ✅ Terminada | Sprint 2 |
 | 6 | HU-09 | Iniciar sesión | 5 | Alto | RF-09, RNF-01, RNF-02 | ✅ Terminada | Sprint 2 |
-| 7 | HU-10 | Asignar roles | 3 | Alto | RF-10 | Pendiente | — |
-| 8 | HU-07 | Ventas por rango de fechas | 3 | Alto | RF-07 | Pendiente | — |
-| 9 | HU-06 | Anular una venta | 5 | Medio | RF-06 | Pendiente | — |
-| 10 | HU-13 | Alerta de stock mínimo | 3 | Medio | RF-13 | Pendiente | — |
-| 11 | HU-08 | Productos más vendidos | 3 | Medio | RF-08 | Pendiente | — |
-| 12 | HU-11 | Registrar al cliente en la venta | 5 | Medio | RF-11, RNF-07 | Pendiente | — |
-| 13 | HU-12 | Ventas por cliente | 2 | Bajo | RF-12 | Pendiente | — |
-| | | **Total** | **49** | | | **Terminados: 25 · Pendientes: 24** | |
+| 7 | HU-10 | Asignar roles | 3 | Alto | RF-10 | ✅ Terminada | Sprint 3 |
+| 8 | HU-07 | Ventas por rango de fechas | 3 | Alto | RF-07 | ✅ Terminada | Sprint 3 |
+| 9 | HU-06 | Anular una venta | 5 | Medio | RF-06 | ✅ Terminada | Sprint 3 |
+| 10 | HU-13 | Alerta de stock mínimo | 3 | Medio | RF-13 | ✅ Terminada | Sprint 4 |
+| 11 | HU-08 | Productos más vendidos | 3 | Medio | RF-08 | ✅ Terminada | Sprint 4 |
+| 12 | HU-11 | Registrar al cliente en la venta | 5 | Medio | RF-11, RNF-07 | ✅ Terminada | Sprint 4 |
+| 13 | HU-12 | Ventas por cliente | 2 | Bajo | RF-12 | ✅ Terminada | Sprint 4 |
+| | | **Total** | **49** | | | **Terminados: 49 · Pendientes: 0** | |
 
 ## Decisiones de orden
 
@@ -52,6 +52,13 @@ Las estimaciones vienen del [planning poker](estimacion-planning-poker.md).
 - HU-03, HU-05 y HU-09 terminadas (12 puntos). Total terminado: **25 de 49 puntos**.
 - HU-13 suma un criterio pedido en la Review: mostrar el stock actualizado en la pantalla de venta (no cambia el alcance de RF-13).
 - Con una velocidad promedio de 12.5 puntos, los **24 puntos pendientes** requieren unos **2 Sprints** más, que se planifican dentro de las iteraciones de OpenUP (Unidad 3).
+
+## Cambios tras los Sprints 3 y 4 (iteración C2 de OpenUP)
+
+- Sprint 3 (24/05–30/05): HU-10, HU-07 y HU-06 terminadas (11 puntos).
+- Sprint 4 (31/05–06/06): HU-13, HU-08, HU-11 y HU-12 terminadas (13 puntos).
+- **Product Backlog completo: 49 de 49 puntos.** El trabajo restante (pruebas de sistema, documentación, capacitación y entrega) se gestiona en la [lista de elementos de trabajo](../06-openup/lista-elementos-trabajo.csv) de OpenUP.
+- La SC-003 (comprobante imprimible) se **difirió**: no entra en esta versión.
 
 ## Refinamiento
 

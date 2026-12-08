@@ -18,11 +18,11 @@ colaboración con el cliente y respuesta ante el cambio, sin negar el valor de l
 |---|---|---|---|
 | Qué es | Marco de trabajo para generar valor con soluciones adaptativas | Método para gestionar y mejorar el flujo de trabajo | Conjunto de valores y prácticas de ingeniería de software |
 | Ritmo | Sprints de duración fija (un mes o menos) | Flujo continuo, sin iteraciones obligatorias | Iteraciones cortas (típicamente semanales) |
-| Roles | Product Owner, Scrum Master, Developers | No prescribe roles | Cliente en el sitio, programadores, *coach* |
-| Planificación | Sprint Planning con Objetivo del Sprint | Se jala trabajo cuando hay capacidad | Juego de la planificación con historias |
+| Roles | Product Owner, Scrum Master, Developers | No prescribe roles | Equipo completo (*whole team*) con participación real del cliente |
+| Planificación | Sprint Planning con Objetivo del Sprint | Se jala trabajo cuando hay capacidad | Ciclo semanal y trimestral con historias (*weekly cycle*, *quarterly cycle*) |
 | Control del trabajo | Sprint Backlog comprometido con un objetivo | **Límite de trabajo en curso** por columna | Iteración pequeña y entregas frecuentes |
 | Prácticas técnicas | No prescribe | No prescribe | Programación en pareja, TDD, integración continua, refactorización |
-| Métrica típica | Velocidad y burndown | Tiempo de ciclo y diagrama de flujo acumulado | Velocidad del proyecto |
+| Métrica típica | Velocidad y burndown | Tiempo de ciclo y diagrama de flujo acumulado | No prescribe una métrica; usa historias terminadas por ciclo |
 | Ante un cambio urgente | Entra al Product Backlog para un próximo Sprint (salvo que el Objetivo del Sprint pierda sentido) | Entra al flujo cuando se libera capacidad | Se reprioriza en la siguiente iteración |
 
 ## 3. Evaluación para este proyecto (1 = bajo, 5 = alto)
