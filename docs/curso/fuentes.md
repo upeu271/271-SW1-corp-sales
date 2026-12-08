@@ -60,6 +60,13 @@ Biblioteca publicada oficial: [archive.eclipse.org · OpenUP 1.5.1.5](https://ar
 
 Libro de referencia: Kroll, P., y MacIsaac, B. (2006). *Agility and discipline made easy: Practices from OpenUP and RUP*. Addison-Wesley (ISBN 978-0-321-32130-5).
 
+## Guía PMBOK (Project Management Institute)
+
+La edición vigente es la **8.ª** (noviembre de 2025), publicada junto con *The Standard for Project Management*
+([pmi.org/standards/pmbok](https://www.pmi.org/standards/pmbok)): seis principios y siete dominios de desempeño, con guía de procesos reintroducida de forma no prescriptiva.
+En este curso se usa solo para el vocabulario del **Project Charter** y del **enunciado del trabajo**; la estructura exacta de esas secciones en la 8.ª edición
+queda PENDIENTE de contrastar con el texto (de pago).
+
 ## Manifiesto Ágil
 
 [Manifiesto por el Desarrollo Ágil de Software](https://agilemanifesto.org/iso/es/manifesto.html): cuatro valores y [doce principios](https://agilemanifesto.org/iso/es/principles.html).
@@ -90,6 +97,8 @@ International Organization for Standardization. (2022a). *Software and systems e
 International Organization for Standardization. (2022b). *Software, systems and enterprise — Architecture description* (ISO/IEC/IEEE 42010:2022). https://www.iso.org/standard/74393.html
 
 Kroll, P., y MacIsaac, B. (2006). *Agility and discipline made easy: Practices from OpenUP and RUP*. Addison-Wesley.
+
+Project Management Institute. (2025). *A guide to the project management body of knowledge (PMBOK guide)* (8.ª ed.). https://www.pmi.org/standards/pmbok
 
 Schwaber, K., y Sutherland, J. (2020). *La guía de Scrum: La guía definitiva de Scrum: Las reglas del juego*. https://scrumguides.org/docs/scrumguide/v2020/2020-Scrum-Guide-Spanish-Latin-South-American.pdf
 

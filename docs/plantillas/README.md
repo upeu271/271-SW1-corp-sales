@@ -9,4 +9,10 @@ Plantillas listas para copiar al repositorio de tu equipo. Cada una trae instruc
 |---|:---:|---|
 | [Acta de constitución del equipo](acta-equipo.md) | S1 | `proyecto/00-equipo/acta-equipo.md` |
 | [Mapa de áreas SWEBOK](mapa-swebok.md) | S1 | `proyecto/01-swebok/mapa-swebok.md` |
+| [Problema de negocio](problema-negocio.md) | S2 | `proyecto/02-requerimientos/problema.md` |
+| [Especificación de requerimientos](especificacion-requerimientos.md) | S2 | `proyecto/02-requerimientos/entrevista-NN.md` |
+| [Matriz de requerimientos](matriz-requerimientos.md) | S2 | `proyecto/02-requerimientos/matriz-requerimientos.csv` y `.md` |
+| [Plan de gestión de la configuración](plan-gcs.md) | S3 | `proyecto/03-configuracion/plan-gcs.md` |
+| [Solicitud de cambio](solicitud-cambio.md) | S3 | `proyecto/03-configuracion/solicitudes/SC-NNN.md` |
+| [Enunciado de trabajo](enunciado-trabajo.md) | S3 | `proyecto/02-requerimientos/enunciado-trabajo.md` |
 <!-- lista:plantillas -->

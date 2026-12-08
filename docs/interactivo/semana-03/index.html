@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Semana 3 · Construcción, Pruebas y Gestión de la Configuración · SW1 Sistema de Ventas</title>
+  <meta name="description" content="Recorre la solicitud de cambio SC-001 del Minimarket El Puente, actúa como comité de control de cambios en un simulador y clasifica escenarios en niveles de prueba.">
+  <link rel="stylesheet" href="../assets/curso.css">
+  <style>
+    .lista-sc { display: grid; gap: .4rem; }
+    .sc-boton {
+      text-align: left; font: inherit; font-size: .9rem; line-height: 1.35; padding: .55rem .7rem;
+      border: 1px solid var(--borde); border-left-width: 5px; border-radius: 8px; background: var(--superficie); color: var(--texto); cursor: pointer;
+    }
+    .sc-boton:hover { border-color: var(--acento); }
+    .sc-boton[aria-pressed="true"] { background: var(--acento-suave); border-color: var(--acento); }
+    .sc-boton .id { font-family: var(--mono); font-size: .78rem; font-weight: 700; color: var(--texto-suave); display: block; }
+    .sc-boton .chip { margin-top: .25rem; }
+    .cita { border-left: 4px solid var(--acento); padding: .4rem .8rem; margin: .5rem 0 1rem; background: var(--superficie-2); border-radius: 0 8px 8px 0; }
+    .decisiones { display: flex; flex-wrap: wrap; gap: .5rem; margin: .5rem 0 .75rem; }
+    .tablero-estado { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); margin-top: 1rem; }
+    .fila-nueva td { background: var(--ok-suave); }
+    .fila-cambiada td { background: var(--aviso-suave); }
+    .cifra { font-size: 1.6rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+    .escenario { border: 1px solid var(--borde); border-radius: 10px; padding: .75rem .9rem; margin-bottom: .6rem; background: var(--superficie); }
+    .escenario p { margin: 0 0 .5rem; }
+    .niveles-botones { display: flex; flex-wrap: wrap; gap: .35rem; }
+    .niveles-botones button { font: inherit; font-size: .88rem; padding: .3rem .7rem; min-height: 36px; border-radius: 999px; border: 1px solid var(--borde); background: var(--superficie); color: var(--texto); cursor: pointer; }
+    .niveles-botones button:hover:not(:disabled) { border-color: var(--acento); }
+    .niveles-botones button[aria-pressed="true"].bien { border-color: var(--ok); background: var(--ok-suave); }
+    .niveles-botones button[aria-pressed="true"].mal { border-color: var(--error); background: var(--error-suave); }
+    .piramide .capa { stroke: var(--borde); stroke-width: 1.5; fill: var(--superficie-2); transition: fill .3s; }
+    .piramide .capa.llena { fill: var(--acento-suave); stroke: var(--acento); }
+    .piramide text { fill: var(--texto); font-family: var(--fuente); font-size: 13px; text-anchor: middle; }
+    .piramide .sub { fill: var(--texto-suave); font-size: 11px; }
+    .diagrama .estado-lb { fill: var(--texto); font-family: var(--mono); font-size: 13px; font-weight: 700; text-anchor: middle; }
+    .diagrama .estado-lb-fondo { fill: var(--superficie); stroke: var(--borde); stroke-width: 1.5; }
+    .diagrama .estado-lb-fondo.nueva { stroke: var(--ok); fill: var(--ok-suave); }
+    .diagrama .flecha.ida.activa { stroke: var(--acento); }
+    .votos { display: grid; gap: .3rem; margin: .5rem 0; max-width: 360px; }
+    .votos div { display: grid; grid-template-columns: 4.5rem 1fr 1.5rem; gap: .5rem; align-items: center; font-size: .9rem; }
+  </style>
+</head>
+<body>
+  <a class="saltar" href="#principal">Saltar al contenido</a>
+
+  <header class="barra">
+    <div class="contenedor">
+      <a class="marca" href="../index.html">SW1 · <span>Sistema de Ventas</span></a>
+      <a class="boton chico" data-enlace="guia" href="#">📘 Guía</a>
+      <button class="boton chico" type="button" data-accion="tema" aria-pressed="false">🌙 Oscuro</button>
+    </div>
+  </header>
+
+  <main id="principal" class="contenedor">
+    <div class="portada">
+      <span class="etiqueta">Unidad 1 · Semana 3 · <span data-dato="fecha"></span></span>
+      <h1>Construcción, Pruebas y Gestión de la Configuración</h1>
+      <p>Un mensaje de voz de la patrocinadora se convierte en la solicitud de cambio SC-001 y termina en una nueva línea base. Recorre ese viaje, siéntate en el comité de control de cambios con cinco solicitudes simuladas y clasifica pruebas del Sistema de Ventas por nivel.</p>
+      <div class="acciones">
+        <a class="boton primario" data-enlace="guia" href="#">Abrir la guía paso a paso</a>
+        <a class="boton" data-enlace="rama" href="#">Ver los artefactos de la rama <code>semana-03</code></a>
+      </div>
+    </div>
+
+    <!-- ===================== 1. Recorrido ===================== -->
+    <section id="recorrido" aria-labelledby="t-recorrido">
+      <h2 id="t-recorrido">1. El viaje de la SC-001: del mensaje de voz a la LB-01.1</h2>
+      <p class="bajada">El 29/03/2027, Rosa pidió registrar al cliente en la venta. Avanza con los botones o con las flechas ← → y mira cómo el equipo controló el cambio sin perder el rastro de nada.</p>
+
+      <div class="tarjeta" data-recorrido tabindex="0" aria-label="Recorrido paso a paso de la SC-001; usa las flechas izquierda y derecha">
+        <div class="diagrama-marco" role="region" aria-label="Diagrama del flujo de control de cambios (desliza horizontalmente en pantallas pequeñas)" tabindex="0">
+          <svg class="diagrama" viewBox="0 0 900 290" role="img" aria-labelledby="svg-titulo svg-desc">
+            <title id="svg-titulo">Flujo de control de cambios de la SC-001</title>
+            <desc id="svg-desc">Ocho pasos en dos filas. Arriba, de izquierda a derecha: mensaje de voz, solicitud registrada, análisis de impacto y alternativas. Abajo, de derecha a izquierda: comité de control de cambios, pull request, nueva línea base LB-01.1 y registro de estado. En el centro, la línea base vigente.</desc>
+            <defs>
+              <marker id="punta" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                <path d="M0 0 L10 5 L0 10 z" style="fill:var(--texto-suave)"></path>
+              </marker>
+            </defs>
+            <g data-flechas></g>
+            <g>
+              <rect class="estado-lb-fondo" data-lb-fondo x="300" y="126" width="300" height="34" rx="17"></rect>
+              <text class="estado-lb" data-lb-texto x="450" y="148">Línea base: LB-01 · matriz v1.0</text>
+            </g>
+            <g data-nodos></g>
+            <g class="paquete" data-paquete>
+              <circle r="16" data-paquete-circulo></circle>
+              <text y="4" data-paquete-texto>SC</text>
+            </g>
+          </svg>
+        </div>
+
+        <div class="paso-panel" aria-live="polite">
+          <h3><span class="numero" data-paso-numero></span><span data-paso-titulo></span></h3>
+          <div data-paso-cuerpo></div>
+        </div>
+
+        <div class="controles-paso">
+          <button class="boton" type="button" data-paso="anterior">← Anterior</button>
+          <div class="puntos" data-paso-puntos aria-label="Ir a un paso"></div>
+          <button class="boton primario" type="button" data-paso="siguiente">Siguiente →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 2. Simulador A ===================== -->
+    <section id="comite" aria-labelledby="t-comite">
+      <h2 id="t-comite">2. Simulador A · Tú eres el comité de control de cambios</h2>
+      <p class="bajada">Llegan cinco solicitudes <strong>simuladas</strong> (no forman parte del caso guía). Para cada una: lee el pedido, estima el impacto, compara tu análisis con el del equipo y decide como comité. Mira cómo cambian la línea base, el registro y el cronograma. Tu avance se guarda en este navegador.</p>
+
+      <div class="rejilla-2">
+        <div class="tarjeta">
+          <h3>Solicitudes pendientes</h3>
+          <div class="lista-sc" data-lista-sc role="group" aria-label="Solicitudes de cambio simuladas"></div>
+          <button class="boton chico" type="button" data-accion="reiniciar-ccc" style="margin-top:.75rem">Reiniciar el simulador</button>
+        </div>
+        <div class="tarjeta" data-detalle-sc>
+          <p class="bajada">Elige una solicitud de la lista.</p>
+        </div>
+      </div>
+
+      <div class="tablero-estado">
+        <div class="tarjeta">
+          <h3>Línea base vigente</h3>
+          <p data-lb-actual class="pequeno"></p>
+          <div class="tabla-marco">
+            <table class="tabla">
+              <caption class="oculto">Requerimientos funcionales de la línea base y su versión</caption>
+              <thead><tr><th scope="col">ID</th><th scope="col">Requerimiento</th><th scope="col" class="centro">Versión</th></tr></thead>
+              <tbody data-tabla-lb></tbody>
+            </table>
+          </div>
+          <p class="pequeno">RNF-01 a RNF-07 sin cambios en este simulador. Verde: requerimiento nuevo · Ámbar: requerimiento modificado.</p>
+        </div>
+        <div>
+          <div class="tarjeta" style="margin-bottom:1rem">
+            <h3>Cronograma de la primera entrega</h3>
+            <p><span class="cifra" data-dias>0</span> días agregados · colchón simulado de <strong>5 días</strong></p>
+            <div class="medidor" data-medidor role="meter" aria-label="Días agregados frente al colchón" aria-valuemin="0" aria-valuemax="5" aria-valuenow="0"><span style="width:0%"></span></div>
+            <div data-alerta-cronograma aria-live="polite" style="margin-top:.75rem"></div>
+          </div>
+          <div class="tarjeta">
+            <h3>Registro de cambios</h3>
+            <div class="tabla-marco">
+              <table class="tabla">
+                <caption class="oculto">Registro de estado de las solicitudes de cambio</caption>
+                <thead><tr><th scope="col">ID</th><th scope="col">Decisión</th><th scope="col" class="centro">Días</th><th scope="col">Línea base</th></tr></thead>
+                <tbody data-registro></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 3. Simulador B ===================== -->
+    <section id="niveles" aria-labelledby="t-niveles">
+      <h2 id="t-niveles">3. Simulador B · ¿En qué nivel se prueba?</h2>
+      <p class="bajada">Clasifica cada escenario del Sistema de Ventas en el nivel de prueba que le corresponde. Cada acierto llena su capa de la pirámide. La retroalimentación te dice también si la prueba es de verificación o de validación.</p>
+      <div class="rejilla-2">
+        <div data-escenarios></div>
+        <div>
+          <div class="tarjeta">
+            <svg class="piramide" viewBox="0 0 360 260" role="img" aria-labelledby="pir-titulo">
+              <title id="pir-titulo">Pirámide de niveles de prueba: aceptación arriba, luego sistema, integración y unitaria en la base</title>
+              <g data-piramide></g>
+            </svg>
+            <p class="puntaje" data-puntaje-niveles aria-live="polite"></p>
+            <button class="boton chico" type="button" data-accion="reiniciar-niveles">Volver a clasificar</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 4. Quiz ===================== -->
+    <section id="quiz" aria-labelledby="t-quiz">
+      <h2 id="t-quiz">4. Mini-quiz</h2>
+      <p class="bajada">La retroalimentación es inmediata. Tu mejor puntaje se guarda en este navegador y aparece en la portada del curso.</p>
+      <div class="tarjeta" data-quiz>
+        <div data-quiz-preguntas></div>
+        <p class="puntaje" data-quiz-puntaje aria-live="polite"></p>
+        <button class="boton" type="button" data-quiz-reiniciar>Reintentar</button>
+      </div>
+    </section>
+
+    <nav class="nav-semanas" data-nav-semanas aria-label="Otras semanas"></nav>
+  </main>
+
+  <footer>
+    <div class="contenedor">
+      Ingeniería de Software I · UPeU · Fuentes: <em>SWEBOK Guide v4.0</em> (IEEE Computer Society, 2024), áreas 4, 5 y 8; ISO/IEC/IEEE 29119-1:2022, <em>Software testing — Part 1: General concepts</em>. La SC-001 proviene de la rama <code>semana-03</code> del caso guía; las solicitudes del simulador A son ficticias y no forman parte del caso.
+    </div>
+  </footer>
+
+  <script src="../assets/calendario.js"></script>
+  <script src="../assets/curso.js"></script>
+  <script>
+  (function () {
+    'use strict';
+    var SEMANA = 3;
+    var el = Curso.el;
+    var esc = Curso.escapar;
+    Curso.navegacion(SEMANA);
+
+    // =====================================================================
+    // 1. Recorrido de la SC-001 (datos de la rama semana-03)
+    // =====================================================================
+    var NODOS = [
+      { id: 'voz', x: 110, y: 60, t: 'Mensaje de voz', s: '29/03 · Rosa' },
+      { id: 'sol', x: 330, y: 60, t: 'Solicitud SC-001', s: 'registro formal · Ana' },
+      { id: 'imp', x: 550, y: 60, t: 'Análisis de impacto', s: '30/03 · Carla y Bruno' },
+      { id: 'alt', x: 770, y: 60, t: 'Alternativas', s: 'A · B · C' },
+      { id: 'ccc', x: 770, y: 228, t: 'Comité (CCC)', s: '31/03 · votación' },
+      { id: 'pr', x: 550, y: 228, t: 'Pull request', s: 'matriz v1.1 · CU-09' },
+      { id: 'lb', x: 330, y: 228, t: 'Línea base LB-01.1', s: '12 RF · 7 RNF' },
+      { id: 'reg', x: 110, y: 228, t: 'Registro de estado', s: 'Implementada' }
+    ];
+    var svgNS = 'http://www.w3.org/2000/svg';
+    function s(tag, at) { var n = document.createElementNS(svgNS, tag); Object.keys(at || {}).forEach(function (k) { n.setAttribute(k, at[k]); }); return n; }
+    var gN = document.querySelector('[data-nodos]'), gF = document.querySelector('[data-flechas]');
+    var MW = 80; // media anchura del nodo
+    function flecha(a, b, idDestino) {
+      var d;
+      if (a.y === b.y) {
+        var dir = b.x > a.x ? 1 : -1;
+        d = 'M' + (a.x + dir * MW) + ' ' + a.y + ' H' + (b.x - dir * (MW + 4));
+      } else {
+        d = 'M' + a.x + ' ' + (a.y + 28) + ' V' + (b.y - 32);
+      }
+      gF.appendChild(s('path', { class: 'flecha ida', 'data-f': idDestino, d: d, 'marker-end': 'url(#punta)' }));
+    }
+    for (var i = 0; i < NODOS.length - 1; i++) flecha(NODOS[i], NODOS[i + 1], NODOS[i + 1].id);
+    var nodosSvg = {};
+    NODOS.forEach(function (n) {
+      var g = s('g', { class: 'nodo', 'data-n': n.id });
+      g.appendChild(s('rect', { x: n.x - MW, y: n.y - 28, width: MW * 2, height: 56, rx: 10 }));
+      var t = s('text', { x: n.x, y: n.y - 3 }); t.textContent = n.t; g.appendChild(t);
+      var u = s('text', { x: n.x, y: n.y + 15, class: 'sub' }); u.textContent = n.s; g.appendChild(u);
+      gN.appendChild(g); nodosSvg[n.id] = g;
+    });
+
+    var PASOS = [
+      { titulo: 'Llega un mensaje de voz', nodo: 'voz', color: 'var(--aviso)', txt: '🎤', lb: 0,
+        html: '<p>Rosa, la patrocinadora, envía un audio al grupo del equipo: <em>«Algunos clientes frecuentes y bodegas del barrio me piden que su compra quede a su nombre, con DNI o RUC. Quiero registrar al cliente en la venta y saber cuánto me compra cada uno.»</em></p><p>La tentación es responder «sí, claro». La regla del plan GCS dice otra cosa: <strong>ningún cambio de alcance se implementa sin una solicitud aprobada, aunque llegue por mensaje de la patrocinadora</strong>.</p>' },
+      { titulo: 'Se registra formalmente: SC-001', nodo: 'sol', color: 'var(--acento)', txt: 'SC', lb: 0,
+        html: '<p>Ana formaliza el pedido en <code>solicitudes/SC-001.md</code>: ID que no se reutiliza, fecha (29/03/2027), solicitante, <strong>canal original</strong> (mensaje de voz), línea base afectada (<strong>LB-01</strong>, matriz v1.0) y prioridad propuesta (Should).</p><p>La justificación anota el valor: las bodegas necesitan nombre y RUC en su comprobante, y conocer a los clientes frecuentes permite ofrecerles promociones.</p>' },
+      { titulo: 'Análisis de impacto por dimensión', nodo: 'imp', color: 'var(--acento)', txt: 'SC', lb: 0,
+        html: '<div class="tabla-marco"><table class="tabla"><thead><tr><th>Dimensión</th><th>Impacto (Carla y Bruno, 30/03)</th></tr></thead><tbody>' +
+          '<tr><td>Requerimientos</td><td>+2: <strong>RF-11</strong> registrar clientes · <strong>RF-12</strong> reporte de ventas por cliente</td></tr>' +
+          '<tr><td>Existentes</td><td>RF-04 agrega un campo opcional; RF-07 no cambia</td></tr>' +
+          '<tr><td>Diseño</td><td>Nueva entidad <code>Cliente</code>; la venta guarda una referencia opcional</td></tr>' +
+          '<tr><td>Esfuerzo</td><td>RF-11: 3 días-persona · RF-12: 2 días-persona</td></tr>' +
+          '<tr><td>Cronograma</td><td>+3 días con ambos; +2 días solo con RF-11</td></tr>' +
+          '<tr><td>Riesgos</td><td>Datos personales (DNI): exige cuidar la privacidad</td></tr>' +
+          '<tr><td>Calidad</td><td>Un campo opcional mal validado puede bloquear ventas rápidas</td></tr>' +
+          '</tbody></table></div><p class="pequeno">El análisis descubrió algo que nadie pidió: un riesgo de privacidad.</p>' },
+      { titulo: 'Tres alternativas, no un «sí o no»', nodo: 'alt', color: 'var(--acento)', txt: 'A·B', lb: 0,
+        html: '<div class="tabla-marco"><table class="tabla"><thead><tr><th>Alternativa</th><th>Ventaja</th><th>Desventaja</th></tr></thead><tbody>' +
+          '<tr><td><strong>A.</strong> RF-11 y RF-12 como Should</td><td>Cubre todo el pedido</td><td>+3 días en la primera entrega</td></tr>' +
+          '<tr><td><strong>B.</strong> RF-11 Should y RF-12 Could</td><td>La venta a nombre del cliente llega primero</td><td>El reporte puede quedar para después</td></tr>' +
+          '<tr><td><strong>C.</strong> Rechazar</td><td>Sin impacto</td><td>No atiende a las bodegas</td></tr>' +
+          '</tbody></table></div>' },
+      { titulo: 'El comité de control de cambios vota', nodo: 'ccc', color: 'var(--aviso)', txt: '3–1', lb: 0,
+        html: '<p>El 31/03 se reúne el comité (quórum: Rosa y dos integrantes). Cada voto queda escrito:</p>' +
+          '<div class="votos" aria-label="Votos: B 3, A 1">' +
+          '<div><span>Rosa</span><div class="medidor"><span style="width:100%"></span></div><strong>B</strong></div>' +
+          '<div><span>Ana</span><div class="medidor"><span style="width:100%"></span></div><strong>B</strong></div>' +
+          '<div><span>Bruno</span><div class="medidor"><span style="width:100%"></span></div><strong>B</strong></div>' +
+          '<div><span>Carla</span><div class="medidor"><span style="width:100%;background:var(--aviso)"></span></div><strong>A</strong></div></div>' +
+          '<p><strong>Decisión: B.</strong> RF-11 (Should), RF-12 (Could) y un requerimiento nuevo, <strong>RNF-07</strong> (privacidad de los datos del cliente). El cliente es <em>opcional</em>: una venta sin cliente se registra igual de rápido (protege RNF-04).</p>' },
+      { titulo: 'Se actualizan los artefactos por pull request', nodo: 'pr', color: 'var(--acento)', txt: 'PR', lb: 0,
+        html: '<p>En una rama de trabajo, el equipo actualiza la matriz a la <strong>versión 1.1</strong> (filas RF-11, RF-12 y RNF-07 con <code>version = 1.1</code>) y agrega <strong>CU-09 Registrar cliente</strong>, que <em>extiende</em> a CU-03 Registrar venta. El pull request lo revisa Ana antes de integrarlo.</p><pre>Resuelve la SC-001: el cliente se registra en la venta\n\nEl comité aprueba RF-11 (Should) y RF-12 (Could) y agrega RNF-07…</pre>' },
+      { titulo: 'Nace la línea base LB-01.1', nodo: 'lb', color: 'var(--ok)', txt: 'LB', lb: 1,
+        html: '<p><code>lineas-base.md</code> registra la <strong>LB-01.1 Requerimientos</strong>: matriz 1.1 (12 RF, 7 RNF) y casos de uso con CU-09, aprobada por el comité el 31/03/2027. La LB-01 no se borra: queda en la historia (rama <code>semana-02</code>).</p><pre>git diff semana-02 semana-03 -- proyecto/02-requerimientos/matriz-requerimientos.csv</pre>' },
+      { titulo: 'El registro de estado queda al día', nodo: 'reg', color: 'var(--ok)', txt: '✓', lb: 1,
+        html: '<p><code>registro-cambios.csv</code> muestra la SC-001 como <strong>Implementada</strong>, con <code>impacto_dias = 2</code> (se eligió B: RF-12 quedó como Could) y los artefactos afectados. En la auditoría de la semana 5, Carla verificará que cada cambio de versión de la matriz tenga su solicitud aprobada.</p><p class="pequeno">Y después: con la línea base actualizada, Ana y Bruno redactan el enunciado del trabajo (02/04/2027).</p>' }
+    ];
+
+    var paquete = document.querySelector('[data-paquete]');
+    var circulo = document.querySelector('[data-paquete-circulo]');
+    var textoP = document.querySelector('[data-paquete-texto]');
+    var lbTexto = document.querySelector('[data-lb-texto]');
+    var lbFondo = document.querySelector('[data-lb-fondo]');
+    textoP.setAttribute('fill', '#ffffff');
+    Curso.recorrido(document.querySelector('[data-recorrido]'), {
+      semana: SEMANA,
+      pasos: PASOS,
+      alMostrar: function (i, paso) {
+        var n = NODOS.filter(function (x) { return x.id === paso.nodo; })[0];
+        var visitados = {};
+        PASOS.slice(0, i + 1).forEach(function (p) { visitados[p.nodo] = true; });
+        Object.keys(nodosSvg).forEach(function (k) {
+          nodosSvg[k].classList.toggle('activo', k === paso.nodo);
+          nodosSvg[k].classList.toggle('visitado', !!visitados[k] && k !== paso.nodo);
+        });
+        gF.querySelectorAll('[data-f]').forEach(function (f) { f.classList.toggle('activa', !!visitados[f.getAttribute('data-f')]); });
+        paquete.setAttribute('transform', 'translate(' + (n.x + MW - 6) + ',' + (n.y - 26) + ')');
+        circulo.style.fill = paso.color;
+        textoP.textContent = paso.txt;
+        lbTexto.textContent = paso.lb ? 'Línea base: LB-01.1 · matriz v1.1' : 'Línea base: LB-01 · matriz v1.0';
+        lbFondo.classList.toggle('nueva', !!paso.lb);
+      }
+    });
+
+    // =====================================================================
+    // 2. Simulador A: comité de control de cambios
+    // =====================================================================
+    // Línea base de partida: LB-01.1 (matriz v1.1), RF de la rama semana-03.
+    var RF_BASE = [
+      ['RF-01', 'Gestionar categorías de productos', '1.0'],
+      ['RF-02', 'Gestionar productos (nombre, precio, stock, categoría)', '1.0'],
+      ['RF-03', 'Buscar productos por nombre o categoría', '1.0'],
+      ['RF-04', 'Registrar una venta con subtotales y total', '1.0'],
+      ['RF-05', 'Descontar el stock y rechazar si no alcanza', '1.0'],
+      ['RF-06', 'Anular una venta reponiendo el stock', '1.0'],
+      ['RF-07', 'Consultar ventas de un rango de fechas con su total', '1.0'],
+      ['RF-08', 'Productos más vendidos en un periodo', '1.0'],
+      ['RF-09', 'Iniciar y cerrar sesión', '1.0'],
+      ['RF-10', 'Restringir funciones según el rol', '1.0'],
+      ['RF-11', 'Registrar clientes y asociarlos a una venta', '1.1'],
+      ['RF-12', 'Consultar las ventas de un cliente', '1.1']
+    ];
+    var DIAS_OPC = [{ v: 0.5, t: '½ día' }, { v: 1, t: '1 día' }, { v: 2, t: '2 días' }, { v: 3, t: '3 días' }, { v: 10, t: '8 días o más' }];
+    var RIESGOS = ['Bajo', 'Medio', 'Alto'];
+    var COLCHON = 5;
+
+    // Solicitudes simuladas (ficticias, no forman parte del caso guía).
+    var SOLICITUDES = [
+      { id: 'SC-S1', titulo: 'Pago con Yape o Plin', solicitante: 'Rosa (patrocinadora)',
+        cita: 'Cada vez más clientes pagan con Yape o Plin. Quiero que la venta registre el medio de pago y el número de operación, y ver al cierre cuánto entró por cada medio.',
+        ref: { dias: 3, afectados: ['RF-04', 'RF-07', 'NUEVO'], riesgo: 'Medio' },
+        porQue: 'Un RF nuevo (medio de pago y n.º de operación); RF-04 cambia porque la venta guarda el medio de pago y RF-07 porque el total se desglosa por medio. Riesgo medio: el cierre de caja depende de que el número de operación se digite bien. Solo se <em>registra</em> el pago: integrarse con la aplicación del banco sería otro cambio, mucho más grande.',
+        mejor: ['aprobar'],
+        efecto: { nuevos: [['Registrar el medio de pago (efectivo, Yape, Plin) y el n.º de operación', 'Should']], modifica: ['RF-04', 'RF-07'], dias: 3 },
+        retro: {
+          aprobar: 'Buena decisión: el cambio responde a cómo pagan hoy los clientes y su impacto es manejable. Ojo con el cronograma: 3 días se comen buena parte del colchón.',
+          rechazar: 'Discutible: el pedido tiene valor claro para el cuadre de caja. Rechazarlo obliga a llevar los pagos digitales en un cuaderno, justo lo que el sistema quiere evitar.',
+          diferir: 'Defendible si el cronograma está apretado, pero fija la fecha de reevaluación: cada día sin registrar los pagos digitales el cierre de caja sigue sin cuadrar.' } },
+      { id: 'SC-S2', titulo: 'Cambiar el color del logo', solicitante: 'Diego, por encargo de Rosa',
+        cita: 'A Rosa no le gusta el azul. Pide que el logo y la barra superior usen el verde del minimarket.',
+        ref: { dias: 0.5, afectados: [], riesgo: 'Bajo' },
+        porQue: 'No toca ningún requerimiento de la línea base: es un ajuste visual. Medio día y riesgo bajo. Aun así se registra, para que nadie se pregunte después quién cambió el color.',
+        mejor: ['aprobar'],
+        efecto: { nuevos: [], modifica: [], dias: 0.5 },
+        retro: {
+          aprobar: 'Correcto. Fíjate en que la versión de la línea base <strong>no cambia</strong>: ningún requerimiento se modificó. Muchos equipos tratan estos ajustes como cambios menores con un pull request normal.',
+          rechazar: 'Rechazar un cambio de medio día sin motivo desgasta la relación con la patrocinadora. El comité también sirve para decir que sí rápido a lo que es barato.',
+          diferir: 'Podría esperar, pero cuesta medio día y no afecta a la línea base. Diferirlo solo agrega una reunión más.' } },
+      { id: 'SC-S3', titulo: 'Reporte de ventas por hora', solicitante: 'Rosa (patrocinadora)',
+        cita: 'Quiero ver las ventas por hora para saber cuántos vendedores poner en cada turno.',
+        ref: { dias: 2, afectados: ['NUEVO'], riesgo: 'Bajo' },
+        porQue: 'Es un reporte nuevo (RF nuevo, Could). Reutiliza los datos de RF-07, pero no cambia su criterio de aceptación. Riesgo bajo. Detalle clave: el reporte solo es útil cuando el sistema ya acumule ventas reales.',
+        mejor: ['diferir'],
+        efecto: { nuevos: [['Consultar las ventas agrupadas por hora del día', 'Could']], modifica: [], dias: 2 },
+        retro: {
+          aprobar: 'Se puede, pero suma 2 días a la primera entrega por algo deseable (Could) que no servirá hasta tener semanas de ventas registradas. ¿Valía más proteger el colchón?',
+          rechazar: 'El pedido es razonable y barato; rechazarlo cierra una puerta que conviene dejar abierta. Diferir habría sido mejor.',
+          diferir: 'Muy bien: tiene valor, pero no es urgente. Se reevalúa después de la primera entrega, cuando ya haya datos de ventas por hora.' } },
+      { id: 'SC-S4', titulo: 'El vendedor cambia precios en caja', solicitante: 'Un vendedor',
+        cita: 'Cuando un cliente regatea, quiero poder cambiar el precio en la caja sin llamar a la supervisora.',
+        ref: { dias: 1, afectados: ['RF-02', 'RF-10'], riesgo: 'Alto' },
+        porQue: 'Contradice el criterio de aceptación de RF-10 («un VENDEDOR no ve las opciones de anular ventas ni de editar precios») y la necesidad N-04 (controlar quién hace qué). Programarlo es barato; el riesgo para el negocio es alto. Además, quien lo pide no es la patrocinadora.',
+        mejor: ['rechazar'],
+        efecto: { nuevos: [], modifica: ['RF-02', 'RF-10'], dias: 1 },
+        retro: {
+          aprobar: '⚠️ Aprobaste un cambio que anula un control de seguridad acordado con la patrocinadora (RF-10, N-04). Que sea barato de programar no lo hace conveniente.',
+          rechazar: 'Correcto: el cambio contradice RF-10 y la necesidad N-04. El comité deja escrito el motivo y, si quiere, propone una alternativa (por ejemplo, un descuento que autorice la supervisora).',
+          diferir: 'Diferir no resuelve nada: el conflicto con RF-10 seguirá ahí. Cuando un cambio contradice la línea base, lo honesto es rechazarlo con su motivo.' } },
+      { id: 'SC-S5', titulo: 'Facturación electrónica', solicitante: 'Rosa (por consejo de su contador)',
+        cita: 'Mi contador dice que emita boletas y facturas electrónicas desde el sistema.',
+        ref: { dias: 10, afectados: ['RF-04', 'NUEVO'], riesgo: 'Alto' },
+        porQue: 'Es una <strong>exclusión</strong> escrita en el enunciado del trabajo («Facturación electrónica ante la SUNAT»). Exige integrarse con un servicio externo, cumplir requisitos tributarios y probar con terceros: semanas, no días. Riesgo alto.',
+        mejor: ['rechazar', 'diferir'],
+        efecto: { nuevos: [['Emitir comprobantes electrónicos', 'Must']], modifica: ['RF-04'], dias: 10 },
+        retro: {
+          aprobar: '⚠️ Aprobaste algo que el enunciado del trabajo excluye explícitamente y que duplica el colchón del cronograma. Un cambio así no cabe en el proyecto: merece su propio proyecto.',
+          rechazar: 'Correcto: está fuera del alcance acordado (exclusión del enunciado del trabajo). Se archiva con el motivo y se sugiere tratarlo como un proyecto aparte.',
+          diferir: 'Aceptable si el comité lo difiere a un proyecto posterior y lo deja escrito. Dentro de este proyecto no cabe.' } }
+    ];
+    var DEC_TXT = { aprobar: 'Aprobada', rechazar: 'Rechazada', diferir: 'Diferida' };
+    var DEC_CHIP = { aprobar: 'ok', rechazar: 'error', diferir: 'aviso' };
+
+    var CLAVE_CCC = 's03-ccc';
+    function estado() { return Curso.almacen.leer(CLAVE_CCC, { analisis: {}, decisiones: {}, orden: [] }); }
+    function guardar(e) { Curso.almacen.guardar(CLAVE_CCC, e); }
+    var seleccion = null;
+
+    var listaSc = document.querySelector('[data-lista-sc]');
+    var detalleSc = document.querySelector('[data-detalle-sc]');
+
+    // Recalcula la línea base, el registro y los días aplicando las decisiones en orden.
+    function calcular(e) {
+      var rf = RF_BASE.map(function (r) { return { id: r[0], t: r[1], v: r[2], marca: '' }; });
+      var menor = 1, lbMenor = 1, dias = 0, siguiente = 13, registro = [];
+      e.orden.forEach(function (id) {
+        var sc = SOLICITUDES.filter(function (x) { return x.id === id; })[0];
+        var d = e.decisiones[id];
+        if (!sc || !d) return;
+        var lbTexto = '—';
+        if (d.decision === 'aprobar') {
+          dias += sc.efecto.dias;
+          var cambia = sc.efecto.nuevos.length || sc.efecto.modifica.length;
+          if (cambia) {
+            menor++; lbMenor++;
+            var v = '1.' + menor;
+            sc.efecto.modifica.forEach(function (m) {
+              rf.forEach(function (r) { if (r.id === m) { r.v = v; if (r.marca !== 'nueva') r.marca = 'cambiada'; } });
+            });
+            sc.efecto.nuevos.forEach(function (n) {
+              var nid = 'RF-' + String(siguiente++).padStart(2, '0');
+              rf.push({ id: nid, t: n[0] + ' (' + n[1] + ')', v: v, marca: 'nueva' });
+            });
+            lbTexto = 'LB-01.' + lbMenor;
+          } else {
+            lbTexto = 'sin cambio';
+          }
+        }
+        registro.push({ id: id, titulo: sc.titulo, decision: d.decision, dias: d.decision === 'aprobar' ? sc.efecto.dias : 0, lb: lbTexto, sinAnalisis: d.sinAnalisis });
+      });
+      return { rf: rf, version: '1.' + menor, lb: 'LB-01.' + lbMenor, dias: dias, registro: registro };
+    }
+
+    function fmtDias(d) { return String(d).replace('.', ','); }
+
+    function dibujarLista() {
+      var e = estado();
+      listaSc.innerHTML = '';
+      SOLICITUDES.forEach(function (sc) {
+        var d = e.decisiones[sc.id];
+        var chip = d ? el('span', { class: 'chip ' + DEC_CHIP[d.decision], texto: DEC_TXT[d.decision] })
+          : (e.analisis[sc.id] && e.analisis[sc.id].comparado ? el('span', { class: 'chip acento', texto: 'Analizada' }) : el('span', { class: 'chip', texto: 'Registrada' }));
+        var b = el('button', { type: 'button', class: 'sc-boton', 'aria-pressed': seleccion === sc.id ? 'true' : 'false' }, [
+          el('span', { class: 'id', texto: sc.id + ' · simulada' }), document.createTextNode(sc.titulo + ' '), chip
+        ]);
+        b.addEventListener('click', function () { seleccion = sc.id; dibujarLista(); dibujarDetalle(); });
+        listaSc.appendChild(b);
+      });
+    }
+
+    function dibujarDetalle() {
+      var sc = SOLICITUDES.filter(function (x) { return x.id === seleccion; })[0];
+      if (!sc) return;
+      var e = estado();
+      var a = e.analisis[sc.id] || { dias: null, afectados: [], riesgo: null, comparado: false };
+      var d = e.decisiones[sc.id];
+      detalleSc.innerHTML = '';
+      detalleSc.appendChild(el('h3', { texto: sc.id + ' · ' + sc.titulo }));
+      detalleSc.appendChild(el('p', { class: 'pequeno', texto: 'Solicitante: ' + sc.solicitante + ' · Línea base afectada: ' + calcular(e).lb }));
+      detalleSc.appendChild(el('blockquote', { class: 'cita', texto: '«' + sc.cita + '»' }));
+
+      // --- Paso 1: análisis de impacto
+      detalleSc.appendChild(el('h3', { texto: '1. Tu análisis de impacto' }));
+      var fsD = el('fieldset', { class: 'campo' }, [el('legend', { texto: 'Cronograma: ¿cuántos días agrega?' })]);
+      var gD = el('div', { class: 'opciones' });
+      DIAS_OPC.forEach(function (o) {
+        var inp = el('input', { type: 'radio', name: 'dias-' + sc.id, value: String(o.v) });
+        if (a.dias === o.v) inp.checked = true;
+        inp.addEventListener('change', function () { actualizarAnalisis(sc.id, { dias: o.v }); });
+        gD.appendChild(el('label', {}, [inp, document.createTextNode(' ' + o.t)]));
+      });
+      fsD.appendChild(gD); detalleSc.appendChild(fsD);
+
+      var fsA = el('fieldset', { class: 'campo' }, [el('legend', { texto: 'Requerimientos afectados (marca todos los que apliquen; ninguno si no afecta a la línea base)' })]);
+      var gA = el('div', { class: 'opciones' });
+      RF_BASE.map(function (r) { return r[0]; }).concat(['NUEVO']).forEach(function (id) {
+        var inp = el('input', { type: 'checkbox', value: id });
+        if (a.afectados.indexOf(id) >= 0) inp.checked = true;
+        inp.addEventListener('change', function () {
+          var cur = (estado().analisis[sc.id] || { afectados: [] }).afectados.slice();
+          if (inp.checked) { if (cur.indexOf(id) < 0) cur.push(id); } else { cur = cur.filter(function (x) { return x !== id; }); }
+          actualizarAnalisis(sc.id, { afectados: cur });
+        });
+        gA.appendChild(el('label', {}, [inp, document.createTextNode(' ' + (id === 'NUEVO' ? 'Requerimiento nuevo' : id))]));
+      });
+      fsA.appendChild(gA); detalleSc.appendChild(fsA);
+
+      var fsR = el('fieldset', { class: 'campo' }, [el('legend', { texto: 'Riesgo' })]);
+      var gR = el('div', { class: 'opciones' });
+      RIESGOS.forEach(function (r) {
+        var inp = el('input', { type: 'radio', name: 'riesgo-' + sc.id, value: r });
+        if (a.riesgo === r) inp.checked = true;
+        inp.addEventListener('change', function () { actualizarAnalisis(sc.id, { riesgo: r }); });
+        gR.appendChild(el('label', {}, [inp, document.createTextNode(' ' + r)]));
+      });
+      fsR.appendChild(gR); detalleSc.appendChild(fsR);
+
+      var bComp = el('button', { type: 'button', class: 'boton', texto: 'Comparar con el análisis del equipo' });
+      var retroA = el('div', { 'aria-live': 'polite' });
+      bComp.addEventListener('click', function () {
+        var cur = estado().analisis[sc.id] || {};
+        if (cur.dias == null || !cur.riesgo) {
+          retroA.innerHTML = '<div class="estado aviso"><span class="icono">✍️</span><div><strong>Completa tu estimación.</strong>Elige los días y el riesgo (los requerimientos pueden quedar vacíos si crees que no afecta a ninguno).</div></div>';
+          return;
+        }
+        actualizarAnalisis(sc.id, { comparado: true }, true);
+        retroA.innerHTML = compararAnalisis(sc, estado().analisis[sc.id]);
+        dibujarLista();
+      });
+      detalleSc.appendChild(bComp);
+      detalleSc.appendChild(retroA);
+      if (a.comparado) retroA.innerHTML = compararAnalisis(sc, a);
+
+      // --- Paso 2: decisión del comité
+      detalleSc.appendChild(el('h3', { texto: '2. Decisión del comité', style: 'margin-top:1rem' }));
+      var gDec = el('div', { class: 'decisiones', role: 'group', 'aria-label': 'Decisión del comité' });
+      var retroD = el('div', { 'aria-live': 'polite' });
+      ['aprobar', 'rechazar', 'diferir'].forEach(function (op) {
+        var b = el('button', { type: 'button', class: 'boton' + (d && d.decision === op ? ' primario' : ''), 'aria-pressed': d && d.decision === op ? 'true' : 'false',
+          texto: { aprobar: '✅ Aprobar', rechazar: '⛔ Rechazar', diferir: '⏸️ Diferir' }[op] });
+        b.addEventListener('click', function () { decidir(sc, op); });
+        gDec.appendChild(b);
+      });
+      detalleSc.appendChild(gDec);
+      detalleSc.appendChild(retroD);
+      if (d) retroD.innerHTML = retroDecision(sc, d);
+    }
+
+    function actualizarAnalisis(id, cambio, sinRedibujar) {
+      var e = estado();
+      var a = e.analisis[id] || { dias: null, afectados: [], riesgo: null, comparado: false };
+      Object.keys(cambio).forEach(function (k) { a[k] = cambio[k]; });
+      e.analisis[id] = a;
+      guardar(e);
+      if (!sinRedibujar) { /* las entradas ya muestran el cambio */ }
+    }
+
+    function compararAnalisis(sc, a) {
+      var r = sc.ref, puntos = 0, lineas = [];
+      var idxTu = DIAS_OPC.map(function (o) { return o.v; }).indexOf(a.dias);
+      var idxRef = DIAS_OPC.map(function (o) { return o.v; }).indexOf(r.dias);
+      if (idxTu === idxRef) { puntos++; lineas.push('✅ Días: coincides (' + DIAS_OPC[idxRef].t + ').'); }
+      else lineas.push((Math.abs(idxTu - idxRef) === 1 ? '🟡' : '❌') + ' Días: estimaste ' + DIAS_OPC[idxTu].t + '; el equipo estimó ' + DIAS_OPC[idxRef].t + '.');
+      var faltan = r.afectados.filter(function (x) { return a.afectados.indexOf(x) < 0; });
+      var sobran = a.afectados.filter(function (x) { return r.afectados.indexOf(x) < 0; });
+      function nom(x) { return x === 'NUEVO' ? 'requerimiento nuevo' : x; }
+      if (!faltan.length && !sobran.length) { puntos++; lineas.push('✅ Requerimientos: coincides (' + (r.afectados.length ? r.afectados.map(nom).join(', ') : 'ninguno') + ').'); }
+      else lineas.push('❌ Requerimientos: ' + (faltan.length ? 'te faltó ' + faltan.map(nom).join(', ') + '. ' : '') + (sobran.length ? 'Marcaste de más ' + sobran.map(nom).join(', ') + '.' : ''));
+      if (a.riesgo === r.riesgo) { puntos++; lineas.push('✅ Riesgo: ' + r.riesgo + '.'); }
+      else lineas.push('❌ Riesgo: elegiste ' + a.riesgo + '; el equipo lo vio ' + r.riesgo + '.');
+      var clase = puntos === 3 ? 'ok' : (puntos >= 1 ? 'aviso' : 'error');
+      return '<div class="estado ' + clase + '"><span class="icono">' + (puntos === 3 ? '🎯' : '🔍') + '</span><div><strong>Tu análisis: ' + puntos + ' de 3 dimensiones coinciden.</strong>' +
+        lineas.join('<br>') + '<p class="pequeno" style="margin:.4rem 0 0">' + sc.porQue + '</p></div></div>';
+    }
+
+    function decidir(sc, op) {
+      var e = estado();
+      var a = e.analisis[sc.id];
+      e.decisiones[sc.id] = { decision: op, sinAnalisis: !(a && a.comparado) };
+      e.orden = e.orden.filter(function (x) { return x !== sc.id; });
+      e.orden.push(sc.id);
+      guardar(e);
+      dibujarLista(); dibujarDetalle(); dibujarEstado();
+    }
+
+    function retroDecision(sc, d) {
+      var buena = sc.mejor.indexOf(d.decision) >= 0;
+      var html = '<div class="estado ' + (buena ? 'ok' : 'aviso') + '"><span class="icono">' + (buena ? '👍' : '💬') + '</span><div><strong>' + DEC_TXT[d.decision] + '.</strong>' + sc.retro[d.decision] + '</div></div>';
+      if (d.sinAnalisis) html += '<div class="estado error"><span class="icono">⚠️</span><div><strong>Decidiste sin análisis de impacto.</strong>Un comité que decide sin conocer días, requerimientos afectados y riesgos no controla el cambio: solo lo firma. Completa el paso 1 y vuelve a decidir.</div></div>';
+      return html;
+    }
+
+    function dibujarEstado() {
+      var e = estado();
+      var c = calcular(e);
+      document.querySelector('[data-lb-actual]').innerHTML = '<strong>' + c.lb + '</strong> · matriz de requerimientos v' + c.version + ' · ' + c.rf.length + ' RF';
+      var tb = document.querySelector('[data-tabla-lb]');
+      tb.innerHTML = c.rf.map(function (r) {
+        return '<tr class="' + (r.marca === 'nueva' ? 'fila-nueva' : r.marca === 'cambiada' ? 'fila-cambiada' : '') + '"><td><code>' + r.id + '</code></td><td>' + esc(r.t) + '</td><td class="centro">' + r.v + '</td></tr>';
+      }).join('');
+      var reg = document.querySelector('[data-registro]');
+      reg.innerHTML = '<tr><td><code>SC-001</code></td><td><span class="chip ok">Implementada</span> <span class="pequeno">(caso guía)</span></td><td class="centro">2</td><td>LB-01.1</td></tr>' +
+        c.registro.map(function (r) {
+          return '<tr><td><code>' + r.id + '</code></td><td><span class="chip ' + DEC_CHIP[r.decision] + '">' + DEC_TXT[r.decision] + '</span>' + (r.sinAnalisis ? ' <span class="chip error">sin análisis</span>' : '') + '</td><td class="centro">' + fmtDias(r.dias) + '</td><td>' + r.lb + '</td></tr>';
+        }).join('');
+      document.querySelector('[data-dias]').textContent = fmtDias(c.dias);
+      var med = document.querySelector('[data-medidor]');
+      med.querySelector('span').style.width = Math.min(100, c.dias / COLCHON * 100) + '%';
+      med.classList.toggle('excede', c.dias > COLCHON);
+      med.setAttribute('aria-valuenow', String(c.dias));
+      var alerta = document.querySelector('[data-alerta-cronograma]');
+      var decs = Object.keys(e.decisiones).map(function (k) { return e.decisiones[k]; });
+      var aprobadas = decs.filter(function (d) { return d.decision === 'aprobar'; });
+      var sinAnalisis = decs.filter(function (d) { return d.sinAnalisis; }).length;
+      var html = '';
+      if (decs.length === SOLICITUDES.length && aprobadas.length === SOLICITUDES.length) {
+        html += '<div class="estado error"><span class="icono">🚨</span><div><strong>Aprobaste todo.</strong>Un comité que nunca dice «no» ni «todavía no» no está controlando el alcance: la primera entrega se retrasa ' + fmtDias(c.dias) + ' días y la línea base cambió ' + (c.version.split('.')[1] - 1) + ' veces en una sola sesión.</div></div>';
+      }
+      if (sinAnalisis) {
+        html += '<div class="estado aviso"><span class="icono">⚠️</span><div><strong>' + sinAnalisis + ' decisión(es) sin análisis de impacto.</strong>Abre esas solicitudes, compara tu análisis y vuelve a decidir.</div></div>';
+      }
+      if (c.dias > COLCHON) {
+        html += '<div class="estado error"><span class="icono">📅</span><div><strong>Superaste el colchón del cronograma.</strong>Para entregar a tiempo, algo debe salir: ¿qué requerimiento Could o Should diferirías?</div></div>';
+      } else if (decs.length === SOLICITUDES.length && !sinAnalisis && aprobadas.length < SOLICITUDES.length) {
+        html += '<div class="estado ok"><span class="icono">🎉</span><div><strong>Sesión del comité cerrada.</strong>Todas las solicitudes tienen análisis y decisión registrada, y el cronograma sigue dentro del colchón. Así se ve un control de cambios sano.</div></div>';
+      }
+      alerta.innerHTML = html;
+    }
+
+    document.querySelector('[data-accion="reiniciar-ccc"]').addEventListener('click', function () {
+      Curso.almacen.borrar(CLAVE_CCC);
+      seleccion = null;
+      detalleSc.innerHTML = '<p class="bajada">Elige una solicitud de la lista.</p>';
+      dibujarLista(); dibujarEstado();
+    });
+    dibujarLista();
+    dibujarEstado();
+
+    // =====================================================================
+    // 3. Simulador B: niveles de prueba
+    // =====================================================================
+    var NIVELES = [
+      { id: 'uni', t: 'Unitaria' },
+      { id: 'int', t: 'Integración' },
+      { id: 'sis', t: 'Sistema' },
+      { id: 'ace', t: 'Aceptación' }
+    ];
+    var ESCENARIOS = [
+      { t: 'El método que calcula el subtotal devuelve 7,50 para 3 unidades a S/ 2,50 (base de RF-04).', n: 'uni', vv: 'Verificación',
+        e: 'Prueba una sola unidad de código, aislada del resto del sistema.' },
+      { t: 'La validación de producto rechaza un precio de -1 sin tocar la base de datos (base de RF-02).', n: 'uni', vv: 'Verificación',
+        e: 'Es una regla dentro de una clase: se prueba sola, en milisegundos.' },
+      { t: 'Al registrar una venta, el servicio de ventas y el repositorio guardan la venta y descuentan el stock en la base de datos; si el descuento falla, no queda nada guardado (RNF-05).', n: 'int', vv: 'Verificación',
+        e: 'Lo que se prueba es la colaboración entre componentes (servicio, repositorio, base de datos) y su transacción.' },
+      { t: 'El frontend envía usuario y contraseña a la API REST y recibe la respuesta de inicio de sesión (base de RF-09).', n: 'int', vv: 'Verificación',
+        e: 'Dos componentes que se comunican por una interfaz: es integración, aunque no se recorra todo el sistema.' },
+      { t: 'Con 5 usuarios simultáneos, el 95 % de las ventas responde en 2 s o menos (RNF-03).', n: 'sis', vv: 'Verificación',
+        e: 'Requiere el sistema completo desplegado y verifica un requerimiento no funcional especificado.' },
+      { t: 'Un usuario VENDEDOR inicia sesión en el sistema completo y no ve las opciones de anular ventas ni de editar precios (RF-10).', n: 'sis', vv: 'Verificación',
+        e: 'Recorre el sistema de punta a punta contra un criterio de aceptación de la matriz, ejecutado por el equipo.' },
+      { t: 'Rosa usa el sistema con las ventas reales de un día y, tras la demostración, firma el acta de aceptación.', n: 'ace', vv: 'Validación',
+        e: 'La usuaria real confirma que el producto resuelve su necesidad: es el criterio de aceptación del enunciado del trabajo.' },
+      { t: 'Un vendedor que nunca usó el sistema, tras 15 minutos de capacitación, registra una venta de 3 productos en 2 minutos o menos (RNF-04).', n: 'ace', vv: 'Validación',
+        e: 'La ejecuta un usuario real en condiciones reales. Se podría medir también como prueba de sistema, pero su sentido es validar que el sistema sirve a quien lo usará.' }
+    ];
+    var CLAVE_NIV = 's03-niveles';
+    var contEsc = document.querySelector('[data-escenarios]');
+    var gPir = document.querySelector('[data-piramide]');
+    var puntajeNiv = document.querySelector('[data-puntaje-niveles]');
+
+    // Pirámide: aceptación arriba, unitaria en la base.
+    var CAPAS = [
+      { id: 'ace', y: 10, w1: 70, w2: 140 },
+      { id: 'sis', y: 70, w1: 140, w2: 210 },
+      { id: 'int', y: 130, w1: 210, w2: 280 },
+      { id: 'uni', y: 190, w1: 280, w2: 350 }
+    ];
+    var capasSvg = {}, textosCapa = {};
+    CAPAS.forEach(function (c) {
+      var cx = 180, h = 56;
+      var pts = [(cx - c.w1 / 2) + ',' + c.y, (cx + c.w1 / 2) + ',' + c.y, (cx + c.w2 / 2) + ',' + (c.y + h), (cx - c.w2 / 2) + ',' + (c.y + h)].join(' ');
+      var pol = s('polygon', { class: 'capa', points: pts });
+      gPir.appendChild(pol);
+      var t = s('text', { x: cx, y: c.y + 27 }); t.textContent = NIVELES.filter(function (n) { return n.id === c.id; })[0].t; gPir.appendChild(t);
+      var u = s('text', { x: cx, y: c.y + 43, class: 'sub' }); gPir.appendChild(u);
+      capasSvg[c.id] = pol; textosCapa[c.id] = u;
+    });
+
+    function respuestas() { return Curso.almacen.leer(CLAVE_NIV, {}); }
+
+    function dibujarEscenarios() {
+      var r = respuestas();
+      contEsc.innerHTML = '';
+      ESCENARIOS.forEach(function (esc_, i) {
+        var caja = el('div', { class: 'escenario' });
+        var idp = 'esc-' + i;
+        caja.appendChild(el('p', { id: idp, html: '<strong>' + (i + 1) + '.</strong> ' + esc(esc_.t) }));
+        var grupo = el('div', { class: 'niveles-botones', role: 'group', 'aria-labelledby': idp });
+        var retro = el('div', { class: 'retro', 'aria-live': 'polite' });
+        NIVELES.forEach(function (nv) {
+          var elegido = r[i] === nv.id;
+          var b = el('button', { type: 'button', texto: nv.t, 'aria-pressed': elegido ? 'true' : 'false' });
+          if (elegido) b.classList.add(nv.id === esc_.n ? 'bien' : 'mal');
+          b.addEventListener('click', function () {
+            var rr = respuestas(); rr[i] = nv.id; Curso.almacen.guardar(CLAVE_NIV, rr);
+            dibujarEscenarios();
+            var foco = contEsc.querySelectorAll('.escenario')[i].querySelector('[aria-pressed="true"]');
+            if (foco) foco.focus();
+          });
+          grupo.appendChild(b);
+        });
+        if (r[i]) {
+          var ok = r[i] === esc_.n;
+          var nombre = NIVELES.filter(function (n) { return n.id === esc_.n; })[0].t;
+          retro.innerHTML = (ok ? '✅ <strong>Correcto: ' + nombre + '.</strong> ' : '❌ <strong>Es ' + nombre + '.</strong> ') + esc_.e +
+            ' <span class="chip ' + (esc_.vv === 'Validación' ? 'aviso' : 'acento') + '">' + esc_.vv + '</span>';
+        }
+        caja.appendChild(grupo); caja.appendChild(retro);
+        contEsc.appendChild(caja);
+      });
+      // Pirámide y puntaje
+      var total = {}, bien = {}, aciertos = 0, respondidas = 0;
+      ESCENARIOS.forEach(function (e, i) {
+        total[e.n] = (total[e.n] || 0) + 1;
+        if (r[i]) respondidas++;
+        if (r[i] === e.n) { bien[e.n] = (bien[e.n] || 0) + 1; aciertos++; }
+      });
+      CAPAS.forEach(function (c) {
+        var b = bien[c.id] || 0;
+        capasSvg[c.id].classList.toggle('llena', b === total[c.id]);
+        textosCapa[c.id].textContent = b + ' de ' + total[c.id] + ' escenarios';
+      });
+      puntajeNiv.textContent = 'Clasificaste ' + respondidas + ' de ' + ESCENARIOS.length + ' · Aciertos: ' + aciertos +
+        (aciertos === ESCENARIOS.length ? ' · ¡Pirámide completa! 🎉' : '');
+    }
+    document.querySelector('[data-accion="reiniciar-niveles"]').addEventListener('click', function () {
+      Curso.almacen.borrar(CLAVE_NIV); dibujarEscenarios();
+    });
+    dibujarEscenarios();
+
+    // =====================================================================
+    // 4. Quiz
+    // =====================================================================
+    Curso.quiz(document.querySelector('[data-quiz]'), {
+      semana: SEMANA,
+      preguntas: [
+        { texto: '¿Qué es una línea base?',
+          opciones: ['La primera versión de cualquier archivo del repositorio', 'Un conjunto de elementos de configuración revisados y aprobados formalmente, que solo cambia mediante el control de cambios', 'La rama <code>main</code> del repositorio', 'El último commit de cada semana'],
+          correcta: 1, explicacion: 'La LB-01 (matriz 1.0) solo pudo pasar a LB-01.1 (matriz 1.1) cuando el comité aprobó la SC-001.' },
+        { texto: 'Rosa, la patrocinadora, pide un cambio por mensaje de voz. ¿Qué hace primero el equipo?',
+          opciones: ['Lo implementa: lo pidió la patrocinadora', 'Lo ignora hasta la próxima entrevista', 'Lo registra como solicitud de cambio y analiza su impacto antes de que el comité decida', 'Crea una nueva línea base con el cambio'],
+          correcta: 2, explicacion: 'El canal no importa: el pedido se formaliza (SC-001), se analiza por dimensión y decide el comité, del que Rosa forma parte.' },
+        { texto: 'En la SC-001, ¿por qué el registro de cambios dice <code>impacto_dias = 2</code> y no 3?',
+          opciones: ['Porque Carla se equivocó al llenarlo', 'Porque el comité eligió B: RF-12 quedó como Could, fuera de la primera entrega', 'Porque se rechazó RF-11', 'Porque RNF-07 resta un día'],
+          correcta: 1, explicacion: 'El análisis estimó +3 días con ambos requerimientos y +2 solo con RF-11. La alternativa B dejó RF-12 como Could.' },
+        { texto: '«Con 5 usuarios simultáneos, el 95 % de las ventas responde en 2 s o menos.» ¿Qué tipo de prueba es?',
+          opciones: ['Unitaria · validación', 'Integración · validación', 'Sistema · verificación', 'Aceptación · verificación'],
+          correcta: 2, explicacion: 'Necesita el sistema completo y compara el producto con un requerimiento especificado (RNF-03): es verificación a nivel de sistema.' },
+        { texto: '¿Cuáles son las tres partes centrales del enunciado del trabajo?',
+          opciones: ['Necesidad del negocio, alcance del producto y plan estratégico', 'Cronograma, presupuesto y riesgos', 'Requerimientos, diseño y pruebas', 'Product Backlog, Sprint Backlog e Increment'],
+          correcta: 0, explicacion: 'El enunciado dice qué se entrega y por qué; el cronograma, los costos y los riesgos llegan con el Project Charter de la semana 4.' }
+      ]
+    });
+  })();
+  </script>
+</body>
+</html>
