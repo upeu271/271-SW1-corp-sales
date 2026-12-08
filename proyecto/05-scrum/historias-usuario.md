@@ -5,7 +5,7 @@
 | Proyecto | Sistema de Ventas del Minimarket El Puente |
 | Responsable | Ana (Product Owner), con los Developers |
 | Fecha | 10/05/2027 (semana 9) |
-| Versión | 1.1 — agrega HU-13 por la [SC-002](../03-configuracion/solicitudes/SC-002.md) |
+| Versión | 1.2 — criterios corregidos por la [auditoría](../06-openup/auditoria-configuracion.md) (HU-09, HU-11). La 1.1 agregó HU-13 por la [SC-002](../03-configuracion/solicitudes/SC-002.md) |
 | Base | Línea base LB-01.2 (13 RF, 7 RNF) · Resumen en [`historias-usuario.csv`](historias-usuario.csv) |
 
 **Formato:** *Como* &lt;rol&gt;, *quiero* &lt;acción&gt;, *para* &lt;beneficio&gt;. Los criterios de aceptación se escriben como escenarios **Dado / Cuando / Entonces**.
@@ -89,8 +89,8 @@ Requerimientos: RF-06.
 **Como** vendedor, **quiero** registrar al cliente con su DNI o RUC en la venta, **para** emitir su comprobante a su nombre.
 Requerimientos: RF-11, RNF-07. Origen: SC-001.
 
-1. **Dado** una venta sin cliente, **cuando** la registro, **entonces** se guarda igual de rápido que antes.
-2. **Dado** un cliente con RUC registrado, **cuando** lo elijo en la venta, **entonces** el comprobante muestra su nombre y su RUC.
+1. **Dado** una venta sin cliente, **cuando** la registro, **entonces** se registra sin pedir datos del cliente y en 2 minutos o menos, como exige RNF-04.
+2. **Dado** un cliente con RUC registrado, **cuando** lo elijo en la venta, **entonces** la venta registrada muestra su nombre y su RUC.
 3. **Dado** que no inicié sesión, **cuando** consulto clientes, **entonces** no obtengo ningún dato.
 
 ### HU-13 · Alerta de stock mínimo
@@ -137,6 +137,7 @@ Requerimientos: RF-09, RNF-01, RNF-02.
 1. **Dado** un usuario activo, **cuando** ingreso sus credenciales correctas, **entonces** entro al sistema con las opciones de mi rol.
 2. **Dado** una contraseña incorrecta, **cuando** intento ingresar, **entonces** veo "Usuario o contraseña incorrectos", sin indicar cuál falló.
 3. **Dado** que pasé 30 minutos sin actividad, **cuando** hago cualquier acción, **entonces** el sistema me pide iniciar sesión otra vez.
+4. **Dado** que inicié sesión, **cuando** elijo «Cerrar sesión», **entonces** vuelvo a la pantalla de ingreso y ninguna opción queda accesible sin ingresar otra vez.
 
 ### HU-10 · Asignar roles
 
